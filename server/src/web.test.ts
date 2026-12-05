@@ -28,9 +28,24 @@ test('production: serves the site, keeps API errors as JSON, nothing outside the
   assert.match(page.headers.get('content-security-policy')!, /connect-src 'self' data:/);
   assert.equal((await fetch(`${base}/assets/app.js`)).status, 200);
   assert.equal((await fetch(`${base}/assets/missing.js`)).status, 404);
+  assert.equal((await fetch(`${base}/`, { method: 'HEAD' })).status, 200);
   const missing = await fetch(`${base}/api/nope`);
   assert.equal(missing.status, 404);
   assert.ok(!(await missing.text()).includes('CyberTerminal'));
   for (const path of ['/..%2fct-outside.txt', '/assets/..%2f..%2fct-outside.txt']) assert.ok(!(await (await fetch(base + path)).text()).includes('outside'), path);
   assert.equal((await fetch(`${base}/api/admin/ip`)).status, 401);
+});
+
+test('behind three proxies the limiter key is the real client, whatever the client forges', async () => {
+  const store = memoryStore();
+  const app = createApp(store, 'x'.repeat(48), undefined, { trustProxy: 3 });
+  const s = app.listen(0);
+  const url = `http://localhost:${(s.address() as AddressInfo).port}/api/auth/oauth`;
+  const left = async (chain: string) => Number((await fetch(url, { headers: { 'x-forwarded-for': chain } })).headers.get('ratelimit-remaining'));
+  const first = await left('9.9.9.9, 172.64.0.1, 10.0.0.1');
+  // oraliq manzillar almashsa ham, soxta qo'shimcha yozilsa ham o'sha mijoz
+  assert.equal(await left('9.9.9.9, 172.64.0.2, 10.0.0.2'), first - 1);
+  assert.equal(await left('1.2.3.4, 9.9.9.9, 172.64.0.3, 10.0.0.3'), first - 2);
+  assert.equal(await left('8.8.8.8, 172.64.0.1, 10.0.0.1'), first);
+  s.close();
 });

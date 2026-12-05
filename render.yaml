@@ -12,8 +12,9 @@ services:
         value: production
       - key: HOST
         value: 0.0.0.0
+      # Oldimizda 3 ta proxy bor (Cloudflare va Render): /api/admin/ip orqali o'lchangan
       - key: TRUST_PROXY
-        value: "1"
+        value: "3"
       - key: JWT_SECRET
         generateValue: true
       # Quyidagilarni Render so'raydi: qiymatlar faqat Render'da turadi, kodda emas

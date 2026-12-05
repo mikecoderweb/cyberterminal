@@ -8,7 +8,7 @@ export function serveClient(app: Express, dir: string) {
   app.use(express.static(dir, { index: false }));
   // Sahifa manzillari (/live/123456 va hokazo) brauzerdagi router'ga beriladi
   app.use((req, res, next) => {
-    if (req.method !== 'GET' || req.path === '/api' || req.path.startsWith('/api/')) return next();
+    if ((req.method !== 'GET' && req.method !== 'HEAD') || req.path === '/api' || req.path.startsWith('/api/')) return next();
     res.sendFile('index.html', { root: dir, headers: { 'cache-control': 'no-cache' } });
   });
 }
