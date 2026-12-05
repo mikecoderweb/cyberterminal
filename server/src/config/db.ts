@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 export async function connectDB(uri: string | undefined) {
   if (!uri) {
-    console.warn('MONGODB_URI yo\'q: server bazasiz ishlayapti');
+    console.warn('MONGODB_URI yöq: server bazasiz işlayapti');
     return;
   }
   try {

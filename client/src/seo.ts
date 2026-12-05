@@ -8,28 +8,28 @@ type Meta = { title: string; description: string };
 export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
   "uz": {
     "/": {
-      "title": "CyberTerminal — Linux, macOS, CMD va PowerShell buyruqlarini o'yin orqali o'rganing",
-      "description": "CyberTerminal (Cyber Terminal): terminal buyruqlari va kiberxavfsizlikni brauzerda o'ynab o'rganing. Linux, macOS, Windows CMD, PowerShell darslari, CTF challenge'lar va jonli o'yin. Bepul, o'rnatish shart emas."
+      "title": "CyberTerminal — Linux, macOS, CMD va PowerShell buyruqlarini öyin orqali örganing",
+      "description": "CyberTerminal (Cyber Terminal): terminal buyruqlari va kiberxavfsizlikni brauzerda öynab örganing. Linux, macOS, Windows CMD, PowerShell darslari, CTF challenge'lar va jonli öyin. Bepul, örnatiş şart emas."
     },
     "/linux": {
       "title": "Linux terminal buyruqlari — darslar va challenge'lar | CyberTerminal",
-      "description": "Linux buyruqlarini brauzerda mashq qiling: fayllar, qidiruv, huquqlar, jarayonlar, tarmoq va CTF vazifalari."
+      "description": "Linux buyruqlarini brauzerda maşq qiling: fayllar, qidiruv, huquqlar, jarayonlar, tarmoq va CTF vazifalari."
     },
     "/macos": {
-      "title": "macOS Terminal buyruqlari — o'yin orqali darslar | CyberTerminal",
-      "description": "macOS Terminal buyruqlarini brauzerda amalda o'rganing."
+      "title": "macOS Terminal buyruqlari — öyin orqali darslar | CyberTerminal",
+      "description": "macOS Terminal buyruqlarini brauzerda amalda örganing."
     },
     "/windows": {
-      "title": "Windows CMD buyruqlari — darslar va mashqlar | CyberTerminal",
-      "description": "Windows buyruq qatori (CMD) buyruqlarini amaliy topshiriqlar bilan o'rganing."
+      "title": "Windows CMD buyruqlari — darslar va maşqlar | CyberTerminal",
+      "description": "Windows buyruq qatori (CMD) buyruqlarini amaliy topşiriqlar bilan örganing."
     },
     "/powershell": {
-      "title": "PowerShell buyruqlari — o'yin orqali darslar | CyberTerminal",
-      "description": "PowerShell cmdlet'larini brauzerda mashq qilib o'rganing."
+      "title": "PowerShell buyruqlari — öyin orqali darslar | CyberTerminal",
+      "description": "PowerShell cmdlet'larini brauzerda maşq qilib örganing."
     },
     "/live": {
-      "title": "Jonli terminal o'yini — kod bilan qo'shiling | CyberTerminal",
-      "description": "Kod yozib qo'shiling va terminal vazifalarini boshqalar bilan tezlikda bajaring."
+      "title": "Jonli terminal öyini — kod bilan qöşiling | CyberTerminal",
+      "description": "Kod yozib qöşiling va terminal vazifalarini boşqalar bilan tezlikda bajaring."
     }
   },
   "en": {

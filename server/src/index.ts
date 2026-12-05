@@ -8,8 +8,8 @@ import { mongoStore } from './store/mongo';
 const port = Number(process.env.PORT) || 4000;
 let secret = process.env.JWT_SECRET ?? '';
 if (secret.length < 32) {
-  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET kamida 32 belgi bo\'lishi shart');
-  console.warn('JWT_SECRET yo\'q: vaqtinchalik kalit ishlatilyapti, qayta ishga tushganda sessiyalar bekor bo\'ladi');
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET kamida 32 belgi bölişi şart');
+  console.warn('JWT_SECRET yöq: vaqtinçalik kalit işlatilyapti, qayta işga tuşganda sessiyalar bekor böladi');
   secret = randomBytes(48).toString('hex');
 }
 

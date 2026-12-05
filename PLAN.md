@@ -1,21 +1,21 @@
 # CyberTerminal — reja (v2)
 
 ## Maqsad
-Terminalni chuqur o'rgatadigan, kiberxavfsizlikka yo'naltirilgan, o'yin uslubidagi platforma.
+Terminalni çuqur örgatadigan, kiberxavfsizlikka yönaltirilgan, öyin uslubidagi platforma.
 
 ## Qarorlar
-- Tillar: o'zbek, ingliz, rus
+- Tillar: özbek, ingliz, rus
 - OS: Linux, macOS, Windows (avval CMD, keyin PowerShell)
 - Backend va baza bor: MongoDB Atlas
-- Buyruqlar simulyatsiya qilinadi, serverda ham, foydalanuvchi kompyuterida ham haqiqiy shell ishga tushmaydi
+- Buyruqlar simulyatsiya qilinadi, serverda ham, foydalanuvçi kompyuterida ham haqiqiy shell işga tuşmaydi
 
 ## Stack
 | Qism | Tanlov | Sabab |
 |---|---|---|
-| Frontend | React + Vite + TypeScript | katta loyiha uchun tartibli |
+| Frontend | React + Vite + TypeScript | katta loyiha uçun tartibli |
 | Stil | Tailwind CSS | tez va bir xil dizayn |
-| Animatsiya | Motion (Framer Motion) | o'yin effektlari |
-| Terminal | xterm.js | haqiqiy terminalga o'xshaydi |
+| Animatsiya | Motion (Framer Motion) | öyin effektlari |
+| Terminal | xterm.js | haqiqiy terminalga öxşaydi |
 | Tillar | react-i18next | 3 til |
 | Backend | Node.js + Express + TypeScript | frontend bilan bitta til |
 | Baza | MongoDB Atlas + Mongoose | |
@@ -39,35 +39,35 @@ cyberterminal/
 - progress: userId, itemId, status, hintsUsed, completedAt
 
 ## Xavfsizlik
-- Flag va javoblar faqat serverda tekshiriladi, client'ga yuborilmaydi
-- Parol hash qilinadi, login'ga rate limit, kiruvchi ma'lumot validatsiya qilinadi
-- Atlas ulanish satri faqat server/.env faylida, git'ga kirmaydi
+- Flag va javoblar faqat serverda tekşiriladi, client'ga yuborilmaydi
+- Parol hash qilinadi, login'ga rate limit, kiruvçi ma'lumot validatsiya qilinadi
+- Atlas ulaniş satri faqat server/.env faylida, git'ga kirmaydi
 
-## O'rganish yo'li (darajalar)
+## Örganiş yöli (darajalar)
 1. Recruit: navigatsiya, fayllar
-2. Operator: o'qish, qidirish, pipe, redirect
+2. Operator: öqiş, qidiriş, pipe, redirect
 3. Admin: ruxsatlar, userlar, jarayonlar, paketlar
 4. Network: ping, curl, portlar, DNS, ssh
-5. Defender: log tahlili, shubhali jarayonni topish, tizimni mustahkamlash
-6. Hunter (CTF): yashirin fayllar, encoding, hash, forensika
+5. Defender: log tahlili, şubhali jarayonni topiş, tizimni mustahkamlaş
+6. Hunter (CTF): yaşirin fayllar, encoding, hash, forensika
 
-Buyruqlar ma'lumot sifatida yoziladi, shuning uchun yangilarini qo'shish oson.
+Buyruqlar ma'lumot sifatida yoziladi, şuning uçun yangilarini qöşiş oson.
 
-## O'yin qismi
+## Öyin qismi
 - Har bir modul hikoyali missiya ("Server buzildi, izini top")
 - Daraja xaritasi, modul oxirida "boss" challenge
-- XP, rank, streak, nishonlar, leaderboard
-- Hint ishlatilsa ball kamayadi
-- Animatsiyalar: boot ekrani, matn terilishi, glitch, "ACCESS GRANTED", level up
+- XP, rank, streak, nişonlar, leaderboard
+- Hint işlatilsa ball kamayadi
+- Animatsiyalar: boot ekrani, matn terilişi, glitch, "ACCESS GRANTED", level up
 
 ## Dizayn
-- To'q ko'k-qora fon, neon yashil asosiy rang, cyan va binafsha urg'u
-- OS ranglari: Linux sariq, macOS kumush, Windows ko'k
-- Matn uchun oddiy sans, terminal uchun JetBrains Mono (kirill harflari bor)
-- Telefonga moslashgan, animatsiyani o'chirish imkoni
+- Töq kök-qora fon, neon yaşil asosiy rang, cyan va binafşa urğu
+- OS ranglari: Linux sariq, macOS kumuş, Windows kök
+- Matn uçun oddiy sans, terminal uçun JetBrains Mono (kirill harflari bor)
+- Telefonga moslaşgan, animatsiyani öçiriş imkoni
 
-## Bosqichlar
-1. Asos: client + server, Atlas ulanishi, 3 til, dizayn, OS tanlash
+## Bosqiçlar
+1. Asos: client + server, Atlas ulanişi, 3 til, dizayn, OS tanlaş
 2. Terminal dvigateli, Linux 1-daraja, 3 ta challenge
 3. Auth, progress, XP
 4. Linux 2-3 daraja, animatsiyalar, leaderboard
