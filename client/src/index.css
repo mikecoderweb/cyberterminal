@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #070b14;
+  --color-panel: #0e1524;
+  --color-neon: #39ff88;
+  --color-cyan: #38e1ff;
+  --color-violet: #a78bfa;
+  --color-muted: #8c9ab5;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(56, 225, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 225, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: #e6edf7;
+}
+
+.glitch:hover { animation: glitch 0.3s steps(2) 2; }
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 var(--color-cyan), -2px 0 var(--color-violet); }
+  50% { text-shadow: -3px 0 var(--color-cyan), 3px 0 var(--color-violet); }
+  100% { text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch:hover { animation: none; }
+}

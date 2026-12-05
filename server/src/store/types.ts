@@ -1,0 +1,78 @@
+export type Role = 'user' | 'admin';
+/** Akkaunt egasining bitta jonli o'yindagi natijasi */
+export type GameResult = { id: string; name: string; host: string; os: string; place: number; players: number; score: number; correct: number; total: number; at: Date };
+export const MAX_HISTORY = 200;
+export type Group = { id: string; name: string; code: string; ownerId: string; createdAt: Date };
+export type User = {
+  id: string;
+  username: string;
+  passwordHash: string;
+  /** "google:123" yoki "github:45"; parol bilan ochilgan akkauntda bo'sh */
+  oauth: string;
+  firstName: string;
+  lastName: string;
+  /** Kichraytirilgan JPEG, data URL ko'rinishida; bo'sh = rasm yo'q */
+  avatar: string;
+  /** Faqat yoqilganda profil boshqalarga ko'rinadi */
+  publicProfile: boolean;
+  role: Role;
+  /** Parol o'zgarganda oshadi va eski sessiyalar bekor bo'ladi */
+  sessionVersion: number;
+  done: string[];
+  hints: Record<string, number>;
+  /** Bo'sh = guruhsiz */
+  groupId: string;
+  xp: number;
+  createdAt: Date;
+  lastSeen: Date | null;
+  /** Qaysi vazifa qachon bajarilgani (analitika uchun) */
+  log: { key: string; at: Date }[];
+};
+
+export type StatRow = Pick<User, 'role' | 'done' | 'hints' | 'xp' | 'createdAt' | 'lastSeen' | 'log'>;
+
+/** Baza amallari bitta interfeys orqali: testlarda xotiradagi nusxa ishlatiladi */
+export type ProfilePatch = Partial<Pick<User, 'username' | 'firstName' | 'lastName' | 'avatar' | 'publicProfile'>>;
+
+export interface Store {
+  /** Bir o'yin bir marta yoziladi; eng eskilari MAX_HISTORY dan oshsa tushib qoladi */
+  addGame(userId: string, result: GameResult): Promise<void>;
+  /** Eng yangisi birinchi */
+  listGames(userId: string): Promise<GameResult[]>;
+  removeGame(userId: string, gameId: string): Promise<boolean>;
+  /** Kod band bo'lsa null */
+  createGroup(name: string, code: string, ownerId: string): Promise<Group | null>;
+  /** ownerId berilmasa hammasi (admin uchun) */
+  listGroups(ownerId?: string): Promise<Group[]>;
+  findGroup(by: { id: string } | { code: string }): Promise<Group | null>;
+  /** A'zolar guruhsiz bo'lib qoladi, akkauntlari o'chmaydi */
+  removeGroup(id: string): Promise<boolean>;
+  setGroup(userId: string, groupId: string): Promise<boolean>;
+  /** Guruhdagi o'quvchilar (adminlarsiz), XP bo'yicha kamayib boradi */
+  groupMembers(groupId: string): Promise<Pick<User, 'id' | 'username' | 'firstName' | 'lastName' | 'avatar' | 'xp' | 'done'>[]>;
+  /** Oxirgi faollik vaqtini yangilaydi */
+  touch(id: string): Promise<void>;
+  /** Analitika uchun: parol va rasmsiz qisqa yozuvlar */
+  statRows(): Promise<StatRow[]>;
+  /** Yangi nom band bo'lsa 'taken' */
+  updateProfile(id: string, patch: ProfilePatch): Promise<User | 'taken' | null>;
+  ready(): boolean;
+  findByName(username: string): Promise<User | null>;
+  findById(id: string): Promise<User | null>;
+  /** Nom band bo'lsa null */
+  /** Ism yoki provayder akkaunti band bo'lsa null */
+  create(username: string, passwordHash: string, oauth?: string): Promise<User | null>;
+  findByProvider(oauth: string): Promise<User | null>;
+  addDone(id: string, key: string): Promise<User | null>;
+  setHint(id: string, key: string, count: number): Promise<User | null>;
+  setXp(id: string, xp: number): Promise<void>;
+  top(limit: number): Promise<{ username: string; xp: number }[]>;
+  /** Yangi ro'yxatdan o'tganlar birinchi */
+  list(limit: number): Promise<User[]>;
+  count(): Promise<number>;
+  countAbove(xp: number): Promise<number>;
+  resetProgress(id: string): Promise<boolean>;
+  remove(id: string): Promise<boolean>;
+  setRole(username: string, role: Role): Promise<boolean>;
+  setPassword(id: string, passwordHash: string): Promise<User | null>;
+}

@@ -1,0 +1,80 @@
+import { levels, type Challenge, type Group, type Lesson } from './content/recruit';
+import { retired } from './content/missions';
+import { score, type Progress } from './progress';
+import type { OS } from './terminal/shell';
+
+export const LESSON_XP = 20;
+const systems: OS[] = ['linux', 'macos', 'windows', 'powershell'];
+
+/** Linux id'lari avvalgi progress bilan mos qolishi uchun prefikssiz */
+export const keyOf = (os: OS, id: string) => (os === 'linux' ? id : `${os}:${id}`);
+
+/** Bo'limlar: darslar, so'ng shu mavzudagi challenge'lar. Qulflar ham shu tartib bo'yicha */
+export function sectionsOf(os: OS) {
+  const { lessons, challenges, plan } = levels[os];
+  const sections: { id: 'basics' | Group; entries: (Lesson | Challenge)[] }[] = [];
+  for (const lesson of lessons) {
+    const id = lesson.group ?? 'basics';
+    const last = sections[sections.length - 1];
+    if (last?.id === id) last.entries.push(lesson);
+    else sections.push({ id, entries: [lesson] });
+  }
+  for (const section of sections)
+    for (const id of plan[section.id] ?? []) section.entries.push(challenges.find((c) => c.id === id)!);
+  return sections;
+}
+
+/** Vazifa oldingisi bajarilgach ochiladi. Klient ham, server ham shu qoidadan foydalanadi (admin bundan mustasno) */
+export function isUnlocked(os: OS, id: string, done: string[]) {
+  const ids = sectionsOf(os).flatMap((s) => s.entries.map((e) => e.id));
+  const index = ids.indexOf(id);
+  return index === 0 || done.includes(keyOf(os, id)) || (index > 0 && done.includes(keyOf(os, ids[index - 1])));
+}
+
+export function countOf(progress: Progress, os: OS) {
+  const entries = sectionsOf(os).flatMap((s) => s.entries);
+  return { done: entries.filter((e) => progress.done.includes(keyOf(os, e.id))).length, total: entries.length };
+}
+
+export function xpOf(progress: Progress) {
+  // Birlashtirilgan eski darslar uchun olingan XP yo'qolmaydi (faqat Linux kalitlari)
+  let xp = retired.filter((id) => progress.done.includes(id)).length * LESSON_XP;
+  for (const os of systems) {
+    for (const lesson of levels[os].lessons) if (progress.done.includes(keyOf(os, lesson.id))) xp += LESSON_XP;
+    for (const c of levels[os].challenges) {
+      const key = keyOf(os, c.id);
+      if (progress.done.includes(key)) xp += score(c.points, progress.hints[key] ?? 0);
+    }
+  }
+  return xp;
+}
+
+export const ranks = [
+  { id: 'recruit', from: 0 },
+  { id: 'operator', from: 100 },
+  { id: 'admin', from: 300 },
+  { id: 'network', from: 600 },
+  { id: 'defender', from: 1100 },
+  { id: 'hunter', from: 2000 },
+] as const;
+
+export function rankOf(xp: number) {
+  const index = ranks.reduce((found, rank, i) => (xp >= rank.from ? i : found), 0);
+  const next = ranks[index + 1];
+  const percent = next ? ((xp - ranks[index].from) / (next.from - ranks[index].from)) * 100 : 100;
+  return { index, id: ranks[index].id, next, percent };
+}
+
+export function badgesOf(progress: Progress) {
+  const counts = systems.map((os) => countOf(progress, os).done);
+  const total = counts.reduce((a, b) => a + b, 0);
+  const has = (id: string) => systems.some((os) => progress.done.includes(keyOf(os, id)));
+  return [
+    { id: 'first', icon: '🚀', earned: total >= 1 },
+    { id: 'ten', icon: '⚡', earned: total >= 10 },
+    { id: 'section', icon: '🧩', earned: systems.some((os) => sectionsOf(os).some((s) => s.entries.every((e) => progress.done.includes(keyOf(os, e.id))))) },
+    { id: 'challenge', icon: '🛡️', earned: ['base', 'cleanup', 'hunt'].some(has) },
+    { id: 'flag', icon: '🚩', earned: has('hunt') },
+    { id: 'all', icon: '🌐', earned: counts.every((n) => n > 0) },
+  ];
+}

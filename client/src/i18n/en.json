@@ -1,0 +1,335 @@
+{
+  "boot": {
+    "lines": [
+      "Loading kernel",
+      "Mounting virtual file system",
+      "Configuring network",
+      "Welcome, agent"
+    ],
+    "skip": "Skip"
+  },
+  "home": {
+    "title": "Master the terminal by playing",
+    "subtitle": "Learn commands, complete missions and build your cybersecurity skills.",
+    "choose": "choose an operating system"
+  },
+  "os": {
+    "linux": "The main system for servers and security specialists.",
+    "macos": "A Unix-based terminal with macOS-specific commands.",
+    "windows": "The classic Windows command line (CMD).",
+    "powershell": "The modern Windows shell with Verb-Noun commands."
+  },
+  "map": {
+    "back": "Choose system",
+    "title": "mission map",
+    "soon": "Every section ends with a challenge on its topic. Tasks unlock in order.",
+    "start": "Start"
+  },
+  "levels": {
+    "recruit": {
+      "name": "Recruit",
+      "about": "Navigation and files"
+    },
+    "operator": {
+      "name": "Operator",
+      "about": "Reading, searching, pipes and redirects"
+    },
+    "admin": {
+      "name": "Admin",
+      "about": "Permissions, users, processes, packages"
+    },
+    "network": {
+      "name": "Network",
+      "about": "Ping, ports, DNS, SSH"
+    },
+    "defender": {
+      "name": "Defender",
+      "about": "Log analysis and system hardening"
+    },
+    "hunter": {
+      "name": "Hunter (CTF)",
+      "about": "Hidden files, encoding, hashes, forensics"
+    }
+  },
+  "task": {
+    "lessons": "Lessons",
+    "challenges": "Challenges",
+    "task": "Task",
+    "done": "Completed!",
+    "next": "Next",
+    "reset": "Restart",
+    "hint": "Hint",
+    "wrongFlag": "Wrong flag.",
+    "welcome": "type help to list commands",
+    "pressEnter": "Press Enter for the next task"
+  },
+  "groups": {
+    "basics": "Basics",
+    "system": "System",
+    "search": "Search",
+    "text": "Text",
+    "access": "Permissions",
+    "process": "Processes",
+    "admin": "Administration",
+    "network": "Network"
+  },
+  "game": {
+    "rank": "Rank",
+    "achievements": "your achievements",
+    "cleared": "SECTION CLEARED",
+    "menu": "Lessons",
+    "continue": "Continue",
+    "badges": {
+      "first": "First step",
+      "ten": "10 tasks",
+      "section": "Section master",
+      "challenge": "Mission complete",
+      "flag": "Flag hunter",
+      "all": "All systems"
+    }
+  },
+  "auth": {
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "username": "Username",
+    "password": "Password",
+    "rules": "Name: 3–20 Latin letters, digits or _. Password: at least 8 characters. There is no password reset yet.",
+    "noAccount": "No account? Sign up",
+    "haveAccount": "Have an account? Log in",
+    "guest": "Guest mode: progress is not saved and is lost on reload.",
+    "notSaved": "The last result was not saved. Press Restart and solve the task again.",
+    "errors": {
+      "username": "Name must be 3–20 Latin letters, digits or _.",
+      "password": "Password must be 8 to 72 characters.",
+      "taken": "This name is taken.",
+      "credentials": "Wrong name or password.",
+      "tooMany": "Too many attempts. Try again later.",
+      "offline": "Database is not connected.",
+      "server": "Server error.",
+      "self": "You cannot change yourself here.",
+      "notFound": "Not found.",
+      "name": "Names must be 40 characters or fewer.",
+      "avatar": "The image was rejected. Choose PNG, JPEG or WebP.",
+      "link": "Could not get an image. Use a direct https link to an image (up to 5 MB).",
+      "code": "No group with that code.",
+      "groupName": "Group name must be 1 to 40 characters.",
+      "groupLimit": "You can create at most 5 groups."
+    },
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordChanged": "Password changed.",
+    "or": "or",
+    "with": "Continue with {{name}}",
+    "oauthFailed": "Sign-in failed. Please try again.",
+    "socialOnly": "Google/GitHub sign-in works only at {{url}}."
+  },
+  "board": {
+    "title": "Leaderboard",
+    "yourPlace": "Your place",
+    "guest": "Sign up to see your place."
+  },
+  "admin": {
+    "title": "Admin panel",
+    "forbidden": "Admins only.",
+    "users": "Users",
+    "completed": "Completed",
+    "xp": "XP",
+    "search": "Search by name",
+    "name": "Name",
+    "reset": "Reset",
+    "delete": "Delete",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": {
+      "reset": "Erase progress?",
+      "delete": "Delete permanently?"
+    },
+    "admins": "Admins",
+    "today": "New in 24h",
+    "saved": "Saved.",
+    "refresh": "Refresh",
+    "sort": "Sort",
+    "sorts": {
+      "newest": "Newest",
+      "xp": "By XP",
+      "done": "By tasks",
+      "name": "By name"
+    },
+    "tabs": {
+      "users": "Users",
+      "content": "Content",
+      "analytics": "Analytics",
+      "groups": "Groups"
+    },
+    "create": "New user",
+    "add": "Add",
+    "role": "Role",
+    "pick": "Select a user to see details.",
+    "makeAdmin": "Make admin",
+    "removeAdmin": "Remove admin",
+    "setPassword": "Set password",
+    "contentHint": "The number is how many users finished it. Click to open the task.",
+    "public": "Public profile",
+    "private": "Private profile",
+    "lastSeen": "Last active",
+    "doneList": "Completed tasks"
+  },
+  "profile": {
+    "settings": "Profile settings",
+    "photo": "Photo",
+    "upload": "Upload photo",
+    "removePhoto": "Remove photo",
+    "details": "Details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "public": "Let others see my profile",
+    "publicHint": "Your name, photo, XP and badges are visible to anyone with the link.",
+    "save": "Save",
+    "saved": "Saved.",
+    "share": "Share",
+    "link": "Profile link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "downloadQr": "Download QR code",
+    "qrAlt": "QR code of the profile link",
+    "localWarning": "This link only opens on this computer. Open the site by its network address to share it.",
+    "view": "View my profile",
+    "private": "To share, make your profile public above and save.",
+    "notFound": "Profile not found or private.",
+    "since": "Joined",
+    "fromLink": "Or an image link from the internet",
+    "addByLink": "Use link",
+    "color": "QR colour",
+    "icon": "Centre icon",
+    "myPhoto": "My photo"
+  },
+  "analytics": {
+    "scope": "Admins are not counted. Guests are not tracked.",
+    "users": "Learners",
+    "activeDay": "Active in 24h",
+    "activeWeek": "Active in 7 days",
+    "completed": "Tasks completed",
+    "averageXp": "Average XP",
+    "total": "Total",
+    "signups": "Sign-ups (30 days)",
+    "completions": "Tasks completed (30 days)",
+    "fromNow": "Dates are recorded only since analytics was added.",
+    "funnel": "How far learners get",
+    "steps": {
+      "registered": "Registered",
+      "first": "1+ task",
+      "ten": "10+ tasks",
+      "challenge": "Solved a challenge"
+    },
+    "systems": "Started each system",
+    "ranks": "By rank",
+    "popular": "Most completed tasks",
+    "hints": "Most hinted challenges",
+    "hintsNote": "Number of learners who opened a hint.",
+    "empty": "No data yet."
+  },
+  "try": {
+    "title": "Try it now",
+    "text": "No sign-up needed. Click the terminal and type three commands.",
+    "welcome": "type ls -a and press Enter",
+    "done": "Great! Now pick a system below and continue."
+  },
+  "streak": {
+    "label": "Day streak",
+    "done": "Done for today. The streak goes on!",
+    "todo": "Finish at least one task today to keep your streak."
+  },
+  "group": {
+    "title": "Group",
+    "joinHint": "If you join, the group owner sees your name, XP and task progress. Other members do not see you. Only use links from people you know.",
+    "join": "Join",
+    "count": "Students: {{n}}",
+    "leave": "Leave group",
+    "confirmLeave": "Leave the group?",
+    "name": "Group name",
+    "create": "Create group",
+    "none": "No groups yet.",
+    "copyLink": "Invite link",
+    "empty": "Nobody has joined yet.",
+    "remove": "Remove",
+    "mine": "Groups I host",
+    "mineHint": "Create a group and share the code or QR. Follow the results of those who join.",
+    "qrAlt": "QR code to join the group",
+    "guest": "You need an account to create or join a group.",
+    "memberHint": "The group owner can see your progress."
+  },
+  "live": {
+    "title": "Live game",
+    "joinTitle": "Enter the game code",
+    "code": "Game code",
+    "hostTitle": "Host a game",
+    "needAccount": "You need an account to host. Not to join.",
+    "time": "Time per question",
+    "seconds": "{{n}} seconds",
+    "create": "Create game",
+    "nickname": "Nickname",
+    "scan": "Scan the QR or enter the code",
+    "qrAlt": "QR code to join the game",
+    "players": "Players: {{n}}",
+    "start": "Start",
+    "waiting": "Waiting for the host to start…",
+    "question": "Question {{n}}/{{total}}",
+    "skip": "End question",
+    "finished": "Game over",
+    "again": "Another game",
+    "waitOthers": "waiting for the others",
+    "missed": "Time ran out",
+    "place": "your place: {{n}}",
+    "errors": {
+      "noGame": "No such game, or it was closed.",
+      "name": "Nickname must be 2 to 20 characters.",
+      "taken": "That nickname is taken.",
+      "full": "The game is full.",
+      "over": "The game is over.",
+      "late": "Time is up.",
+      "wrong": "Answer not accepted.",
+      "setup": "Enter a whole number of questions from 1 to 30.",
+      "busy": "Server busy, try again shortly.",
+      "notPlayer": "You are not in this game.",
+      "tooMany": "Too many attempts, wait a moment."
+    },
+    "groupHint": "Want to follow a regular class over time?",
+    "count": "Number of questions",
+    "pick": "Pick the questions myself (optional)",
+    "clear": "Clear selection",
+    "nextIn": "Next question in {{n}}",
+    "resultsIn": "Final results in {{n}}",
+    "limit": "At most {{n}} questions; the rest were not added.",
+    "character": "Your character",
+    "color": "Colour",
+    "event": {
+      "join": "joined",
+      "leave": "left"
+    },
+    "leave": "Leave game",
+    "correct": "{{n}}/{{total}} correct",
+    "standings": "Standings",
+    "stays": "Everyone keeps seeing the results until you close the game.",
+    "close": "Close game",
+    "confirmClose": "Closing removes the results for everyone. Close?",
+    "gameName": "Game or group name (optional)",
+    "loginToSave": "Sign in first to keep the result in your stats."
+  },
+  "stats": {
+    "title": "My stats",
+    "learning": "Learning",
+    "history": "My live games",
+    "games": "Games",
+    "wins": "Wins",
+    "podium": "Top three",
+    "accuracy": "Accuracy",
+    "best": "Best score",
+    "empty": "No games yet.",
+    "gameOf": "{{host}}'s game",
+    "host": "Host",
+    "place": "place {{place}} of {{players}}",
+    "guest": "You need an account to keep statistics."
+  }
+}

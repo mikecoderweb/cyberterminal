@@ -1,0 +1,73 @@
+import express, { type ErrorRequestHandler } from 'express';
+import rateLimit from 'express-rate-limit';
+import helmet from 'helmet';
+import { requireUser } from './auth';
+import { adminRoutes } from './routes/admin';
+import { authRoutes } from './routes/auth';
+import { groupRoutes } from './routes/group';
+import { historyRoutes } from './routes/history';
+import { liveRoutes } from './routes/live';
+import { oauthRoutes, type OAuthConfig } from './routes/oauth';
+import { profileRoutes, publicProfileRoutes } from './routes/profile';
+import { progressRoutes } from './routes/progress';
+import type { Store, User } from './store/types';
+import { serveClient } from './web';
+
+export type AppOptions = {
+  /** Qurilgan sayt papkasi; berilsa shu server uni ham tarqatadi */
+  staticDir?: string;
+  /** Oldimizdagi proxy'lar soni (yoki 'loopback'): urinishlar cheklovi haqiqiy IP bo'yicha ishlashi uchun */
+  trustProxy?: number | string;
+};
+
+export function createApp(store: Store, secret: string, oauth: OAuthConfig = { appUrl: 'http://localhost:5174' }, options: AppOptions = {}) {
+  const app = express();
+  app.use(helmet({ contentSecurityPolicy: { directives: { connectSrc: ["'self'", 'data:'] } } }));
+  // So'rovlar shu kompyuterdagi Vite proxy orqali keladi: limit haqiqiy IP bo'yicha ishlashi uchun
+  app.set('trust proxy', options.trustProxy ?? 'loopback');
+  // Rasm yuklash uchun kattaroq chegara faqat shu manzilda
+  app.use('/api/profile/avatar', express.json({ limit: '200kb' }));
+  app.use(express.json({ limit: '40kb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, db: store.ready() ? 'connected' : 'disconnected' });
+  });
+  app.use('/api', (_req, res, next) => {
+    if (store.ready()) next();
+    else res.status(503).json({ error: 'offline' });
+  });
+  app.use('/api/auth/oauth', oauthRoutes(store, secret, oauth));
+  app.use('/api/auth', authRoutes(store, secret));
+  app.use('/api/progress', progressRoutes(store, secret));
+  app.use('/api/admin', adminRoutes(store, secret));
+  app.use('/api/group', groupRoutes(store, secret));
+  app.use('/api/history', historyRoutes(store, secret));
+  app.use('/api/live', liveRoutes(store, secret));
+  app.use('/api/profile', profileRoutes(store, secret));
+  app.use('/api/users', publicProfileRoutes(store, secret));
+  // Oddiy foydalanuvchi faqat o'z o'rnini oladi; to'liq ro'yxat faqat adminga
+  app.get('/api/leaderboard', rateLimit({ windowMs: 60 * 1000, limit: 60 }), requireUser(store, secret), async (_req, res) => {
+    const user = res.locals.user as User;
+    const me = { place: (await store.countAbove(user.xp)) + 1, xp: user.xp };
+    res.json(user.role === 'admin' ? { me, players: await store.top(500) } : { me });
+  });
+
+  // Joylagandan keyin TRUST_PROXY to'g'riligini tekshirish uchun: ip sizning haqiqiy IP'ingiz bo'lishi kerak
+  app.get('/api/admin/ip', requireUser(store, secret), (req, res) => {
+    if ((res.locals.user as User).role !== 'admin') return void res.status(403).json({ error: 'forbidden' });
+    res.json({ ip: req.ip, forwardedFor: req.headers['x-forwarded-for'] ?? '' });
+  });
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'notFound' });
+  });
+  if (options.staticDir) serveClient(app, options.staticDir);
+
+  // Ichki tafsilotlar klientga chiqmaydi
+  const onError: ErrorRequestHandler = (error, _req, res, _next) => {
+    const status = error.status ?? 500;
+    if (status === 500) console.error(error.name, error.message);
+    res.status(status).json({ error: status === 500 ? 'server' : 'request' });
+  };
+  app.use(onError);
+  return app;
+}

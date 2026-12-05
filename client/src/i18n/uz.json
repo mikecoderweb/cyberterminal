@@ -1,0 +1,335 @@
+{
+  "boot": {
+    "lines": [
+      "Yadro yuklanmoqda",
+      "Virtual fayl tizimi ulanmoqda",
+      "Tarmoq sozlanmoqda",
+      "Xush kelibsiz, agent"
+    ],
+    "skip": "O'tkazib yuborish"
+  },
+  "home": {
+    "title": "Terminalni o'yin orqali egallang",
+    "subtitle": "Buyruqlarni o'rganing, missiyalarni bajaring va kiberxavfsizlik ko'nikmalarini oshiring.",
+    "choose": "operatsion tizimni tanlang"
+  },
+  "os": {
+    "linux": "Serverlar va xavfsizlik mutaxassislarining asosiy tizimi.",
+    "macos": "Unix asosidagi terminal va macOS'ga xos buyruqlar.",
+    "windows": "Klassik Windows buyruq qatori (CMD).",
+    "powershell": "Windows'ning zamonaviy qobig'i: Fe'l-Ot buyruqlari."
+  },
+  "map": {
+    "back": "Tizim tanlash",
+    "title": "missiya xaritasi",
+    "soon": "Har bo'lim oxirida shu mavzudagi challenge bor. Vazifalar ketma-ket ochiladi.",
+    "start": "Boshlash"
+  },
+  "levels": {
+    "recruit": {
+      "name": "Yangi a'zo",
+      "about": "Navigatsiya va fayllar"
+    },
+    "operator": {
+      "name": "Operator",
+      "about": "O'qish, qidirish, pipe va redirect"
+    },
+    "admin": {
+      "name": "Administrator",
+      "about": "Ruxsatlar, foydalanuvchilar, jarayonlar, paketlar"
+    },
+    "network": {
+      "name": "Tarmoqchi",
+      "about": "Ping, portlar, DNS, SSH"
+    },
+    "defender": {
+      "name": "Himoyachi",
+      "about": "Loglar tahlili va tizimni mustahkamlash"
+    },
+    "hunter": {
+      "name": "Ovchi (CTF)",
+      "about": "Yashirin fayllar, kodlash, xeshlar, forensika"
+    }
+  },
+  "task": {
+    "lessons": "Darslar",
+    "challenges": "Challenge'lar",
+    "task": "Vazifa",
+    "done": "Bajarildi!",
+    "next": "Keyingisi",
+    "reset": "Qaytadan",
+    "hint": "Yordam",
+    "wrongFlag": "Flag noto'g'ri.",
+    "welcome": "help yozing: buyruqlar ro'yxati",
+    "pressEnter": "Enter — keyingi vazifa"
+  },
+  "groups": {
+    "basics": "Asoslar",
+    "system": "Tizim va muhit",
+    "search": "Qidiruv",
+    "text": "Matn bilan ishlash",
+    "access": "Ruxsatlar",
+    "process": "Jarayonlar",
+    "admin": "Administratorlik",
+    "network": "Tarmoq"
+  },
+  "game": {
+    "rank": "Daraja",
+    "achievements": "yutuqlaringiz",
+    "cleared": "BO'LIM TOZALANDI",
+    "menu": "Darslar",
+    "continue": "Davom etish",
+    "badges": {
+      "first": "Birinchi qadam",
+      "ten": "10 ta vazifa",
+      "section": "Bo'lim ustasi",
+      "challenge": "Missiya bajarildi",
+      "flag": "Flag ovchisi",
+      "all": "Hamma tizim"
+    }
+  },
+  "auth": {
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "logout": "Chiqish",
+    "username": "Foydalanuvchi nomi",
+    "password": "Parol",
+    "rules": "Nom: 3–20 ta lotin harfi, raqam yoki _. Parol: kamida 8 belgi. Parolni tiklash hozircha yo'q.",
+    "noAccount": "Akkaunt yo'qmi? Ro'yxatdan o'ting",
+    "haveAccount": "Akkaunt bormi? Kiring",
+    "guest": "Mehmon rejimi: progress saqlanmaydi, sahifa yangilansa o'chadi.",
+    "notSaved": "Oxirgi natija serverga saqlanmadi. ↺ Qaytadan bosib, vazifani yana bajaring.",
+    "errors": {
+      "username": "Nom 3–20 ta lotin harfi, raqam yoki _ bo'lishi kerak.",
+      "password": "Parol 8 dan 72 belgigacha.",
+      "taken": "Bu nom band.",
+      "credentials": "Nom yoki parol noto'g'ri.",
+      "tooMany": "Juda ko'p urinish. Birozdan keyin qayta urining.",
+      "offline": "Baza ulanmagan.",
+      "server": "Server xatosi.",
+      "self": "O'zingizni bu yerdan o'zgartira olmaysiz.",
+      "notFound": "Topilmadi.",
+      "name": "Ism va familiya 40 belgidan oshmasin.",
+      "avatar": "Rasm qabul qilinmadi. PNG, JPEG yoki WebP tanlang.",
+      "link": "Havoladan rasm olinmadi. To'g'ridan-to'g'ri rasmga olib boradigan https havola kerak (5 MB gacha).",
+      "code": "Bunday kodli guruh topilmadi.",
+      "groupName": "Guruh nomi 1 dan 40 belgigacha bo'lsin.",
+      "groupLimit": "Eng ko'pi bilan 5 ta guruh ochish mumkin."
+    },
+    "changePassword": "Parolni almashtirish",
+    "currentPassword": "Hozirgi parol",
+    "newPassword": "Yangi parol",
+    "passwordChanged": "Parol almashtirildi.",
+    "or": "yoki",
+    "with": "{{name}} orqali kirish",
+    "oauthFailed": "Kirib bo'lmadi. Qaytadan urinib ko'ring.",
+    "socialOnly": "Google/GitHub orqali kirish faqat {{url}} manzilida ishlaydi."
+  },
+  "board": {
+    "title": "Reyting",
+    "yourPlace": "Sizning o'rningiz",
+    "guest": "O'rningizni ko'rish uchun ro'yxatdan o'ting."
+  },
+  "admin": {
+    "title": "Admin panel",
+    "forbidden": "Bu sahifa faqat adminlar uchun.",
+    "users": "Foydalanuvchilar",
+    "completed": "Bajarilgan",
+    "xp": "XP",
+    "search": "Nom bo'yicha qidirish",
+    "name": "Nom",
+    "reset": "Nolga tushirish",
+    "delete": "O'chirish",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "confirm": {
+      "reset": "Progress o'chsinmi?",
+      "delete": "Butunlay o'chirilsinmi?"
+    },
+    "admins": "Adminlar",
+    "today": "24 soatda yangi",
+    "saved": "Saqlandi.",
+    "refresh": "Yangilash",
+    "sort": "Saralash",
+    "sorts": {
+      "newest": "Yangilari",
+      "xp": "XP bo'yicha",
+      "done": "Vazifa bo'yicha",
+      "name": "Nom bo'yicha"
+    },
+    "tabs": {
+      "users": "Foydalanuvchilar",
+      "content": "Kontent",
+      "analytics": "Analitika",
+      "groups": "Guruhlar"
+    },
+    "create": "Yangi foydalanuvchi",
+    "add": "Qo'shish",
+    "role": "Rol",
+    "pick": "Batafsil ko'rish uchun foydalanuvchini tanlang.",
+    "makeAdmin": "Admin qilish",
+    "removeAdmin": "Adminlikni olish",
+    "setPassword": "Parol qo'yish",
+    "contentHint": "Raqam: nechta foydalanuvchi bajargan. Bosib vazifani ochasiz.",
+    "public": "Profil ochiq",
+    "private": "Profil yopiq",
+    "lastSeen": "Oxirgi faollik",
+    "doneList": "Bajargan vazifalari"
+  },
+  "profile": {
+    "settings": "Profil sozlamalari",
+    "photo": "Rasm",
+    "upload": "Rasm yuklash",
+    "removePhoto": "Rasmni o'chirish",
+    "details": "Ma'lumotlar",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "public": "Profilimni boshqalar ko'ra olsin",
+    "publicHint": "Ism, familiya, rasm, XP va yutuqlaringiz havola egalariga ko'rinadi.",
+    "save": "Saqlash",
+    "saved": "Saqlandi.",
+    "share": "Ulashish",
+    "link": "Profil havolasi",
+    "copy": "Havolani nusxalash",
+    "copied": "Nusxalandi",
+    "downloadQr": "QR kodni yuklab olish",
+    "qrAlt": "Profil havolasi QR kodi",
+    "localWarning": "Bu havola faqat shu kompyuterda ochiladi. Ulashish uchun saytni tarmoq manzili orqali oching.",
+    "view": "Profilimni ko'rish",
+    "private": "Ulashish uchun avval yuqorida profilni ochiq qiling va saqlang.",
+    "notFound": "Profil topilmadi yoki yopiq.",
+    "since": "Qo'shilgan",
+    "fromLink": "Yoki internetdagi rasm havolasi",
+    "addByLink": "Havoladan qo'yish",
+    "color": "QR rangi",
+    "icon": "Markazdagi belgi",
+    "myPhoto": "Rasmim"
+  },
+  "analytics": {
+    "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar kuzatilmaydi.",
+    "users": "O'quvchilar",
+    "activeDay": "24 soatda faol",
+    "activeWeek": "7 kunda faol",
+    "completed": "Bajarilgan vazifa",
+    "averageXp": "O'rtacha XP",
+    "total": "Jami",
+    "signups": "Ro'yxatdan o'tishlar (30 kun)",
+    "completions": "Bajarilgan vazifalar (30 kun)",
+    "fromNow": "Sana yozuvi analitika qo'shilgandan boshlab yig'iladi.",
+    "funnel": "O'quvchilar qayergacha yetyapti",
+    "steps": {
+      "registered": "Ro'yxatdan o'tgan",
+      "first": "1+ vazifa",
+      "ten": "10+ vazifa",
+      "challenge": "Challenge yechgan"
+    },
+    "systems": "Tizimni boshlaganlar",
+    "ranks": "Darajalar bo'yicha",
+    "popular": "Eng ko'p bajarilgan vazifalar",
+    "hints": "Eng ko'p yordam so'ralgan",
+    "hintsNote": "Raqam: nechta o'quvchi yordam ochgan.",
+    "empty": "Hozircha ma'lumot yo'q."
+  },
+  "try": {
+    "title": "Hozir sinab ko'ring",
+    "text": "Ro'yxatdan o'tish shart emas. Terminalga bosing va uchta buyruqni yozing.",
+    "welcome": "ls -a deb yozib Enter bosing",
+    "done": "Zo'r! Endi pastdan tizim tanlab, davom eting."
+  },
+  "streak": {
+    "label": "Ketma-ket kunlar",
+    "done": "Bugungi vazifa bajarildi. Zanjir davom etyapti!",
+    "todo": "Zanjirni uzmaslik uchun bugun kamida bitta vazifa bajaring."
+  },
+  "group": {
+    "title": "Guruh",
+    "joinHint": "Guruhga qo'shilsangiz, guruh egasi ismingiz, XP va vazifalardagi natijangizni ko'radi. Boshqa a'zolar sizni ko'rmaydi. Faqat taniydigan odamingizning havolasidan foydalaning.",
+    "join": "Qo'shilish",
+    "count": "{{n}} ta o'quvchi",
+    "leave": "Guruhdan chiqish",
+    "confirmLeave": "Guruhdan chiqasizmi?",
+    "name": "Guruh nomi",
+    "create": "Guruh ochish",
+    "none": "Hali guruh yo'q.",
+    "copyLink": "Taklif havolasi",
+    "empty": "Hali hech kim qo'shilmagan.",
+    "remove": "Chiqarish",
+    "mine": "Men ochgan guruhlar",
+    "mineHint": "Guruh oching, kodni yoki QR'ni ulashing. Qo'shilganlarning natijasini shu yerda kuzatasiz.",
+    "qrAlt": "Guruhga qo'shilish QR kodi",
+    "guest": "Guruh ochish yoki qo'shilish uchun akkaunt kerak.",
+    "memberHint": "Natijalaringizni guruh egasi ko'radi."
+  },
+  "live": {
+    "title": "Jonli o'yin",
+    "joinTitle": "O'yin kodini kiriting",
+    "code": "O'yin kodi",
+    "hostTitle": "O'yin ochish",
+    "needAccount": "O'yin ochish uchun akkaunt kerak. Qo'shilish uchun shart emas.",
+    "time": "Har savolga vaqt",
+    "seconds": "{{n}} soniya",
+    "create": "O'yin ochish",
+    "nickname": "Taxallus",
+    "scan": "QR'ni skanerlang yoki kodni kiriting",
+    "qrAlt": "O'yinga qo'shilish QR kodi",
+    "players": "O'yinchilar: {{n}}",
+    "start": "Boshlash",
+    "waiting": "Boshlovchi o'yinni boshlashini kuting…",
+    "question": "Savol {{n}}/{{total}}",
+    "skip": "Savolni yakunlash",
+    "finished": "O'yin tugadi",
+    "again": "Boshqa o'yin",
+    "waitOthers": "qolganlarni kutamiz",
+    "missed": "Ulgurmadingiz",
+    "place": "o'rningiz: {{n}}",
+    "errors": {
+      "noGame": "Bunday o'yin yo'q yoki yopilgan.",
+      "name": "Taxallus 2 dan 20 belgigacha bo'lsin.",
+      "taken": "Bu taxallus band.",
+      "full": "O'yin to'lgan.",
+      "over": "O'yin tugagan.",
+      "late": "Vaqt tugadi.",
+      "wrong": "Javob qabul qilinmadi.",
+      "setup": "Savollar soni 1 dan 30 gacha butun son bo'lsin.",
+      "busy": "Server band, birozdan keyin urinib ko'ring.",
+      "notPlayer": "Siz bu o'yinda emassiz.",
+      "tooMany": "Juda ko'p urinish, biroz kuting."
+    },
+    "groupHint": "Doimiy sinfingiz natijasini kuzatmoqchimisiz?",
+    "count": "Savollar soni",
+    "pick": "Savollarni o'zim tanlayman (ixtiyoriy)",
+    "clear": "Tanlovni tozalash",
+    "nextIn": "Keyingi savol: {{n}}",
+    "resultsIn": "Yakuniy natijalar: {{n}}",
+    "limit": "Eng ko'pi {{n}} ta savol. Ortiqchasi qo'shilmadi.",
+    "character": "Qahramoningiz",
+    "color": "Rang",
+    "event": {
+      "join": "qo'shildi",
+      "leave": "chiqib ketdi"
+    },
+    "leave": "O'yindan chiqish",
+    "correct": "{{n}}/{{total}} to'g'ri",
+    "standings": "O'rinlar",
+    "stays": "Natijalar o'yinni yopmaguningizcha hammada ko'rinib turadi.",
+    "close": "O'yinni yopish",
+    "confirmClose": "Yopsangiz, natijalar hammadan o'chadi. Yopilsinmi?",
+    "gameName": "O'yin yoki guruh nomi (ixtiyoriy)",
+    "loginToSave": "Natija statistikangizda saqlanishi uchun avval akkauntga kiring."
+  },
+  "stats": {
+    "title": "Statistikam",
+    "learning": "O'rganish",
+    "history": "Jonli o'yinlarim",
+    "games": "O'yinlar",
+    "wins": "G'alabalar",
+    "podium": "Kuchli uchlik",
+    "accuracy": "To'g'ri javob",
+    "best": "Eng yaxshi ball",
+    "empty": "Hali o'yin yo'q.",
+    "gameOf": "{{host}} o'yini",
+    "host": "Boshlovchi",
+    "place": "{{place}}-o'rin / {{players}}",
+    "guest": "Statistika saqlanishi uchun akkaunt kerak."
+  }
+}

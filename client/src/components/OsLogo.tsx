@@ -1,0 +1,39 @@
+import type { OS } from '../terminal/shell';
+
+/** Fon uchun soddalashtirilgan, qo'lda chizilgan belgilar; rangi matn rangidan olinadi */
+const shapes: Record<OS, React.ReactNode> = {
+  // Pingvin
+  linux: (
+    <>
+      <path fillRule="evenodd" d="M50 6C36 6 33 18 34 28c0 9-2 13-8 22-7 10-9 20-7 27l9 6h44l9-6c2-7 0-17-7-27-6-9-8-13-8-22 1-10-2-22-16-22ZM50 44c-10 0-18 17-18 28 0 8 8 12 18 12s18-4 18-12c0-11-8-28-18-28ZM43 20a4 5 0 1 0 .1 0ZM57 20a4 5 0 1 0 .1 0Z" />
+      <path d="M41 31c3-3 15-3 18 0l-9 8ZM28 80c-9 2-15 8-12 12 4 4 17 4 22-1 3-5-3-12-10-11ZM72 80c9 2 15 8 12 12-4 4-17 4-22-1-3-5 3-12 10-11Z" />
+    </>
+  ),
+  // Olma
+  macos: (
+    <path d="M52 27c5 0 10-5 18-4 7 0 13 4 16 9-14 8-12 29 3 35-4 12-15 28-24 28-5 0-8-3-14-3s-10 3-15 3C25 95 11 72 12 54c1-19 13-31 25-31 7 0 11 4 15 4ZM50 23c-1-10 8-20 18-21 1 11-8 21-18 21Z" />
+  ),
+  // To'rtta oyna
+  windows: <path d="M6 18 45 12v36H6ZM49 11 94 5v43H49ZM6 52h39v36L6 82ZM49 52h45v43l-45-6Z" />,
+  // Qiyshiq oyna ichida >_
+  powershell: (
+    <path fillRule="evenodd" d="M22 14h72a4 4 0 0 1 4 5L82 82a6 6 0 0 1-6 4H6a4 4 0 0 1-4-5l14-63a6 6 0 0 1 6-4ZM32 28l-6 8 22 15-29 20 6 8 40-27v-6ZM48 68v9h26v-9Z" />
+  ),
+};
+
+export default function OsLogo({ os, className }: { os: OS; className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden className={`pointer-events-none ${className ?? ''}`}>
+      {shapes[os]}
+    </svg>
+  );
+}
+
+/** Butun sahifa orqasida turadigan katta, xira belgi */
+export function OsBackdrop({ os, color }: { os: OS; color: string }) {
+  return (
+    <div className="pointer-events-none fixed inset-0 -z-10 flex items-center justify-end overflow-hidden" style={{ color }}>
+      <OsLogo os={os} className="mr-[-6vw] size-[min(80vh,70vw)] opacity-[0.07]" />
+    </div>
+  );
+}

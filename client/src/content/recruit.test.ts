@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createShell, execute, type OS } from '../terminal/shell';
+import { levels } from './recruit';
+
+const unix: Record<string, string[]> = {
+  pwd: ['pwd'], ls: ['ls -a'], cd: ['cd docs/reports'], mkdir: ['mkdir lab'], touch: ['touch todo.txt'],
+  cat: ['cat message.txt'], cp: ['cp config.txt config.bak'], mv: ['mv draft.txt final.txt'], rm: ['rm virus.sh'], open: ['open .'],
+  base: ['mkdir projects', 'touch projects/readme.txt'],
+  cleanup: ['mkdir evidence', 'cp logs/access.log evidence/', 'rm tmp/miner.sh'],
+  hunt: ['cat work/.cache/.flag', 'submit CT{h1dd3n_1n_pl41n_s1ght}'],
+};
+
+const common: Record<string, string[]> = {
+  whoami: ['whoami'], uname: ['uname -a'], export: ['export TARGET=10.0.0.5'], ln: ['ln -s configs/app.conf app'],
+  find: ['find . -name "*.key"'], grep: ['grep Failed access.log'], pipe: ['grep Failed access.log | wc -l'],
+  sort: ['sort ips.txt | uniq -c'], cut: ["cut -d ':' -f 1 users.txt"], sed: ["sed -i 's/yes/no/' ssh.conf"],
+  awk: ["awk '{print $1}' hosts.txt"], diff: ['diff original.txt current.txt'], chmod: ['chmod 600 id_rsa'],
+  ps: ['ps aux | grep xmrig'], kill: ['kill 1337'], ping: ['ping -c 1 target.local'],
+  chown: ['sudo chown root report.txt'], shadow: ['sudo cat /etc/shadow'], useradd: ['sudo useradd -m analyst'],
+  usermod: ['sudo groupadd blue', 'sudo usermod -aG blue agent'], apt: ['sudo apt install nmap'],
+  systemctl: ['sudo systemctl stop nginx'], logs: ['tail /var/log/auth.log'], ip: ['ip a'], ss: ['ss -tuln'],
+  dig: ['dig target.local +short'], ufw: ['sudo ufw enable', 'sudo ufw deny 4444'],
+};
+
+const ctf: Record<string, string[]> = {
+  needle: ['grep -r CT logs', 'submit CT{gr3p_1s_p0w3r}'],
+  topip: ["cut -d ' ' -f 1 access.log | sort | uniq -c", 'submit CT{10.0.0.66}'],
+  keys: ['chmod 600 secrets/id_rsa'],
+  miner: ['rm tmp/.xmrig', 'kill 1337'],
+  recon: ['ping -c 1 target.local', 'submit CT{10.0.0.5}'],
+  port: ['ss -tuln', 'submit CT{4444}'],
+  bruteforce: ["grep 'Accepted password for root' auth.log", 'echo 10.0.0.66 > blocklist.txt'],
+  quarantine: ['grep -r evil startup', 'mv startup/.update.sh quarantine/'],
+  encoded: ['base64 -d message.txt', 'submit CT{b4s3_64_1s_n0t_crypt0}'],
+  layers: ['base64 -d work/.vault/data.txt | base64 -d', 'submit CT{tw0_l4y3rs_d33p}'],
+};
+
+const more: Record<string, string[]> = {
+  help: ['help'], man: ['man ls'], which: ['which ls'], history: ['history'], clear: ['clear'], date: ['date'], hostname: ['hostname'],
+  id: ['id'], env: ['printenv HOME'], unset: ['export TOKEN=1', 'unset TOKEN'], df: ['df -h'], du: ['du -sh logs'], head: ['head -n 3 list.txt'],
+  tail: ['tail -n 2 list.txt'], less: ['less list.txt'], tee: ['ls | tee report.txt'], base64: ['base64 -d secret.b64'], tree: ['tree'],
+  rmdir: ['rmdir old'], ifconfig: ['ifconfig'], curl: ['curl http://target.local'],
+  uptime: ['uptime'], free: ['free -h'], lsblk: ['lsblk'], mount: ['mount'], fdisk: ['sudo fdisk -l'], dmesg: ['sudo dmesg'], dpkg: ['dpkg -l'],
+  top: ['top'], pkill: ['pkill xmrig'], jobs: ['jobs'], service: ['service nginx status'], journalctl: ['journalctl'],
+  chgrp: ['sudo chgrp root report.txt'], groups: ['groups'], gpasswd: ['sudo gpasswd -a agent sudo'],
+  groupdel: ['sudo groupadd temp', 'sudo groupdel temp'], userdel: ['sudo useradd intern', 'sudo userdel intern'], passwd: ['passwd'],
+  who: ['who'], w: ['w'], last: ['last'], nslookup: ['nslookup target.local'], host: ['host target.local'], arp: ['arp -a'],
+  route: ['route'], traceroute: ['traceroute target.local'], netstat: ['netstat -tuln'], nc: ['nc -zv target.local 80'],
+  wget: ['wget http://target.local/tool.txt'], tcpdump: ['sudo tcpdump'], iptables: ['sudo iptables -L'],
+  nano: ['nano note.txt', 'salom', '^O', '^X'], vim: ['vim todo.txt', 'i', 'sut olish', '<Esc>', ':wq'],
+  ssh: ['ssh agent@target.local', 'cat report.txt', 'exit'], scp: ['scp agent@target.local:report.txt .'],
+  ftp: ['ftp target.local', 'get report.txt', 'bye'], telnet: ['telnet target.local 80', 'GET /', 'quit'],
+  sw_vers: ['sw_vers'], say: ['say salom'], brew: ['brew install wget'], sudo: ['sudo whoami'], pbcopy: ['echo salom | pbcopy', 'pbpaste'], lsof: ['lsof -i'],
+};
+
+const auditor = ['sudo useradd -m auditor', 'sudo groupadd blue', 'sudo usermod -aG blue auditor'];
+
+const missions: Record<string, string[]> = {
+  identity: ['whoami', 'hostname', 'id'], manual: ['help', 'man grep', 'which grep'], variables: ['export TOKEN=1', 'printenv TOKEN', 'unset TOKEN'],
+  timeline: ['date', 'uptime'], footprints: ['history', 'clear', 'history'], resources: ['df -h', 'du -sh logs', 'free -h'], disks: ['lsblk', 'mount', 'sudo fdisk -l'],
+};
+
+const solutions: Record<OS, Record<string, string[]>> = {
+  linux: { ...unix, ...common, ...more, ...ctf, ...missions, auditor },
+  macos: { ...unix, ...common, ...more, ...ctf, port: ['lsof -i', 'submit CT{4444}'] },
+  powershell: {
+    location: ['Get-Location'], childitem: ['Get-ChildItem -Force'], setlocation: ['cd docs\\reports'], newitem: ['New-Item lab -ItemType Directory'],
+    setcontent: ['Set-Content todo.txt -Value "sut olish"'], addcontent: ['Add-Content notes.txt -Value done'], getcontent: ['Get-Content list.txt -Tail 2'],
+    copyitem: ['Copy-Item config.txt config.bak'], moveitem: ['Move-Item virus.ps1 quarantine'], renameitem: ['Rename-Item draft.txt final.txt'],
+    removeitem: ['Remove-Item temp -Recurse'], gethelp: ['Get-Help Get-ChildItem'], getcommand: ['Get-Command Net'], gethistory: ['Get-History'], clearhost: ['cls'],
+    whoami: ['whoami'], hostname: ['hostname'], getdate: ['Get-Date'], getservice: ['Get-Service RemoteRegistry'],
+    selectstring: ['Select-String -Pattern failed -Path system.log'], sortobject: ['Get-Content ips.txt | Sort-Object -Unique'],
+    selectobject: ['Get-Content list.txt | Select-Object -First 3'], measureobject: ['Select-String failed system.log | Measure-Object -Line'],
+    filehash: ['Get-FileHash setup.exe'], getprocess: ['Get-Process'], stopprocess: ['Stop-Process -Name miner'],
+    stopservice: ['Stop-Service RemoteRegistry'], startservice: ['Start-Service wuauserv'], netip: ['Get-NetIPAddress'],
+    testconnection: ['Test-Connection target.local'], resolvedns: ['Resolve-DnsName target.local'], nettcp: ['Get-NetTCPConnection -LocalPort 4444'],
+    base: ['mkdir projects', 'New-Item projects\\readme.txt'],
+    hunt: ['Get-Content work\\cache\\flag.txt', 'submit CT{p0w3r_sh3ll_hunt3r}'],
+    port: ['Get-NetTCPConnection', 'Stop-Process -Id 1337'],
+    bruteforce: ['Select-String Accepted auth.log', 'Set-Content blocklist.txt -Value 10.0.0.66'],
+    cleanup: ['Copy-Item access.log evidence', 'Remove-Item dropper.ps1'],
+    needle: ['Select-String CT logs\\*.log', 'submit CT{s3l3ct_th3_str1ng}'],
+    unique: ['Get-Content ips.txt | Sort-Object -Unique > unique.txt'],
+    miner: ['Stop-Process -Name miner', 'Remove-Item downloads\\miner.exe'],
+    lockdown: ['Stop-Service RemoteRegistry', 'Stop-Service WinRM', 'Start-Service wuauserv'],
+    tampered: ['Get-FileHash release\\app2.exe', 'Remove-Item release\\app2.exe'],
+  },
+  windows: {
+    move: ['move virus.bat quarantine'], rmdir: ['rmdir /s /q temp'], tree: ['tree /f'], cls: ['cls'], help: ['help copy'],
+    history: ['history'], whoami: ['whoami'], hostname: ['hostname'], ver: ['ver'], systeminfo: ['systeminfo'], set: ['set'],
+    date: ['date /t'], where: ['where ping'], findstr: ['findstr failed system.log'], more: ['type notes.txt | more'],
+    sort: ['sort names.txt'], attrib: ['attrib +r passwords.txt'], tasklist: ['tasklist'], taskkill: ['taskkill /IM miner.exe /F'],
+    ipconfig: ['ipconfig /all'], ping: ['ping target.local'], netstat: ['netstat -ano'],
+    cd: ['cd docs\\reports'], dir: ['dir /a'], mkdir: ['md lab'], echo: ['echo buy milk > todo.txt'], type: ['type message.txt'],
+    copy: ['copy config.txt config.bak'], ren: ['ren draft.txt final.txt'], del: ['del virus.bat'],
+    base: ['mkdir projects', 'echo hi > projects\\readme.txt'],
+    cleanup: ['taskkill /PID 1337 /F', 'del downloads\\miner.exe'],
+    hunt: ['type work\\cache\\flag.txt', 'submit CT{4ttr1b_h1dd3n}'],
+    needle: ['findstr CT logs\\app.log', 'submit CT{gr3p_1s_p0w3r}'],
+    unhide: ['attrib -h docs\\payload.txt'],
+    port: ['netstat -ano', 'taskkill /PID 1337 /F'],
+    bruteforce: ['findstr Accepted auth.log', 'echo 10.0.0.66 > blocklist.txt'],
+    pieces: ['type work\\part1.txt', 'type work\\cache\\part2.txt', 'submit CT{sp11t_4nd_h1dd3n}'],
+  },
+};
+
+for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+  for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
+    test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
+      const shell = createShell(item.setup, os, item.hidden);
+      const passed = solutions[os][item.id].map((line) => {
+        const result = execute(shell, line);
+        // diff farq topsa ataylab "muvaffaqiyatsiz" kod qaytaradi
+        assert.ok(result.ok || item.id === 'open' || item.id === 'diff', `${line}: ${result.output}`);
+        return item.check(shell, line, result);
+      });
+      assert.deepEqual(passed, solutions[os][item.id].map((_, i, all) => i === all.length - 1));
+    });
+  }
+}
+
+test('task ids are unique within each system', () => {
+  for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+    const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
+  }
+});
+
+test('every section ends with a challenge and every challenge is placed once', async () => {
+  const { sectionsOf } = await import('../game');
+  for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+    const sections = sectionsOf(os);
+    for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
+    const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();
+    assert.deepEqual(placed, levels[os].challenges.map((c) => c.id).sort(), os);
+  }
+});

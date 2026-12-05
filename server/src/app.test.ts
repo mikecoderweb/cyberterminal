@@ -1,0 +1,188 @@
+import assert from 'node:assert/strict';
+import type { AddressInfo } from 'node:net';
+import { after, before, test } from 'node:test';
+import { levels } from '../../client/src/content/recruit';
+import { createApp } from './app';
+import { memoryStore } from './store/memory';
+
+// Haqiqiy bazaga tegmaydi: xotiradagi store bilan to'liq HTTP sinovi
+const store = memoryStore();
+const server = createApp(store, 'x'.repeat(48)).listen(0);
+let base = '';
+before(() => void (base = `http://localhost:${(server.address() as AddressInfo).port}/api`));
+after(() => void server.close());
+
+async function call(path: string, body?: unknown, cookie = '', method?: string) {
+  const response = await fetch(base + path, {
+    method: method ?? (body === undefined ? 'GET' : 'POST'),
+    headers: { 'content-type': 'application/json', cookie },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const setCookie = response.headers.get('set-cookie') ?? '';
+  return { status: response.status, body: (await response.json()) as any, setCookie, cookie: setCookie.split(';')[0] };
+}
+
+const password = 'test-only-password';
+
+/** Birinchi challenge ochilishi uchun undan oldingi barcha darslarni bajarilgan qiladi */
+async function finishLessons(username: string) {
+  const { id } = (await store.findByName(username))!;
+  for (const lesson of levels.linux.lessons) await store.addDone(id, lesson.id);
+}
+let cookie = '';
+
+test('register validates input and sets a safe cookie', async () => {
+  assert.equal((await call('/auth/register', { username: 'a', password })).status, 400);
+  assert.equal((await call('/auth/register', { username: 'tester', password: 'short' })).status, 400);
+  assert.equal((await call('/auth/register', { username: { $ne: null }, password })).status, 400);
+  const created = await call('/auth/register', { username: 'tester', password });
+  assert.equal(created.status, 201);
+  assert.match(created.setCookie, /HttpOnly/);
+  assert.match(created.setCookie, /SameSite=Strict/);
+  assert.equal(created.body.user.passwordHash, undefined);
+  assert.equal((await call('/auth/register', { username: 'TESTER', password })).status, 409);
+});
+
+test('login, me and logout', async () => {
+  assert.equal((await call('/auth/login', { username: 'tester', password: 'wrong-password' })).status, 401);
+  assert.equal((await call('/auth/login', { username: 'nobody', password })).status, 401);
+  cookie = (await call('/auth/login', { username: 'tester', password })).cookie;
+  assert.equal((await call('/auth/me', undefined, cookie)).body.user.username, 'tester');
+  assert.equal((await call('/auth/me')).body.user, null);
+  assert.equal((await call('/auth/me', undefined, 'session=forged.token.value')).body.user, null);
+  assert.match((await call('/auth/logout', {})).setCookie, /Expires=Thu, 01 Jan 1970/);
+});
+
+test('progress is accepted only when the replayed commands solve the task', async () => {
+  const complete = (id: string, commands: unknown, as = cookie) => call('/progress/complete', { os: 'linux', id, commands }, as);
+  assert.equal((await complete('pwd', ['pwd'], '')).status, 401);
+  assert.equal((await complete('pwd', ['ls'])).status, 422);
+  assert.equal((await complete('pwd', [])).status, 422);
+  // Oldingisi bajarilmagan vazifa yopiq, yechim to'g'ri bo'lsa ham
+  assert.equal((await complete('base', ['mkdir projects', 'touch projects/readme.txt'])).status, 403);
+  assert.equal((await complete('nope', ['pwd'])).status, 400);
+  const ok = await complete('pwd', ['pwd']);
+  assert.equal(ok.body.user.xp, 20);
+  assert.equal((await complete('pwd', ['pwd'])).body.user.xp, 20);
+  assert.equal((await complete('ls', ['ls -a'])).body.user.xp, 40);
+});
+
+test('hostile command logs stay bounded', async () => {
+  const started = Date.now();
+  const bombs = [
+    ['export A=aaaaaaaaaaaaaaaaaaaa', ...Array(40).fill('export A=$A$A$A$A')],
+    ['echo aaaaaaaaaaaaaaaaaaaa > g', ...Array(40).fill('cat g g g g>g;cat g g g g>g;cat g g g g>g;cat g g g g>g')],
+    ['mkdir d', ...Array(60).fill('cp -r d d/x;cp -r d d/y;cp -r d d/z')],
+    [`touch ${'a'.repeat(150)}`, 'find . -name "*a*a*a*a*a*a*a*a*a*b"', 'ls *a*a*a*b'],
+  ];
+  for (const commands of bombs) {
+    assert.equal((await call('/progress/complete', { os: 'linux', id: 'cd', commands }, cookie)).status, 422);
+  }
+  assert.ok(Date.now() - started < 8000);
+});
+
+test('hints', async () => {
+  assert.equal((await call('/progress/hint', { os: 'linux', id: 'pwd' }, cookie)).status, 400);
+  let user;
+  for (let i = 0; i < 4; i++) user = (await call('/progress/hint', { os: 'linux', id: 'base' }, cookie)).body.user;
+  assert.equal(user.hints.base, 2);
+});
+
+test('admin routes are closed to everyone but admins', async () => {
+  const user = (await call('/auth/register', { username: 'victim', password })).cookie;
+  assert.equal((await call('/admin/users')).status, 401);
+  assert.equal((await call('/admin/users', undefined, user)).status, 403);
+  assert.equal((await call('/admin/users/1', undefined, user, 'DELETE')).status, 403);
+  assert.equal((await call('/auth/register', { username: 'sneaky', password, role: 'admin' })).body.user.role, 'user');
+});
+
+test('admin can list, reset and delete ordinary users only', async () => {
+  await store.setRole('tester', 'admin');
+  const list = (await call('/admin/users', undefined, cookie)).body;
+  assert.equal(list.total, 3);
+  assert.ok(list.users.every((u: any) => u.passwordHash === undefined));
+  const id = (name: string) => list.users.find((u: any) => u.username === name).id;
+
+  assert.equal((await call(`/admin/users/${id('tester')}`, undefined, cookie, 'DELETE')).status, 403);
+  assert.equal((await call(`/admin/users/${id('tester')}/role`, { role: 'user' }, cookie)).status, 403);
+  assert.equal((await call('/admin/users/999', {}, cookie, 'DELETE')).status, 404);
+
+  const victim = (await call('/auth/login', { username: 'victim', password })).cookie;
+  await call('/progress/complete', { os: 'linux', id: 'pwd', commands: ['pwd'] }, victim);
+  assert.equal((await call(`/admin/users/${id('victim')}/reset`, {}, cookie)).status, 200);
+  assert.equal((await call('/auth/me', undefined, victim)).body.user.xp, 0);
+  assert.equal((await call(`/admin/users/${id('victim')}`, undefined, cookie, 'DELETE')).status, 200);
+  assert.equal((await call('/auth/me', undefined, victim)).body.user, null);
+
+  await store.setRole('tester', 'user');
+  assert.equal((await call('/admin/users', undefined, cookie)).status, 403);
+});
+
+test('admin manages accounts, and password changes end old sessions', async () => {
+  const boss = (await call('/auth/register', { username: 'boss', password })).cookie;
+  await store.setRole('boss', 'admin');
+  assert.equal((await call('/progress/complete', { os: 'linux', id: 'rm', commands: ['rm virus.sh'] }, boss)).status, 200);
+  assert.equal((await call('/progress/complete', { os: 'linux', id: 'cd', commands: ['pwd'] }, boss)).status, 422);
+
+  assert.equal((await call('/admin/users', { username: 'pupil', password, role: 'user' }, boss)).status, 201);
+  assert.equal((await call('/admin/users', { username: 'pupil', password }, boss)).status, 409);
+  const pupilId = (await call('/admin/users', undefined, boss)).body.users.find((u: any) => u.username === 'pupil').id;
+  const old = (await call('/auth/login', { username: 'pupil', password })).cookie;
+
+  assert.equal((await call(`/admin/users/${pupilId}/role`, { role: 'root' }, boss)).status, 400);
+  assert.equal((await call(`/admin/users/${pupilId}/password`, { password: 'another-test-pass' }, boss)).status, 200);
+  assert.equal((await call('/auth/me', undefined, old)).body.user, null);
+
+  const fresh = (await call('/auth/login', { username: 'pupil', password: 'another-test-pass' })).cookie;
+  assert.equal((await call('/auth/password', { current: 'wrong-password', next: 'third-test-pass' }, fresh)).status, 403);
+  const changed = await call('/auth/password', { current: 'another-test-pass', next: 'third-test-pass' }, fresh);
+  assert.equal(changed.status, 200);
+  assert.equal((await call('/auth/me', undefined, fresh)).body.user, null);
+  assert.equal((await call('/auth/me', undefined, changed.cookie)).body.user.username, 'pupil');
+});
+
+test('leaderboard: users see only their place, admins see everyone', async () => {
+  assert.equal((await call('/leaderboard')).status, 401);
+  const low = (await call('/auth/register', { username: 'lowly', password })).cookie;
+  const high = (await call('/auth/register', { username: 'higher', password })).cookie;
+  await finishLessons('higher');
+  await call('/progress/complete', { os: 'linux', id: 'base', commands: ['mkdir projects', 'touch projects/readme.txt'] }, high);
+
+  const mine = (await call('/leaderboard', undefined, low)).body;
+  assert.deepEqual(Object.keys(mine), ['me']);
+  assert.equal(mine.me.xp, 0);
+  assert.ok(mine.me.place > 1);
+  assert.equal((await call('/leaderboard', undefined, high)).body.me.place, 1);
+
+  await store.setRole('higher', 'admin');
+  const all = (await call('/leaderboard', undefined, high)).body;
+  assert.equal(all.players[0].username, 'higher');
+  assert.ok(all.players.length > 2);
+});
+
+test('profile: names, username, avatar and opt-in sharing', async () => {
+  const me = (await call('/auth/register', { username: 'sharer', password })).cookie;
+  const save = (body: object) => call('/profile', { firstName: 'Test', lastName: 'User', username: 'sharer', ...body }, me);
+  assert.equal((await call('/profile', {})).status, 401);
+  assert.equal((await save({ username: 'LOWLY' })).status, 409);
+  assert.equal((await save({ firstName: 'x'.repeat(41) })).status, 400);
+  assert.equal((await save({ firstName: { $gt: '' } })).status, 400);
+
+  assert.equal((await call('/users/sharer')).status, 404);
+  assert.equal((await call('/users/sharer', undefined, me)).status, 200);
+  assert.equal((await save({ username: 'renamed', publicProfile: true, role: 'admin' })).body.user.role, 'user');
+  assert.equal((await call('/auth/me', undefined, me)).body.user.username, 'renamed');
+  const shown = (await call('/users/renamed')).body.profile;
+  assert.equal(shown.firstName, 'Test');
+  assert.equal(shown.passwordHash, undefined);
+  assert.equal(shown.role, undefined);
+
+  const jpeg = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70]).toString('base64');
+  const avatar = (value: unknown) => call('/profile/avatar', { avatar: value }, me);
+  assert.equal((await avatar(jpeg)).status, 200);
+  assert.equal((await avatar('data:image/svg+xml;base64,PHN2Zz4=')).status, 400);
+  assert.equal((await avatar('data:image/jpeg;base64,PHNjcmlwdD4=')).status, 400);
+  assert.equal((await avatar('https://example.com/a.jpg')).status, 400);
+  assert.equal((await avatar(jpeg + 'A'.repeat(160_000))).status, 400);
+  assert.equal((await avatar('')).body.user.avatar, '');
+});
