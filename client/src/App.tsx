@@ -5,14 +5,16 @@ import { useAccount } from './account';
 import Avatar from './components/Avatar';
 import BootScreen from './components/BootScreen';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import { useSeo } from './seo';
 
 export default function App() {
   const [booted, setBooted] = useState(() => sessionStorage.getItem('booted') === '1');
 
   // Dars sahifasida terminal uchun kengroq joy kerak
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { ready, username, user, role, error } = useAccount();
   const { pathname } = useLocation();
+  useSeo(pathname, i18n.language);
   const wide = /\/(recruit|admin)$/.test(pathname);
 
   // "Guruhlar" menyusi faqat guruh ochgan odamga (admin esa panel orqali ko'radi)
