@@ -134,3 +134,13 @@ test('ko\'p qatorli kiritish, case, read, ${var:-x}, ${#var} va [[ ]]', () => {
   assert.equal(out(piped, 'echo Aziz | bash ask.sh'), 'Hi Aziz');
   assert.equal(out(piped, 'bash ask.sh'), 'Hi ');
 });
+
+test('a loop can be piped into another command (done | grep)', () => {
+  const s = createShell({}, 'linux');
+  const out = execute(s, 'for i in 1 2 3 4; do echo item$i; done | grep 3');
+  assert.equal(out.output.trim(), 'item3');
+  assert.ok(out.ok);
+  assert.equal(execute(s, 'for i in a b c; do echo $i; done | wc -l').output.trim(), '3');
+  assert.equal(execute(s, 'ls -a').output.includes('.ct-pipe'), false);
+  assert.equal(execute(s, 'if true; then echo yes; fi | grep -c yes').output.trim(), '1');
+});

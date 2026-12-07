@@ -249,7 +249,8 @@ function parse(list: Entry[]): Node[] {
   /** done > file / fi >> file: butun konstruksiya natijasi faylga yoziladi */
   const redirect = (): string | undefined => {
     const entry = list[at];
-    if (entry && !entry.kw && /^>>?/.test(entry.text)) {
+    // done > file, done >> file va done | buyruq
+    if (entry && !entry.kw && /^(>>?|\|(?!\|))/.test(entry.text)) {
       at++;
       return entry.text;
     }
@@ -357,6 +358,18 @@ function runNodes(run: Run, nodes: Node[]) {
   };
   for (const node of nodes) {
     if (signal) return;
+    if ((node.kind === 'if' || node.kind === 'for' || node.kind === 'while') && node.redirect?.startsWith('|')) {
+      // Tsikl natijasi keyingi buyruqqa pipe orqali uzatiladi: vaqtinchalik yashirin fayl orqali
+      const inner: Run = { shell, out: [], status: run.status };
+      runNodes(inner, [{ ...node, redirect: undefined }]);
+      const temp = `${shell.home}/.ct-pipe`;
+      writeFile(shell, temp, inner.out.length ? inner.out.join('\n') + '\n' : '', false);
+      const result = evaluate(shell, `cat '${temp}' | ${node.redirect.slice(1).trim()}`);
+      evaluate(shell, `rm -f '${temp}'`);
+      if (result.output) run.out.push(result.output);
+      setStatus(run, result.code ?? (result.ok ? 0 : 1));
+      continue;
+    }
     if ((node.kind === 'if' || node.kind === 'for' || node.kind === 'while') && node.redirect) {
       const inner: Run = { shell, out: [], status: run.status };
       runNodes(inner, [{ ...node, redirect: undefined }]);
