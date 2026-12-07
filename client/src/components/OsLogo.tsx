@@ -26,6 +26,18 @@ const shapes: Record<OS, React.ReactNode> = {
     </>
   ),
   // Konteynerlar ko'tarib yurgan kit
+  // SOC: qalqon ichida kattalashtirgich
+  soc: (
+    <path fillRule="evenodd" d="M50 4 10 18v28c0 24 17 42 40 50 23-8 40-26 40-50V18Zm-4 28a14 14 0 1 1 0 28 14 14 0 0 1 0-28Zm0 8a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm14 18 12 12-6 6-12-12Z" />
+  ),
+  // Veb: globus
+  web: (
+    <path fillRule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92Zm-8 10c-8 8-13 20-14 32H14c1-14 12-27 28-32Zm16 0c16 5 27 18 28 32H72c-1-12-6-24-14-32ZM38 46c1-12 6-24 12-31 6 7 11 19 12 31Zm-24 8h14c1 12 6 24 14 32-16-5-27-18-28-32Zm24 0h24c-1 12-6 24-12 31-6-7-11-19-12-31Zm34 0h14c-1 14-12 27-28 32 8-8 13-20 14-32Z" />
+  ),
+  // Kriptografiya: qulf
+  crypto: (
+    <path fillRule="evenodd" d="M50 4c-14 0-24 10-24 24v14H16v54h68V42H74V28C74 14 64 4 50 4Zm0 10c8 0 14 6 14 14v14H36V28c0-8 6-14 14-14Zm-5 46h10l-2 14h-6Z" />
+  ),
   // SSH: kalit
   ssh: (
     <path fillRule="evenodd" d="M30 14a26 26 0 0 0-8 50.7V88l10 8 10-8v-6l-6-6 6-6V64.7A26 26 0 0 0 30 14Zm0 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm46 4h22v10H76Zm0 20h16v10H76Zm0 20h22v10H76Z" />

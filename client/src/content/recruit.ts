@@ -14,12 +14,15 @@ import { nmapChallenges, nmapLessons, nmapPlayground } from './nmap';
 import { sqlChallenges, sqlLessons, sqlPlayground } from './sql';
 import { regexChallenges, regexLessons, regexPlayground } from './regex';
 import { sshChallenges, sshLessons, sshPlayground } from './ssh';
+import { socChallenges, socLessons, socPlayground } from './soc';
+import { webChallenges, webLessons, webPlayground } from './web';
+import { cryptoChallenges, cryptoLessons, cryptoPlayground } from './crypto';
 
 export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -274,7 +277,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -323,6 +326,24 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(regexLessons), ...byGroup(grouped(regexLessons))],
     challenges: regexChallenges,
     sandbox: { ...sandbox, setup: regexPlayground, story: { uz: 'Vazifa yöq: grep va sed bilan erkin tajriba qiling. help — röyxat.', en: 'No task: experiment freely with grep and sed. help lists the commands.', ru: 'Без задания: свободно экспериментируйте с grep и sed. help — список.' } },
+  },
+  soc: {
+    plan: { basics: ['bruteforce'], detect: ['injection'], defend: ['flood'] },
+    lessons: [...basics(socLessons), ...byGroup(grouped(socLessons))],
+    challenges: socChallenges,
+    sandbox: { ...sandbox, setup: socPlayground, story: { uz: 'Vazifa yöq: auth.log va access.log ni erkin tahlil qiling. help — röyxat.', en: 'No task: analyse auth.log and access.log freely. help lists the commands.', ru: 'Без задания: свободно анализируйте auth.log и access.log. help — список.' } },
+  },
+  web: {
+    plan: { basics: ['recon'], injection: ['bypass'], broken: ['otherorder'] },
+    lessons: [...basics(webLessons), ...byGroup(grouped(webLessons))],
+    challenges: webChallenges,
+    sandbox: { ...sandbox, setup: webPlayground, story: { uz: 'Vazifa yöq: shop.local va safe.local ni curl bilan erkin tekşiring. help — röyxat.', en: 'No task: probe shop.local and safe.local with curl. help lists the commands.', ru: 'Без задания: свободно проверяйте shop.local и safe.local через curl. help — список.' } },
+  },
+  crypto: {
+    plan: { basics: ['integrity'], passwords: ['cracker'], ciphers: ['decode'] },
+    lessons: [...basics(cryptoLessons), ...byGroup(grouped(cryptoLessons))],
+    challenges: cryptoChallenges,
+    sandbox: { ...sandbox, setup: cryptoPlayground, story: { uz: 'Vazifa yöq: sha256sum, base64, tr, crack bilan erkin tajriba qiling. help — röyxat.', en: 'No task: experiment freely with sha256sum, base64, tr and crack. help lists the commands.', ru: 'Без задания: свободно экспериментируйте с sha256sum, base64, tr и crack. help — список.' } },
   },
   ssh: {
     plan: { basics: ['jump'], keys: ['locked'], servers: ['alias'] },

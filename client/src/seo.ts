@@ -31,6 +31,18 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SSH va kalitlar — serverga xavfsiz ulaning | CyberTerminal",
       "description": "SSH'ni brauzerda maşq qilib örganing: ssh-keygen, kalitlar, config va scp."
     },
+    "/soc": {
+      "title": "SOC va log tahlili — hujumni topiş va himoyalanış | CyberTerminal",
+      "description": "grep, awk va iptables bilan loglardan brute-force, SQL injection va DDoS ni topib, IP'ni bloklashni örganing."
+    },
+    "/web": {
+      "title": "Veb xavfsizligi — SQL injection, XSS, IDOR | CyberTerminal",
+      "description": "O'quv saytda SQL injection, XSS va IDOR zaifliklarini topiş va tuzatilgan sayt bilan solishtirişni örganing."
+    },
+    "/crypto": {
+      "title": "Kriptografiya — xeş, parol va shifrlar | CyberTerminal",
+      "description": "sha256sum, base64 va tr bilan xeşlar, parollarni sindiriş va shifrlarni brauzerda örganing."
+    },
     "/regex": {
       "title": "Regex — muntazam ifodalarni grep va sed bilan örganing | CyberTerminal",
       "description": "Regex'ni brauzerda maşq qilib örganing: grep, sed, guruhlar, takrorlar va almashtirish."
@@ -85,6 +97,18 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SSH and keys — connect to servers safely | CyberTerminal",
       "description": "Practise SSH in your browser: ssh-keygen, keys, config and scp."
     },
+    "/soc": {
+      "title": "SOC and log analysis — detect and defend | CyberTerminal",
+      "description": "Find brute force, SQL injection and DDoS in logs with grep, awk and iptables, then block the IP."
+    },
+    "/web": {
+      "title": "Web security — SQL injection, XSS, IDOR | CyberTerminal",
+      "description": "Find SQL injection, XSS and IDOR on a training site and compare it with the fixed version."
+    },
+    "/crypto": {
+      "title": "Cryptography — hashes, passwords and ciphers | CyberTerminal",
+      "description": "Learn hashes, password cracking and ciphers in your browser with sha256sum, base64 and tr."
+    },
     "/regex": {
       "title": "Regex — learn regular expressions with grep and sed | CyberTerminal",
       "description": "Practise regex in your browser: grep, sed, groups, repeats and replacements."
@@ -138,6 +162,18 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/ssh": {
       "title": "SSH и ключи — безопасное подключение к серверам | CyberTerminal",
       "description": "Тренируйте SSH в браузере: ssh-keygen, ключи, config и scp."
+    },
+    "/soc": {
+      "title": "SOC и анализ логов — обнаружение и защита | CyberTerminal",
+      "description": "Находите брутфорс, SQL-инъекции и DDoS в логах через grep, awk и iptables и блокируйте IP."
+    },
+    "/web": {
+      "title": "Безопасность веба — SQL-инъекции, XSS, IDOR | CyberTerminal",
+      "description": "Находите SQL-инъекции, XSS и IDOR на учебном сайте и сравнивайте с исправленной версией."
+    },
+    "/crypto": {
+      "title": "Криптография — хеши, пароли и шифры | CyberTerminal",
+      "description": "Изучайте хеши, подбор паролей и шифры в браузере: sha256sum, base64 и tr."
     },
     "/regex": {
       "title": "Regex — регулярные выражения с grep и sed | CyberTerminal",

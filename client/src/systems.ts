@@ -9,5 +9,8 @@ export const systems = [
   { id: 'sql', kind: 'tool', name: 'SQL', color: '#a78bfa', prompt: 'agent@cyber:~$', commands: ['SELECT', 'JOIN', 'GROUP BY'] },
   { id: 'nmap', kind: 'tool', name: 'Nmap & Wireshark', color: '#f43f5e', prompt: 'agent@cyber:~$', commands: ['nmap', 'nc', 'tshark'] },
   { id: 'docker', kind: 'tool', name: 'Docker', color: '#38bdf8', prompt: 'agent@cyber:~$', commands: ['docker run', 'docker ps', 'docker build'] },
+  { id: 'soc', kind: 'tool', name: 'SOC & Logs', color: '#84cc16', prompt: 'analyst@soc:~$', commands: ['grep', 'awk', 'iptables'] },
+  { id: 'web', kind: 'tool', name: 'Web Security', color: '#e879f9', prompt: 'agent@cyber:~$', commands: ['curl', 'SQLi', 'XSS'] },
+  { id: 'crypto', kind: 'tool', name: 'Cryptography', color: '#fbbf24', prompt: 'agent@cyber:~$', commands: ['sha256sum', 'crack', 'base64'] },
   { id: 'git', kind: 'tool', name: 'Git', color: '#fb923c', prompt: 'agent@cyber:~$', commands: ['git add', 'git commit', 'git merge'] },
 ] as const;

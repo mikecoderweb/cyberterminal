@@ -30,7 +30,10 @@
     "nmap": "Tarmoq: nmap bilan skanerlang, tshark bilan paketlarni o'qing.",
     "sql": "Ma'lumotlar bazasi: SQL so'rovlari, JOIN va jadvallarni o'zgartirish.",
     "regex": "Muntazam ifodalar: grep va sed bilan matnni qidirish va almashtirish.",
-    "ssh": "SSH: kalitlar, serverga xavfsiz ulanish, config va fayl ko'chirish."
+    "ssh": "SSH: kalitlar, serverga xavfsiz ulanish, config va fayl ko'chirish.",
+    "soc": "SOC: loglarni tahlil qiling, hujumni toping va IP'ni bloklab himoyalaning.",
+    "web": "Veb xavfsizligi: SQL injection, XSS va IDOR ni o'quv saytda topib, tuzatilgani bilan solishtiring.",
+    "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va shifrlar."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -102,7 +105,13 @@
     "replace": "Almashtirish",
     "keys": "Kalitlar",
     "servers": "Serverlar",
-    "objects": "Ob'yektlar"
+    "objects": "Ob'yektlar",
+    "detect": "Hujumni aniqlaş",
+    "defend": "Himoyalanış",
+    "injection": "Injection va XSS",
+    "broken": "Himoya va ruxsatlar",
+    "passwords": "Parollar",
+    "ciphers": "Shifrlar"
   },
   "game": {
     "rank": "Daraja",
@@ -487,7 +496,25 @@
       "projects": "DevOps uçun kundalik vosita: serverlarni sozlaş, deploy, tunnel. GitHub'ga push qilganda ham aksar SSH kaliti ishlatiladi."
     },
     "nav": "{{name}} haqida",
-    "start": "Boşlaş →"
+    "start": "Boşlaş →",
+    "soc": {
+      "what": "SOC (Security Operations Center) — kompaniyani 24/7 kuzatib, hujumni loglardan topadigan xavfsizlik markazi. Tahlilçi grep, awk va sort bilan minglab qatordan hujumçini ajratadi.",
+      "why": "Hujum izsiz bölmaydi: har bir so'rov logga yoziladi. Odamlar bu izlarni tez o'qişni va javob berişni o'rganişi kerak.",
+      "life": "Banklar, telekom, davlat tizimlari va katta saytlarning xavfsizlik markazlari. Sayt «qotsa» (DDoS) yoki kimdir parol tanlasa, avval loglarga qaraladi.",
+      "projects": "Splunk, ELK va Wazuh kabi SIEM tizimlari aynan şu mantiqda ishlaydi; incident hisobotlari va fail2ban kabi avtomatik himoya ham."
+    },
+    "web": {
+      "what": "Veb xavfsizligi — saytlar va API'larning zaifliklarini topiş va tuzatiş: SQL injection, XSS, buzilgan ruxsatlar (IDOR) kabi.",
+      "why": "Saytlar parol, pul va shaxsiy ma'lumot saqlaydi. OWASP Top 10 eng xavfli zaifliklar röyxatini şu uçun tuzgan.",
+      "life": "Online do'kon, bank ilovasi, ijtimoiy tarmoq: hammasida kirişi, qidiruv va buyurtma formalari bor — hujumçilar şularni sinaydi.",
+      "projects": "Bug bounty (HackerOne), pentest, kod ko'rib çiqiş va har bir backend dasturçisining kundalik ishi: parametrli so'rovlar, ekranlaş, ruxsat tekşiruvi."
+    },
+    "crypto": {
+      "what": "Kriptografiya — ma'lumotni himoyalaş fani: xeşlar (barmoq izi), shifrlaş va parollarni to'g'ri saqlaş.",
+      "why": "Ma'lumot tarmoq va diskda boşqalarga körinadi. Xeş butunlikni, shifr maxfiylikni, tuz esa parollarni himoya qiladi.",
+      "life": "HTTPS qulfi, WhatsApp/Telegram yozişmalari, bank kartalari, yuklab olingan dasturlarning tekşiruv yig'indisi (checksum).",
+      "projects": "Parollar bcrypt/Argon2 bilan saqlanadi, fayllar sha256 bilan tekşiriladi, tokenlar imzolanadi; JWT, TLS va blokçeyn ham şunga tayanadi."
+    }
   },
   "news": {
     "nav": "Yangiliklar",

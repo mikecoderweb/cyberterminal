@@ -123,6 +123,36 @@ const solutions: Record<OS, Record<string, string[]>> = {
     locked: ['chmod 600 ~/.ssh/ops_key', "ssh -i ~/.ssh/ops_key ops@10.1.0.9 'cat vault.txt'", 'submit CT{ch3ck_k3y_p3rms}'],
     alias: ["printf 'Host vault\\n  HostName 10.1.0.7\\n  User ops\\n  Port 2200\\n  IdentityFile ~/.ssh/ops_key\\n' > ~/.ssh/config", 'ssh vault cat flag.txt', 'submit CT{conf1g_4lias}'],
   },
+  soc: {
+    count: ["grep -c 'Failed password' auth.log"], awk: ["awk '{print $1}' access.log"], uniq: ["awk '{print $1}' access.log | sort | uniq -c"],
+    top: ["awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3"],
+    fails: ["grep 'Failed password' auth.log | awk '{print $11}' | sort | uniq -c | sort -rn"],
+    bruteforce: ["grep 'Failed password' auth.log | awk '{print $11}' | sort | uniq -c | sort -rn", 'submit CT{198_51_100_77}'],
+    sqli: ['grep -i union access.log'], scan: ["grep ' 404 ' access.log | awk '{print $1}' | sort | uniq -c"], timeline: ['grep 198.51.100.23 access.log | head -1'],
+    injection: ['grep -i union access.log', 'submit CT{192_0_2_77}'],
+    iptables: ['sudo iptables -A INPUT -s 203.0.113.50 -j DROP'], iptablesl: ['sudo iptables -A INPUT -s 203.0.113.50 -j DROP', 'sudo iptables -L'],
+    ufwdeny: ['sudo ufw deny from 198.51.100.77'], ufwlimit: ['sudo ufw limit 22/tcp'],
+    flood: ['sudo iptables -A INPUT -s 203.0.113.50 -j DROP'],
+  },
+  web: {
+    get: ['curl http://shop.local/'], headers: ['curl -i http://shop.local/'], head: ['curl -I http://shop.local/'], robots: ['curl http://shop.local/robots.txt'],
+    query: ['curl "http://shop.local/search?q=phone"'], xss: ['curl "http://shop.local/search?q=<b>hi</b>"'],
+    sqlerror: ["curl \"http://shop.local/login?user=ann'&pass=x\""], sqlbypass: ["curl \"http://shop.local/login?user=ann'--&pass=x\""],
+    safexss: ['curl "http://safe.local/search?q=<b>hi</b>"'], safesql: ["curl \"http://safe.local/login?user=ann'--&pass=x\""],
+    safeheaders: ['curl -I http://safe.local/'], idor: ['curl -H "Authorization: Bearer ann" http://shop.local/api/orders/3'],
+    otherorder: ['for i in 1 2 3 4 5 6 7 8; do curl -H "Authorization: Bearer ann" http://shop.local/api/orders/$i; done', 'submit CT{1d0r_f0und}'],
+    safeidor: ['curl -H "Authorization: Bearer ann" http://safe.local/api/orders/3'],
+    recon: ['curl http://shop.local/robots.txt', 'curl http://shop.local/admin-backup', 'submit CT{r0b0ts_l34k}'],
+    bypass: ["curl \"http://shop.local/login?user=admin'--&pass=x\"", 'submit CT{sql_1nj3ct_0wn3d}'],
+    },
+  crypto: {
+    sha256: ['sha256sum hello.txt'], md5: ['md5sum hello.txt'], pipehash: ['echo hello | sha256sum'], avalanche: ['sha256sum a.txt b.txt'],
+    pwcheck: ['pwcheck 123456'], strong: ['pwcheck "correct-Horse-battery-9!"'], crack: ['crack hashes.txt words.txt'], salt: ['cat unsalted.txt salted.txt'],
+    base64: ['base64 -d secret.b64'], rot13: ["cat msg.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'"],
+    integrity: ['sha256sum *.bin', 'cat SHA256SUMS', 'submit CT{release_b_bin}'],
+    cracker: ['crack users.txt wordlist.txt', 'submit CT{football}'],
+    decode: ["base64 -d msg.b64 | tr 'A-Za-z' 'N-ZA-Mn-za-m'", 'submit CT{d0ubl3_3nc0d3d}'],
+  },
   regex: {
     literal: ['grep error app.log'], start: ["grep '^ERROR' app.log"], end: ["grep 'failed$' app.log"], dot: ["grep 'c.t' words.txt"], class: ["grep 'item-[0-9]' ids.txt"],
     plus: ["grep -oE '[0-9]+' app.log"], alt: ["grep -E 'cat|dog' pets.txt"], braces: ["grep -E '^[0-9]{3}-[0-9]{4}$' phones.txt"], optional: ["grep -E 'colou?r' spell.txt"],
@@ -196,7 +226,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -212,7 +242,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -220,7 +250,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

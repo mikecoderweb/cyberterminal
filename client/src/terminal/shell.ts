@@ -10,6 +10,7 @@ import { withNet } from './net';
 import { sql } from './sql';
 import { rx } from './rx';
 import { ssh } from './ssh';
+import { crypto, firewall, web } from './sec';
 import { psNeedsScript, psRun, psUnfinished } from './psscript';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
@@ -96,10 +97,21 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     ssh: { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools, ...ssh },
     regex: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...rx },
     sql: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...sql },
+    soc: socTable(),
+    web: webTable(),
+    crypto: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...crypto },
     nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),
     windows: { ...windows, ...windowsShared },
     powershell,
   })[shell.os];
+function socTable(): Record<string, Command> {
+  const base: Record<string, Command> = { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools };
+  return { ...base, ...firewall(base) };
+}
+function webTable(): Record<string, Command> {
+  const base: Record<string, Command> = { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools };
+  return { ...base, ...web(base.curl) };
+}
 function dockerTable(): Record<string, Command> {
   const base: Record<string, Command> = { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools, ...docker };
   base.curl = dockerCurl(base.curl);

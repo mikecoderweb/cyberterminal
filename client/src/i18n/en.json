@@ -30,7 +30,10 @@
     "nmap": "Network: scan with nmap and read packets with tshark.",
     "sql": "Databases: SQL queries, JOINs and changing tables.",
     "regex": "Regular expressions: search and replace text with grep and sed.",
-    "ssh": "SSH: keys, secure server access, config and file transfer."
+    "ssh": "SSH: keys, secure server access, config and file transfer.",
+    "soc": "SOC: analyse logs, find the attack and defend by blocking the IP.",
+    "web": "Web security: find SQL injection, XSS and IDOR on a training site and compare with the fixed one.",
+    "crypto": "Cryptography: hashes, password cracking and ciphers."
   },
   "map": {
     "back": "Choose system",
@@ -102,7 +105,13 @@
     "replace": "Replacing",
     "keys": "Keys",
     "servers": "Servers",
-    "objects": "Objects"
+    "objects": "Objects",
+    "detect": "Detecting attacks",
+    "defend": "Defending",
+    "injection": "Injection & XSS",
+    "broken": "Defence & access",
+    "passwords": "Passwords",
+    "ciphers": "Ciphers"
   },
   "game": {
     "rank": "Rank",
@@ -487,7 +496,25 @@
       "projects": "A daily DevOps tool: configuring servers, deploys, tunnels. Pushing to GitHub often uses an SSH key too."
     },
     "nav": "About {{name}}",
-    "start": "Start →"
+    "start": "Start →",
+    "soc": {
+      "what": "A SOC (Security Operations Center) watches a company 24/7 and finds attacks in the logs. An analyst isolates the attacker among thousands of lines with grep, awk and sort.",
+      "why": "Attacks leave traces: every request lands in a log. People must learn to read these traces fast and respond.",
+      "life": "Security centres of banks, telecoms, governments and big sites. When a site freezes (DDoS) or someone guesses passwords, the logs are checked first.",
+      "projects": "SIEM tools such as Splunk, ELK and Wazuh work on this very logic; so do incident reports and automatic defences like fail2ban."
+    },
+    "web": {
+      "what": "Web security is finding and fixing weaknesses in sites and APIs: SQL injection, XSS, broken access control (IDOR) and more.",
+      "why": "Sites hold passwords, money and personal data. OWASP built its Top 10 list of the riskiest flaws for exactly this reason.",
+      "life": "Online shops, banking apps, social networks: all have login, search and order forms, and attackers poke at them.",
+      "projects": "Bug bounties (HackerOne), pentests, code reviews and every backend developer's daily work: parameterised queries, escaping, access checks."
+    },
+    "crypto": {
+      "what": "Cryptography is the science of protecting data: hashes (fingerprints), encryption and storing passwords correctly.",
+      "why": "Data on networks and disks can be seen by others. A hash protects integrity, encryption protects secrecy and a salt protects passwords.",
+      "life": "The HTTPS padlock, WhatsApp/Telegram chats, bank cards, and the checksums of downloaded programs.",
+      "projects": "Passwords are stored with bcrypt/Argon2, files are verified with sha256, tokens are signed; JWT, TLS and blockchain rely on it too."
+    }
   },
   "news": {
     "nav": "News",
