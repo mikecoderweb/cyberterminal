@@ -26,6 +26,10 @@ const shapes: Record<OS, React.ReactNode> = {
     </>
   ),
   // Konteynerlar ko'tarib yurgan kit
+  // Radar: skaner
+  nmap: (
+    <path fillRule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92Zm0 10a36 36 0 1 1 0 72 36 36 0 0 1 0-72Zm0 14a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 12a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm2 8 30-22-10 34Z" />
+  ),
   docker: (
     <path fillRule="evenodd" d="M14 36h14v12H14ZM31 36h14v12H31ZM48 36h14v12H48ZM31 21h14v12H31ZM48 21h14v12H48ZM65 36h14v12H65ZM48 6h14v12H48ZM2 52h82c6 0 11-3 13-9 5 2 6 6 3 11-5 20-24 32-50 32C26 86 8 74 2 52Z" />
   ),

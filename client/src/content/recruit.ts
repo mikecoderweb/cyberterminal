@@ -10,12 +10,13 @@ import { powershellChallenges, powershellLessons } from './powershell';
 import { gitChallenges, gitLessons, gitPlayground } from './git';
 import { bashChallenges, bashLessons, bashPlayground } from './bash';
 import { dockerChallenges, dockerLessons, dockerPlayground } from './docker';
+import { nmapChallenges, nmapLessons, nmapPlayground } from './nmap';
 
 export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -270,7 +271,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -301,6 +302,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(dockerLessons), ...byGroup(grouped(dockerLessons))],
     challenges: dockerChallenges,
     sandbox: { ...sandbox, setup: dockerPlayground, story: { uz: 'Vazifa yöq: Docker buyruqlarini erkin sinab köring. help — röyxat.', en: 'No task: try any Docker command freely. help lists them.', ru: 'Без задания: пробуйте команды Docker. help — список.' } },
+  },
+  nmap: {
+    plan: { basics: ['recon'], scanning: ['hidden'], packets: ['leak'] },
+    lessons: [...basics(nmapLessons), ...byGroup(grouped(nmapLessons))],
+    challenges: nmapChallenges,
+    sandbox: { ...sandbox, setup: nmapPlayground, story: { uz: 'Vazifa yöq: tarmoqni erkin skanerlang, capture.pcap ni o\'qing. help — röyxat.', en: 'No task: scan the network freely and read capture.pcap. help lists the commands.', ru: 'Без задания: свободно сканируйте сеть и читайте capture.pcap. help — список.' } },
   },
   powershell: { plan: { basics: ['base', 'hunt'], system: ['cleanup'], search: ['needle', 'bruteforce'], text: ['unique'], access: ['tampered'], process: ['miner'], admin: ['lockdown'], network: ['port'] }, lessons: [...basics(powershellLessons), ...byGroup(grouped(powershellLessons))], challenges: powershellChallenges, sandbox },
 };

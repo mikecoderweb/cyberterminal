@@ -27,6 +27,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
       "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
     },
+    "/nmap": {
+      "title": "Nmap va Wireshark — tarmoqni skanerlab örganing | CyberTerminal",
+      "description": "Nmap va tshark'ni brauzerda maşq qilib örganing: port skanerlash va paketlarni tahlil qilish."
+    },
     "/docker": {
       "title": "Docker konteynerlari — image va compose bilan örganing | CyberTerminal",
       "description": "Docker'ni brauzerda maşq qilib örganing: konteynerlar, portlar, Dockerfile va compose."
@@ -65,6 +69,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git commands — learn history and branches | CyberTerminal",
       "description": "Practise Git in your browser: commits, branches, merges and conflicts."
     },
+    "/nmap": {
+      "title": "Nmap and Wireshark — learn network scanning | CyberTerminal",
+      "description": "Practise Nmap and tshark in your browser: port scanning and packet analysis."
+    },
     "/docker": {
       "title": "Docker containers — learn images and compose | CyberTerminal",
       "description": "Practise Docker in your browser: containers, ports, Dockerfiles and compose."
@@ -102,6 +110,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/git": {
       "title": "Команды Git — история и ветки | CyberTerminal",
       "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
+    },
+    "/nmap": {
+      "title": "Nmap и Wireshark — сканирование сети | CyberTerminal",
+      "description": "Тренируйте Nmap и tshark в браузере: сканирование портов и анализ пакетов."
     },
     "/docker": {
       "title": "Контейнеры Docker — образы и compose | CyberTerminal",

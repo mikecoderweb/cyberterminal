@@ -6,6 +6,7 @@ import { editors, legacyNetwork } from './programs';
 import { cmdletNames, powershell } from './powershell';
 import { git } from './git';
 import { docker, dockerCurl } from './docker';
+import { withNet } from './net';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
 
@@ -88,6 +89,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     git: { ...unix, ...textTools, ...editors, ...unixShared, ...git },
     bash: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools },
     docker: dockerTable(),
+    nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),
     windows: { ...windows, ...windowsShared },
     powershell,
   })[shell.os];

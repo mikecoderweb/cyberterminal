@@ -102,6 +102,15 @@ const solutions: Record<OS, Record<string, string[]>> = {
     guard: ["echo 'if [ -f $1 ]; then echo found; else echo missing; fi' > check.sh", 'bash check.sh notes.txt', 'bash check.sh nope.txt'],
     logreport: ['for f in logs/*.log; do echo "$f: $(grep -c ERROR $f)"; done > report.txt'],
   },
+  nmap: {
+    scan: ['nmap 10.0.0.5'], ping: ['ping -c 2 10.0.0.5'], ports: ['nmap -p 80 10.0.0.5'], versions: ['nmap -sV 10.0.0.5'], sweep: ['nmap -sn 10.0.0.0/24'],
+    os: ['nmap -O 10.0.0.30'], allports: ['nmap -p- 10.0.0.7'], banner: ['nc 10.0.0.9 21'], read: ['tshark -r capture.pcap'], proto: ['tshark -r capture.pcap -Y http'],
+    host: ['tshark -r capture.pcap -Y "ip.addr == 192.168.1.77"'], contains: ['tshark -r capture.pcap -Y "frame contains password"'],
+    fields: ['tshark -r capture.pcap -T fields -e ip.src | sort | uniq'],
+    recon: ['nmap -p 8080 10.0.0.0/24', 'curl http://10.0.0.12:8080', 'submit CT{sc4n_th3_n3t}'],
+    hidden: ['nmap -p- vault', 'nc vault 40404', 'submit CT{n3tc4t_b4nner}'],
+    leak: ['tshark -r leak.pcap -Y ftp', 'submit CT{sn1ff3d_ftp_cr3ds}'],
+  },
   docker: {
     hello: ['docker run hello-world'], pull: ['docker pull alpine'], images: ['docker images'], run: ['docker run alpine echo hello'], ps: ['docker ps -a'],
     detach: ['docker run -d --name web nginx'], ports: ['docker run -d -p 8080:80 nginx', 'curl localhost:8080'], logs: ['docker logs web'],
@@ -144,7 +153,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -160,7 +169,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -168,7 +177,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

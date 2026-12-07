@@ -26,7 +26,8 @@
     "powershell": "Windows'ning zamonaviy qobiği: Fe'l-Ot buyruqlari.",
     "git": "Versiyalarni boşqarish: o'zgarişlarni saqlang, tarixni köring, shoxlarda ishlang.",
     "bash": "Skript yozing: özgaruvçilar, şartlar, tsikllar va funksiyalar.",
-    "docker": "Konteynerlar: image'larni yuklang, konteyner ishga tushiring, Dockerfile va compose yozing."
+    "docker": "Konteynerlar: image'larni yuklang, konteyner ishga tushiring, Dockerfile va compose yozing.",
+    "nmap": "Tarmoq: nmap bilan skanerlang, tshark bilan paketlarni o'qing."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -89,7 +90,9 @@
     "advanced": "Qöşimça vositalar",
     "remote": "Masofaviy ombor",
     "containers": "Konteynerlar",
-    "images": "Image va Compose"
+    "images": "Image va Compose",
+    "scanning": "Skanerlash",
+    "packets": "Paketlar"
   },
   "game": {
     "rank": "Daraja",
