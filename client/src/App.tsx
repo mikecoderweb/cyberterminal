@@ -51,6 +51,7 @@ export default function App() {
           <Link to="/live" className="font-bold text-violet hover:text-neon">🎮 {t('live.title')}</Link>
           {user && <Link to="/stats" className="text-muted hover:text-neon">📊 {t('stats.title')}</Link>}
           {owns && <Link to="/groups" className="text-muted hover:text-neon">👥 {t('admin.tabs.groups')}</Link>}
+          <Link to="/attacks" className="text-muted hover:text-neon">🛡 {t('threats.nav')}</Link>
           <Link to="/news" className="text-muted hover:text-neon">📰 {t('news.nav')}</Link>
           <Link to="/leaderboard" className="text-muted hover:text-neon">🏆 {t('board.title')}</Link>
           {role === 'admin' && <Link to="/admin" className="text-violet hover:text-neon">⚙ {t('admin.title')}</Link>}

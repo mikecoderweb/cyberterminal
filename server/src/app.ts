@@ -25,7 +25,7 @@ export type AppOptions = {
 
 export function createApp(store: Store, secret: string, oauth: OAuthConfig = { appUrl: 'http://localhost:5174' }, options: AppOptions = {}) {
   const app = express();
-  app.use(helmet({ contentSecurityPolicy: { directives: { connectSrc: ["'self'", 'data:'] } } }));
+  app.use(helmet({ contentSecurityPolicy: { directives: { connectSrc: ["'self'", 'data:'], imgSrc: ["'self'", 'data:', 'https:'] } } }));
   // So'rovlar shu kompyuterdagi Vite proxy orqali keladi: limit haqiqiy IP bo'yicha ishlashi uchun
   app.set('trust proxy', options.trustProxy ?? 'loopback');
   // Rasm yuklash uchun kattaroq chegara faqat shu manzilda

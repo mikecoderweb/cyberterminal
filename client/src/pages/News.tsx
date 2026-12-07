@@ -1,57 +1,66 @@
-import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { attackIds } from '../newsAttacks';
 
 type Data = {
   updated: string;
-  news: { title: string; link: string; source: string; date: string }[];
-  exploited: { cve: string; vendor: string; product: string; name: string; added: string; ransomware: boolean }[];
+  news: { title: string; link: string; source: string; date: string; image?: string }[];
+  videos: { id: string; title: string; channel: string; date: string }[];
 };
+
+const REFRESH = 5 * 60 * 1000;
 
 export default function News() {
   const { t, i18n } = useTranslation();
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
-  const day = (iso: string) => new Date(iso).toLocaleDateString(i18n.language);
+  const day = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { day: '2-digit', month: '2-digit' });
 
+  // Sahifa ochiq turganda har 5 daqiqada yangilanadi; fon tabda so'rov yuborilmaydi
   useEffect(() => {
-    fetch('/api/news')
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((body: Data) => setData(body))
-      .catch(() => setFailed(true));
+    const load = () => {
+      if (document.hidden) return;
+      fetch('/api/news', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((body: Data) => {
+          setData({ ...body, news: body.news ?? [], videos: body.videos ?? [] });
+          setFailed(false);
+        })
+        .catch(() => setFailed(true));
+    };
+    load();
+    const timer = setInterval(load, REFRESH);
+    document.addEventListener('visibilitychange', load);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', load);
+    };
   }, []);
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl">
       <h1 className="font-mono text-2xl text-neon">$ {t('news.title')}</h1>
       <p className="mt-2 text-muted">{t('news.intro')}</p>
+      <p className="mt-1 font-mono text-xs text-cyan"><span className="mr-1 inline-block size-2 animate-pulse rounded-full bg-neon" aria-hidden />{t('news.live')}{data && ` · ${t('news.updated')}: ${new Date(data.updated).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}`}</p>
 
-      <h2 className="mt-8 font-mono text-cyan">{t('news.attacks')}</h2>
-      <ul className="mt-3 grid gap-3 md:grid-cols-2">
-        {attackIds.map((id, i) => (
-          <motion.li key={id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.05 }} className="rounded-lg border border-white/10 bg-panel p-4">
-            <h3 className="font-bold text-neon">{i + 1}. {t(`news.list.${id}.name`)}</h3>
-            <p className="mt-1 text-sm">{t(`news.list.${id}.what`)}</p>
-            <p className="mt-2 text-sm text-muted"><span className="font-mono text-xs text-cyan uppercase">{t('news.defense')}:</span> {t(`news.list.${id}.defense`)}</p>
-          </motion.li>
-        ))}
-      </ul>
-
-      {failed && <p role="alert" className="mt-8 text-red-400">{t('news.failed')}</p>}
+      {failed && !data && <p role="alert" className="mt-8 text-red-400">{t('news.failed')}</p>}
       {!data && !failed && <p className="mt-8 text-muted">{t('news.loading')}</p>}
 
-      {data && data.exploited.length > 0 && (
+      {data && data.videos.length > 0 && (
         <>
-          <h2 className="mt-8 font-mono text-cyan">{t('news.exploited')}</h2>
-          <p className="mt-1 text-sm text-muted">{t('news.exploitedNote')}</p>
-          <ul className="mt-3 grid gap-2">
-            {data.exploited.map((v) => (
-              <li key={v.cve} className="rounded-lg border border-white/10 bg-panel p-3 text-sm">
-                <a href={`https://nvd.nist.gov/vuln/detail/${encodeURIComponent(v.cve)}`} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-violet hover:text-neon">{v.cve}</a>
-                <span className="ml-2 text-muted">{v.vendor} {v.product} · {day(v.added)}</span>
-                {v.ransomware && <span className="ml-2 rounded bg-red-500/20 px-2 py-0.5 font-mono text-xs text-red-400">⚠ {t('news.ransom')}</span>}
-                <p className="mt-1">{v.name}</p>
+          <h2 className="mt-8 font-mono text-cyan">▶ {t('news.videos')}</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {data.videos.map((v) => (
+              <li key={v.id}>
+                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-lg border border-white/10 bg-panel hover:border-neon">
+                  <div className="relative aspect-video bg-white/5">
+                    <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="size-full object-cover" />
+                    <span aria-hidden className="absolute inset-0 grid place-items-center text-3xl text-white/90 opacity-80 group-hover:text-neon">▶</span>
+                  </div>
+                  <div className="p-2">
+                    <p className="line-clamp-2 text-sm font-bold">{v.title}</p>
+                    <p className="mt-1 font-mono text-xs text-muted">{v.channel} · {day(v.date)}</p>
+                  </div>
+                </a>
               </li>
             ))}
           </ul>
@@ -61,15 +70,20 @@ export default function News() {
       {data && data.news.length > 0 && (
         <>
           <h2 className="mt-8 font-mono text-cyan">{t('news.latest')}</h2>
-          <ul className="mt-3 grid gap-2">
+          <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {data.news.map((n) => (
-              <li key={n.link} className="rounded-lg border border-white/10 bg-panel p-3">
-                <a href={n.link} target="_blank" rel="noopener noreferrer" className="font-bold hover:text-neon">{n.title}</a>
-                <p className="mt-1 font-mono text-xs text-muted">{n.source} · {day(n.date)}</p>
+              <li key={n.link}>
+                <a href={n.link} target="_blank" rel="noopener noreferrer" className="flex h-full overflow-hidden rounded-lg border border-white/10 bg-panel hover:border-neon">
+                  {n.image && <img src={n.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} className="w-28 shrink-0 object-cover sm:w-36" />}
+                  <div className="p-3">
+                    <p className="font-bold">{n.title}</p>
+                    <p className="mt-1 font-mono text-xs text-muted">{n.source} · {day(n.date)}</p>
+                  </div>
+                </a>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-muted">{t('news.src')} · {t('news.updated')}: {day(data.updated)}</p>
+          <p className="mt-4 text-xs text-muted">{t('news.src')}</p>
         </>
       )}
     </div>

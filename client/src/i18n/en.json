@@ -488,19 +488,28 @@
     }
   },
   "news": {
-    "title": "Cyber news & attacks",
-    "intro": "The most common attacks right now, how to stop them, and the latest cybersecurity news from around the world.",
-    "attacks": "Top attacks",
-    "defense": "Defense",
-    "exploited": "Vulnerabilities exploited right now",
-    "exploitedNote": "CISA Known Exploited Vulnerabilities catalog: these are used in real attacks — patch them fast.",
+    "nav": "News",
+    "title": "Cyber news",
+    "intro": "The latest cybersecurity news and videos from around the world. This page refreshes itself.",
     "latest": "Latest news",
-    "ransom": "used by ransomware",
+    "videos": "Videos",
     "updated": "Updated",
     "failed": "Could not load the news. Please try again later.",
     "loading": "Loading...",
-    "src": "Sources: The Hacker News, Krebs on Security, Dark Reading, CISA. Headlines link to the original.",
-    "nav": "News",
+    "src": "Sources: The Hacker News, Krebs on Security, Dark Reading, CISA; videos: John Hammond, NetworkChuck, LiveOverflow, Computerphile. Items open the original source.",
+    "live": "Live: refreshes every 5 minutes"
+  },
+  "threats": {
+    "nav": "Attacks",
+    "title": "Top attacks & vulnerabilities",
+    "intro": "The most common attacks right now, how to stop them, and vulnerabilities being exploited in the wild.",
+    "top": "Top attacks",
+    "defense": "Defense",
+    "exploited": "Vulnerabilities exploited right now",
+    "exploitedNote": "CISA Known Exploited Vulnerabilities catalog: these are used in real attacks — patch them fast.",
+    "ransom": "used by ransomware",
+    "failed": "Could not load the news. Please try again later.",
+    "loading": "Loading...",
     "list": {
       "phishing": {
         "name": "Phishing",

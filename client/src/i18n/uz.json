@@ -488,19 +488,28 @@
     }
   },
   "news": {
-    "title": "Kiber yangiliklar va hujumlar",
-    "intro": "Hozir eng ko'p uçraydigan hujumlar, ularni qanday to'xtatiş va dunyodagi eng so'nggi kiberxavfsizlik yangiliklari.",
-    "attacks": "Eng xavfli hujumlar",
-    "defense": "Himoya",
-    "exploited": "Hozir ekspluatatsiya qilinayotgan zaifliklar",
-    "exploitedNote": "CISA «Known Exploited Vulnerabilities» ro'yxati: bular amalda hujumda ishlatilmoqda — tezda tuzating.",
+    "nav": "Yangiliklar",
+    "title": "Kiber yangiliklar",
+    "intro": "Dunyodagi eng so'nggi kiberxavfsizlik yangiliklari va videolar. Sahifa o'zi yangilanib turadi.",
     "latest": "So'nggi yangiliklar",
-    "ransom": "ransomware bilan bog'liq",
+    "videos": "Videolar",
     "updated": "Yangilangan",
     "failed": "Yangiliklarni yuklab bölmadi. Birozdan keyin qayta urinib köring.",
     "loading": "Yuklanmoqda...",
-    "src": "Manbalar: The Hacker News, Krebs on Security, Dark Reading, CISA. Sarlavhalar o'z manbasiga olib boradi.",
-    "nav": "Yangiliklar",
+    "src": "Manbalar: The Hacker News, Krebs on Security, Dark Reading, CISA; videolar: John Hammond, NetworkChuck, LiveOverflow, Computerphile. Bosganda asl manbaga o'tasiz.",
+    "live": "Jonli: har 5 daqiqada yangilanadi"
+  },
+  "threats": {
+    "nav": "Hujumlar",
+    "title": "Eng xavfli hujumlar va zaifliklar",
+    "intro": "Hozir eng ko'p uçraydigan hujumlar, ularni qanday to'xtatiş va hozir amalda ekspluatatsiya qilinayotgan zaifliklar.",
+    "top": "Eng xavfli hujumlar",
+    "defense": "Himoya",
+    "exploited": "Hozir ekspluatatsiya qilinayotgan zaifliklar",
+    "exploitedNote": "CISA «Known Exploited Vulnerabilities» ro'yxati: bular amalda hujumda ishlatilmoqda — tezda tuzating.",
+    "ransom": "ransomware bilan bog'liq",
+    "failed": "Yangiliklarni yuklab bölmadi. Birozdan keyin qayta urinib köring.",
+    "loading": "Yuklanmoqda...",
     "list": {
       "phishing": {
         "name": "Fişing (phishing)",
