@@ -17,6 +17,7 @@ import { sshChallenges, sshLessons, sshPlayground } from './ssh';
 import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
 import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
+import { irChallenges, irLessons, irPlayground } from './ir';
 import { netdefChallenges, netdefLessons, netdefPlayground } from './netdef';
 import { hardeningChallenges, hardeningLessons, hardeningPlayground } from './hardening';
 import { cryptoChallenges, cryptoLessons, cryptoPlayground } from './crypto';
@@ -25,7 +26,7 @@ export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -280,7 +281,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden', 'recover'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -353,6 +354,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(netdefLessons), ...byGroup(grouped(netdefLessons))],
     challenges: netdefChallenges,
     sandbox: { ...sandbox, setup: netdefPlayground, story: {"uz": "Vazifa yöq: capture.pcap, dns.pcap va login.pcap ni tshark bilan, firewallni ufw va iptables bilan erkin tekşiring. help — röyxat.", "en": "No task: explore capture.pcap, dns.pcap and login.pcap with tshark and the firewall with ufw and iptables. help lists the commands.", "ru": "Без задания: изучайте capture.pcap, dns.pcap и login.pcap через tshark, а файрвол — через ufw и iptables. help — список."} },
+  },
+  ir: {
+    plan: { basics: ['identify'], detect: ['breach'], defend: ['contain'], recover: ['cleanup'] },
+    lessons: [...basics(irLessons), ...byGroup(grouped(irLessons))],
+    challenges: irChallenges,
+    sandbox: { ...sandbox, setup: irPlayground, story: {"uz": "Vazifa yöq: auth.log, history.txt va cron.d ni erkin tekşiring. help — röyxat.", "en": "No task: explore auth.log, history.txt and cron.d freely. help lists the commands.", "ru": "Без задания: свободно изучайте auth.log, history.txt и cron.d. help — список."} },
   },
   forensics: {
     plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },

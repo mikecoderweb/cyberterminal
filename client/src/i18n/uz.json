@@ -36,7 +36,8 @@
     "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va shifrlar.",
     "forensics": "Forensika: fayl turi, hex, metama'lumot va ikkilik fayl ichidagi matnni tahlil qilişni örganing.",
     "hardening": "Serverni mustahkamlash: SSH, ruxsatlar, firewall va xizmatlarni xavfsiz sozlash.",
-    "netdef": "Tarmoq himoyasi: trafikni tahlil qilib hujumni topiş va firewall bilan bloklaş."
+    "netdef": "Tarmoq himoyasi: trafikni tahlil qilib hujumni topiş va firewall bilan bloklaş.",
+    "ir": "Hodisaga javob: hujumni aniqlash, to'xtatish, tozalash va hisobot yozish."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -116,7 +117,8 @@
     "passwords": "Parollar",
     "ciphers": "Shifrlar",
     "metadata": "Metama'lumot",
-    "hidden": "Yashirin ma'lumot"
+    "hidden": "Yashirin ma'lumot",
+    "recover": "Tiklash va hisobot"
   },
   "game": {
     "rank": "Daraja",
@@ -537,6 +539,12 @@
       "why": "Hujumlarning katta qismi tarmoq orqali keladi. Trafikni o'qiy olgan odam hujumni avtomatik signaldan oldin ko'radi.",
       "life": "Korxona tarmog'ini kuzatuvchi SOC jamoalari, IDS/IPS tizimlari va uy routeridagi firewall ham shu g'oyada ishlaydi.",
       "projects": "Wireshark, Zeek va Suricata kabi vositalar; kompaniyalarda NDR (Network Detection and Response) bo'limlari trafikni 24/7 tahlil qiladi."
+    },
+    "ir": {
+      "what": "Incident Response (IR) — kiberhujum bo'lganda tartibli harakat: aniqlash, ushlab qolish, tozalash, tiklash va hisobot.",
+      "why": "Hujum bo'lganda vahima eng katta xato. Aniq tartib (playbook) zararni kamaytiradi va dalilni saqlaydi.",
+      "life": "Bank yoki do'kon saytiga hujum bo'lganda, xodim kompyuteriga virus tushganda IR jamoasi aynan shu bosqichlar bilan ishlaydi.",
+      "projects": "CSIRT/SOC jamoalari, NIST va SANS metodikalari, SIEM va EDR vositalari; post-mortem hisobotlari har bir yirik hodisadan keyin yoziladi."
     }
   },
   "news": {

@@ -13,6 +13,7 @@ export const systems = [
   { id: 'web', kind: 'tool', name: 'Web Security', color: '#e879f9', prompt: 'agent@cyber:~$', commands: ['curl', 'SQLi', 'XSS'] },
   { id: 'crypto', kind: 'tool', name: 'Cryptography', color: '#fbbf24', prompt: 'agent@cyber:~$', commands: ['sha256sum', 'crack', 'base64'] },
   { id: 'forensics', kind: 'tool', name: 'Forensics', color: '#22d3ee', prompt: 'analyst@forensics:~$', commands: ['file', 'strings', 'exiftool'] },
+  { id: 'ir', kind: 'tool', name: "Incident Response", color: '#ef4444', prompt: 'responder@srv:~$', commands: ['ps', 'kill', 'ufw'] },
   { id: 'netdef', kind: 'tool', name: "Network Defense", color: '#06b6d4', prompt: 'analyst@net:~$', commands: ['tshark', 'ufw', 'iptables'] },
   { id: 'hardening', kind: 'tool', name: "Linux Hardening", color: '#f97316', prompt: 'admin@server:~$', commands: ['sed -i', 'chmod 600', 'ufw'] },
   { id: 'git', kind: 'tool', name: 'Git', color: '#fb923c', prompt: 'agent@cyber:~$', commands: ['git add', 'git commit', 'git merge'] },

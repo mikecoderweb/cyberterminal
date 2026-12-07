@@ -165,6 +165,13 @@ const solutions: Record<OS, Record<string, string[]>> = {
     exfil: ['tshark -r dns.pcap -Y dns | grep exfil', 'echo Q1R7ZG5zX2xlYWt9 | base64 -d', 'submit CT{dns_leak}'],
     stop: ['tshark -r capture.pcap -e ip.src | sort | uniq -c | sort -rn | head -1', 'sudo ufw deny from 203.0.113.9'],
   },
+  ir: {
+    ps: ['ps aux'], accepted: ['grep Accepted auth.log'], timeline: ['grep 198.51.100.77 auth.log'], history: ['cat history.txt'],
+    kill: ['kill 1337'], block: ['sudo ufw deny from 198.51.100.77'], hash: ['sha256sum auth.log'], rmcron: ['rm cron.d/update'],
+    report: ['echo "Root login from 198.51.100.77 at 10:11" > report.txt'],
+    identify: ['grep Accepted auth.log', 'submit CT{198_51_100_77}'], breach: ['grep 198.51.100.77 auth.log', 'submit CT{10_11}'],
+    contain: ['kill 1337', 'sudo ufw deny from 198.51.100.77'], cleanup: ['rm cron.d/update', 'rm backdoor.sh'],
+  },
   forensics: {
     file: ['file holiday.jpg'], xxd: ['xxd invoice.pdf | head -1'], exif: ['exiftool photo.png'], gps: ['exiftool photo.png | grep GPS'],
     strings: ['strings tool.bin'], stringsgrep: ['strings tool.bin | grep https'], history: ['cat .bash_history'],
@@ -251,7 +258,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -267,7 +274,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -275,7 +282,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

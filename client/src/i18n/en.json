@@ -36,7 +36,8 @@
     "crypto": "Cryptography: hashes, password cracking and ciphers.",
     "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries.",
     "hardening": "Server hardening: SSH, permissions, firewall and services.",
-    "netdef": "Network defence: read traffic, spot the attack and block it with a firewall."
+    "netdef": "Network defence: read traffic, spot the attack and block it with a firewall.",
+    "ir": "Incident response: detect, contain, clean up and report an attack."
   },
   "map": {
     "back": "Choose system",
@@ -116,7 +117,8 @@
     "passwords": "Passwords",
     "ciphers": "Ciphers",
     "metadata": "Metadata",
-    "hidden": "Hidden data"
+    "hidden": "Hidden data",
+    "recover": "Recover and report"
   },
   "game": {
     "rank": "Rank",
@@ -537,6 +539,12 @@
       "why": "Most attacks arrive over the network. Someone who can read traffic sees the attack before any automatic alert does.",
       "life": "SOC teams monitoring a company network, IDS/IPS systems and even the firewall in a home router work on this idea.",
       "projects": "Tools like Wireshark, Zeek and Suricata; NDR (Network Detection and Response) teams analyse traffic around the clock."
+    },
+    "ir": {
+      "what": "Incident Response (IR) is acting in an orderly way when a cyberattack happens: detect, contain, eradicate, recover and report.",
+      "why": "Panic is the biggest mistake in an attack. A clear playbook limits damage and preserves evidence.",
+      "life": "When a bank or shop site is attacked or an employee machine gets malware, IR teams work through exactly these phases.",
+      "projects": "CSIRT/SOC teams, NIST and SANS methodologies, SIEM and EDR tools; post-mortem reports follow every major incident."
     }
   },
   "news": {

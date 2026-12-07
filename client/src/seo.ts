@@ -47,6 +47,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensika — dalillarni tahlil qilişni örganing | CyberTerminal",
       "description": "file, xxd, strings va exiftool bilan yolğon kengaytma, metama'lumot va yashirin matnni topiş."
     },
+    "/ir": {
+      "title": "Incident Response — kiberhodisaga javob berishni örganing | CyberTerminal",
+      "description": "Hujumni aniqlash, to'xtatish, tozalash va hisobot yozishni brauzerda mashq qilib örganing."
+    },
     "/netdef": {
       "title": "Network Defense — tarmoq trafigini tahlil qilib himoyalaning | CyberTerminal",
       "description": "tshark, ufw va iptables bilan port skanerlash va DNS orqali ma'lumot o'g'irlashni topib, hujumni bloklashni mashq qiling."
@@ -125,6 +129,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensics — analyse digital evidence | CyberTerminal",
       "description": "Find lying extensions, metadata and hidden text with file, xxd, strings and exiftool."
     },
+    "/ir": {
+      "title": "Incident Response — handle a cyber incident | CyberTerminal",
+      "description": "Practise detecting, containing, cleaning up and reporting an attack right in the browser."
+    },
     "/netdef": {
       "title": "Network Defense — analyse traffic and block attacks | CyberTerminal",
       "description": "Practise spotting port scans and DNS data theft with tshark, then block the attacker with ufw and iptables."
@@ -202,6 +210,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/forensics": {
       "title": "Форензика — анализ цифровых улик | CyberTerminal",
       "description": "Находите лживые расширения, метаданные и скрытый текст через file, xxd, strings и exiftool."
+    },
+    "/ir": {
+      "title": "Incident Response — реагирование на инциденты | CyberTerminal",
+      "description": "Тренируйте обнаружение, сдерживание, очистку и отчёт об атаке прямо в браузере."
     },
     "/netdef": {
       "title": "Network Defense — анализ трафика и защита сети | CyberTerminal",

@@ -102,6 +102,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     forensics: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...forensics },
     hardening: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
     netdef: netdefTable(),
+    ir: { ...socTable(), sha256sum: crypto.sha256sum, md5sum: crypto.md5sum },
     crypto: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...crypto },
     nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),
     windows: { ...windows, ...windowsShared },
