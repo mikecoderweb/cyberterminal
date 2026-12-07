@@ -11,14 +11,21 @@
   "home": {
     "title": "Master the terminal by playing",
     "subtitle": "Learn commands, complete missions and build your cybersecurity skills.",
-    "choose": "choose an operating system"
+    "choose": "Operating systems",
+    "chooseHint": "Pick the system you work on. Commands differ from one to another.",
+    "tools": "Shells and tools",
+    "toolsHint": "Independent of the system: scripting, versions and a modern shell.",
+    "start": "Start",
+    "continue": "Continue",
+    "completed": "Completed"
   },
   "os": {
     "linux": "The main system for servers and security specialists.",
     "macos": "A Unix-based terminal with macOS-specific commands.",
     "windows": "The classic Windows command line (CMD).",
     "powershell": "The modern Windows shell with Verb-Noun commands.",
-    "git": "Version control: save changes, read history and work in branches."
+    "git": "Version control: save changes, read history and work in branches.",
+    "bash": "Write scripts: variables, conditions, loops and functions."
   },
   "map": {
     "back": "Choose system",
@@ -74,7 +81,10 @@
     "admin": "Administration",
     "network": "Network",
     "history": "History and undo",
-    "branches": "Branches and merging"
+    "branches": "Branches and merging",
+    "variables": "Variables",
+    "logic": "Conditions",
+    "loops": "Loops and functions"
   },
   "game": {
     "rank": "Rank",

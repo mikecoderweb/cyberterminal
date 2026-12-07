@@ -1,6 +1,6 @@
 import { clone, dir, file, getNode, matchCase, resolvePath, splitPath, type DirNode, type FsNode, type Tree } from './fs';
 
-export type OS = 'linux' | 'macos' | 'windows' | 'powershell' | 'git';
+export type OS = 'linux' | 'macos' | 'windows' | 'powershell' | 'git' | 'bash';
 /** CMD va PowerShell: teskari chiziqli yo'llar, harf kattaligi farqsiz */
 export const isWindows = (os: OS) => os === 'windows' || os === 'powershell';
 export type Process = { pid: number; user: string; cpu: number; name: string };
@@ -20,28 +20,31 @@ export type Shell = {
   processes: Process[];
   clipboard: string;
   env: Record<string, string>;
+  /** Eksport qilinmagan shell o'zgaruvchilari ($1, $?, NAME=...) */
+  locals: Record<string, string>;
   services: Record<string, boolean>;
   packages: Set<string>;
   firewall: { enabled: boolean; rules: string[] };
 };
 
 /** out = stdout (pipe va > ga ketadi), err = stderr (faqat ekranga) */
-export type Reply = { out?: string; err?: string; ok?: boolean; clear?: boolean };
+export type Reply = { out?: string; err?: string; ok?: boolean; clear?: boolean; code?: number };
 export type Context = { shell: Shell; args: string[]; stdin?: string; tty: boolean; root?: boolean };
 export type Command = { help: string; run: (context: Context) => Reply };
 
-export const homes: Record<OS, string> = { linux: '/home/agent', macos: '/Users/agent', windows: '/Users/agent', powershell: '/Users/agent', git: '/home/agent' };
+export const homes: Record<OS, string> = { linux: '/home/agent', macos: '/Users/agent', windows: '/Users/agent', powershell: '/Users/agent', git: '/home/agent', bash: '/home/agent' };
 
 const linuxProcesses: [number, string, number, string][] = [[1, 'root', 0.0, 'systemd'], [412, 'root', 0.1, 'sshd'], [733, 'www', 0.4, 'nginx'], [901, 'agent', 0.2, 'bash'], [1337, 'nobody', 97.3, 'xmrig']];
 const processes: Record<OS, [number, string, number, string][]> = {
   linux: linuxProcesses,
   git: linuxProcesses,
+  bash: linuxProcesses,
   macos: [[1, 'root', 0.0, 'launchd'], [88, 'root', 0.3, 'logd'], [402, 'agent', 1.2, 'Finder'], [610, 'agent', 0.5, 'zsh'], [1337, 'nobody', 97.3, 'xmrig']],
   windows: [[4, 'SYSTEM', 0.0, 'System'], [640, 'SYSTEM', 0.1, 'lsass.exe'], [1180, 'agent', 1.4, 'explorer.exe'], [2044, 'agent', 0.2, 'cmd.exe'], [1337, 'agent', 97.3, 'miner.exe']],
   powershell: [[4, 'SYSTEM', 0.0, 'System'], [640, 'SYSTEM', 0.1, 'lsass.exe'], [1180, 'agent', 1.4, 'explorer.exe'], [2044, 'agent', 0.2, 'pwsh.exe'], [1337, 'agent', 97.3, 'miner.exe']],
 };
 
-const baseTrees: Record<Exclude<OS, 'git'>, Tree> = {
+const baseTrees: Record<Exclude<OS, 'git' | 'bash'>, Tree> = {
   linux: {
     etc: {
       hosts: '127.0.0.1 localhost\n10.0.0.5 target.local\n',
@@ -59,7 +62,7 @@ const baseTrees: Record<Exclude<OS, 'git'>, Tree> = {
   powershell: { Windows: { System32: { drivers: { etc: { hosts: '127.0.0.1 localhost\n10.0.0.5 target.local\n' } } } }, Temp: {} },
 };
 
-const systemTree: Record<OS, Tree> = { ...baseTrees, git: baseTrees.linux };
+const systemTree: Record<OS, Tree> = { ...baseTrees, git: baseTrees.linux, bash: baseTrees.linux };
 
 export function createShell(home: Tree = {}, os: OS = 'linux', hidden: string[] = []): Shell {
   const homePath = homes[os];
@@ -90,6 +93,7 @@ export function createShell(home: Tree = {}, os: OS = 'linux', hidden: string[] 
     processes: processes[os].map(([pid, user, cpu, name]) => ({ pid, user, cpu, name })),
     clipboard: '',
     env: {},
+    locals: {},
     services: os === 'powershell' ? { WinRM: true, Spooler: true, RemoteRegistry: true, wuauserv: false } : { ssh: true, nginx: true, apache2: false, cron: true },
     packages: new Set(['bash', 'coreutils', 'curl', 'nginx', 'openssh-server']),
     firewall: { enabled: false, rules: [] },

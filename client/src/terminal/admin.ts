@@ -170,14 +170,20 @@ export const textTools: Record<string, Command> = {
     help: 'set a variable: export NAME=value',
     run: ({ shell, args }) =>
       each(args, (pair) => {
-        const match = /^([A-Za-z_]\w*)=(.*)$/s.exec(pair);
+        const match = /^([A-Za-z_]\w*)(?:=(.*))?$/s.exec(pair);
         if (!match) return `export: '${pair}': not a valid identifier`;
-        if (match[2].length > 500 || Object.keys(shell.env).length >= 30) return 'export: value too large';
-        shell.env[match[1]] = match[2];
+        // NAME (qiymatsiz): oddiy o'zgaruvchini eksport qiladi
+        const value = match[2] ?? shell.locals[match[1]] ?? shell.env[match[1]] ?? '';
+        if (value.length > 500 || (!(match[1] in shell.env) && Object.keys(shell.env).length >= 30)) return 'export: value too large';
+        delete shell.locals[match[1]];
+        shell.env[match[1]] = value;
       }),
   },
   unset: { help: 'remove a variable', run: ({ shell, args }) => {
-    args.forEach((name) => delete shell.env[name]);
+    args.forEach((name) => {
+      delete shell.env[name];
+      delete shell.locals[name];
+    });
     return done();
   } },
   printenv: {

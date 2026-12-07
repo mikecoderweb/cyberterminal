@@ -8,12 +8,13 @@ import { windowsMore } from './windows-lessons';
 import { linuxMissions, retired } from './missions';
 import { powershellChallenges, powershellLessons } from './powershell';
 import { gitChallenges, gitLessons, gitPlayground } from './git';
+import { bashChallenges, bashLessons, bashPlayground } from './bash';
 
 export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -268,7 +269,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -287,6 +288,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(gitLessons), ...byGroup(grouped(gitLessons))],
     challenges: gitChallenges,
     sandbox: { ...sandbox, setup: gitPlayground, story: { uz: 'Vazifa yöq: Git buyruqlarini erkin sinab köring. help — röyxat.', en: 'No task: try any Git command freely. help lists them.', ru: 'Без задания: пробуйте команды Git. help — список.' } },
+  },
+  bash: {
+    plan: { basics: ['greeter'], variables: ['vault'], logic: ['guard'], loops: ['logreport'] },
+    lessons: [...basics(bashLessons), ...byGroup(grouped(bashLessons))],
+    challenges: bashChallenges,
+    sandbox: { ...sandbox, setup: bashPlayground, story: { uz: 'Vazifa yöq: skriptlar yozib, if, for va while ni erkin sinab köring. help — röyxat.', en: 'No task: write scripts and try if, for and while freely. help lists the commands.', ru: 'Без задания: пишите скрипты и пробуйте if, for и while. help — список команд.' } },
   },
   powershell: { plan: { basics: ['base', 'hunt'], system: ['cleanup'], search: ['needle', 'bruteforce'], text: ['unique'], access: ['tampered'], process: ['miner'], admin: ['lockdown'], network: ['port'] }, lessons: [...basics(powershellLessons), ...byGroup(grouped(powershellLessons))], challenges: powershellChallenges, sandbox },
 };

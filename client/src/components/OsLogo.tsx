@@ -25,6 +25,10 @@ const shapes: Record<OS, React.ReactNode> = {
       <path d="M30 72h10v12H30Z" />
     </>
   ),
+  // Terminal oynasi ichida $_
+  bash: (
+    <path fillRule="evenodd" d="M12 14h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8ZM20 30l-5 7 20 14-20 14 5 7 28-21Zm28 34v9h30v-9Z" />
+  ),
   // Qiyshiq oyna ichida >_
   powershell: (
     <path fillRule="evenodd" d="M22 14h72a4 4 0 0 1 4 5L82 82a6 6 0 0 1-6 4H6a4 4 0 0 1-4-5l14-63a6 6 0 0 1 6-4ZM32 28l-6 8 22 15-29 20 6 8 40-27v-6ZM48 68v9h26v-9Z" />

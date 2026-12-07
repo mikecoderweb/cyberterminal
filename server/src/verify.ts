@@ -7,7 +7,7 @@ import { createShell, execute, type OS } from '../../client/src/terminal/shell';
 export const MAX_COMMANDS = 150;
 export const MAX_LINE = 200;
 
-export const isOS = (value: unknown): value is OS => value === 'linux' || value === 'macos' || value === 'windows' || value === 'powershell' || value === 'git';
+export const isOS = (value: unknown): value is OS => value === 'linux' || value === 'macos' || value === 'windows' || value === 'powershell' || value === 'git' || value === 'bash';
 
 export function findTask(os: OS, id: string) {
   const entries = sectionsOf(os).flatMap((s) => s.entries);

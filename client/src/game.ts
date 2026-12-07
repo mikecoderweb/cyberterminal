@@ -4,7 +4,7 @@ import { score, type Progress } from './progress';
 import type { OS } from './terminal/shell';
 
 export const LESSON_XP = 20;
-const systems: OS[] = ['linux', 'macos', 'windows', 'powershell', 'git'];
+const systems: OS[] = ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'];
 
 /** Linux id'lari avvalgi progress bilan mos qolishi uchun prefikssiz */
 export const keyOf = (os: OS, id: string) => (os === 'linux' ? id : `${os}:${id}`);
@@ -67,8 +67,8 @@ export function rankOf(xp: number) {
 
 export function badgesOf(progress: Progress) {
   const counts = systems.map((os) => countOf(progress, os).done);
-  // "Barcha tizimlar" nishoni faqat terminal tizimlari uchun (Git alohida yo'nalish)
-  const shells = systems.filter((os) => os !== 'git');
+  // "Barcha tizimlar" nishoni faqat terminal tizimlari uchun (Git va Bash alohida yo'nalishlar)
+  const shells = systems.filter((os) => os !== 'git' && os !== 'bash');
   const total = counts.reduce((a, b) => a + b, 0);
   const has = (id: string) => systems.some((os) => progress.done.includes(keyOf(os, id)));
   return [

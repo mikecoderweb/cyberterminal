@@ -11,14 +11,21 @@
   "home": {
     "title": "Terminalni öyin orqali egallang",
     "subtitle": "Buyruqlarni örganing, missiyalarni bajaring va kiberxavfsizlik könikmalarini oşiring.",
-    "choose": "operatsion tizimni tanlang"
+    "choose": "Operatsion tizimlar",
+    "chooseHint": "Qaysi tizimda işlaşni xohlaysiz? Buyruqlari tizimga qarab farq qiladi.",
+    "tools": "Qobiqlar va vositalar",
+    "toolsHint": "Tizimdan mustaqil: skript, versiyalar va zamonaviy qobiq.",
+    "start": "Boşlaş",
+    "continue": "Davom etiş",
+    "completed": "Tugatildi"
   },
   "os": {
     "linux": "Serverlar va xavfsizlik mutaxassislarining asosiy tizimi.",
     "macos": "Unix asosidagi terminal va macOS'ga xos buyruqlar.",
     "windows": "Klassik Windows buyruq qatori (CMD).",
     "powershell": "Windows'ning zamonaviy qobiği: Fe'l-Ot buyruqlari.",
-    "git": "Versiyalarni boşqarish: o'zgarişlarni saqlang, tarixni köring, shoxlarda ishlang."
+    "git": "Versiyalarni boşqarish: o'zgarişlarni saqlang, tarixni köring, shoxlarda ishlang.",
+    "bash": "Skript yozing: özgaruvçilar, şartlar, tsikllar va funksiyalar."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -74,7 +81,10 @@
     "admin": "Administratorlik",
     "network": "Tarmoq",
     "history": "Tarix va qaytariş",
-    "branches": "Shoxlar va birlaştiriş"
+    "branches": "Shoxlar va birlaştiriş",
+    "variables": "Özgaruvçilar",
+    "logic": "Şartlar",
+    "loops": "Tsikllar va funksiyalar"
   },
   "game": {
     "rank": "Daraja",

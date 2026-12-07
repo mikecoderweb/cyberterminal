@@ -86,6 +86,20 @@ const solutions: Record<OS, Record<string, string[]>> = {
     lockdown: ['Stop-Service RemoteRegistry', 'Stop-Service WinRM', 'Start-Service wuauserv'],
     tampered: ['Get-FileHash release\\app2.exe', 'Remove-Item release\\app2.exe'],
   },
+  bash: {
+    run: ['bash hello.sh'], executable: ['chmod +x backup.sh', './backup.sh'], write: ["echo 'echo Hi!' > hi.sh", 'bash hi.sh'], args: ['bash greet.sh Aziz'],
+    variable: ['city=Tashkent', 'echo $city'], export: ['GREETING=Salom', 'bash show.sh', 'export GREETING', 'bash show.sh'],
+    substitution: ['count=$(ls | wc -l)', 'echo $count'], arithmetic: ['price=12', 'qty=5', 'total=$((price * qty))', 'echo $total'],
+    test: ['[ -f notes.txt ] && echo exists'], if: ['if [ -f report.txt ]; then echo ready; else echo missing; fi'],
+    compare: ['age=20; if [ $age -ge 18 ]; then echo adult; else echo minor; fi'],
+    for: ['for f in *.txt; do echo "file: $f"; done'], seq: ['sum=0; for i in $(seq 1 5); do sum=$((sum + i)); done; echo $sum'],
+    while: ['n=3; while [ $n -ge 1 ]; do echo $n; n=$((n-1)); done'], function: ['hello() { echo "Hello, $1!"; }; hello Aziz'],
+    exitcode: ['grep zzz notes.txt; echo $?'],
+    greeter: ["echo 'echo Hello, $1!' > greet.sh", 'chmod +x greet.sh', './greet.sh Aziz'],
+    vault: ['export PASSCODE=$(cat pass.txt)', 'bash vault.sh', 'submit CT{b4sh_3xp0rt3d}'],
+    guard: ["echo 'if [ -f $1 ]; then echo found; else echo missing; fi' > check.sh", 'bash check.sh notes.txt', 'bash check.sh nope.txt'],
+    logreport: ['for f in logs/*.log; do echo "$f: $(grep -c ERROR $f)"; done > report.txt'],
+  },
   git: {
     init: ['git init'], status: ['git status'], add: ['git add notes.txt'], commit: ['git commit -m "Add notes"'], log: ['git log --oneline'],
     diff: ['git diff'], restore: ['git restore app.txt'], unstage: ['git restore --staged passwords.txt'], reset: ['git reset --hard HEAD~1'],
@@ -114,7 +128,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -130,7 +144,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -138,7 +152,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

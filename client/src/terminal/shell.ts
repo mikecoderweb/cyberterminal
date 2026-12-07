@@ -5,11 +5,12 @@ import { fromWindows, toWindows, windows } from './windows';
 import { editors, legacyNetwork } from './programs';
 import { cmdletNames, powershell } from './powershell';
 import { git } from './git';
+import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements } from './script';
 import { isWindows } from './core';
 
 export { createShell, type OS, type Shell } from './core';
 
-export type Result = { output: string; ok: boolean; clear?: boolean };
+export type Result = { output: string; ok: boolean; clear?: boolean; code?: number };
 
 const shared: Record<string, Command> = {
   // Flagni challenge o'zi tekshiradi
@@ -18,7 +19,19 @@ const shared: Record<string, Command> = {
 
 const unixShared: Record<string, Command> = {
   ...shared,
-  echo: { help: 'print text (-n)', run: ({ args }) => done((args[0] === '-n' ? args.slice(1) : args).join(' ')) },
+  echo: {
+    help: 'print text (-n no newline, -e escapes)',
+    run: ({ args }) => {
+      let rest = args;
+      let escapes = false;
+      while (rest[0] && /^-[neE]+$/.test(rest[0])) {
+        if (rest[0].includes('e')) escapes = true;
+        rest = rest.slice(1);
+      }
+      const text = rest.join(' ');
+      return done(escapes ? text.replace(/\\([nt\\])/g, (_, c: string) => (c === 'n' ? '\n' : c === 't' ? '\t' : '\\')) : text);
+    },
+  },
   clear: { help: 'clear the screen', run: () => ({ clear: true, ok: true }) },
   history: { help: 'show typed commands', run: ({ shell }) => done(shell.history.map((l, i) => `${String(i + 1).padStart(5)}  ${l}`).join('\n')) },
   man: {
@@ -69,9 +82,10 @@ const windowsShared: Record<string, Command> = {
 let tables: Record<Shell['os'], Record<string, Command>> | undefined;
 const tableFor = (shell: Shell): Record<string, Command> =>
   (tables ??= {
-    linux: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared },
-    macos: { ...unix, ...textTools, ...macos, ...editors, ...unixShared },
+    linux: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
+    macos: { ...unix, ...textTools, ...macos, ...editors, ...unixShared, ...scriptTools },
     git: { ...unix, ...textTools, ...editors, ...unixShared, ...git },
+    bash: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools },
     windows: { ...windows, ...windowsShared },
     powershell,
   })[shell.os];
@@ -97,8 +111,8 @@ export function tokenize(line: string, shell: Shell): Token[] | null {
   const ps = shell.os === 'powershell';
   const variables: Record<string, string> = win
     ? { USERNAME: 'agent', USERPROFILE: 'C:\\Users\\agent', COMPUTERNAME: 'CYBER', CD: toWindows(shell.cwd) }
-    : variablesOf(shell);
-  const variable = ps ? /^\$env:(\w+)/i : win ? /^%(\w+)%/ : /^\$(?:\{(\w+)\}|(\w+))/;
+    : { ...variablesOf(shell), ...shell.locals };
+  const variable = ps ? /^\$env:(\w+)/i : win ? /^%(\w+)%/ : /^\$(?:\{(\w+)\}|(\w+)|([?#@*]))/;
   const operators = win && !ps ? ['&&', '||', '>>', '>', '|', '&'] : ['&&', '||', '>>', '>', '|', ';'];
 
   const tokens: Token[] = [];
@@ -112,9 +126,27 @@ export function tokenize(line: string, shell: Shell): Token[] | null {
 
   for (let i = 0; i < line.length; i++) {
     const char = line[i];
+    if (!win && quote !== "'" && char === '$' && line[i + 1] === '(') {
+      // $(buyruq) va $((hisob))
+      const close = closing(line, i + 1);
+      if (close < 0) return null;
+      const inner = line.slice(i + 2, close);
+      const value = inner.startsWith('(') && inner.endsWith(')') ? String(calculate(shell, inner.slice(1, -1))) : substitute(shell, inner);
+      i = close;
+      if (quote || /^[A-Za-z_]\w*=/.test(word?.value ?? '')) add(value);
+      else
+        value
+          .split(/\s+/)
+          .filter(Boolean)
+          .forEach((piece, n) => {
+            if (n) end();
+            add(piece);
+          });
+      continue;
+    }
     const found = quote !== "'" ? variable.exec(line.slice(i)) : null;
     if (found) {
-      const name = found[1] ?? found[2];
+      const name = found[1] ?? found[2] ?? found[3];
       const key = win ? name.toUpperCase() : name;
       add(Object.hasOwn(variables, key) ? variables[key] : win ? found[0] : '');
       i += found[0].length - 1;
@@ -144,6 +176,45 @@ export function tokenize(line: string, shell: Shell): Token[] | null {
   return quote ? null : tokens;
 }
 
+/** "(" dan boshlab unga mos ")" ning o'rni; topilmasa -1 */
+function closing(line: string, open: number): number {
+  let level = 0;
+  let quote = '';
+  for (let i = open; i < line.length; i++) {
+    const char = line[i];
+    if (quote) {
+      if (char === quote) quote = '';
+      else if (char === '\\' && quote === '"') i++;
+    } else if (char === '"' || char === "'") quote = char;
+    else if (char === '\\') i++;
+    else if (char === '(') level++;
+    else if (char === ')' && --level === 0) return i;
+  }
+  return -1;
+}
+
+let nesting = 0;
+function substitute(shell: Shell, command: string): string {
+  if (nesting >= 5) throw new ScriptError('command substitution nested too deeply');
+  nesting++;
+  try {
+    return run(shell, command).output.replace(/\n+$/, '');
+  } finally {
+    nesting--;
+  }
+}
+
+/** So'zlarni yoyadi ($o'zgaruvchi, *.txt); operator uchrasa undefined */
+export function words(shell: Shell, text: string): string[] | undefined {
+  try {
+    const tokens = tokenize(text, shell);
+    return !tokens || tokens.some((t) => t.operator) ? undefined : tokens.flatMap((t) => expand(shell, t));
+  } catch (error) {
+    if (error instanceof ScriptError) return undefined;
+    throw error;
+  }
+}
+
 /** *.txt kabi naqshni mavjud fayl nomlariga yoyadi (faqat oxirgi qismda) */
 function expand(shell: Shell, token: Token): string[] {
   if (!token.glob) return [token.value];
@@ -166,10 +237,30 @@ function runPipeline(shell: Shell, stages: Stage[]): Result {
   let stdin: string | undefined;
   let ok = true;
   let clear = false;
+  let code: number | undefined;
 
   stages.forEach((stage, index) => {
     const last = index === stages.length - 1;
-    let [name = '', ...args] = stage.words.flatMap((t) => expand(shell, t));
+    // NAME=value: o'zgaruvchi yaratadi; buyruq oldida bo'lsa faqat shu buyruq uchun amal qiladi
+    let tokens = stage.words;
+    let assignError: string | undefined;
+    const temporary: [string, string | undefined][] = [];
+    if (!win) {
+      let n = 0;
+      while (n < tokens.length && !tokens[n].glob && /^[A-Za-z_]\w*=/.test(tokens[n].value)) n++;
+      if (n) {
+        for (const { value } of tokens.slice(0, n)) {
+          const [name, text] = [value.slice(0, value.indexOf('=')), value.slice(value.indexOf('=') + 1)];
+          if (n === tokens.length) assignError ??= setVariable(shell, name, text);
+          else {
+            temporary.push([name, shell.env[name]]);
+            shell.env[name] = text;
+          }
+        }
+        tokens = tokens.slice(n);
+      }
+    }
+    let [name = '', ...args] = tokens.flatMap((t) => expand(shell, t));
     if (win) {
       // cmd "cd..", "cd\" va "dir/a" ko'rinishlarini ham qabul qiladi
       const glued = /^([a-z]+)((?:\.\.|\\|\/).*)$/i.exec(name);
@@ -181,13 +272,15 @@ function runPipeline(shell: Shell, stages: Stage[]): Result {
     }
 
     let reply: Reply;
-    if (!name) reply = done();
+    if (!name) reply = assignError ? fail(assignError) : done();
+    else if (!win && hasFunction(shell, name)) reply = callFunction(shell, name, args);
     else if (Object.hasOwn(table, name)) reply = table[name].run({ shell, args, stdin, tty: last && !stage.redirect });
     else if (!win && name.includes('/')) {
       const { node } = locate(shell, name);
-      reply = fail(
-        !node ? `${name}: No such file or directory` : node.type === 'dir' ? `${name}: Is a directory` : node.mode & 0o100 ? `${name}: running scripts is not simulated yet` : `${name}: Permission denied`,
-      );
+      if (!node) reply = fail(`${name}: No such file or directory`);
+      else if (node.type === 'dir') reply = fail(`${name}: Is a directory`);
+      else if (node.mode & 0o100) reply = runFile(shell, name, name, args, { isolated: true });
+      else reply = fail(`${name}: Permission denied`);
     } else
       reply = fail(
         win
@@ -195,15 +288,20 @@ function runPipeline(shell: Shell, stages: Stage[]): Result {
           : shell.os === 'macos' ? `zsh: command not found: ${name}` : `bash: ${name}: command not found`,
       );
 
+    for (const [key, old] of temporary) {
+      if (old === undefined) delete shell.env[key];
+      else shell.env[key] = old;
+    }
     if (reply.clear) clear = true;
     if (reply.err) screen.push(reply.err);
     ok = reply.ok ?? true;
+    code = reply.code;
     if (reply.out && reply.out.length > MAX_TEXT) reply = { ...reply, out: reply.out.slice(0, MAX_TEXT) };
     stdin = reply.out ?? '';
 
     if (stage.redirect) {
       const echoed = name === 'echo' && reply.ok !== false;
-      const noNewline = !win && name === 'echo' && args[0] === '-n';
+      const noNewline = !win && name === 'echo' && /^-[neE]*n[neE]*$/.test(args[0] ?? '');
       const text = reply.out ? reply.out + (noNewline ? '' : '\n') : echoed && !noNewline ? '\n' : '';
       const path = win ? fromWindows(stage.redirect.path) : stage.redirect.path;
       if (!writeFile(shell, path, text, stage.redirect.append)) {
@@ -214,7 +312,7 @@ function runPipeline(shell: Shell, stages: Stage[]): Result {
     } else if (last && reply.out !== undefined) screen.push(reply.out);
   });
 
-  return { output: screen.join('\n'), ok, clear };
+  return { output: screen.join('\n'), ok, clear, ...(code === undefined ? {} : { code }) };
 }
 
 export function execute(shell: Shell, line: string): Result {
@@ -226,8 +324,33 @@ export function execute(shell: Shell, line: string): Result {
   if (!line.trim()) return { output: '', ok: true };
   shell.input.push(line.trim());
   shell.history.push(line.trim());
+  const result = run(shell, line);
+  if (!isWindows(shell.os)) shell.locals['?'] = String(result.code ?? (result.ok ? 0 : 1));
+  return result;
+}
+
+/** Skript konstruksiyalari ($?, if, for...) bor yoki `;` dan keyin o'zgaruvchi ishlatilgan qatorlar buyruq-ba-buyruq bajariladi */
+function run(shell: Shell, line: string): Result {
+  if (!isWindows(shell.os) && !shell.session) {
+    const statements = splitStatements(line);
+    if (compound(line) || (statements && statements.length > 1 && line.includes('$'))) {
+      const { output, ok, code } = runScript(shell, line, [], { name: shell.locals['0'] ?? 'bash', isolated: false });
+      return { output, ok, code };
+    }
+  }
+  return evaluate(shell, line);
+}
+
+export function evaluate(shell: Shell, line: string): Result {
+  if (!isWindows(shell.os) && /^\s*#/.test(line)) return { output: '', ok: true };
   const syntaxError = (message: string): Result => ({ output: message, ok: false });
-  const tokens = tokenize(line, shell);
+  let tokens: Token[] | null;
+  try {
+    tokens = tokenize(line, shell);
+  } catch (error) {
+    if (error instanceof ScriptError) return syntaxError(`bash: ${error.message}`);
+    throw error;
+  }
   if (!tokens) return syntaxError('syntax error: unclosed quote');
 
   const pipelines: { after: string; stages: Stage[] }[] = [{ after: '', stages: [{ words: [] }] }];
@@ -252,6 +375,7 @@ export function execute(shell: Shell, line: string): Result {
   const output: string[] = [];
   let ok = true;
   let clear = false;
+  let code: number | undefined;
   for (const { after, stages } of pipelines) {
     if ((after === '&&' && !ok) || (after === '||' && ok)) continue;
     if (stages.length === 1 && !stages[0].words.length && !stages[0].redirect) continue;
@@ -262,8 +386,9 @@ export function execute(shell: Shell, line: string): Result {
     }
     if (result.output) output.push(result.output);
     ok = result.ok;
+    code = result.code;
   }
-  return { output: output.join('\n'), ok, clear };
+  return { output: output.join('\n'), ok, clear, ...(code === undefined ? {} : { code }) };
 }
 
 /** Tab bosilganda buyruq yoki fayl nomini to'ldiradi */

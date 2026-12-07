@@ -27,6 +27,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
       "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
     },
+    "/bash": {
+      "title": "Bash skriptlari — skript yozib örganing | CyberTerminal",
+      "description": "Bash'ni brauzerda maşq qilib örganing: skriptlar, özgaruvçilar, if, for va funksiyalar."
+    },
     "/powershell": {
       "title": "PowerShell buyruqlari — öyin orqali darslar | CyberTerminal",
       "description": "PowerShell cmdlet'larini brauzerda maşq qilib örganing."
@@ -57,6 +61,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git commands — learn history and branches | CyberTerminal",
       "description": "Practise Git in your browser: commits, branches, merges and conflicts."
     },
+    "/bash": {
+      "title": "Bash scripting — learn by writing scripts | CyberTerminal",
+      "description": "Practise Bash in your browser: scripts, variables, if, for loops and functions."
+    },
     "/powershell": {
       "title": "PowerShell commands — learn by playing | CyberTerminal",
       "description": "Practise PowerShell cmdlets in your browser."
@@ -86,6 +94,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/git": {
       "title": "Команды Git — история и ветки | CyberTerminal",
       "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
+    },
+    "/bash": {
+      "title": "Скрипты Bash — учимся писать скрипты | CyberTerminal",
+      "description": "Тренируйте Bash в браузере: скрипты, переменные, if, for и функции."
     },
     "/powershell": {
       "title": "Команды PowerShell — обучение в игре | CyberTerminal",
