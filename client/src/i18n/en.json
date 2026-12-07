@@ -485,7 +485,9 @@
       "why": "Old telnet sent passwords in plain text. In 1995 SSH arrived as a safe alternative that encrypts everything.",
       "life": "Logging in to a remote server, copying files (scp), connecting Git to GitHub.",
       "projects": "A daily DevOps tool: configuring servers, deploys, tunnels. Pushing to GitHub often uses an SSH key too."
-    }
+    },
+    "nav": "About {{name}}",
+    "start": "Start →"
   },
   "news": {
     "nav": "News",

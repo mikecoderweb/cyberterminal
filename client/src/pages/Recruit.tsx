@@ -40,6 +40,9 @@ function Level({ os }: { os: OS }) {
   const [attempt, setAttempt] = useState(0);
   const [reward, setReward] = useState<Reward | null>(null);
   const [menu, setMenu] = useState(false);
+  // Yo'nalishga birinchi kirganda avval «... haqida» sahifasi ochiladi
+  const [about, setAbout] = useState(() => !params.get('task') && !items.some((i) => progress.done.includes(keyFor(os, i.id))));
+  const system = systems.find((s) => s.id === os)!;
   // Sertifikat beradigan yangi daraja olinganda burchakda havola ko'rinadi
   const [certNotice, setCertNotice] = useState<'rank' | 'track' | false>(false);
   useEffect(() => {
@@ -120,6 +123,7 @@ function Level({ os }: { os: OS }) {
         disabled={!isOpen(entry.id)}
         onClick={() => {
           setCurrentId(entry.id);
+          setAbout(false);
           setMenu(false);
         }}
         aria-current={entry.id === item.id}
@@ -142,18 +146,6 @@ function Level({ os }: { os: OS }) {
         </div>
       </div>
 
-      <details className="group mt-4 rounded-lg border border-white/10 bg-panel px-4 py-3 text-sm">
-        <summary className="cursor-pointer font-mono text-cyan">ⓘ {t('about.title')}: {systems.find((s) => s.id === os)!.name}</summary>
-        <dl className="mt-3 grid gap-3 md:grid-cols-2">
-          {(['what', 'why', 'life', 'projects'] as const).map((key) => (
-            <div key={key}>
-              <dt className="font-mono text-xs uppercase text-neon">{t(`about.${key}`)}</dt>
-              <dd className="mt-1 text-muted">{t(`about.${os}.${key}`)}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
-
       <div className="mt-4 grid gap-5 md:grid-cols-[15rem_minmax(0,1fr)]">
         <button
           onClick={() => setMenu(!menu)}
@@ -163,6 +155,20 @@ function Level({ os }: { os: OS }) {
           ☰ {t('game.menu')} · {'command' in item ? item.command : item.title[lang]}
         </button>
         <nav className={`${menu ? '' : 'hidden'} max-h-[70vh] overflow-y-auto md:block md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start`}>
+          <ul className="mb-2">
+            <li>
+              <button
+                onClick={() => {
+                  setAbout(true);
+                  setMenu(false);
+                }}
+                aria-current={about}
+                className="flex w-full cursor-pointer gap-2 rounded px-3 py-1.5 text-left text-sm hover:bg-white/5 aria-[current=true]:bg-neon/15 aria-[current=true]:text-neon"
+              >
+                <span>ⓘ {t('about.nav', { name: system.name })}</span>
+              </button>
+            </li>
+          </ul>
           <ul className="mb-3">{button(sandbox, `>_ ${sandbox.title[lang]}`)}</ul>
           {sections.map((section) => {
             const finished = section.entries.filter((e) => isDone(e.id)).length;
@@ -203,6 +209,20 @@ function Level({ os }: { os: OS }) {
           })}
         </nav>
 
+        {about ? (
+          <section className="content-start rounded-lg border border-white/10 bg-panel p-5">
+            <h1 className="font-mono text-2xl font-bold text-neon">ⓘ {t('about.nav', { name: system.name })}</h1>
+            <dl className="mt-4 grid gap-4 md:grid-cols-2">
+              {(['what', 'why', 'life', 'projects'] as const).map((key) => (
+                <div key={key} className="rounded-md border border-white/10 bg-white/5 p-4">
+                  <dt className="font-mono text-xs uppercase text-cyan">{t(`about.${key}`)}</dt>
+                  <dd className="mt-2">{t(`about.${os}.${key}`)}</dd>
+                </div>
+              ))}
+            </dl>
+            <button onClick={() => setAbout(false)} className="mt-5 cursor-pointer rounded bg-neon px-5 py-2 font-bold text-bg">{t('about.start')}</button>
+          </section>
+        ) : (
         <section className="grid content-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="self-start rounded-lg border border-white/10 bg-panel p-5">
             {/* "Tungi soya" hikoyasi hozircha Linux'ning birinchi uch bo'limida */}
@@ -269,6 +289,7 @@ function Level({ os }: { os: OS }) {
           </button>
           </div>
         </section>
+        )}
       </div>
       <AccessGranted reward={reward} />
       {certNotice && (

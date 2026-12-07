@@ -485,7 +485,9 @@
       "why": "Eski telnet parolni ochiq matnda yuborardi. 1995-yilda SSH hamma narsani şifrlaydigan xavfsiz alternativa bölib çiqdi.",
       "life": "Uzoqdagi serverga kiriş, fayl ko'çiriş (scp), Git bilan GitHub'ga ulanış.",
       "projects": "DevOps uçun kundalik vosita: serverlarni sozlaş, deploy, tunnel. GitHub'ga push qilganda ham aksar SSH kaliti ishlatiladi."
-    }
+    },
+    "nav": "{{name}} haqida",
+    "start": "Boşlaş →"
   },
   "news": {
     "nav": "Yangiliklar",
