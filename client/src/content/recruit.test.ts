@@ -102,6 +102,19 @@ const solutions: Record<OS, Record<string, string[]>> = {
     guard: ["echo 'if [ -f $1 ]; then echo found; else echo missing; fi' > check.sh", 'bash check.sh notes.txt', 'bash check.sh nope.txt'],
     logreport: ['for f in logs/*.log; do echo "$f: $(grep -c ERROR $f)"; done > report.txt'],
   },
+  sql: {
+    tables: ['sqlite3 shop.db ".tables"'], select: ['sqlite3 shop.db "SELECT * FROM users;"'], columns: ['sqlite3 shop.db "SELECT name, city FROM users;"'],
+    where: ['sqlite3 shop.db "SELECT * FROM users WHERE city = \'Tashkent\';"'], order: ['sqlite3 shop.db "SELECT name, age FROM users ORDER BY age DESC LIMIT 2;"'],
+    like: ['sqlite3 shop.db "SELECT * FROM users WHERE name LIKE \'M%\';"'], logic: ['sqlite3 shop.db "SELECT * FROM users WHERE city IN (\'Tashkent\', \'Samarkand\') AND age > 25;"'],
+    count: ['sqlite3 shop.db "SELECT COUNT(*) FROM users WHERE age > 30;"'], sum: ['sqlite3 shop.db "SELECT SUM(total) FROM orders;"'], group: ['sqlite3 shop.db "SELECT city, COUNT(*) FROM users GROUP BY city;"'],
+    join: ['sqlite3 shop.db "SELECT users.name, orders.item FROM users JOIN orders ON users.id = orders.user_id;"'],
+    insert: ['sqlite3 shop.db "INSERT INTO users VALUES (7, \'Bek\', \'Khiva\', 19, \'bek@mail.uz\');"'],
+    update: ['sqlite3 shop.db "UPDATE users SET city = \'Tashkent\' WHERE name = \'Vali\';"'], delete: ['sqlite3 shop.db "DELETE FROM orders WHERE total < 20;"'],
+    create: ['sqlite3 shop.db "CREATE TABLE products (id INTEGER, title TEXT, price INTEGER);"'],
+    notes: ['sqlite3 notes.db "SELECT * FROM notes WHERE body LIKE \'%CT{%\';"', 'submit CT{sql_l1ke_m4gic}'],
+    topspender: ['sqlite3 shop.db "SELECT users.name, SUM(orders.total) FROM users JOIN orders ON users.id = orders.user_id GROUP BY users.name ORDER BY SUM(orders.total) DESC LIMIT 1;"', 'submit CT{dilnoza_wins}'],
+    spam: ['sqlite3 users.db "DELETE FROM orders WHERE user_id IN (2, 4);"', 'sqlite3 users.db "DELETE FROM users WHERE email LIKE \'%@spam.test\';"'],
+  },
   nmap: {
     scan: ['nmap 10.0.0.5'], ping: ['ping -c 2 10.0.0.5'], ports: ['nmap -p 80 10.0.0.5'], versions: ['nmap -sV 10.0.0.5'], sweep: ['nmap -sn 10.0.0.0/24'],
     os: ['nmap -O 10.0.0.30'], allports: ['nmap -p- 10.0.0.7'], banner: ['nc 10.0.0.9 21'], read: ['tshark -r capture.pcap'], proto: ['tshark -r capture.pcap -Y http'],
@@ -153,7 +166,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -169,7 +182,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -177,7 +190,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

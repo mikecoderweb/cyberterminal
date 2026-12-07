@@ -26,6 +26,10 @@ const shapes: Record<OS, React.ReactNode> = {
     </>
   ),
   // Konteynerlar ko'tarib yurgan kit
+  // Ma'lumotlar bazasi silindri
+  sql: (
+    <path fillRule="evenodd" d="M50 4c-22 0-38 7-38 16v60c0 9 16 16 38 16s38-7 38-16V20C88 11 72 4 50 4Zm0 8c19 0 30 5 30 8s-11 8-30 8-30-5-30-8 11-8 30-8Zm30 25v14c0 3-11 8-30 8s-30-5-30-8V37c7 4 17 6 30 6s23-2 30-6Zm0 31v12c0 3-11 8-30 8s-30-5-30-8V68c7 4 17 6 30 6s23-2 30-6Z" />
+  ),
   // Radar: skaner
   nmap: (
     <path fillRule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92Zm0 10a36 36 0 1 1 0 72 36 36 0 0 1 0-72Zm0 14a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 12a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm2 8 30-22-10 34Z" />

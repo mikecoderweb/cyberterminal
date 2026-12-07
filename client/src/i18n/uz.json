@@ -27,7 +27,8 @@
     "git": "Versiyalarni boşqarish: o'zgarişlarni saqlang, tarixni köring, shoxlarda ishlang.",
     "bash": "Skript yozing: özgaruvçilar, şartlar, tsikllar va funksiyalar.",
     "docker": "Konteynerlar: image'larni yuklang, konteyner ishga tushiring, Dockerfile va compose yozing.",
-    "nmap": "Tarmoq: nmap bilan skanerlang, tshark bilan paketlarni o'qing."
+    "nmap": "Tarmoq: nmap bilan skanerlang, tshark bilan paketlarni o'qing.",
+    "sql": "Ma'lumotlar bazasi: SQL so'rovlari, JOIN va jadvallarni o'zgartirish."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -92,7 +93,9 @@
     "containers": "Konteynerlar",
     "images": "Image va Compose",
     "scanning": "Skanerlash",
-    "packets": "Paketlar"
+    "packets": "Paketlar",
+    "queries": "So'rovlar",
+    "tables": "Jadvallar"
   },
   "game": {
     "rank": "Daraja",

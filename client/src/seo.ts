@@ -27,6 +27,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
       "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
     },
+    "/sql": {
+      "title": "SQL so'rovlari — ma'lumotlar bazasini örganing | CyberTerminal",
+      "description": "SQL'ni brauzerda maşq qilib örganing: SELECT, JOIN, GROUP BY va jadvallarni özgartirish."
+    },
     "/nmap": {
       "title": "Nmap va Wireshark — tarmoqni skanerlab örganing | CyberTerminal",
       "description": "Nmap va tshark'ni brauzerda maşq qilib örganing: port skanerlash va paketlarni tahlil qilish."
@@ -69,6 +73,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git commands — learn history and branches | CyberTerminal",
       "description": "Practise Git in your browser: commits, branches, merges and conflicts."
     },
+    "/sql": {
+      "title": "SQL queries — learn databases | CyberTerminal",
+      "description": "Practise SQL in your browser: SELECT, JOIN, GROUP BY and changing tables."
+    },
     "/nmap": {
       "title": "Nmap and Wireshark — learn network scanning | CyberTerminal",
       "description": "Practise Nmap and tshark in your browser: port scanning and packet analysis."
@@ -110,6 +118,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/git": {
       "title": "Команды Git — история и ветки | CyberTerminal",
       "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
+    },
+    "/sql": {
+      "title": "SQL-запросы — изучаем базы данных | CyberTerminal",
+      "description": "Тренируйте SQL в браузере: SELECT, JOIN, GROUP BY и изменение таблиц."
     },
     "/nmap": {
       "title": "Nmap и Wireshark — сканирование сети | CyberTerminal",

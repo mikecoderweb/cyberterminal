@@ -11,12 +11,13 @@ import { gitChallenges, gitLessons, gitPlayground } from './git';
 import { bashChallenges, bashLessons, bashPlayground } from './bash';
 import { dockerChallenges, dockerLessons, dockerPlayground } from './docker';
 import { nmapChallenges, nmapLessons, nmapPlayground } from './nmap';
+import { sqlChallenges, sqlLessons, sqlPlayground } from './sql';
 
 export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -271,7 +272,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -308,6 +309,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(nmapLessons), ...byGroup(grouped(nmapLessons))],
     challenges: nmapChallenges,
     sandbox: { ...sandbox, setup: nmapPlayground, story: { uz: 'Vazifa yöq: tarmoqni erkin skanerlang, capture.pcap ni o\'qing. help — röyxat.', en: 'No task: scan the network freely and read capture.pcap. help lists the commands.', ru: 'Без задания: свободно сканируйте сеть и читайте capture.pcap. help — список.' } },
+  },
+  sql: {
+    plan: { basics: ['notes'], queries: ['topspender'], tables: ['spam'] },
+    lessons: [...basics(sqlLessons), ...byGroup(grouped(sqlLessons))],
+    challenges: sqlChallenges,
+    sandbox: { ...sandbox, setup: sqlPlayground, story: { uz: 'Vazifa yöq: sqlite3 shop.db bilan erkin so\'rov yozing. help — röyxat.', en: 'No task: write any query with sqlite3 shop.db. help lists the commands.', ru: 'Без задания: пишите любые запросы через sqlite3 shop.db. help — список.' } },
   },
   powershell: { plan: { basics: ['base', 'hunt'], system: ['cleanup'], search: ['needle', 'bruteforce'], text: ['unique'], access: ['tampered'], process: ['miner'], admin: ['lockdown'], network: ['port'] }, lessons: [...basics(powershellLessons), ...byGroup(grouped(powershellLessons))], challenges: powershellChallenges, sandbox },
 };

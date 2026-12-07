@@ -27,7 +27,8 @@
     "git": "Version control: save changes, read history and work in branches.",
     "bash": "Write scripts: variables, conditions, loops and functions.",
     "docker": "Containers: pull images, run containers, write Dockerfiles and compose files.",
-    "nmap": "Network: scan with nmap and read packets with tshark."
+    "nmap": "Network: scan with nmap and read packets with tshark.",
+    "sql": "Databases: SQL queries, JOINs and changing tables."
   },
   "map": {
     "back": "Choose system",
@@ -92,7 +93,9 @@
     "containers": "Containers",
     "images": "Images and Compose",
     "scanning": "Scanning",
-    "packets": "Packets"
+    "packets": "Packets",
+    "queries": "Queries",
+    "tables": "Tables"
   },
   "game": {
     "rank": "Rank",
