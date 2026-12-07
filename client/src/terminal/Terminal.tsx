@@ -21,6 +21,7 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
   windows: { title: 'Command Prompt', background: '#0c0c0c', foreground: '#cccccc', cursor: '#cccccc', banner: 'Microsoft Windows [Version 10.0.26100.1]\n(c) Microsoft Corporation. All rights reserved.\n' },
   soc: { title: 'analyst@soc: ~ (logs)', background: '#10160a', foreground: '#ecf6d9', cursor: '#84cc16', banner: 'SOC log lab (simulated): grep, awk, sort, uniq, iptables\n' },
   web: { title: 'agent@cyber: ~ (web lab)', background: '#1a0e1c', foreground: '#f8e7fb', cursor: '#e879f9', banner: 'Web security lab (simulated): curl http://shop.local\n' },
+  forensics: { title: 'analyst@forensics: ~ (evidence)', background: '#0f1417', foreground: '#e4eef2', cursor: '#22d3ee', banner: 'Forensics lab (simulated): file, xxd, strings, exiftool\n' },
   crypto: { title: 'agent@cyber: ~ (crypto)', background: '#1a1608', foreground: '#fdf3d0', cursor: '#fbbf24', banner: 'Cryptography lab (simulated): sha256sum, md5sum, crack, pwcheck\n' },
   ssh: { title: 'agent@cyber: ~ (ssh)', background: '#0a1716', foreground: '#dff7f3', cursor: '#2dd4bf', banner: 'SSH lab (simulated): ssh, ssh-keygen, scp\n' },
   regex: { title: 'agent@cyber: ~ (regex)', background: '#16140a', foreground: '#fdf6d3', cursor: '#facc15', banner: 'Regex sandbox (simulated): grep, sed\n' },

@@ -33,7 +33,8 @@
     "ssh": "SSH: keys, secure server access, config and file transfer.",
     "soc": "SOC: analyse logs, find the attack and defend by blocking the IP.",
     "web": "Web security: find SQL injection, XSS and IDOR on a training site and compare with the fixed one.",
-    "crypto": "Cryptography: hashes, password cracking and ciphers."
+    "crypto": "Cryptography: hashes, password cracking and ciphers.",
+    "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries."
   },
   "map": {
     "back": "Choose system",
@@ -111,7 +112,9 @@
     "injection": "Injection & XSS",
     "broken": "Defence & access",
     "passwords": "Passwords",
-    "ciphers": "Ciphers"
+    "ciphers": "Ciphers",
+    "metadata": "Metadata",
+    "hidden": "Hidden data"
   },
   "game": {
     "rank": "Rank",
@@ -514,6 +517,12 @@
       "why": "Data on networks and disks can be seen by others. A hash protects integrity, encryption protects secrecy and a salt protects passwords.",
       "life": "The HTTPS padlock, WhatsApp/Telegram chats, bank cards, and the checksums of downloaded programs.",
       "projects": "Passwords are stored with bcrypt/Argon2, files are verified with sha256, tokens are signed; JWT, TLS and blockchain rely on it too."
+    },
+    "forensics": {
+      "what": "Forensics is analysing evidence after an incident: a file's real type, hidden text, metadata and command history.",
+      "why": "An attacker leaves traces. Studying evidence without altering or running it is the only way to learn who did what.",
+      "life": "When an employee receives a suspicious file, when a phone or computer is examined, and as digital evidence in court.",
+      "projects": "DFIR (Digital Forensics and Incident Response) teams, malware analysis and CTF forensics tasks; file, strings and exiftool are daily tools."
     }
   },
   "news": {
@@ -590,6 +599,31 @@
         "what": "Traffic is intercepted or altered through open Wi-Fi or a fake access point.",
         "defense": "Use HTTPS and a VPN; avoid banking on open Wi-Fi; never ignore certificate warnings."
       }
-    }
+    },
+    "practice": "Practise →",
+    "cveHint": "Flaws like these leave traces in logs and are closed with patches. Practise detection in the SOC track and defence in Web Security."
+  },
+  "daily": {
+    "title": "Daily and weekly challenge",
+    "hint": "A new challenge every day and one of the hardest every week. The same for everyone.",
+    "today": "Today's challenge",
+    "week": "Challenge of the week",
+    "go": "Start",
+    "done": "Completed"
+  },
+  "quiz": {
+    "title": "Quiz",
+    "intro": "{{n}} random questions to test your terminal, network and security knowledge. The result is just for you.",
+    "score": "Correct",
+    "next": "Next",
+    "finish": "See result",
+    "result": "Your result",
+    "great": "Excellent! You are a real pro.",
+    "good": "Good result! A little more practice.",
+    "learn": "Plenty left to learn: start the lessons.",
+    "best": "Best score",
+    "again": "Play again",
+    "learnLink": "Go to lessons",
+    "nav": "Quiz"
   }
 }

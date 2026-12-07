@@ -16,13 +16,14 @@ import { regexChallenges, regexLessons, regexPlayground } from './regex';
 import { sshChallenges, sshLessons, sshPlayground } from './ssh';
 import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
+import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
 import { cryptoChallenges, cryptoLessons, cryptoPlayground } from './crypto';
 
 export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -277,7 +278,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -338,6 +339,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(webLessons), ...byGroup(grouped(webLessons))],
     challenges: webChallenges,
     sandbox: { ...sandbox, setup: webPlayground, story: { uz: 'Vazifa yöq: shop.local va safe.local ni curl bilan erkin tekşiring. help — röyxat.', en: 'No task: probe shop.local and safe.local with curl. help lists the commands.', ru: 'Без задания: свободно проверяйте shop.local и safe.local через curl. help — список.' } },
+  },
+  forensics: {
+    plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },
+    lessons: [...basics(forensicsLessons), ...byGroup(grouped(forensicsLessons))],
+    challenges: forensicsChallenges,
+    sandbox: { ...sandbox, setup: forensicsPlayground, story: { uz: 'Vazifa yöq: file, xxd, strings va exiftool bilan dalillarni erkin tekşiring. help — röyxat.', en: 'No task: examine the evidence freely with file, xxd, strings and exiftool. help lists the commands.', ru: 'Без задания: свободно изучайте улики через file, xxd, strings и exiftool. help — список.' } },
   },
   crypto: {
     plan: { basics: ['integrity'], passwords: ['cracker'], ciphers: ['decode'] },

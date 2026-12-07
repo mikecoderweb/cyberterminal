@@ -10,7 +10,7 @@ import { withNet } from './net';
 import { sql } from './sql';
 import { rx } from './rx';
 import { ssh } from './ssh';
-import { crypto, firewall, web } from './sec';
+import { crypto, firewall, forensics, web } from './sec';
 import { psNeedsScript, psRun, psUnfinished } from './psscript';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
@@ -99,6 +99,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     sql: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...sql },
     soc: socTable(),
     web: webTable(),
+    forensics: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...forensics },
     crypto: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...crypto },
     nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),
     windows: { ...windows, ...windowsShared },

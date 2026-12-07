@@ -33,7 +33,8 @@
     "ssh": "SSH: kalitlar, serverga xavfsiz ulanish, config va fayl ko'chirish.",
     "soc": "SOC: loglarni tahlil qiling, hujumni toping va IP'ni bloklab himoyalaning.",
     "web": "Veb xavfsizligi: SQL injection, XSS va IDOR ni o'quv saytda topib, tuzatilgani bilan solishtiring.",
-    "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va shifrlar."
+    "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va shifrlar.",
+    "forensics": "Forensika: fayl turi, hex, metama'lumot va ikkilik fayl ichidagi matnni tahlil qilişni örganing."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -111,7 +112,9 @@
     "injection": "Injection va XSS",
     "broken": "Himoya va ruxsatlar",
     "passwords": "Parollar",
-    "ciphers": "Shifrlar"
+    "ciphers": "Shifrlar",
+    "metadata": "Metama'lumot",
+    "hidden": "Yashirin ma'lumot"
   },
   "game": {
     "rank": "Daraja",
@@ -514,6 +517,12 @@
       "why": "Ma'lumot tarmoq va diskda boşqalarga körinadi. Xeş butunlikni, shifr maxfiylikni, tuz esa parollarni himoya qiladi.",
       "life": "HTTPS qulfi, WhatsApp/Telegram yozişmalari, bank kartalari, yuklab olingan dasturlarning tekşiruv yig'indisi (checksum).",
       "projects": "Parollar bcrypt/Argon2 bilan saqlanadi, fayllar sha256 bilan tekşiriladi, tokenlar imzolanadi; JWT, TLS va blokçeyn ham şunga tayanadi."
+    },
+    "forensics": {
+      "what": "Forensika — hodisadan keyin dalillarni tahlil qilişi: fayl haqiqiy turi, ichidagi yashirin matn, metama'lumotlar va buyruqlar tarixi.",
+      "why": "Hujumçi iz qoldiradi. Dalilni buzmay, ishga tushirmay o'rganish — kimdir va nima qilganini aniqlaşning yagona yöli.",
+      "life": "Kompaniya xodimi shubhali fayl olganda, telefon yoki kompyuter tekşirilganda, sud jarayonlarida raqamli dalil sifatida.",
+      "projects": "DFIR (Digital Forensics and Incident Response) jamoalari, zararli dastur (malware) tahlili, CTF forensika vazifalari; file, strings, exiftool — kundalik asboblar."
     }
   },
   "news": {
@@ -590,6 +599,31 @@
         "what": "Ochiq Wi-Fi yoki soxta nuqta orqali trafik ushlanadi va o'zgartiriladi.",
         "defense": "HTTPS va VPN ishlating; ochiq Wi-Fi'da bank ilovasini ochmang; sertifikat ogohlantirişini e'tiborsiz qoldirmang."
       }
-    }
+    },
+    "practice": "Mashq qilish →",
+    "cveHint": "Bunday zaifliklar loglarda iz qoldiradi va yamoq bilan yopiladi. Aniqlaşni SOC yönalişida, himoyalaşni Veb xavfsizligida mashq qiling."
+  },
+  "daily": {
+    "title": "Kunlik va haftalik vazifa",
+    "hint": "Har kuni yangi vazifa, har hafta eng qiyinlaridan biri. Hamma uchun bir xil.",
+    "today": "Bugungi vazifa",
+    "week": "Haftaning vazifasi",
+    "go": "Boşlaş",
+    "done": "Bajarilgan"
+  },
+  "quiz": {
+    "title": "Viktorina",
+    "intro": "{{n}} ta tasodifiy savol: terminal, tarmoq va xavfsizlik bo'yicha bilimingizni sinang. Natija faqat o'zingiz uchun.",
+    "score": "To'g'ri",
+    "next": "Keyingisi",
+    "finish": "Natijani ko'rish",
+    "result": "Natijangiz",
+    "great": "Ajoyib! Siz haqiqiy mutaxassissiz.",
+    "good": "Yaxşi natija! Yana biroz mashq qiling.",
+    "learn": "Hali o'rganişga ko'p narsa bor: darslarni boşlang.",
+    "best": "Eng yaxşi natija",
+    "again": "Qayta boşlaş",
+    "learnLink": "Darslarga o'tiş",
+    "nav": "Viktorina"
   }
 }

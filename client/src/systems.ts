@@ -12,5 +12,6 @@ export const systems = [
   { id: 'soc', kind: 'tool', name: 'SOC & Logs', color: '#84cc16', prompt: 'analyst@soc:~$', commands: ['grep', 'awk', 'iptables'] },
   { id: 'web', kind: 'tool', name: 'Web Security', color: '#e879f9', prompt: 'agent@cyber:~$', commands: ['curl', 'SQLi', 'XSS'] },
   { id: 'crypto', kind: 'tool', name: 'Cryptography', color: '#fbbf24', prompt: 'agent@cyber:~$', commands: ['sha256sum', 'crack', 'base64'] },
+  { id: 'forensics', kind: 'tool', name: 'Forensics', color: '#22d3ee', prompt: 'analyst@forensics:~$', commands: ['file', 'strings', 'exiftool'] },
   { id: 'git', kind: 'tool', name: 'Git', color: '#fb923c', prompt: 'agent@cyber:~$', commands: ['git add', 'git commit', 'git merge'] },
 ] as const;

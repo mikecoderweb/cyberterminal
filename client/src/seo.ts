@@ -43,6 +43,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Kriptografiya — xeş, parol va shifrlar | CyberTerminal",
       "description": "sha256sum, base64 va tr bilan xeşlar, parollarni sindiriş va shifrlarni brauzerda örganing."
     },
+    "/forensics": {
+      "title": "Forensika — dalillarni tahlil qilişni örganing | CyberTerminal",
+      "description": "file, xxd, strings va exiftool bilan yolğon kengaytma, metama'lumot va yashirin matnni topiş."
+    },
     "/regex": {
       "title": "Regex — muntazam ifodalarni grep va sed bilan örganing | CyberTerminal",
       "description": "Regex'ni brauzerda maşq qilib örganing: grep, sed, guruhlar, takrorlar va almashtirish."
@@ -109,6 +113,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Cryptography — hashes, passwords and ciphers | CyberTerminal",
       "description": "Learn hashes, password cracking and ciphers in your browser with sha256sum, base64 and tr."
     },
+    "/forensics": {
+      "title": "Forensics — analyse digital evidence | CyberTerminal",
+      "description": "Find lying extensions, metadata and hidden text with file, xxd, strings and exiftool."
+    },
     "/regex": {
       "title": "Regex — learn regular expressions with grep and sed | CyberTerminal",
       "description": "Practise regex in your browser: grep, sed, groups, repeats and replacements."
@@ -174,6 +182,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/crypto": {
       "title": "Криптография — хеши, пароли и шифры | CyberTerminal",
       "description": "Изучайте хеши, подбор паролей и шифры в браузере: sha256sum, base64 и tr."
+    },
+    "/forensics": {
+      "title": "Форензика — анализ цифровых улик | CyberTerminal",
+      "description": "Находите лживые расширения, метаданные и скрытый текст через file, xxd, strings и exiftool."
     },
     "/regex": {
       "title": "Regex — регулярные выражения с grep и sed | CyberTerminal",

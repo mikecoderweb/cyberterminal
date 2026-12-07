@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import Badges from '../components/Badges';
 import CertificateShowcase from '../components/CertificateShowcase';
+import DailyTasks from '../components/DailyTasks';
 import OsLogo from '../components/OsLogo';
 import RankBar from '../components/RankBar';
 import TryTerminal from '../components/TryTerminal';
@@ -88,6 +89,8 @@ export default function Home() {
           {systems.filter((os) => os.kind === 'tool').map((os, index) => <SystemCard key={os.id} os={os} index={index + 3} progress={progress} compact />)}
         </div>
       </section>
+
+      <DailyTasks />
 
       <CertificateShowcase />
 

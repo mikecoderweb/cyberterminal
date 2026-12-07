@@ -58,3 +58,13 @@ test('soc firewall: iptables and ufw block an address', () => {
   run(s, 'sudo ufw limit 22/tcp');
   assert.ok(s.firewall.rules.includes('22/tcp LIMIT'));
 });
+
+test('forensics: file, xxd, strings, exiftool', () => {
+  const s = createShell({ 'a.jpg': 'MZ\x90\x00 evil\x00\x00key=CT{x}\x01', 'p.png': '\x89PNG\r\nEXIF:Author=Mallory\nEXIF:GPS=41.3,69.2\n', 't.txt': 'plain\n' }, 'forensics');
+  assert.equal(run(s, 'file a.jpg'), 'a.jpg: PE32 executable (Windows)');
+  assert.match(run(s, 'file p.png t.txt'), /p\.png: PNG image data\nt\.txt: ASCII text/);
+  assert.match(run(s, 'xxd a.jpg'), /^00000000: 4d5a 9000/);
+  assert.match(run(s, 'strings a.jpg | grep CT'), /key=CT\{x\}/);
+  assert.match(run(s, 'exiftool p.png'), /Author\s+: Mallory/);
+  assert.match(run(s, 'file nope'), /No such file/);
+});

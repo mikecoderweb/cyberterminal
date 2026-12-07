@@ -131,6 +131,71 @@ const crack: Command = {
   },
 };
 
+
+// ---------- Forensika: file, xxd, strings, exiftool ----------
+const bytesOf = (text: string) => [...text].map((c) => c.charCodeAt(0) & 255);
+const MAGIC: [string, string][] = [
+  ['\x89PNG', 'PNG image data'], ['\xff\xd8\xff', 'JPEG image data'], ['MZ', 'PE32 executable (Windows)'], ['\x7fELF', 'ELF 64-bit LSB executable'],
+  ['PK\x03\x04', 'Zip archive data'], ['%PDF', 'PDF document'], ['GIF8', 'GIF image data'],
+];
+const kindOf = (text: string) => MAGIC.find(([magic]) => text.startsWith(magic))?.[1] ?? (/^[\x09\x0a\x0d\x20-\x7e]*$/.test(text) ? 'ASCII text' : 'data');
+
+function perFile(name: string, make: (path: string, text: string) => string): Command {
+  return {
+    help: '',
+    run: (context) => {
+      const { texts, errors } = read(context, name, context.args.filter((a) => !a.startsWith('-')));
+      return { out: texts.map((t) => make(t.path, t.text)).join('\n') || undefined, err: errors.join('\n') || undefined, ok: !errors.length };
+    },
+  };
+}
+
+const file: Command = { ...perFile('file', (path, text) => `${path}: ${kindOf(text)}`), help: 'file: detect the real type of a file by its first bytes (not by its name)' };
+
+const xxd: Command = {
+  help: 'xxd: hex dump of a file (first 64 bytes)',
+  run: (context) => {
+    const { texts, errors } = read(context, 'xxd', context.args.filter((a) => !a.startsWith('-')));
+    const dump = texts.flatMap((t) => {
+      const bytes = bytesOf(t.text).slice(0, 64);
+      const rows: string[] = [];
+      for (let i = 0; i < bytes.length; i += 16) {
+        const row = bytes.slice(i, i + 16);
+        const hexes = row.map((b) => b.toString(16).padStart(2, '0'));
+        const pairs = Array.from({ length: 8 }, (_, k) => (hexes[k * 2] ?? '') + (hexes[k * 2 + 1] ?? '')).join(' ');
+        rows.push(`${i.toString(16).padStart(8, '0')}: ${pairs.padEnd(39)}  ${row.map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : '.')).join('')}`);
+      }
+      return rows;
+    });
+    return { out: dump.join('\n') || undefined, err: errors.join('\n') || undefined, ok: !errors.length };
+  },
+};
+
+const strings: Command = {
+  help: 'strings: print the readable text hidden inside binary files',
+  run: (context) => {
+    const { texts, errors } = read(context, 'strings', context.args.filter((a) => !a.startsWith('-')));
+    const found = texts.flatMap((t) => t.text.match(/[\x20-\x7e]{4,}/g) ?? []);
+    return { out: found.join('\n') || undefined, err: errors.join('\n') || undefined, ok: !errors.length };
+  },
+};
+
+/** Fayl ichidagi "EXIF:kalit=qiymat" qatorlari metama'lumot sifatida o'qiladi */
+const exiftool: Command = {
+  help: 'exiftool: read the metadata (author, camera, GPS) stored inside a file',
+  run: (context) => {
+    const { texts, errors } = read(context, 'exiftool', context.args.filter((a) => !a.startsWith('-')));
+    const out = texts.map((t) => {
+      const rows = [`File Name                       : ${t.path}`, `File Type                       : ${kindOf(t.text).replace(/ image data| document/, '')}`];
+      for (const m of t.text.matchAll(/EXIF:([^=\n]+)=([^\n]*)/g)) rows.push(`${m[1].padEnd(31)}: ${m[2]}`);
+      return rows.join('\n');
+    });
+    return { out: out.join('\n') || undefined, err: errors.join('\n') || undefined, ok: !errors.length };
+  },
+};
+
+export const forensics: Record<string, Command> = { file, xxd, strings, exiftool };
+
 // ---------- tr ----------
 const expand = (set: string) => set.replace(/(.)-(.)/g, (_, from: string, to: string) => {
   let out = '';

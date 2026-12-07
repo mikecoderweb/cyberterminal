@@ -38,6 +38,10 @@ const shapes: Record<OS, React.ReactNode> = {
   crypto: (
     <path fillRule="evenodd" d="M50 4c-14 0-24 10-24 24v14H16v54h68V42H74V28C74 14 64 4 50 4Zm0 10c8 0 14 6 14 14v14H36V28c0-8 6-14 14-14Zm-5 46h10l-2 14h-6Z" />
   ),
+  // Forensika: lupa ichida barmoq izi
+  forensics: (
+    <path fillRule="evenodd" d="M40 6a34 34 0 1 0 20 61l26 26 8-8-26-26A34 34 0 0 0 40 6Zm0 10a24 24 0 1 1 0 48 24 24 0 0 1 0-48Zm-2 8c-8 0-14 6-14 14h8c0-4 2-6 6-6s6 2 6 6c0 6-8 8-8 16h8c0-6 8-8 8-16 0-8-6-14-14-14Z" />
+  ),
   // SSH: kalit
   ssh: (
     <path fillRule="evenodd" d="M30 14a26 26 0 0 0-8 50.7V88l10 8 10-8v-6l-6-6 6-6V64.7A26 26 0 0 0 30 14Zm0 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm46 4h22v10H76Zm0 20h16v10H76Zm0 20h22v10H76Z" />

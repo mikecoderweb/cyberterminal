@@ -1,7 +1,11 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { attackIds } from '../newsAttacks';
+
+// Har bir hujum uchun mos mashq yönalishi
+const practice: Record<string, string> = { phishing: 'web', ransomware: 'soc', sqli: 'web', xss: 'web', ddos: 'soc', supplychain: 'crypto', stuffing: 'crypto', zeroday: 'soc', social: 'forensics', mitm: 'nmap' };
 
 type Exploited = { cve: string; vendor: string; product: string; name: string; added: string; ransomware: boolean };
 
@@ -30,12 +34,14 @@ export default function Threats() {
             <h3 className="font-bold text-neon">{i + 1}. {t(`threats.list.${id}.name`)}</h3>
             <p className="mt-1 text-sm">{t(`threats.list.${id}.what`)}</p>
             <p className="mt-2 text-sm text-muted"><span className="font-mono text-xs text-cyan uppercase">{t('threats.defense')}:</span> {t(`threats.list.${id}.defense`)}</p>
+            <Link to={`/${practice[id]}/recruit`} className="mt-3 inline-block font-mono text-sm text-neon hover:underline">{t('threats.practice')}</Link>
           </motion.li>
         ))}
       </ul>
 
       <h2 className="mt-8 font-mono text-cyan">{t('threats.exploited')}</h2>
       <p className="mt-1 text-sm text-muted">{t('threats.exploitedNote')}</p>
+      <p className="mt-2 text-sm">{t('threats.cveHint')} <Link to="/soc/recruit" className="font-bold text-neon underline">SOC</Link> · <Link to="/web/recruit" className="font-bold text-neon underline">Web</Link></p>
       {failed && <p role="alert" className="mt-3 text-red-400">{t('threats.failed')}</p>}
       {!list && !failed && <p className="mt-3 text-muted">{t('threats.loading')}</p>}
       <ul className="mt-3 grid gap-2">
