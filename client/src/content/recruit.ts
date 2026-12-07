@@ -17,6 +17,7 @@ import { sshChallenges, sshLessons, sshPlayground } from './ssh';
 import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
 import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
+import { hardeningChallenges, hardeningLessons, hardeningPlayground } from './hardening';
 import { cryptoChallenges, cryptoLessons, cryptoPlayground } from './crypto';
 
 export type Text = { uz: string; en: string; ru: string };
@@ -339,6 +340,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(webLessons), ...byGroup(grouped(webLessons))],
     challenges: webChallenges,
     sandbox: { ...sandbox, setup: webPlayground, story: { uz: 'Vazifa yöq: shop.local va safe.local ni curl bilan erkin tekşiring. help — röyxat.', en: 'No task: probe shop.local and safe.local with curl. help lists the commands.', ru: 'Без задания: свободно проверяйте shop.local и safe.local через curl. help — список.' } },
+  },
+  hardening: {
+    plan: { basics: ['ssh'], access: ['hygiene'], process: ['minimal'], network: ['firewall'] },
+    lessons: [...basics(hardeningLessons), ...byGroup(grouped(hardeningLessons))],
+    challenges: hardeningChallenges,
+    sandbox: { ...sandbox, setup: hardeningPlayground, story: {"uz": "Vazifa yöq: sshd_config, id_rsa, ufw va xizmatlar bilan erkin tajriba qiling. help — röyxat.", "en": "No task: experiment freely with sshd_config, id_rsa, ufw and services. help lists the commands.", "ru": "Без задания: свободно экспериментируйте с sshd_config, id_rsa, ufw и службами. help — список."} },
   },
   forensics: {
     plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },

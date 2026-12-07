@@ -34,7 +34,8 @@
     "soc": "SOC: loglarni tahlil qiling, hujumni toping va IP'ni bloklab himoyalaning.",
     "web": "Veb xavfsizligi: SQL injection, XSS va IDOR ni o'quv saytda topib, tuzatilgani bilan solishtiring.",
     "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va shifrlar.",
-    "forensics": "Forensika: fayl turi, hex, metama'lumot va ikkilik fayl ichidagi matnni tahlil qilişni örganing."
+    "forensics": "Forensika: fayl turi, hex, metama'lumot va ikkilik fayl ichidagi matnni tahlil qilişni örganing.",
+    "hardening": "Serverni mustahkamlash: SSH, ruxsatlar, firewall va xizmatlarni xavfsiz sozlash."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -523,6 +524,12 @@
       "why": "Hujumçi iz qoldiradi. Dalilni buzmay, ishga tushirmay o'rganish — kimdir va nima qilganini aniqlaşning yagona yöli.",
       "life": "Kompaniya xodimi shubhali fayl olganda, telefon yoki kompyuter tekşirilganda, sud jarayonlarida raqamli dalil sifatida.",
       "projects": "DFIR (Digital Forensics and Incident Response) jamoalari, zararli dastur (malware) tahlili, CTF forensika vazifalari; file, strings, exiftool — kundalik asboblar."
+    },
+    "hardening": {
+      "what": "Hardening — serverni hujumga chidamli qilib sozlash: keraksiz eshiklarni yopish, ruxsatlarni toraytirish, firewall va SSH ni mustahkamlash.",
+      "why": "Yangi server «ochiq eshik»li holda keladi. Hujumçilar internetni soat sayin skanerlab, eng zaif serverni topadi — siz undan bir qadam oldinda bölişingiz kerak.",
+      "life": "Har bir kompaniya serveri, bulutdagi virtual mashina va hatto uy routeri ham ishga tushirilgandan keyin mustahkamlanadi.",
+      "projects": "DevOps va xavfsizlik jamoalari CIS Benchmark kabi standartlar bo'yicha serverlarni tekşiradi; Ansible va Terraform bilan shu qadamlar avtomatlashtiriladi."
     }
   },
   "news": {

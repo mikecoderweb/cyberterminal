@@ -145,6 +145,15 @@ const solutions: Record<OS, Record<string, string[]>> = {
     recon: ['curl http://shop.local/robots.txt', 'curl http://shop.local/admin-backup', 'submit CT{r0b0ts_l34k}'],
     bypass: ["curl \"http://shop.local/login?user=admin'--&pass=x\"", 'submit CT{sql_1nj3ct_0wn3d}'],
     },
+  hardening: {
+    audit: ['grep PermitRootLogin sshd_config'], rootoff: ["sed -i 's/PermitRootLogin yes/PermitRootLogin no/' sshd_config"], keys: ['chmod 600 id_rsa'],
+    lsl: ['ls -l id_rsa'], rmbak: ['rm id_rsa.bak'], ufwallow: ['sudo ufw allow 22'], ufwon: ['sudo ufw allow 22', 'sudo ufw enable', 'sudo ufw status'],
+    stop: ['sudo systemctl stop nginx'], listen: ['ss -tuln'],
+    ssh: ["sed -i 's/PermitRootLogin yes/PermitRootLogin no/' sshd_config", "sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' sshd_config"],
+    hygiene: ['chmod 600 id_rsa', 'rm id_rsa.bak'],
+    minimal: ['sudo systemctl stop nginx', 'sudo systemctl disable nginx'],
+    firewall: ['sudo ufw allow 22', 'sudo ufw allow 443', 'sudo ufw deny 23', 'sudo ufw enable'],
+  },
   forensics: {
     file: ['file holiday.jpg'], xxd: ['xxd invoice.pdf | head -1'], exif: ['exiftool photo.png'], gps: ['exiftool photo.png | grep GPS'],
     strings: ['strings tool.bin'], stringsgrep: ['strings tool.bin | grep https'], history: ['cat .bash_history'],
@@ -231,7 +240,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -247,7 +256,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -255,7 +264,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

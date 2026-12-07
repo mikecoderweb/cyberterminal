@@ -34,7 +34,8 @@
     "soc": "SOC: analyse logs, find the attack and defend by blocking the IP.",
     "web": "Web security: find SQL injection, XSS and IDOR on a training site and compare with the fixed one.",
     "crypto": "Cryptography: hashes, password cracking and ciphers.",
-    "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries."
+    "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries.",
+    "hardening": "Server hardening: SSH, permissions, firewall and services."
   },
   "map": {
     "back": "Choose system",
@@ -523,6 +524,12 @@
       "why": "An attacker leaves traces. Studying evidence without altering or running it is the only way to learn who did what.",
       "life": "When an employee receives a suspicious file, when a phone or computer is examined, and as digital evidence in court.",
       "projects": "DFIR (Digital Forensics and Incident Response) teams, malware analysis and CTF forensics tasks; file, strings and exiftool are daily tools."
+    },
+    "hardening": {
+      "what": "Hardening means configuring a server to resist attacks: closing unneeded doors, narrowing permissions and strengthening SSH and the firewall.",
+      "why": "A new server ships with open doors. Attackers scan the internet around the clock and pick the weakest box; you need to stay one step ahead.",
+      "life": "Every company server, cloud VM and even a home router is hardened after it is switched on.",
+      "projects": "DevOps and security teams audit servers against standards like the CIS Benchmark; Ansible and Terraform automate these exact steps."
     }
   },
   "news": {

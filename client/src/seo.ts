@@ -47,6 +47,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensika — dalillarni tahlil qilişni örganing | CyberTerminal",
       "description": "file, xxd, strings va exiftool bilan yolğon kengaytma, metama'lumot va yashirin matnni topiş."
     },
+    "/hardening": {
+      "title": "Linux Hardening — serverni mustahkamlashni örganing | CyberTerminal",
+      "description": "SSH, ruxsatlar, ufw firewall va xizmatlarni brauzerda mashq qilib, serverni hujumdan himoyalashni örganing."
+    },
     "/regex": {
       "title": "Regex — muntazam ifodalarni grep va sed bilan örganing | CyberTerminal",
       "description": "Regex'ni brauzerda maşq qilib örganing: grep, sed, guruhlar, takrorlar va almashtirish."
@@ -117,6 +121,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensics — analyse digital evidence | CyberTerminal",
       "description": "Find lying extensions, metadata and hidden text with file, xxd, strings and exiftool."
     },
+    "/hardening": {
+      "title": "Linux Hardening — secure a server | CyberTerminal",
+      "description": "Practise locking down SSH, permissions, the ufw firewall and services right in the browser."
+    },
     "/regex": {
       "title": "Regex — learn regular expressions with grep and sed | CyberTerminal",
       "description": "Practise regex in your browser: grep, sed, groups, repeats and replacements."
@@ -186,6 +194,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/forensics": {
       "title": "Форензика — анализ цифровых улик | CyberTerminal",
       "description": "Находите лживые расширения, метаданные и скрытый текст через file, xxd, strings и exiftool."
+    },
+    "/hardening": {
+      "title": "Linux Hardening — укрепление сервера | CyberTerminal",
+      "description": "Тренируйте защиту SSH, прав, файрвола ufw и служб прямо в браузере."
     },
     "/regex": {
       "title": "Regex — регулярные выражения с grep и sed | CyberTerminal",
