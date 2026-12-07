@@ -8,8 +8,9 @@ import GroupCard from '../components/GroupCard';
 import Avatar from '../components/Avatar';
 import RankBar from '../components/RankBar';
 import ShareProfile from '../components/ShareProfile';
-import { downloadPdf, makeCertificate } from '../certificate';
-import { SITE } from '../seo';
+import { RANK_COLORS } from '../certificate';
+import { lockedOwner, ownerOf, saveCertificate } from '../certificates';
+import { Lightbox } from '../components/CertificateShowcase';
 import { languages } from '../i18n';
 import { rankOf, ranks, xpOf } from '../game';
 import { toAvatar } from '../image';
@@ -37,38 +38,22 @@ export default function Account() {
   const [password, setPassword] = useState<Status>(null);
   const [certificate, setCertificate] = useState<Status>(null);
   // Sertifikat tili sayt tilidan mustaqil: boshida joriy til tanlangan bo'ladi
+  const [preview, setPreview] = useState<number | null>(null);
   const [certLang, setCertLang] = useState<(typeof languages)[number] | null>(null);
 
   if (!user) return <AuthForm />;
 
-  const certify = async () => {
-    const xp = xpOf(progress);
+  const xp = xpOf(progress);
+  const current = rankOf(xp).index;
+  const certTotal = ranks.length - 1;
+  const certEarned = current;
+
+  /** Tanlangan daraja uchun sertifikat yuklaydi (faqat erishilgan darajalar uchun) */
+  const certify = async (index: number) => {
+    if (index < 1 || index > current) return;
     const lang = certLang ?? languages.find((l) => l === i18n.language) ?? 'uz';
-    const t = i18n.getFixedT(lang);
     try {
-      const bytes = await makeCertificate({
-        title: t('profile.certTitle'),
-        presented: t('profile.certPresented'),
-        name: [user.firstName, user.lastName].filter(Boolean).join(' ') || user.username,
-        reached: t('profile.certReached'),
-        rank: t(`levels.${rankOf(xp).id}.name`),
-        skills: t(`levels.${rankOf(xp).id}.about`),
-        rankIndex: rankOf(xp).index,
-        ladder: ranks.map((r) => t(`levels.${r.id}.name`)),
-        xp: t('profile.certXp', { xp }),
-        stats: [
-          { label: t('profile.certTasks'), value: String(progress.done.length) },
-          { label: t('profile.certXpLabel'), value: String(xp) },
-          { label: t('profile.certLevel'), value: `${rankOf(xp).index + 1}/${ranks.length}` },
-        ],
-        qr: user.publicProfile ? `${SITE}/u/${user.username}` : SITE,
-        qrLabel: t('profile.certScan'),
-        dateLabel: t('profile.certDate'),
-        date: new Date().toLocaleDateString(lang),
-        siteLabel: t('profile.certPlatform'),
-        site: 'cyberterminal.onrender.com',
-      });
-      downloadPdf(bytes, `cyberterminal-${user.username}-${lang}.pdf`);
+      await saveCertificate(i18n.getFixedT(lang), lang, index, ownerOf(user, progress), user.username);
       setCertificate(null);
     } catch {
       setCertificate({ ok: false, text: t('auth.errors.server') });
@@ -195,9 +180,10 @@ export default function Account() {
         </form>
       </Card>
 
-      {rankOf(xpOf(progress)).index >= 1 && (
-        <Card title={t('profile.certificate')} status={certificate}>
-          <p className="text-sm text-muted">{t('profile.certificateHint')}</p>
+      <Card title={t('profile.certificates')} status={certificate}>
+        <p className="text-sm text-muted">{t('profile.certificateHint')}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-mono text-sm text-neon">{t('profile.certProgress', { n: certEarned, total: certTotal })}</p>
           <div role="group" aria-label={t('profile.certLanguage')} className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted">{t('profile.certLanguage')}:</span>
             {languages.map((lang) => (
@@ -212,9 +198,70 @@ export default function Account() {
               </button>
             ))}
           </div>
-          <button type="button" className={primary} onClick={() => void certify()}>{t('profile.certificateDownload')}</button>
-        </Card>
-      )}
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {ranks.map((rank, index) => {
+            const [light, dark] = RANK_COLORS[index];
+            const reached = index <= current;
+            const percent = Math.min(100, Math.round((xp / Math.max(rank.from, 1)) * 100));
+            return (
+              <li key={rank.id} className={`rounded-lg border p-4 ${reached ? 'border-white/20 bg-bg/60' : 'border-white/10 bg-bg/30'}`}>
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden
+                    className={`grid size-11 shrink-0 place-items-center rounded-full font-serif text-lg font-bold text-white ${reached ? '' : 'opacity-40 grayscale'}`}
+                    style={{ background: `linear-gradient(135deg, ${light}, ${dark})` }}
+                  >
+                    {['I', 'II', 'III', 'IV', 'V', 'VI'][index]}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className={`truncate font-bold ${reached ? '' : 'text-muted'}`}>{t(`levels.${rank.id}.name`)}</p>
+                    <p className="truncate font-mono text-xs text-muted">{rank.from} XP</p>
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-muted">{t(`levels.${rank.id}.about`)}</p>
+                {index === 0 ? (
+                  <p className="mt-3 text-xs text-muted">{t('profile.certStart')}</p>
+                ) : reached ? (
+                  <div className="mt-3 flex gap-2">
+                    <button type="button" className={`${primary} flex-1 text-sm`} onClick={() => void certify(index)}>
+                      {t('profile.certificateDownload')}
+                    </button>
+                    <button type="button" className="cursor-pointer rounded border border-white/15 px-3 text-sm text-muted hover:text-neon" onClick={() => setPreview(index)}>
+                      {t('certs.view')}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-3">
+                    <div
+                      role="progressbar"
+                      aria-label={t(`levels.${rank.id}.name`)}
+                      aria-valuenow={percent}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      className="h-1.5 overflow-hidden rounded bg-white/10"
+                    >
+                      <div className="h-full" style={{ width: `${percent}%`, background: `linear-gradient(90deg, ${light}, ${dark})` }} />
+                    </div>
+                    <p className="mt-1 font-mono text-xs text-muted">🔒 {t('profile.certLeft', { n: rank.from - xp })}</p>
+                    <button type="button" className="mt-2 cursor-pointer text-xs text-muted underline hover:text-neon" onClick={() => setPreview(index)}>
+                      {t('certs.example')}
+                    </button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {preview !== null && (
+          <Lightbox
+            index={preview}
+            sample={preview > current}
+            owner={preview > current ? lockedOwner(ownerOf(user, progress), preview) : ownerOf(user, progress)}
+            onClose={() => setPreview(null)}
+          />
+        )}
+      </Card>
 
       <Card title={t('profile.share')}>
         {user.publicProfile ? (

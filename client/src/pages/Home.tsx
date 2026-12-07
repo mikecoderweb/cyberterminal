@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import Badges from '../components/Badges';
+import CertificateShowcase from '../components/CertificateShowcase';
 import OsLogo from '../components/OsLogo';
 import RankBar from '../components/RankBar';
 import TryTerminal from '../components/TryTerminal';
@@ -52,6 +53,8 @@ export default function Home() {
           </motion.div>
         ))}
       </div>
+
+      <CertificateShowcase />
 
       <section className="mt-12 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">

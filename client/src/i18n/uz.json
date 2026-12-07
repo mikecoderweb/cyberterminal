@@ -181,7 +181,6 @@
   },
   "profile": {
     "certificate": "Sertifikat",
-    "certificateHint": "Erişgan darajangiz uçun PDF sertifikat. «Operator» darajasidan boşlab oçiladi.",
     "certificateDownload": "PDF yuklab oliş",
     "certDate": "SANA",
     "certPlatform": "PLATFORMA",
@@ -189,6 +188,11 @@
     "certXpLabel": "XP",
     "certLevel": "Daraja",
     "certScan": "Skanerlang",
+    "certificates": "Sertifikatlar",
+    "certificateHint": "Har bir yangi daraja uçun alohida PDF sertifikat olasiz. Erişgan darajalaringizni istalgan vaqtda yuklab olişingiz mumkin.",
+    "certProgress": "{{total}} tadan {{n}} ta sertifikat olindi",
+    "certLeft": "{{n}} XP qoldi",
+    "certStart": "Dastlabki daraja",
     "certLanguage": "Sertifikat tili",
     "certTitle": "SERTIFIKAT",
     "certPresented": "Ushbu sertifikat taqdim etiladi",
@@ -220,7 +224,24 @@
     "addByLink": "Havoladan qöyiş",
     "color": "QR rangi",
     "icon": "Markazdagi belgi",
-    "myPhoto": "Rasmim"
+    "myPhoto": "Rasmim",
+    "certSampleName": "Aziz Karimov",
+    "certSample": "NAMUNA"
+  },
+  "certs": {
+    "title": "Sertifikatlar",
+    "subtitleGuest": "Har bir daraja uçun PDF sertifikat beriladi. Namunalarni köring, keyin kirib özingiznikini oling.",
+    "subtitleUser": "Yangi daraja oçilgaç, uning sertifikati ham oçiladi. Namunani bosib kattaroq köring.",
+    "openProfile": "Profilda yuklab oliş",
+    "signIn": "Kirib, sertifikat oling",
+    "signInShort": "Kirib, sertifikat oling",
+    "earned": "Olindi",
+    "locked": "{{n}} XP kerak",
+    "example": "Namuna",
+    "view": "Köriş",
+    "close": "Yopiş",
+    "sampleNote": "Namuna: {{rank}} darajasiga yetgaç, sertifikat sizning ismingiz bilan beriladi.",
+    "ready": "Yangi sertifikat tayyor!"
   },
   "analytics": {
     "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar kuzatilmaydi.",

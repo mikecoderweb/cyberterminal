@@ -1,0 +1,198 @@
+import { motion } from 'motion/react';
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { useAccount } from '../account';
+import { RANK_COLORS, certificatePreview } from '../certificate';
+import { certificateText, lockedOwner, ownerOf, sampleOwner, saveCertificate, type CertificateOwner } from '../certificates';
+import { rankOf, ranks, xpOf } from '../game';
+import { languages } from '../i18n';
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const cache = new Map<string, string>();
+
+/** Rasm bir marta chiziladi; til yoki natija o'zgarmaguncha qayta ishlatiladi */
+async function image(key: string, make: () => Promise<string>) {
+  let url = cache.get(key);
+  if (!url) cache.set(key, (url = await make()));
+  return url;
+}
+
+/**
+ * Hamma darajalar uchun sertifikat namunalari. Kirgan foydalanuvchiga o'z ismi va holati bilan
+ * (olinganlari haqiqiy, qolganlari "NAMUNA"), mehmonga o'ylab topilgan ism bilan ko'rsatiladi.
+ */
+export default function CertificateShowcase() {
+  const { t, i18n } = useTranslation();
+  const { user, progress } = useAccount();
+  const lang = languages.find((l) => l === i18n.language) ?? 'uz';
+  const fixed = useMemo(() => i18n.getFixedT(lang), [i18n, lang]);
+  const xp = xpOf(progress);
+  const current = rankOf(xp).index;
+  const total = ranks.length - 1;
+
+  const real = useMemo(() => (user ? ownerOf(user, progress) : null), [user, progress]);
+  /** Daraja uchun egasi: olingan bo'lsa haqiqiy, olinmagan bo'lsa shu daraja talabiga mos namuna */
+  const ownerFor = (index: number): { owner: CertificateOwner; sample: boolean } => {
+    if (real && index <= current) return { owner: real, sample: false };
+    if (real) return { owner: lockedOwner(real, index), sample: true };
+    return { owner: sampleOwner(fixed, index), sample: true };
+  };
+  const signature = JSON.stringify([lang, real, current, Boolean(user)]);
+
+  const [thumbs, setThumbs] = useState<Record<number, string>>({});
+  const [open, setOpen] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setThumbs({});
+    void (async () => {
+      for (let index = 1; index < ranks.length; index++) {
+        const { owner, sample } = ownerFor(index);
+        const url = await image(`s|${signature}|${index}`, () => certificatePreview(certificateText(fixed, lang, index, owner, sample), 640));
+        if (cancelled) return;
+        setThumbs((old) => ({ ...old, [index]: url }));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature, fixed]);
+
+  return (
+    <section className="mt-12 space-y-5" aria-labelledby="certs-title">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="certs-title" className="font-mono text-cyan">$ {t('certs.title')}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">{user ? t('certs.subtitleUser') : t('certs.subtitleGuest')}</p>
+        </div>
+        {user ? (
+          <div className="flex items-center gap-4">
+            <p className="font-mono text-sm text-neon">{t('profile.certProgress', { n: current, total })}</p>
+            <Link to="/account" className="rounded border border-neon px-3 py-1.5 text-sm text-neon hover:bg-neon hover:text-bg">{t('certs.openProfile')}</Link>
+          </div>
+        ) : (
+          <Link to="/account" className="rounded bg-neon px-4 py-2 font-bold text-bg">{t('certs.signIn')}</Link>
+        )}
+      </div>
+
+      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+        {ranks.slice(1).map((rank, offset) => {
+          const index = offset + 1;
+          const earned = !!user && index <= current;
+          const [light, dark] = RANK_COLORS[index];
+          const missing = rank.from - xp;
+          return (
+            <motion.li key={rank.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: offset * 0.06 }}>
+              <button
+                type="button"
+                onClick={() => setOpen(index)}
+                aria-label={`${t(`levels.${rank.id}.name`)}: ${t('certs.example')}`}
+                className="group block w-full cursor-pointer overflow-hidden rounded-xl border bg-panel text-left transition hover:-translate-y-1 focus-visible:-translate-y-1"
+                style={{ borderColor: earned ? light : 'rgba(255,255,255,0.1)' }}
+              >
+                <div className="relative aspect-[1600/1131] bg-white/5">
+                  {thumbs[index] ? (
+                    <img src={thumbs[index]} alt="" width={640} height={452} className={`size-full object-cover transition ${earned ? '' : 'opacity-80'}`} />
+                  ) : (
+                    <div className="size-full animate-pulse" aria-hidden />
+                  )}
+                </div>
+                <div className="flex items-center gap-2 p-3">
+                  <span
+                    aria-hidden
+                    className="grid size-7 shrink-0 place-items-center rounded-full font-serif text-xs font-bold text-white"
+                    style={{ background: `linear-gradient(135deg, ${light}, ${dark})` }}
+                  >
+                    {ROMAN[index]}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold">{t(`levels.${rank.id}.name`)}</span>
+                    <span className="block font-mono text-xs text-muted">{rank.from} XP</span>
+                  </span>
+                </div>
+                <p
+                  className="border-t border-white/10 px-3 py-1.5 font-mono text-[11px] font-bold"
+                  style={{ color: earned ? light : '#8b98ad' }}
+                >
+                  {earned ? `✓ ${t('certs.earned')}` : user ? `🔒 ${t('certs.locked', { n: missing })}` : t('certs.example')}
+                </p>
+              </button>
+            </motion.li>
+          );
+        })}
+      </ul>
+
+      {open !== null && <Lightbox index={open} onClose={() => setOpen(null)} sample={ownerFor(open).sample} owner={ownerFor(open).owner} />}
+    </section>
+  );
+}
+
+/** Kattalashtirilgan ko'rinish: Esc yoki tashqariga bosilsa yopiladi */
+export function Lightbox({ index, owner, sample, onClose }: { index: number; owner: CertificateOwner; sample: boolean; onClose: () => void }) {
+  const { t, i18n } = useTranslation();
+  const { user } = useAccount();
+  const lang = languages.find((l) => l === i18n.language) ?? 'uz';
+  const fixed = useMemo(() => i18n.getFixedT(lang), [i18n, lang]);
+  const [url, setUrl] = useState('');
+  const [failed, setFailed] = useState(false);
+  const rank = ranks[index];
+  const ownerKey = JSON.stringify(owner);
+
+  useEffect(() => {
+    let cancelled = false;
+    setUrl('');
+    image(`l|${lang}|${index}|${sample}|${ownerKey}`, () => certificatePreview(certificateText(fixed, lang, index, owner, sample), 1400))
+      .then((value) => !cancelled && setUrl(value))
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fixed, lang, index, sample, ownerKey]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t(`levels.${rank.id}.name`)}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+    >
+      <div onClick={(event) => event.stopPropagation()} className="max-h-full w-full max-w-5xl space-y-3 overflow-y-auto rounded-xl border border-white/10 bg-panel p-4">
+        <div className="relative aspect-[1600/1131] w-full overflow-hidden rounded-lg bg-white/5">
+          {url ? <img src={url} alt={t(`levels.${rank.id}.name`)} className="size-full object-contain" /> : <p className="grid size-full place-items-center text-muted">{failed ? t('auth.errors.server') : '…'}</p>}
+        </div>
+        {sample && <p className="text-sm text-muted">{t('certs.sampleNote', { rank: t(`levels.${rank.id}.name`) })}</p>}
+        <div className="flex flex-wrap justify-end gap-3">
+          {user && !sample && (
+            <button
+              type="button"
+              className="cursor-pointer rounded bg-neon px-4 py-2 font-bold text-bg"
+              onClick={() => void saveCertificate(fixed, lang, index, owner, user.username)}
+            >
+              {t('profile.certificateDownload')}
+            </button>
+          )}
+          {!user && (
+            <Link to="/account" onClick={onClose} className="rounded bg-neon px-4 py-2 font-bold text-bg">{t('certs.signIn')}</Link>
+          )}
+          <button type="button" autoFocus onClick={onClose} className="cursor-pointer rounded border border-white/15 px-4 py-2 text-muted hover:text-neon">
+            {t('certs.close')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

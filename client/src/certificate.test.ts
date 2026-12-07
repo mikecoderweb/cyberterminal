@@ -28,10 +28,11 @@ test('pdfFromJpeg: to\'g\'ri sarlavha, xref ofsetlari va rasm baytlari', () => {
 });
 
 test('certificate texts exist in every language, including all rank names and skills', () => {
-  const keys = ['certTitle', 'certPresented', 'certReached', 'certXp', 'certDate', 'certPlatform', 'certTasks', 'certXpLabel', 'certLevel', 'certScan', 'certLanguage'];
+  const keys = ['certTitle', 'certPresented', 'certReached', 'certXp', 'certDate', 'certPlatform', 'certTasks', 'certXpLabel', 'certLevel', 'certScan', 'certLanguage', 'certificates', 'certificateHint', 'certProgress', 'certLeft', 'certStart', 'certSampleName', 'certSample'];
   for (const lang of ['uz', 'en', 'ru']) {
     const data = JSON.parse(readFileSync(new URL(`./i18n/${lang}.json`, import.meta.url), 'utf8'));
     for (const key of keys) assert.ok(data.profile[key]?.length, `${lang} profile.${key}`);
+    for (const key of ['title', 'subtitleGuest', 'subtitleUser', 'openProfile', 'signIn', 'signInShort', 'earned', 'locked', 'example', 'view', 'close', 'sampleNote', 'ready']) assert.ok(data.certs[key]?.length, `${lang} certs.${key}`);
     for (const rank of ranks) assert.ok(data.levels[rank.id].name && data.levels[rank.id].about, `${lang} levels.${rank.id}`);
   }
 });

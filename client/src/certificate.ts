@@ -69,12 +69,15 @@ export type CertificateText = {
   /** QR kod ochadigan havola va uning tagidagi yozuv */
   qr: string;
   qrLabel: string;
+  /** Namuna belgisi: berilsa, kartochka ustiga bu yozuv xira qilib tushiriladi */
+  sample?: string;
 };
 
 // Mantiqiy o'lcham (A4 albom nisbati); rasm SCALE barobar aniqroq chiziladi
 const W = 1600;
 const H = 1131;
 const SCALE = 2;
+const PREVIEW_SCALE = 0.4;
 const INK = '#101828';
 const MUTED = '#667085';
 const BORDER = '#e6e9f2';
@@ -82,7 +85,7 @@ const MONO = '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace';
 const SANS = 'Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
 const SERIF = 'Georgia, "Times New Roman", "Noto Serif", serif';
 /** Har daraja o'z rang juftiga ega: [yorqin, to'q] */
-const RANK_COLORS: [string, string][] = [
+export const RANK_COLORS: [string, string][] = [
   ['#34d399', '#0f7b5f'],
   ['#22d3ee', '#0b6a96'],
   ['#6b95ff', '#2a3fb5'],
@@ -515,20 +518,37 @@ async function qrBlock(g: G, url: string, caption: string, [light, dark]: Pair) 
   spaced(g, caption.toUpperCase(), x + size / 2, y + size + 48, 4);
 }
 
-/** Sertifikatni canvas'ga chizib, PDF baytlarini qaytaradi */
-export async function makeCertificate(text: CertificateText): Promise<Uint8Array> {
+/** "NAMUNA" yozuvi: kartochka bo'ylab qiyshiq, xira */
+function stamp(g: G, label: string) {
+  g.save();
+  g.translate(W / 2, H / 2 + 20);
+  g.rotate(-0.28);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = `800 210px ${SANS}`;
+  g.lineWidth = 6;
+  g.strokeStyle = 'rgba(16,24,40,0.16)';
+  g.fillStyle = 'rgba(16,24,40,0.07)';
+  const context = g as G & { letterSpacing?: string };
+  if ('letterSpacing' in context) context.letterSpacing = '24px';
+  g.strokeText(label, 0, 0);
+  g.fillText(label, 0, 0);
+  g.restore();
+}
+
+let fontsReady: Promise<unknown> | undefined;
+const loadFonts = () =>
+  (fontsReady ??= Promise.all(['500', '600', '700'].map((weight) => document.fonts.load(`${weight} 32px "JetBrains Mono"`))).catch(() => undefined));
+
+async function render(text: CertificateText, scale: number): Promise<HTMLCanvasElement> {
   // Shrift yuklanmagan bo'lsa canvas zaxira shriftni chizib yuboradi
-  try {
-    await Promise.all(['500', '600', '700'].map((weight) => document.fonts.load(`${weight} 32px "JetBrains Mono"`)));
-  } catch {
-    /* zaxira shrift ishlatiladi */
-  }
+  await loadFonts();
 
   const canvas = document.createElement('canvas');
-  canvas.width = W * SCALE;
-  canvas.height = H * SCALE;
+  canvas.width = Math.round(W * scale);
+  canvas.height = Math.round(H * scale);
   const g = canvas.getContext('2d')!;
-  g.scale(SCALE, SCALE);
+  g.scale(scale, scale);
   const index = Math.min(text.rankIndex, RANK_COLORS.length - 1);
   const colors = RANK_COLORS[index];
 
@@ -541,11 +561,22 @@ export async function makeCertificate(text: CertificateText): Promise<Uint8Array
   statCards(g, text.stats, colors);
   facts(g, text);
   await qrBlock(g, text.qr, text.qrLabel, colors);
+  if (text.sample) stamp(g, text.sample);
+  return canvas;
+}
 
+/** Sertifikatni canvas'ga chizib, PDF baytlarini qaytaradi */
+export async function makeCertificate(text: CertificateText): Promise<Uint8Array> {
+  const canvas = await render(text, SCALE);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
   if (!blob) throw new Error('canvas');
   // A4 albom: 842 x 595 pt
   return pdfFromJpeg(new Uint8Array(await blob.arrayBuffer()), canvas.width, canvas.height, [842, 595]);
+}
+
+/** Ekranda ko'rsatish uchun kichik rasm (data URL). `width` — piksel */
+export async function certificatePreview(text: CertificateText, width = W * PREVIEW_SCALE): Promise<string> {
+  return (await render(text, width / W)).toDataURL('image/jpeg', 0.88);
 }
 
 export function downloadPdf(bytes: Uint8Array, filename: string) {

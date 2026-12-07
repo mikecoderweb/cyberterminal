@@ -29,7 +29,7 @@ function Level({ os }: { os: OS }) {
   const keyOf = (id: string) => keyFor(os, id);
   const { t, i18n } = useTranslation();
   const lang = i18n.language as keyof Text;
-  const { progress, complete, hint, role } = useAccount();
+  const { progress, complete, hint, role, username } = useAccount();
   const isAdmin = role === 'admin';
   const [params] = useSearchParams();
   // Sandbox doim ochiq; qolgani oldingisi bajarilgach (adminga hammasi)
@@ -40,6 +40,13 @@ function Level({ os }: { os: OS }) {
   const [attempt, setAttempt] = useState(0);
   const [reward, setReward] = useState<Reward | null>(null);
   const [menu, setMenu] = useState(false);
+  // Sertifikat beradigan yangi daraja olinganda burchakda havola ko'rinadi
+  const [certNotice, setCertNotice] = useState(false);
+  useEffect(() => {
+    if (!certNotice) return;
+    const timer = setTimeout(() => setCertNotice(false), 15_000);
+    return () => clearTimeout(timer);
+  }, [certNotice]);
 
   const index = items.findIndex((item) => item.id === currentId);
   const item = items[index];
@@ -88,6 +95,7 @@ function Level({ os }: { os: OS }) {
       const after = { ...progress, done: [...progress.done, key] };
       const section = sections.find((s) => s.entries.some((e) => e.id === item.id));
       const levelUp = rankOf(xpOf(after)).index > rankOf(xpOf(progress)).index;
+      if (levelUp && rankOf(xpOf(after)).index >= 1) setCertNotice(true);
       const cleared = !!section?.entries.every((e) => after.done.includes(keyOf(e.id)));
       const name = section && t(`groups.${section.id}`);
       setReward(
@@ -247,6 +255,13 @@ function Level({ os }: { os: OS }) {
         </section>
       </div>
       <AccessGranted reward={reward} />
+      {certNotice && (
+        <div role="status" className="fixed right-4 bottom-4 z-20 flex items-center gap-3 rounded-lg border border-neon bg-panel px-4 py-3 shadow-lg">
+          <span aria-hidden className="text-xl">🎓</span>
+          <Link to="/account" className="font-bold text-neon underline">{username ? t('certs.ready') : t('certs.signInShort')} →</Link>
+          <button type="button" onClick={() => setCertNotice(false)} aria-label={t('certs.close')} className="cursor-pointer text-muted hover:text-neon">✕</button>
+        </div>
+      )}
     </>
   );
 }
