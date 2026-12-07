@@ -17,7 +17,8 @@
     "linux": "The main system for servers and security specialists.",
     "macos": "A Unix-based terminal with macOS-specific commands.",
     "windows": "The classic Windows command line (CMD).",
-    "powershell": "The modern Windows shell with Verb-Noun commands."
+    "powershell": "The modern Windows shell with Verb-Noun commands.",
+    "git": "Version control: save changes, read history and work in branches."
   },
   "map": {
     "back": "Choose system",
@@ -71,7 +72,9 @@
     "access": "Permissions",
     "process": "Processes",
     "admin": "Administration",
-    "network": "Network"
+    "network": "Network",
+    "history": "History and undo",
+    "branches": "Branches and merging"
   },
   "game": {
     "rank": "Rank",
@@ -177,6 +180,20 @@
     "doneList": "Completed tasks"
   },
   "profile": {
+    "certificate": "Certificate",
+    "certificateHint": "A PDF certificate for the rank you reached. Unlocks at the Operator rank.",
+    "certificateDownload": "Download PDF",
+    "certDate": "DATE",
+    "certPlatform": "PLATFORM",
+    "certTasks": "Tasks",
+    "certXpLabel": "XP",
+    "certLevel": "Level",
+    "certScan": "Scan me",
+    "certLanguage": "Certificate language",
+    "certTitle": "CERTIFICATE",
+    "certPresented": "This certificate is presented to",
+    "certReached": "Rank reached on CyberTerminal",
+    "certXp": "{{xp}} XP",
     "settings": "Profile settings",
     "photo": "Photo",
     "upload": "Upload photo",

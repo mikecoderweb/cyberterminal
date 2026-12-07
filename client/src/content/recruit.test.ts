@@ -86,6 +86,15 @@ const solutions: Record<OS, Record<string, string[]>> = {
     lockdown: ['Stop-Service RemoteRegistry', 'Stop-Service WinRM', 'Start-Service wuauserv'],
     tampered: ['Get-FileHash release\\app2.exe', 'Remove-Item release\\app2.exe'],
   },
+  git: {
+    init: ['git init'], status: ['git status'], add: ['git add notes.txt'], commit: ['git commit -m "Add notes"'], log: ['git log --oneline'],
+    diff: ['git diff'], restore: ['git restore app.txt'], unstage: ['git restore --staged passwords.txt'], reset: ['git reset --hard HEAD~1'],
+    branch: ['git branch feature'], switch: ['git switch feature'], merge: ['git merge feature'],
+    first: ['git init', 'git add app.txt', 'git commit -m first'],
+    oops: ['git log', 'git reset --hard HEAD~1'],
+    history: ['git log --oneline', 'git show HEAD~1', 'submit CT{g1t_r3m3mb3rs}'],
+    conflict: ['git merge feature', 'echo mode=secure > config.txt', 'git add config.txt', 'git commit -m Merge'],
+  },
   windows: {
     move: ['move virus.bat quarantine'], rmdir: ['rmdir /s /q temp'], tree: ['tree /f'], cls: ['cls'], help: ['help copy'],
     history: ['history'], whoami: ['whoami'], hostname: ['hostname'], ver: ['ver'], systeminfo: ['systeminfo'], set: ['set'],
@@ -105,14 +114,14 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
       const passed = solutions[os][item.id].map((line) => {
         const result = execute(shell, line);
         // diff farq topsa ataylab "muvaffaqiyatsiz" kod qaytaradi
-        assert.ok(result.ok || item.id === 'open' || item.id === 'diff', `${line}: ${result.output}`);
+        assert.ok(result.ok || item.id === 'open' || item.id === 'diff' || line === 'git merge feature' && item.id === 'conflict', `${line}: ${result.output}`);
         return item.check(shell, line, result);
       });
       assert.deepEqual(passed, solutions[os][item.id].map((_, i, all) => i === all.length - 1));
@@ -121,7 +130,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -129,7 +138,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

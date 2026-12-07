@@ -16,7 +16,7 @@ import { createShell, type OS, type Result } from '../terminal/shell';
 
 export default function Recruit() {
   const { os } = useParams();
-  if (os !== 'linux' && os !== 'macos' && os !== 'windows' && os !== 'powershell') return <Navigate to="/" replace />;
+  if (os !== 'linux' && os !== 'macos' && os !== 'windows' && os !== 'powershell' && os !== 'git') return <Navigate to="/" replace />;
   // key: tizim almashganda holat qaytadan boshlanadi
   return <Level key={os} os={os} />;
 }

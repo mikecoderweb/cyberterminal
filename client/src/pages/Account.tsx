@@ -8,6 +8,10 @@ import GroupCard from '../components/GroupCard';
 import Avatar from '../components/Avatar';
 import RankBar from '../components/RankBar';
 import ShareProfile from '../components/ShareProfile';
+import { downloadPdf, makeCertificate } from '../certificate';
+import { SITE } from '../seo';
+import { languages } from '../i18n';
+import { rankOf, ranks, xpOf } from '../game';
 import { toAvatar } from '../image';
 
 const field = 'mt-1 w-full rounded border border-white/15 bg-bg px-3 py-2 font-mono focus:border-neon focus:outline-none';
@@ -26,13 +30,50 @@ function Card({ title, status, children }: { title: string; status?: Status; chi
 }
 
 export default function Account() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, progress, logout, saveProfile } = useAccount();
   const [photo, setPhoto] = useState<Status>(null);
   const [details, setDetails] = useState<Status>(null);
   const [password, setPassword] = useState<Status>(null);
+  const [certificate, setCertificate] = useState<Status>(null);
+  // Sertifikat tili sayt tilidan mustaqil: boshida joriy til tanlangan bo'ladi
+  const [certLang, setCertLang] = useState<(typeof languages)[number] | null>(null);
 
   if (!user) return <AuthForm />;
+
+  const certify = async () => {
+    const xp = xpOf(progress);
+    const lang = certLang ?? languages.find((l) => l === i18n.language) ?? 'uz';
+    const t = i18n.getFixedT(lang);
+    try {
+      const bytes = await makeCertificate({
+        title: t('profile.certTitle'),
+        presented: t('profile.certPresented'),
+        name: [user.firstName, user.lastName].filter(Boolean).join(' ') || user.username,
+        reached: t('profile.certReached'),
+        rank: t(`levels.${rankOf(xp).id}.name`),
+        skills: t(`levels.${rankOf(xp).id}.about`),
+        rankIndex: rankOf(xp).index,
+        ladder: ranks.map((r) => t(`levels.${r.id}.name`)),
+        xp: t('profile.certXp', { xp }),
+        stats: [
+          { label: t('profile.certTasks'), value: String(progress.done.length) },
+          { label: t('profile.certXpLabel'), value: String(xp) },
+          { label: t('profile.certLevel'), value: `${rankOf(xp).index + 1}/${ranks.length}` },
+        ],
+        qr: user.publicProfile ? `${SITE}/u/${user.username}` : SITE,
+        qrLabel: t('profile.certScan'),
+        dateLabel: t('profile.certDate'),
+        date: new Date().toLocaleDateString(lang),
+        siteLabel: t('profile.certPlatform'),
+        site: 'cyberterminal.onrender.com',
+      });
+      downloadPdf(bytes, `cyberterminal-${user.username}-${lang}.pdf`);
+      setCertificate(null);
+    } catch {
+      setCertificate({ ok: false, text: t('auth.errors.server') });
+    }
+  };
 
   const result = (error: string | null, success: string): Status =>
     error ? { ok: false, text: t(`auth.errors.${error}`, { defaultValue: t('auth.errors.server') }) } : { ok: true, text: t(success) };
@@ -153,6 +194,27 @@ export default function Account() {
           <button className={primary}>{t('profile.save')}</button>
         </form>
       </Card>
+
+      {rankOf(xpOf(progress)).index >= 1 && (
+        <Card title={t('profile.certificate')} status={certificate}>
+          <p className="text-sm text-muted">{t('profile.certificateHint')}</p>
+          <div role="group" aria-label={t('profile.certLanguage')} className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-muted">{t('profile.certLanguage')}:</span>
+            {languages.map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setCertLang(lang)}
+                aria-pressed={(certLang ?? i18n.language) === lang}
+                className="cursor-pointer rounded border border-white/15 px-3 py-1 font-mono text-sm uppercase text-muted aria-pressed:border-neon aria-pressed:bg-neon aria-pressed:text-bg"
+              >
+                {lang}
+              </button>
+            ))}
+          </div>
+          <button type="button" className={primary} onClick={() => void certify()}>{t('profile.certificateDownload')}</button>
+        </Card>
+      )}
 
       <Card title={t('profile.share')}>
         {user.publicProfile ? (

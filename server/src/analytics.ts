@@ -4,7 +4,7 @@ import type { StatRow } from './store/types';
 
 export const DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;
-const systems = ['linux', 'macos', 'windows', 'powershell'] as const;
+const systems = ['linux', 'macos', 'windows', 'powershell', 'git'] as const;
 
 const dayKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 

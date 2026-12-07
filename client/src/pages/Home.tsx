@@ -23,7 +23,7 @@ export default function Home() {
       <TryTerminal />
 
       <h2 className="mt-12 mb-5 font-mono text-cyan">$ {t('home.choose')}</h2>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {systems.map((os, index) => (
           <motion.div
             key={os.id}

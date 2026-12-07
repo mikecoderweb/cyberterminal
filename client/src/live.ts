@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Look } from './looks';
+import type { OS } from './terminal/shell';
 
 export type LiveEvent = { seq: number; type: 'join' | 'leave'; name: string; look: Look };
 export type LivePlayer = { away: boolean; id?: string; name: string; look: Look; score: number; solved: boolean; gained: number; correct: number; place: number; me: boolean };
@@ -8,7 +9,7 @@ export type LiveView = {
   isHost: boolean;
   name: string;
   status: 'lobby' | 'question' | 'review' | 'finished';
-  os: 'linux' | 'macos' | 'windows' | 'powershell';
+  os: OS;
   index: number;
   total: number;
   task: string | null;

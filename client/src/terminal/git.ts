@@ -1,0 +1,583 @@
+import { MAX_TEXT, done, fail, type Command, type Reply, type Shell } from './core';
+import { dir, file, getNode, resolvePath, type DirNode, type FsNode, type Tree } from './fs';
+
+/**
+ * Git simulyatori. Omborning holati fayl tizimidagi `.git/state` faylida (JSON) saqlanadi:
+ * shuning uchun "Qaytadan" tugmasi, server tekshiruvi va mashqning boshlang'ich holati
+ * oddiy fayllar bilan ishlaydi. Ishchi papka — oddiy fayllarning o'zi.
+ */
+export type Commit = { id: string; seq: number; message: string; parents: string[]; files: Record<string, string> };
+export type Repo = {
+  head: string;
+  refs: Record<string, string>;
+  commits: Record<string, Commit>;
+  index: Record<string, string>;
+  seq: number;
+  merging?: string;
+  mergeName?: string;
+  conflicts?: string[];
+};
+type Files = Record<string, string>;
+
+const STATE = '.git/state';
+const AUTHOR = 'Agent <agent@cyberterminal>';
+
+const hash = (text: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(16).padStart(8, '0').slice(0, 7);
+};
+
+const freshRepo = (): Repo => ({ head: 'main', refs: {}, commits: {}, index: {}, seq: 0 });
+
+const addCommit = (repo: Repo, message: string, parents: string[], files: Files): Commit => {
+  const seq = ++repo.seq;
+  const commit: Commit = { id: hash(`${seq}|${message}|${parents.join()}|${JSON.stringify(files)}`), seq, message, parents, files: { ...files } };
+  repo.commits[commit.id] = commit;
+  return commit;
+};
+
+export type Spec = {
+  /** `from` — ota commit tartib raqami (bo'lmasa oldingisi) */
+  history: { message: string; files: Files; from?: number }[];
+  /** Shox nomi -> commit tartib raqami. Ko'rsatilmasa main oxirgi commitda turadi */
+  refs?: Record<string, number>;
+  head?: string;
+  /** Ombor ishga tayyor holda: staged (index) va ishchi papkaga qo'shimcha o'zgarishlar */
+  stage?: Files;
+  work?: Files;
+  /** Ishchi papkadan olib tashlanadigan fayllar */
+  remove?: string[];
+};
+
+const nest = (files: Files): Tree => {
+  const root: Tree = {};
+  for (const [path, content] of Object.entries(files)) {
+    const parts = path.split('/');
+    let node = root;
+    for (const part of parts.slice(0, -1)) node = (node[part] ??= {}) as Tree;
+    node[parts[parts.length - 1]] = content;
+  }
+  return root;
+};
+
+/** Mashq boshlang'ich holati uchun tayyor ombor: papka tarkibi (ishchi fayllar + `.git`) */
+export function gitFolder(spec: Spec): Tree {
+  const repo = freshRepo();
+  repo.head = spec.head ?? 'main';
+  const ids: string[] = [];
+  for (const [i, entry] of spec.history.entries()) {
+    const parent = entry.from ?? i - 1;
+    ids.push(addCommit(repo, entry.message, parent >= 0 ? [ids[parent]] : [], entry.files).id);
+  }
+  repo.refs = Object.fromEntries(Object.entries({ main: ids.length - 1, ...spec.refs }).map(([name, i]) => [name, ids[i]]).filter(([, id]) => id));
+  const base = repo.commits[repo.refs[repo.head]]?.files ?? {};
+  repo.index = { ...base, ...spec.stage };
+  const work = { ...base, ...spec.stage, ...spec.work };
+  for (const path of spec.remove ?? []) delete work[path];
+  return { ...nest(work), '.git': { state: JSON.stringify(repo) } };
+}
+
+// ---------- fayl tizimi bilan ishlash ----------
+
+const rootOf = (shell: Shell): string | undefined => {
+  let path = shell.cwd;
+  for (;;) {
+    if (getNode(shell.root, `${path}/.git`)?.type === 'dir') return path;
+    if (path === '/') return undefined;
+    path = path.slice(0, path.lastIndexOf('/')) || '/';
+  }
+};
+
+const load = (shell: Shell, root: string): Repo => {
+  const node = getNode(shell.root, `${root}/${STATE}`);
+  if (node?.type === 'file') {
+    try {
+      return JSON.parse(node.content) as Repo;
+    } catch {
+      /* buzilgan holat: yangi ombor */
+    }
+  }
+  return freshRepo();
+};
+
+const save = (shell: Shell, root: string, repo: Repo) => {
+  const folder = getNode(shell.root, `${root}/.git`) as DirNode;
+  folder.children.set('state', file(JSON.stringify(repo)));
+};
+
+/** Ishchi papkadagi (`.git`siz) hamma fayllar */
+const workFiles = (shell: Shell, root: string): Files => {
+  const out: Files = {};
+  const walk = (node: FsNode, prefix: string) => {
+    if (node.type !== 'dir') return;
+    for (const [name, child] of node.children) {
+      if (name === '.git') continue;
+      if (child.type === 'file') {
+        if (!child.link) out[prefix + name] = child.content;
+      } else walk(child, `${prefix}${name}/`);
+    }
+  };
+  const top = getNode(shell.root, root);
+  if (top) walk(top, '');
+  return out;
+};
+
+const writeWork = (shell: Shell, root: string, path: string, content: string) => {
+  let node = getNode(shell.root, root) as DirNode;
+  const parts = path.split('/');
+  for (const part of parts.slice(0, -1)) {
+    let next = node.children.get(part);
+    if (next?.type !== 'dir') node.children.set(part, (next = dir()));
+    node = next;
+  }
+  node.children.set(parts[parts.length - 1], file(content));
+};
+
+const removeWork = (shell: Shell, root: string, path: string) => {
+  const parts = path.split('/');
+  const parent = getNode(shell.root, `${root}/${parts.slice(0, -1).join('/')}`);
+  if (parent?.type === 'dir') parent.children.delete(parts[parts.length - 1]);
+};
+
+/** Ishchi papkani berilgan holatga keltiradi: `from` da bo'lib, `to` da yo'q fayllar o'chadi */
+const checkoutFiles = (shell: Shell, root: string, from: Files, to: Files) => {
+  for (const path of Object.keys(from)) if (!(path in to)) removeWork(shell, root, path);
+  for (const [path, content] of Object.entries(to)) writeWork(shell, root, path, content);
+};
+
+// ---------- hisob-kitob ----------
+
+const headId = (repo: Repo) => repo.refs[repo.head];
+const headFiles = (repo: Repo): Files => repo.commits[headId(repo)]?.files ?? {};
+const ancestors = (repo: Repo, id: string | undefined) => {
+  const seen = new Set<string>();
+  const stack = id ? [id] : [];
+  while (stack.length) {
+    const next = stack.pop()!;
+    if (seen.has(next)) continue;
+    seen.add(next);
+    stack.push(...repo.commits[next].parents);
+  }
+  return seen;
+};
+const sameFiles = (a: Files, b: Files) => {
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  return [...keys].every((k) => a[k] === b[k]);
+};
+const sorted = (paths: Iterable<string>) => [...paths].sort();
+
+/** Ishchi papka yo'li (cwd ga nisbatan) -> ombor ildiziga nisbatan yo'l */
+const relative = (shell: Shell, root: string, path: string) => {
+  const full = resolvePath(shell.cwd, path, shell.home);
+  if (full === root) return '';
+  return full.startsWith(`${root}/`) ? full.slice(root.length + 1) : undefined;
+};
+
+type Change = [kind: 'new file' | 'modified' | 'deleted', path: string];
+const changes = (from: Files, to: Files): Change[] => {
+  const out: Change[] = [];
+  for (const path of sorted(new Set([...Object.keys(from), ...Object.keys(to)]))) {
+    if (!(path in from)) out.push(['new file', path]);
+    else if (!(path in to)) out.push(['deleted', path]);
+    else if (from[path] !== to[path]) out.push(['modified', path]);
+  }
+  return out;
+};
+
+const label = (change: Change) => `\t${(change[0] + ':').padEnd(12)}${change[1]}`;
+
+function statusText(repo: Repo, work: Files) {
+  const staged = changes(headFiles(repo), repo.index);
+  const unstaged = changes(
+    repo.index,
+    Object.fromEntries(Object.keys(repo.index).filter((p) => p in work).map((p) => [p, work[p]])),
+  ).filter(([, path]) => !repo.conflicts?.includes(path));
+  const untracked = sorted(Object.keys(work).filter((p) => !(p in repo.index)));
+  const conflicts = repo.conflicts ?? [];
+  const out = [`On branch ${repo.head}`];
+  if (!headId(repo)) out.push('', 'No commits yet');
+  if (repo.merging) out.push(conflicts.length ? 'You have unmerged paths.\n  (fix conflicts and run "git commit")' : 'All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)');
+  if (conflicts.length) out.push('', 'Unmerged paths:', '  (use "git add <file>..." to mark resolution)', ...conflicts.map((p) => `\tboth modified:   ${p}`));
+  const stagedShown = staged.filter(([, path]) => !conflicts.includes(path));
+  if (stagedShown.length) out.push('', 'Changes to be committed:', '  (use "git restore --staged <file>..." to unstage)', ...stagedShown.map(label));
+  if (unstaged.length) out.push('', 'Changes not staged for commit:', '  (use "git add <file>..." to update what will be committed)', ...unstaged.map(label));
+  if (untracked.length) out.push('', 'Untracked files:', '  (use "git add <file>..." to include in what will be committed)', ...untracked.map((p) => `\t${p}`));
+  if (!stagedShown.length && !unstaged.length && !untracked.length && !conflicts.length)
+    out.push(headId(repo) ? 'nothing to commit, working tree clean' : 'nothing to commit (create/copy files and use "git add" to track)');
+  else if (!stagedShown.length && !conflicts.length)
+    out.push('', unstaged.length ? 'no changes added to commit (use "git add" and/or "git commit -a")' : 'nothing added to commit but untracked files present (use "git add" to track)');
+  return out.join('\n');
+}
+
+const diffText = (from: Files, to: Files, only?: string[]) => {
+  const out: string[] = [];
+  for (const [, path] of changes(from, to)) {
+    if (only && !only.includes(path)) continue;
+    const a = from[path]?.replace(/\n$/, '').split('\n') ?? [];
+    const b = to[path]?.replace(/\n$/, '').split('\n') ?? [];
+    let start = 0;
+    while (start < a.length && start < b.length && a[start] === b[start]) start++;
+    let end = 0;
+    while (end < a.length - start && end < b.length - start && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
+    const removed = a.slice(start, a.length - end);
+    const added = b.slice(start, b.length - end);
+    out.push(
+      `diff --git a/${path} b/${path}`,
+      ...(path in from ? [] : ['new file mode 100644']),
+      ...(path in to ? [] : ['deleted file mode 100644']),
+      `--- ${path in from ? `a/${path}` : '/dev/null'}`,
+      `+++ ${path in to ? `b/${path}` : '/dev/null'}`,
+      `@@ -${start + 1},${removed.length} +${start + 1},${added.length} @@`,
+      ...removed.map((l) => `-${l}`),
+      ...added.map((l) => `+${l}`),
+    );
+  }
+  return out.join('\n');
+};
+
+const resolveRev = (repo: Repo, rev: string): string | undefined => {
+  const match = /^(.+?)(?:~(\d+))?$/.exec(rev);
+  if (!match) return undefined;
+  let id: string | undefined = match[1] === 'HEAD' ? headId(repo) : (repo.refs[match[1]] ?? Object.keys(repo.commits).find((c) => c.startsWith(match[1]) && match[1].length >= 4));
+  for (let n = Number(match[2] ?? 0); n > 0 && id; n--) id = repo.commits[id].parents[0];
+  return id;
+};
+
+const decorate = (repo: Repo, id: string) => {
+  const names = Object.entries(repo.refs).filter(([, ref]) => ref === id).map(([name]) => name);
+  const labels = names.map((name) => (name === repo.head ? `HEAD -> ${name}` : name));
+  return labels.length ? ` (${labels.sort((a) => (a.startsWith('HEAD') ? -1 : 1)).join(', ')})` : '';
+};
+
+const logOrder = (repo: Repo) => [...ancestors(repo, headId(repo))].map((id) => repo.commits[id]).sort((a, b) => b.seq - a.seq);
+
+// ---------- buyruqlar ----------
+
+const NOT_REPO = 'fatal: not a git repository (or any of the parent directories): .git';
+
+type Run = { shell: Shell; root: string; repo: Repo; args: string[] };
+
+/** Faqat tracked fayllar o'zgargan bo'lsa true (checkout/merge ularni yozib yubormasligi uchun) */
+const dirty = (repo: Repo, work: Files) =>
+  !sameFiles(repo.index, headFiles(repo)) || Object.keys(repo.index).some((p) => work[p] !== repo.index[p]);
+
+function switchTo(run: Run, name: string, create: boolean): Reply {
+  const { shell, root, repo } = run;
+  const exists = name in repo.refs;
+  if (create && (exists || !headId(repo))) return fail(exists ? `fatal: a branch named '${name}' already exists` : `fatal: cannot create branch '${name}' without a commit`);
+  if (!create && !exists) return fail(`error: pathspec '${name}' did not match any file(s) known to git`);
+  if (name === repo.head && !create) return done(`Already on '${name}'`);
+  const target = create ? headFiles(repo) : repo.commits[repo.refs[name]].files;
+  const from = headFiles(repo);
+  const work = workFiles(shell, root);
+  const blocked = Object.keys({ ...from, ...target }).filter((p) => from[p] !== target[p] && (work[p] !== from[p] || repo.index[p] !== from[p]));
+  if (blocked.length)
+    return fail(`error: Your local changes to the following files would be overwritten by checkout:\n${blocked.sort().map((p) => `\t${p}`).join('\n')}\nPlease commit your changes or stash them before you switch branches.\nAborting`);
+  if (create) repo.refs[name] = headId(repo);
+  checkoutFiles(shell, root, from, target);
+  for (const path of Object.keys(repo.index)) if (!(path in target)) delete repo.index[path];
+  Object.assign(repo.index, Object.fromEntries(Object.entries(target).filter(([p]) => from[p] !== target[p] || !(p in repo.index))));
+  repo.head = name;
+  save(shell, root, repo);
+  return done(create ? `Switched to a new branch '${name}'` : `Switched to branch '${name}'`);
+}
+
+function mergeBranch(run: Run, name: string): Reply {
+  const { shell, root, repo } = run;
+  if (name === '--abort') {
+    if (!repo.merging) return fail('fatal: There is no merge to abort (MERGE_HEAD missing).');
+    checkoutFiles(shell, root, workFiles(shell, root), headFiles(repo));
+    repo.index = { ...headFiles(repo) };
+    delete repo.merging, delete repo.mergeName, delete repo.conflicts;
+    save(shell, root, repo);
+    return done();
+  }
+  if (repo.merging) return fail('error: You have not concluded your merge (MERGE_HEAD exists).\nfatal: Exiting because of unfinished merge.');
+  const other = repo.refs[name];
+  if (!other) return fail(`merge: ${name} - not something we can merge`);
+  const ours = headId(repo);
+  if (!ours) return fail('fatal: You cannot merge into a branch without commits.');
+  const mine = ancestors(repo, ours);
+  if (mine.has(other)) return done('Already up to date.');
+  const work = workFiles(shell, root);
+  if (dirty(repo, work)) return fail('error: Your local changes would be overwritten by merge.\nPlease commit your changes before you merge.\nAborting');
+
+  const theirs = repo.commits[other].files;
+  const here = repo.commits[ours].files;
+  // Fast-forward
+  if (ancestors(repo, other).has(ours)) {
+    checkoutFiles(shell, root, here, theirs);
+    repo.refs[repo.head] = other;
+    repo.index = { ...theirs };
+    save(shell, root, repo);
+    return done(`Updating ${ours}..${other}\nFast-forward\n${changes(here, theirs).map(([k, p]) => ` ${p} (${k})`).join('\n')}`);
+  }
+  const common = [...ancestors(repo, other)].filter((id) => mine.has(id)).sort((a, b) => repo.commits[b].seq - repo.commits[a].seq)[0];
+  const base = common ? repo.commits[common].files : {};
+  const merged: Files = {};
+  const conflicts: string[] = [];
+  const notes: string[] = [];
+  for (const path of sorted(new Set([...Object.keys(base), ...Object.keys(here), ...Object.keys(theirs)]))) {
+    const [b, o, t] = [base[path], here[path], theirs[path]];
+    let value: string | undefined;
+    if (o === t) value = o;
+    else if (o === b) value = t;
+    else if (t === b) value = o;
+    else {
+      conflicts.push(path);
+      notes.push(`Auto-merging ${path}`, `CONFLICT (content): Merge conflict in ${path}`);
+      value = `<<<<<<< HEAD\n${o ?? ''}${o?.endsWith('\n') || !o ? '' : '\n'}=======\n${t ?? ''}${t?.endsWith('\n') || !t ? '' : '\n'}>>>>>>> ${name}\n`;
+    }
+    if (value !== undefined) merged[path] = value;
+  }
+  checkoutFiles(shell, root, here, merged);
+  if (conflicts.length) {
+    repo.index = { ...here, ...Object.fromEntries(Object.entries(merged).filter(([p]) => !conflicts.includes(p))) };
+    repo.merging = other;
+    repo.mergeName = name;
+    repo.conflicts = conflicts;
+    save(shell, root, repo);
+    return { out: `${notes.join('\n')}\nAutomatic merge failed; fix conflicts and then commit the result.`, ok: false };
+  }
+  const commit = addCommit(repo, `Merge branch '${name}'`, [ours, other], merged);
+  repo.refs[repo.head] = commit.id;
+  repo.index = { ...merged };
+  save(shell, root, repo);
+  return done(`Merge made by the 'ort' strategy.\n${changes(here, merged).map(([k, p]) => ` ${p} (${k})`).join('\n')}`);
+}
+
+function commitCmd(run: Run): Reply {
+  const { shell, root, repo, args } = run;
+  let message: string | undefined;
+  let all = false;
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '-m') message = args[++i];
+    else if (/^-[a-z]*m$/.test(arg)) {
+      all ||= arg.includes('a');
+      message = args[++i];
+    } else if (arg === '-a' || arg === '--all') all = true;
+    else if (arg.startsWith('--message=')) message = arg.slice(10);
+    else return fail(`error: unknown option '${arg}'`);
+  }
+  if (repo.conflicts?.length) return fail('error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use \'git add <file>\'\nfatal: Exiting because of an unresolved conflict.');
+  if (all) {
+    const work = workFiles(shell, root);
+    for (const path of Object.keys(repo.index)) {
+      if (path in work) repo.index[path] = work[path];
+      else delete repo.index[path];
+    }
+  }
+  const before = headFiles(repo);
+  if (!repo.merging && sameFiles(before, repo.index)) {
+    const status = statusText(repo, workFiles(shell, root));
+    return fail(status.includes('Untracked') || status.includes('not staged') ? status : 'nothing to commit, working tree clean');
+  }
+  if (message === undefined && repo.merging) message = `Merge branch '${repo.mergeName}'`;
+  if (!message?.trim()) return fail('Aborting commit due to empty commit message.');
+  const first = !headId(repo);
+  const parents = [headId(repo), repo.merging].filter((id): id is string => !!id);
+  const commit = addCommit(repo, message, parents, repo.index);
+  repo.refs[repo.head] = commit.id;
+  delete repo.merging, delete repo.mergeName, delete repo.conflicts;
+  save(shell, root, repo);
+  const count = changes(before, commit.files).length;
+  return done(`[${repo.head}${first ? ' (root-commit)' : ''} ${commit.id}] ${message}\n ${count} file${count === 1 ? '' : 's'} changed`);
+}
+
+function addCmd(run: Run): Reply {
+  const { shell, root, repo, args } = run;
+  const paths = args.filter((a) => !a.startsWith('-') || a === '-');
+  const all = args.includes('-A') || args.includes('--all');
+  if (!paths.length && !all) return fail('Nothing specified, nothing added.\nhint: Maybe you wanted to say \'git add .\'?');
+  const work = workFiles(shell, root);
+  const targets = all ? [''] : paths.map((p) => relative(shell, root, p));
+  for (const [i, target] of targets.entries()) {
+    if (target === undefined) return fail(`fatal: ${paths[i]}: '${paths[i]}' is outside repository at '${root}'`);
+    const inside = (path: string) => target === '' || path === target || path.startsWith(`${target}/`);
+    const matched = [...Object.keys(work), ...Object.keys(repo.index)].filter(inside);
+    if (!matched.length) return fail(`fatal: pathspec '${paths[i]}' did not match any files`);
+    for (const path of matched) {
+      if (path in work) repo.index[path] = work[path];
+      else delete repo.index[path];
+      if (repo.conflicts) repo.conflicts = repo.conflicts.filter((c) => c !== path);
+    }
+  }
+  save(shell, root, repo);
+  return done();
+}
+
+function restoreCmd(run: Run, args: string[], staged: boolean): Reply {
+  const { shell, root, repo } = run;
+  const paths = args.filter((a) => !a.startsWith('-'));
+  if (!paths.length) return fail('fatal: you must specify path(s) to restore');
+  const work = workFiles(shell, root);
+  const source = staged ? headFiles(repo) : repo.index;
+  for (const path of paths) {
+    const rel = relative(shell, root, path);
+    const keys = rel === undefined ? [] : [...new Set([...Object.keys(source), ...Object.keys(work), ...Object.keys(repo.index)])].filter((p) => rel === '' || p === rel || p.startsWith(`${rel}/`));
+    if (!keys.length || !keys.some((p) => p in source || (staged && p in repo.index))) return fail(`error: pathspec '${path}' did not match any file(s) known to git`);
+    for (const key of keys) {
+      if (staged) {
+        if (key in source) repo.index[key] = source[key];
+        else delete repo.index[key];
+      } else if (key in source) writeWork(shell, root, key, source[key]);
+      else if (key in work && key in repo.index) removeWork(shell, root, key);
+    }
+  }
+  save(shell, root, repo);
+  return done();
+}
+
+function resetCmd(run: Run): Reply {
+  const { shell, root, repo, args } = run;
+  const mode = args.find((a) => a === '--soft' || a === '--hard') ?? '--mixed';
+  const rest = args.filter((a) => !a.startsWith('--'));
+  const rev = rest.find((a) => resolveRev(repo, a));
+  const paths = rest.filter((a) => a !== rev);
+  if (paths.length) return restoreCmd(run, paths, true);
+  const target = rev ? resolveRev(repo, rev) : headId(repo);
+  if (!target) return fail(`fatal: ambiguous argument '${rest[0] ?? 'HEAD'}': unknown revision or path not in the working tree.`);
+  const before = headFiles(repo);
+  repo.refs[repo.head] = target;
+  const files = repo.commits[target].files;
+  if (mode !== '--soft') repo.index = { ...files };
+  if (mode === '--hard') {
+    checkoutFiles(shell, root, { ...workFiles(shell, root), ...before }, files);
+    delete repo.merging, delete repo.mergeName, delete repo.conflicts;
+  }
+  save(shell, root, repo);
+  return done(mode === '--hard' ? `HEAD is now at ${target} ${repo.commits[target].message}` : mode === '--mixed' ? 'Unstaged changes after reset:' : undefined);
+}
+
+function branchCmd(run: Run): Reply {
+  const { shell, root, repo, args } = run;
+  const del = args.find((a) => a === '-d' || a === '-D');
+  const names = args.filter((a) => !a.startsWith('-'));
+  if (del) {
+    for (const name of names) {
+      if (!(name in repo.refs)) return fail(`error: branch '${name}' not found.`);
+      if (name === repo.head) return fail(`error: Cannot delete branch '${name}' checked out`);
+      if (del === '-d' && !ancestors(repo, headId(repo)).has(repo.refs[name])) return fail(`error: the branch '${name}' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D ${name}'.`);
+      const id = repo.refs[name];
+      delete repo.refs[name];
+      save(shell, root, repo);
+      return done(`Deleted branch ${name} (was ${id}).`);
+    }
+    return fail('fatal: branch name required');
+  }
+  if (!names.length) {
+    const all = sorted(new Set([...Object.keys(repo.refs), repo.head]));
+    return done(all.map((n) => `${n === repo.head ? '*' : ' '} ${n}`).join('\n'));
+  }
+  const [name] = names;
+  if (!headId(repo)) return fail(`fatal: not a valid object name: '${repo.head}'`);
+  if (name in repo.refs) return fail(`fatal: a branch named '${name}' already exists`);
+  if (!/^[\w][\w./-]*$/.test(name)) return fail(`fatal: '${name}' is not a valid branch name`);
+  repo.refs[name] = headId(repo);
+  save(shell, root, repo);
+  return done();
+}
+
+function logCmd(run: Run): Reply {
+  const { repo, args } = run;
+  if (!headId(repo)) return fail(`fatal: your current branch '${repo.head}' does not have any commits yet`);
+  const oneline = args.includes('--oneline');
+  const limit = Number(args.find((a) => /^-\d+$/.test(a))?.slice(1) ?? args[args.indexOf('-n') + 1] ?? Infinity) || Infinity;
+  const commits = logOrder(repo).slice(0, args.includes('-n') || args.some((a) => /^-\d+$/.test(a)) ? limit : undefined);
+  return done(
+    commits
+      .map((c) =>
+        oneline
+          ? `${c.id}${decorate(repo, c.id)} ${c.message}`
+          : [`commit ${c.id}${decorate(repo, c.id)}`, ...(c.parents.length > 1 ? [`Merge: ${c.parents.join(' ')}`] : []), `Author: ${AUTHOR}`, 'Date:   Mon Dec 7 10:00:00 2026', '', `    ${c.message}`, ''].join('\n'),
+      )
+      .join(oneline ? '\n' : '\n')
+      .trimEnd(),
+  );
+}
+
+const subcommands: Record<string, (run: Run) => Reply> = {
+  show: ({ repo, args }) => {
+    const id = resolveRev(repo, args.find((a) => !a.startsWith('-')) ?? 'HEAD');
+    if (!id) return fail(`fatal: ambiguous argument '${args[0] ?? 'HEAD'}': unknown revision or path not in the working tree.`);
+    const commit = repo.commits[id];
+    const before = repo.commits[commit.parents[0]]?.files ?? {};
+    return done([`commit ${id}${decorate(repo, id)}`, `Author: ${AUTHOR}`, 'Date:   Mon Dec 7 10:00:00 2026', '', `    ${commit.message}`, '', diffText(before, commit.files)].join('\n').trimEnd());
+  },
+  status: ({ shell, root, repo }) => done(statusText(repo, workFiles(shell, root))),
+  add: addCmd,
+  commit: commitCmd,
+  log: logCmd,
+  branch: branchCmd,
+  merge: (run) => (run.args[0] ? mergeBranch(run, run.args[0]) : fail('fatal: No remote for the current branch.')),
+  reset: resetCmd,
+  restore: (run) => restoreCmd(run, run.args, run.args.includes('--staged') || run.args.includes('-S')),
+  diff: ({ shell, root, repo, args }) => {
+    const work = workFiles(shell, root);
+    const paths = args.filter((a) => !a.startsWith('-')).map((a) => relative(shell, root, a)).filter((p): p is string => p !== undefined && p !== '');
+    if (args.includes('--staged') || args.includes('--cached')) return done(diffText(headFiles(repo), repo.index, paths.length ? paths : undefined));
+    const current = Object.fromEntries(Object.keys(repo.index).filter((p) => p in work).map((p) => [p, work[p]]));
+    return done(diffText(repo.index, current, paths.length ? paths : undefined));
+  },
+  rm: ({ shell, root, repo, args }) => {
+    const cached = args.includes('--cached');
+    const paths = args.filter((a) => !a.startsWith('-'));
+    if (!paths.length) return fail('usage: git rm [--cached] <file>...');
+    for (const path of paths) {
+      const rel = relative(shell, root, path);
+      if (rel === undefined || !(rel in repo.index)) return fail(`fatal: pathspec '${path}' did not match any files`);
+      delete repo.index[rel];
+      if (!cached) removeWork(shell, root, rel);
+    }
+    save(shell, root, repo);
+    return done(paths.map((p) => `rm '${p}'`).join('\n'));
+  },
+  switch: (run) => {
+    const create = run.args.includes('-c') || run.args.includes('--create');
+    const name = run.args.find((a) => !a.startsWith('-'));
+    return name ? switchTo(run, name, create) : fail('fatal: missing branch or commit argument');
+  },
+  checkout: (run) => {
+    const { args } = run;
+    const dashes = args.indexOf('--');
+    if (dashes >= 0) return restoreCmd(run, args.slice(dashes + 1), false);
+    const create = args.includes('-b');
+    const name = args.find((a) => !a.startsWith('-'));
+    return name ? switchTo(run, name, create) : fail('fatal: missing branch or commit argument');
+  },
+};
+
+export const git: Record<string, Command> = {
+  git: {
+    help: 'distributed version control: init, add, commit, status, log, diff, branch, switch, merge, restore, reset',
+    run: ({ shell, args }) => {
+      const [sub, ...rest] = args;
+      if (!sub || sub === '--help' || sub === 'help')
+        return done('usage: git <command> [<args>]\n\n  init      create an empty repository\n  add       stage changes\n  commit    record staged changes\n  status    show the working tree state\n  log       show history\n  diff      show changes\n  branch    list or create branches\n  switch    change branch\n  merge     join two histories\n  restore   undo changes\n  reset     move HEAD / unstage');
+      if (sub === '--version' || sub === 'version') return done('git version 2.45.0 (simulated)');
+      if (sub === 'config') return done();
+      if (sub === 'init') {
+        const target = shell.cwd;
+        const cwdNode = getNode(shell.root, target) as DirNode;
+        if (cwdNode.children.get('.git')?.type === 'dir') return done(`Reinitialized existing Git repository in ${target}/.git/`);
+        cwdNode.children.set('.git', dir({ state: JSON.stringify(freshRepo()) }));
+        return done(`Initialized empty Git repository in ${target}/.git/`);
+      }
+      const root = rootOf(shell);
+      if (!root) return fail(NOT_REPO);
+      const handler = Object.hasOwn(subcommands, sub) ? subcommands[sub] : undefined;
+      if (!handler) return fail(`git: '${sub}' is not a git command. See 'git --help'.`);
+      const reply = handler({ shell, root, repo: load(shell, root), args: rest });
+      return reply.out && reply.out.length > MAX_TEXT ? { ...reply, out: reply.out.slice(0, MAX_TEXT) } : reply;
+    },
+  },
+};
+
+/** Tekshiruv uchun: ombor holatini o'qiydi (yo'q bo'lsa undefined) */
+export function repoOf(shell: Shell, path = shell.home): Repo | undefined {
+  const node = getNode(shell.root, `${path}/${STATE}`);
+  return node?.type === 'file' ? (JSON.parse(node.content) as Repo) : undefined;
+}
+export { workFiles, headFiles, ancestors, logOrder };

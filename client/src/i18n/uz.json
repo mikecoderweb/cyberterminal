@@ -17,7 +17,8 @@
     "linux": "Serverlar va xavfsizlik mutaxassislarining asosiy tizimi.",
     "macos": "Unix asosidagi terminal va macOS'ga xos buyruqlar.",
     "windows": "Klassik Windows buyruq qatori (CMD).",
-    "powershell": "Windows'ning zamonaviy qobiği: Fe'l-Ot buyruqlari."
+    "powershell": "Windows'ning zamonaviy qobiği: Fe'l-Ot buyruqlari.",
+    "git": "Versiyalarni boşqarish: o'zgarişlarni saqlang, tarixni köring, shoxlarda ishlang."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -71,7 +72,9 @@
     "access": "Ruxsatlar",
     "process": "Jarayonlar",
     "admin": "Administratorlik",
-    "network": "Tarmoq"
+    "network": "Tarmoq",
+    "history": "Tarix va qaytariş",
+    "branches": "Shoxlar va birlaştiriş"
   },
   "game": {
     "rank": "Daraja",
@@ -177,6 +180,20 @@
     "doneList": "Bajargan vazifalari"
   },
   "profile": {
+    "certificate": "Sertifikat",
+    "certificateHint": "Erişgan darajangiz uçun PDF sertifikat. «Operator» darajasidan boşlab oçiladi.",
+    "certificateDownload": "PDF yuklab oliş",
+    "certDate": "SANA",
+    "certPlatform": "PLATFORMA",
+    "certTasks": "Vazifalar",
+    "certXpLabel": "XP",
+    "certLevel": "Daraja",
+    "certScan": "Skanerlang",
+    "certLanguage": "Sertifikat tili",
+    "certTitle": "SERTIFIKAT",
+    "certPresented": "Ushbu sertifikat taqdim etiladi",
+    "certReached": "CyberTerminal'da erişgan darajasi",
+    "certXp": "{{xp}} XP",
     "settings": "Profil sozlamalari",
     "photo": "Rasm",
     "upload": "Rasm yuklaş",

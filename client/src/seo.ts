@@ -23,6 +23,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Windows CMD buyruqlari — darslar va maşqlar | CyberTerminal",
       "description": "Windows buyruq qatori (CMD) buyruqlarini amaliy topşiriqlar bilan örganing."
     },
+    "/git": {
+      "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
+      "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
+    },
     "/powershell": {
       "title": "PowerShell buyruqlari — öyin orqali darslar | CyberTerminal",
       "description": "PowerShell cmdlet'larini brauzerda maşq qilib örganing."
@@ -49,6 +53,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Windows CMD commands — lessons and practice | CyberTerminal",
       "description": "Learn Windows Command Prompt with practical tasks."
     },
+    "/git": {
+      "title": "Git commands — learn history and branches | CyberTerminal",
+      "description": "Practise Git in your browser: commits, branches, merges and conflicts."
+    },
     "/powershell": {
       "title": "PowerShell commands — learn by playing | CyberTerminal",
       "description": "Practise PowerShell cmdlets in your browser."
@@ -74,6 +82,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/windows": {
       "title": "Команды Windows CMD — уроки и практика | CyberTerminal",
       "description": "Командная строка Windows на практических заданиях."
+    },
+    "/git": {
+      "title": "Команды Git — история и ветки | CyberTerminal",
+      "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
     },
     "/powershell": {
       "title": "Команды PowerShell — обучение в игре | CyberTerminal",

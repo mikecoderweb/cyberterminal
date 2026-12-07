@@ -15,6 +15,16 @@ const shapes: Record<OS, React.ReactNode> = {
   ),
   // To'rtta oyna
   windows: <path d="M6 18 45 12v36H6ZM49 11 94 5v43H49ZM6 52h39v36L6 82ZM49 52h45v43l-45-6Z" />,
+  // Tarmoqlangan tarix: ikki shox va birlashuv
+  git: (
+    <>
+      <path d="M30 14h10v40H30ZM30 54c0 14 12 20 30 20h6V64h-6c-12 0-20-2-20-10Z" />
+      <circle cx="35" cy="16" r="11" />
+      <circle cx="35" cy="84" r="11" />
+      <circle cx="72" cy="69" r="11" />
+      <path d="M30 72h10v12H30Z" />
+    </>
+  ),
   // Qiyshiq oyna ichida >_
   powershell: (
     <path fillRule="evenodd" d="M22 14h72a4 4 0 0 1 4 5L82 82a6 6 0 0 1-6 4H6a4 4 0 0 1-4-5l14-63a6 6 0 0 1 6-4ZM32 28l-6 8 22 15-29 20 6 8 40-27v-6ZM48 68v9h26v-9Z" />

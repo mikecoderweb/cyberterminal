@@ -19,6 +19,7 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
   linux: { title: 'agent@cyber: ~', background: '#0a0f1c', foreground: '#e6edf7', cursor: '#39ff88', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
   macos: { title: 'agent — -zsh — 80×24', background: '#1e1e1e', foreground: '#f2f2f2', cursor: '#cbd5e1', banner: 'Last login: Sat Dec  5 21:45:02 on ttys000\n' },
   windows: { title: 'Command Prompt', background: '#0c0c0c', foreground: '#cccccc', cursor: '#cccccc', banner: 'Microsoft Windows [Version 10.0.26100.1]\n(c) Microsoft Corporation. All rights reserved.\n' },
+  git: { title: 'agent@cyber: ~/project (git)', background: '#14110f', foreground: '#f1e9e2', cursor: '#fb923c', banner: 'Git practice sandbox (simulated)\n' },
   powershell: { title: 'Windows PowerShell', background: '#012456', foreground: '#eeedf0', cursor: '#fedb4c', banner: 'Windows PowerShell (simulated)\nCopyright (C) Microsoft Corporation. All rights reserved.\n' },
 };
 

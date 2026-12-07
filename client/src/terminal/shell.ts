@@ -4,6 +4,7 @@ import { linux, macos, unix, variablesOf, wildcard } from './unix';
 import { fromWindows, toWindows, windows } from './windows';
 import { editors, legacyNetwork } from './programs';
 import { cmdletNames, powershell } from './powershell';
+import { git } from './git';
 import { isWindows } from './core';
 
 export { createShell, type OS, type Shell } from './core';
@@ -70,6 +71,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
   (tables ??= {
     linux: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared },
     macos: { ...unix, ...textTools, ...macos, ...editors, ...unixShared },
+    git: { ...unix, ...textTools, ...editors, ...unixShared, ...git },
     windows: { ...windows, ...windowsShared },
     powershell,
   })[shell.os];
