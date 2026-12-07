@@ -68,7 +68,7 @@ export function rankOf(xp: number) {
 export function badgesOf(progress: Progress) {
   const counts = systems.map((os) => countOf(progress, os).done);
   // "Barcha tizimlar" nishoni faqat terminal tizimlari uchun (Git va Bash alohida yo'nalishlar)
-  const shells = systems.filter((os) => os !== 'git' && os !== 'bash' && os !== 'docker' && os !== 'nmap' && os !== 'sql' && os !== 'regex' && os !== 'ssh' && os !== 'soc' && os !== 'web' && os !== 'crypto' && os !== 'forensics' && os !== 'hardening');
+  const shells = systems.filter((os) => os !== 'git' && os !== 'bash' && os !== 'docker' && os !== 'nmap' && os !== 'sql' && os !== 'regex' && os !== 'ssh' && os !== 'soc' && os !== 'web' && os !== 'crypto' && os !== 'forensics' && os !== 'hardening' && os !== 'netdef');
   const total = counts.reduce((a, b) => a + b, 0);
   const has = (id: string) => systems.some((os) => progress.done.includes(keyOf(os, id)));
   return [

@@ -42,6 +42,10 @@ const shapes: Record<OS, React.ReactNode> = {
   forensics: (
     <path fillRule="evenodd" d="M40 6a34 34 0 1 0 20 61l26 26 8-8-26-26A34 34 0 0 0 40 6Zm0 10a24 24 0 1 1 0 48 24 24 0 0 1 0-48Zm-2 8c-8 0-14 6-14 14h8c0-4 2-6 6-6s6 2 6 6c0 6-8 8-8 16h8c0-6 8-8 8-16 0-8-6-14-14-14Z" />
   ),
+  // Network Defense
+  netdef: (
+    <path fillRule="evenodd" d="M50 4 14 18v26c0 22 14 38 36 48 22-10 36-26 36-48V18L50 4Zm0 12 26 10v18c0 14-8 26-26 34-18-8-26-20-26-34V26l26-10Zm-3 18a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" />
+  ),
   // Linux Hardening
   hardening: (
     <path fillRule="evenodd" d="M50 4 12 20v28c0 24 16 40 38 48 22-8 38-24 38-48V20L50 4Zm0 12 26 11v21c0 16-10 28-26 35-16-7-26-19-26-35V27l26-11Zm-4 22v14H34v10h12v14h10V62h12V52H56V38H46Z" />

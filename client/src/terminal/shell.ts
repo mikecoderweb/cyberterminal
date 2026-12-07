@@ -101,6 +101,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     web: webTable(),
     forensics: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...forensics },
     hardening: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
+    netdef: netdefTable(),
     crypto: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...crypto },
     nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),
     windows: { ...windows, ...windowsShared },
@@ -113,6 +114,10 @@ function socTable(): Record<string, Command> {
 function webTable(): Record<string, Command> {
   const base: Record<string, Command> = { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools };
   return { ...base, ...web(base.curl) };
+}
+function netdefTable(): Record<string, Command> {
+  const base = withNet({ ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools });
+  return { ...base, ...firewall(base) };
 }
 function dockerTable(): Record<string, Command> {
   const base: Record<string, Command> = { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools, ...docker };

@@ -35,7 +35,8 @@
     "web": "Veb xavfsizligi: SQL injection, XSS va IDOR ni o'quv saytda topib, tuzatilgani bilan solishtiring.",
     "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va shifrlar.",
     "forensics": "Forensika: fayl turi, hex, metama'lumot va ikkilik fayl ichidagi matnni tahlil qilişni örganing.",
-    "hardening": "Serverni mustahkamlash: SSH, ruxsatlar, firewall va xizmatlarni xavfsiz sozlash."
+    "hardening": "Serverni mustahkamlash: SSH, ruxsatlar, firewall va xizmatlarni xavfsiz sozlash.",
+    "netdef": "Tarmoq himoyasi: trafikni tahlil qilib hujumni topiş va firewall bilan bloklaş."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -530,6 +531,12 @@
       "why": "Yangi server «ochiq eshik»li holda keladi. Hujumçilar internetni soat sayin skanerlab, eng zaif serverni topadi — siz undan bir qadam oldinda bölişingiz kerak.",
       "life": "Har bir kompaniya serveri, bulutdagi virtual mashina va hatto uy routeri ham ishga tushirilgandan keyin mustahkamlanadi.",
       "projects": "DevOps va xavfsizlik jamoalari CIS Benchmark kabi standartlar bo'yicha serverlarni tekşiradi; Ansible va Terraform bilan shu qadamlar avtomatlashtiriladi."
+    },
+    "netdef": {
+      "what": "Network Defense — tarmoq trafigini kuzatib, hujumni (port skanerlash, ma'lumot o'g'irlash) topish va uni firewall bilan to'xtatish.",
+      "why": "Hujumlarning katta qismi tarmoq orqali keladi. Trafikni o'qiy olgan odam hujumni avtomatik signaldan oldin ko'radi.",
+      "life": "Korxona tarmog'ini kuzatuvchi SOC jamoalari, IDS/IPS tizimlari va uy routeridagi firewall ham shu g'oyada ishlaydi.",
+      "projects": "Wireshark, Zeek va Suricata kabi vositalar; kompaniyalarda NDR (Network Detection and Response) bo'limlari trafikni 24/7 tahlil qiladi."
     }
   },
   "news": {

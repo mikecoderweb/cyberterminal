@@ -35,7 +35,8 @@
     "web": "Web security: find SQL injection, XSS and IDOR on a training site and compare with the fixed one.",
     "crypto": "Cryptography: hashes, password cracking and ciphers.",
     "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries.",
-    "hardening": "Server hardening: SSH, permissions, firewall and services."
+    "hardening": "Server hardening: SSH, permissions, firewall and services.",
+    "netdef": "Network defence: read traffic, spot the attack and block it with a firewall."
   },
   "map": {
     "back": "Choose system",
@@ -530,6 +531,12 @@
       "why": "A new server ships with open doors. Attackers scan the internet around the clock and pick the weakest box; you need to stay one step ahead.",
       "life": "Every company server, cloud VM and even a home router is hardened after it is switched on.",
       "projects": "DevOps and security teams audit servers against standards like the CIS Benchmark; Ansible and Terraform automate these exact steps."
+    },
+    "netdef": {
+      "what": "Network Defense means watching network traffic, spotting attacks such as port scans and data theft, and stopping them with a firewall.",
+      "why": "Most attacks arrive over the network. Someone who can read traffic sees the attack before any automatic alert does.",
+      "life": "SOC teams monitoring a company network, IDS/IPS systems and even the firewall in a home router work on this idea.",
+      "projects": "Tools like Wireshark, Zeek and Suricata; NDR (Network Detection and Response) teams analyse traffic around the clock."
     }
   },
   "news": {

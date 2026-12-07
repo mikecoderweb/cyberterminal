@@ -17,6 +17,7 @@ import { sshChallenges, sshLessons, sshPlayground } from './ssh';
 import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
 import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
+import { netdefChallenges, netdefLessons, netdefPlayground } from './netdef';
 import { hardeningChallenges, hardeningLessons, hardeningPlayground } from './hardening';
 import { cryptoChallenges, cryptoLessons, cryptoPlayground } from './crypto';
 
@@ -346,6 +347,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(hardeningLessons), ...byGroup(grouped(hardeningLessons))],
     challenges: hardeningChallenges,
     sandbox: { ...sandbox, setup: hardeningPlayground, story: {"uz": "Vazifa yöq: sshd_config, id_rsa, ufw va xizmatlar bilan erkin tajriba qiling. help — röyxat.", "en": "No task: experiment freely with sshd_config, id_rsa, ufw and services. help lists the commands.", "ru": "Без задания: свободно экспериментируйте с sshd_config, id_rsa, ufw и службами. help — список."} },
+  },
+  netdef: {
+    plan: { basics: ['scanner'], packets: ['cleartext'], detect: ['exfil'], defend: ['stop'] },
+    lessons: [...basics(netdefLessons), ...byGroup(grouped(netdefLessons))],
+    challenges: netdefChallenges,
+    sandbox: { ...sandbox, setup: netdefPlayground, story: {"uz": "Vazifa yöq: capture.pcap, dns.pcap va login.pcap ni tshark bilan, firewallni ufw va iptables bilan erkin tekşiring. help — röyxat.", "en": "No task: explore capture.pcap, dns.pcap and login.pcap with tshark and the firewall with ufw and iptables. help lists the commands.", "ru": "Без задания: изучайте capture.pcap, dns.pcap и login.pcap через tshark, а файрвол — через ufw и iptables. help — список."} },
   },
   forensics: {
     plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },

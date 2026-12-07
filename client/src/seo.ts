@@ -47,6 +47,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensika — dalillarni tahlil qilişni örganing | CyberTerminal",
       "description": "file, xxd, strings va exiftool bilan yolğon kengaytma, metama'lumot va yashirin matnni topiş."
     },
+    "/netdef": {
+      "title": "Network Defense — tarmoq trafigini tahlil qilib himoyalaning | CyberTerminal",
+      "description": "tshark, ufw va iptables bilan port skanerlash va DNS orqali ma'lumot o'g'irlashni topib, hujumni bloklashni mashq qiling."
+    },
     "/hardening": {
       "title": "Linux Hardening — serverni mustahkamlashni örganing | CyberTerminal",
       "description": "SSH, ruxsatlar, ufw firewall va xizmatlarni brauzerda mashq qilib, serverni hujumdan himoyalashni örganing."
@@ -121,6 +125,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensics — analyse digital evidence | CyberTerminal",
       "description": "Find lying extensions, metadata and hidden text with file, xxd, strings and exiftool."
     },
+    "/netdef": {
+      "title": "Network Defense — analyse traffic and block attacks | CyberTerminal",
+      "description": "Practise spotting port scans and DNS data theft with tshark, then block the attacker with ufw and iptables."
+    },
     "/hardening": {
       "title": "Linux Hardening — secure a server | CyberTerminal",
       "description": "Practise locking down SSH, permissions, the ufw firewall and services right in the browser."
@@ -194,6 +202,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/forensics": {
       "title": "Форензика — анализ цифровых улик | CyberTerminal",
       "description": "Находите лживые расширения, метаданные и скрытый текст через file, xxd, strings и exiftool."
+    },
+    "/netdef": {
+      "title": "Network Defense — анализ трафика и защита сети | CyberTerminal",
+      "description": "Тренируйтесь находить сканирование портов и утечки через DNS с tshark и блокировать атакующего через ufw и iptables."
     },
     "/hardening": {
       "title": "Linux Hardening — укрепление сервера | CyberTerminal",

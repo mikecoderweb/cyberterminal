@@ -154,6 +154,17 @@ const solutions: Record<OS, Record<string, string[]>> = {
     minimal: ['sudo systemctl stop nginx', 'sudo systemctl disable nginx'],
     firewall: ['sudo ufw allow 22', 'sudo ufw allow 443', 'sudo ufw deny 23', 'sudo ufw enable'],
   },
+  netdef: {
+    read: ['tshark -r capture.pcap'], ip: ['tshark -r capture.pcap -Y "ip.addr == 203.0.113.9"'], port: ['tshark -r capture.pcap -Y "tcp.port == 22"'],
+    creds: ['tshark -r login.pcap -Y "frame contains password"'],
+    count: ['tshark -r capture.pcap -Y \'frame contains [SYN]\' -e ip.src | sort | uniq -c | sort -rn'],
+    dns: ['tshark -r dns.pcap -Y dns | grep exfil'], ufwdeny: ['sudo ufw deny from 203.0.113.9'],
+    iptables: ['sudo iptables -A INPUT -s 203.0.113.9 -j DROP', 'sudo iptables -L'],
+    scanner: ['tshark -r capture.pcap -Y \'frame contains [SYN]\' -e ip.src | sort | uniq -c | sort -rn', 'submit CT{203_0_113_9}'],
+    cleartext: ['tshark -r login.pcap -Y "frame contains password"', 'submit CT{Winter2026}'],
+    exfil: ['tshark -r dns.pcap -Y dns | grep exfil', 'echo Q1R7ZG5zX2xlYWt9 | base64 -d', 'submit CT{dns_leak}'],
+    stop: ['tshark -r capture.pcap -e ip.src | sort | uniq -c | sort -rn | head -1', 'sudo ufw deny from 203.0.113.9'],
+  },
   forensics: {
     file: ['file holiday.jpg'], xxd: ['xxd invoice.pdf | head -1'], exif: ['exiftool photo.png'], gps: ['exiftool photo.png | grep GPS'],
     strings: ['strings tool.bin'], stringsgrep: ['strings tool.bin | grep https'], history: ['cat .bash_history'],
@@ -240,7 +251,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -256,7 +267,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -264,7 +275,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();
