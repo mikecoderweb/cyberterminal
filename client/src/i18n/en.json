@@ -84,7 +84,9 @@
     "branches": "Branches and merging",
     "variables": "Variables",
     "logic": "Conditions",
-    "loops": "Loops and functions"
+    "loops": "Loops and functions",
+    "advanced": "Power tools",
+    "remote": "Remote repositories"
   },
   "game": {
     "rank": "Rank",

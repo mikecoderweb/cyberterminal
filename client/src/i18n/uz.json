@@ -84,7 +84,9 @@
     "branches": "Shoxlar va birlaştiriş",
     "variables": "Özgaruvçilar",
     "logic": "Şartlar",
-    "loops": "Tsikllar va funksiyalar"
+    "loops": "Tsikllar va funksiyalar",
+    "advanced": "Qöşimça vositalar",
+    "remote": "Masofaviy ombor"
   },
   "game": {
     "rank": "Daraja",

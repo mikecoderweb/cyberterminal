@@ -108,6 +108,10 @@ const solutions: Record<OS, Record<string, string[]>> = {
     oops: ['git log', 'git reset --hard HEAD~1'],
     history: ['git log --oneline', 'git show HEAD~1', 'submit CT{g1t_r3m3mb3rs}'],
     conflict: ['git merge feature', 'echo mode=secure > config.txt', 'git add config.txt', 'git commit -m Merge'],
+    gitignore: ['echo "*.log" > .gitignore', 'git status'], stash: ['git stash', 'git stash pop'], tag: ['git tag v1.0'], revert: ['git revert HEAD'],
+    cherrypick: ['git cherry-pick feature'], rebase: ['git rebase main'], clone: ['git clone https://github.com/cyberterminal/demo.git'],
+    remote: ['git remote add origin https://github.com/me/app.git', 'git remote -v'], push: ['git push'], pull: ['git pull'],
+    hotfix: ['git cherry-pick feature'], sync: ['git pull', 'git push'],
   },
   windows: {
     move: ['move virus.bat quarantine'], rmdir: ['rmdir /s /q temp'], tree: ['tree /f'], cls: ['cls'], help: ['help copy'],

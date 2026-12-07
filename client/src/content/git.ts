@@ -22,6 +22,7 @@ const lesson = (
 ): Lesson => ({ id, command, full, syntax, what, when, task, setup, check, ...extra });
 
 const app = { 'app.txt': 'version 1\n' };
+const typed = (shell: Shell, pattern: RegExp) => shell.history.some((line) => pattern.test(line));
 
 export const gitLessons: Lesson[] = [
   lesson('init', 'git init', 'initialize', 'git init',
@@ -114,6 +115,76 @@ export const gitLessons: Lesson[] = [
     gitFolder({ history: [{ message: 'Initial commit', files: app }, { message: 'Add feature', files: { ...app, 'feature.txt': 'new!\n' } }], refs: { main: 0, feature: 1 } }),
     (s) => repoOf(s)?.head === 'main' && text(s, 'feature.txt') === 'new!\n',
     { group: 'branches' }),
+  lesson('gitignore', '.gitignore', 'ignore files', 'echo "*.log" > .gitignore',
+    { uz: ".gitignore fayli Git e'tiborsiz qoldiradigan fayllar naqşlarini saqlaydi: loglar, parollar, qurilma fayllari. Ular status da körinmaydi va add . ga kirmaydi.", en: '.gitignore lists patterns Git should ignore: logs, secrets, build output. They vanish from status and are skipped by add .', ru: '.gitignore хранит шаблоны файлов, которые Git игнорирует: логи, секреты, сборка. Они пропадают из status и не попадают в add .' },
+    { uz: 'Parol, log va vaqtinçalik fayllar tasodifan commit bölmasligi uçun.', en: 'So passwords, logs and temp files never get committed by accident.', ru: 'Чтобы пароли, логи и временные файлы не попали в коммит случайно.' },
+    { uz: 'debug.log ni *.log qoidasi bilan .gitignore ga qöşing va git status da körinmasligini tekşiring.', en: 'Ignore debug.log with a *.log rule and confirm it vanishes from git status.', ru: 'Добавьте правило *.log в .gitignore и убедитесь, что debug.log пропал из git status.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }], work: { 'debug.log': 'noise\n', 'notes.txt': 'keep\n' } }),
+    (s, line, r) => r.ok && used(line, 'status') && !r.output.includes('debug.log') && r.output.includes('notes.txt') && (text(s, '.gitignore') ?? '').includes('log'),
+    { group: 'advanced' }),
+  lesson('stash', 'git stash', 'shelve work', 'git stash ; git stash pop',
+    { uz: 'Tugallanmagan özgarişlarni vaqtincha yaşirib, papkani toza holatga qaytaradi. pop ularni qaytarib beradi.', en: 'Shelves unfinished changes and gives you a clean folder. pop brings them back.', ru: 'Прячет незаконченные изменения и возвращает чистую папку. pop возвращает их обратно.' },
+    { uz: 'Ish yarimda, lekin shoşilinç boşqa shoxga ötiş kerak bölganda.', en: 'When you are mid-task but must urgently switch to something else.', ru: 'Когда работа не закончена, а срочно нужно переключиться.' },
+    { uz: 'app.txt dagi qoralamani stash bilan yaşiring, keyin pop bilan qaytaring.', en: 'Stash the draft in app.txt, then bring it back with pop.', ru: 'Спрячьте черновик в app.txt через stash и верните через pop.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }], work: { 'app.txt': 'version 2 (draft)\n' } }),
+    (s) => repoOf(s)?.stash?.length === 0 && text(s, 'app.txt') === 'version 2 (draft)\n' && typed(s, /^git stash( push)?$/) && typed(s, /^git stash pop$/),
+    { group: 'advanced' }),
+  lesson('tag', 'git tag', 'label a version', 'git tag v1.0',
+    { uz: "Muhim commit'ga (masalan, reliz) özgarmas nom beradi. Shox harakatlanadi, yorliq esa joyida qoladi.", en: 'Gives an important commit (say, a release) a permanent name. Branches move; a tag stays put.', ru: 'Даёт важному коммиту (например, релизу) постоянное имя. Ветка движется, тег остаётся на месте.' },
+    { uz: 'Reliz versiyasini belgilab qöyiş uçun.', en: 'To mark a release version.', ru: 'Чтобы отметить версию релиза.' },
+    { uz: "Joriy commit'ni v1.0 deb belgilang.", en: 'Mark the current commit as v1.0.', ru: 'Отметьте текущий коммит как v1.0.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }, { message: 'Release candidate', files: { ...app, 'rc.txt': 'ready\n' } }] }),
+    (s) => !!repoOf(s)?.tags?.['v1.0'] && repoOf(s)!.tags!['v1.0'] === repoOf(s)!.refs.main,
+    { group: 'advanced' }),
+  lesson('revert', 'git revert', 'undo safely', 'git revert <commit>',
+    { uz: "Commit'ni öçirmaydi: uning teskarisini yangi commit qilib yozadi. Tarix saqlanadi.", en: 'Does not delete a commit: it records its opposite as a new commit. History stays intact.', ru: 'Не удаляет коммит, а записывает новый — его противоположность. История сохраняется.' },
+    { uz: 'Xato commit allaqaçon serverga yuborilgan, reset esa xavfli bölganda.', en: 'When the bad commit is already shared and reset would be dangerous.', ru: 'Когда плохой коммит уже опубликован и reset опасен.' },
+    { uz: "Oxirgi commit'ni revert bilan bekor qiling (tarix öçmasin).", en: 'Undo the last commit with revert (history must stay).', ru: 'Отмените последний коммит через revert (история должна остаться).' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }, { message: 'Add buggy feature', files: { ...app, 'bug.txt': 'crash\n' } }] }),
+    (s) => !!head(s)?.message.startsWith('Revert') && text(s, 'bug.txt') === undefined && logOrder(repoOf(s)!).length === 3,
+    { group: 'advanced' }),
+  lesson('cherrypick', 'git cherry-pick', 'copy one commit', 'git cherry-pick <commit>',
+    { uz: "Boşqa shoxdagi bitta commit'ni nusxalab, joriy shoxga qöyadi. Butun shoxni birlaştirmaydi.", en: 'Copies a single commit from another branch onto the current one, without merging the whole branch.', ru: 'Копирует один коммит из другой ветки в текущую, не сливая всю ветку.' },
+    { uz: 'Faqat bitta tayyor tuzatişni olişingiz kerak bölganda.', en: 'When you want just one finished fix.', ru: 'Когда нужно забрать только одно готовое исправление.' },
+    { uz: "feature dagi so'nggi commit'ni (Add logo) main'ga köçiring; wip.txt köçmasin.", en: 'Copy the latest commit of feature (Add logo) onto main; wip.txt must not come along.', ru: 'Скопируйте последний коммит feature (Add logo) в main; wip.txt переносить не нужно.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }, { message: 'WIP experiment', files: { ...app, 'wip.txt': 'half done\n' } }, { message: 'Add logo', files: { ...app, 'wip.txt': 'half done\n', 'logo.txt': 'logo\n' } }], refs: { main: 0, feature: 2 }, head: 'main' }),
+    (s) => repoOf(s)?.head === 'main' && head(s)?.message === 'Add logo' && head(s)?.parents.length === 1 && text(s, 'logo.txt') === 'logo\n' && text(s, 'wip.txt') === undefined,
+    { group: 'advanced' }),
+  lesson('rebase', 'git rebase', 'replay on top', 'git rebase <branch>',
+    { uz: "Shoxdagi commit'larni boşqa shoxning oxiriga qayta qöyib çiqadi: tarix töğri chiziqqa aylanadi, merge commit bölmaydi.", en: "Replays your branch's commits on top of another branch, giving a straight history without a merge commit.", ru: 'Переносит коммиты ветки поверх другой ветки: история становится прямой, без merge-коммита.' },
+    { uz: 'Özingizning shoxingizni yangi main bilan yangilab, tarixni tartibli saqlaş uçun.', en: 'To bring your branch up to date with main while keeping history tidy.', ru: 'Чтобы обновить свою ветку по main и сохранить аккуратную историю.' },
+    { uz: 'feature shoxini main ustiga rebase qiling.', en: 'Rebase feature onto main.', ru: 'Сделайте rebase ветки feature на main.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }, { message: 'Update docs', files: { ...app, 'docs.txt': 'guide\n' } }, { message: 'Add feature', files: { ...app, 'feature.txt': 'new!\n' }, from: 0 }], refs: { main: 1, feature: 2 }, head: 'feature' }),
+    (s) => repoOf(s)?.head === 'feature' && head(s)?.message === 'Add feature' && logOrder(repoOf(s)!).every((c) => c.parents.length <= 1) && logOrder(repoOf(s)!).some((c) => c.message === 'Update docs') && text(s, 'docs.txt') === 'guide\n',
+    { group: 'advanced' }),
+  lesson('clone', 'git clone', 'copy a repository', 'git clone <url>',
+    { uz: "Serverdagi omborni to'liq tarixi bilan kompyuteringizga nusxalaydi va origin aloqasini özi sozlaydi.", en: 'Copies a server repository with its whole history to your machine and sets up the origin link.', ru: 'Копирует репозиторий с сервера вместе со всей историей и сам настраивает связь origin.' },
+    { uz: 'Mavjud loyihada işlaşni boşlaşda.', en: 'When you start working on an existing project.', ru: 'Когда вы начинаете работу над существующим проектом.' },
+    { uz: 'https://github.com/cyberterminal/demo.git omborini nusxalang.', en: 'Clone https://github.com/cyberterminal/demo.git', ru: 'Склонируйте https://github.com/cyberterminal/demo.git' },
+    {},
+    (s, line, r) => r.ok && used(line, 'clone') && !!repoOf(s, `${s.home}/demo`)?.remote,
+    { group: 'remote' }),
+  lesson('remote', 'git remote', 'link to a server', 'git remote add origin <url>',
+    { uz: "Omboringizni serverga bog'laydi. origin — odatiy nom; -v manzillarni körsatadi.", en: 'Links your repository to a server. origin is the usual name; -v shows the addresses.', ru: 'Связывает репозиторий с сервером. origin — обычное имя; -v показывает адреса.' },
+    { uz: "Özingiz boşlagan loyihani GitHub'ga yuborişdan oldin.", en: 'Before you send a project you started yourself to GitHub.', ru: 'Перед отправкой своего проекта на GitHub.' },
+    { uz: 'origin nomi bilan https://github.com/me/app.git manzilini ulang va git remote -v bilan tekşiring.', en: 'Add https://github.com/me/app.git as origin and check it with git remote -v.', ru: 'Подключите https://github.com/me/app.git как origin и проверьте через git remote -v.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }] }),
+    (s, line, r) => r.ok && used(line, 'remote', '-v') && r.output.includes('app.git') && !!repoOf(s)?.remote,
+    { group: 'remote' }),
+  lesson('push', 'git push', 'send commits', 'git push [-u origin main]',
+    { uz: "Commit'laringizni serverga yuboradi. Server sizdan yangi bölsagina qabul qiladi, aks holda avval pull kerak.", en: 'Sends your commits to the server. It accepts them only if you are not behind; otherwise pull first.', ru: 'Отправляет ваши коммиты на сервер. Принимает, только если вы не отстаёте; иначе сначала pull.' },
+    { uz: 'Ishingizni jamoa bilan ulaşişda va zaxira qilişda.', en: 'To share your work with the team and back it up.', ru: 'Чтобы поделиться работой с командой и сохранить копию.' },
+    { uz: "git status sizning commit'ingiz serverdan oldinda ekanini aytadi. Uni serverga yuboring.", en: 'git status says your commit is ahead of the server. Push it.', ru: 'git status говорит, что ваш коммит впереди сервера. Отправьте его.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }, { message: 'Add notes', files: { ...app, 'notes.txt': 'todo\n' } }], remote: { pushed: 0 } }),
+    (s) => !!repoOf(s)?.remote && head(s)?.id === repoOf(s)!.remote!.refs.main,
+    { group: 'remote' }),
+  lesson('pull', 'git pull', "get teammates' work", 'git pull',
+    { uz: "Serverdagi yangi commit'larni olib (fetch), joriy shoxga birlaştiradi (merge).", en: 'Downloads new commits from the server (fetch) and merges them into your branch.', ru: 'Скачивает новые коммиты с сервера (fetch) и вливает их в вашу ветку.' },
+    { uz: 'Ishni boşlaşdan oldin va push rad etilganda.', en: 'Before you start working, and whenever a push is rejected.', ru: 'Перед началом работы и когда push отклонён.' },
+    { uz: 'Hamkasbingiz serverga docs.txt qöşdi. Uni oling.', en: 'A teammate added docs.txt on the server. Get it.', ru: 'Коллега добавил docs.txt на сервер. Получите его.' },
+    gitFolder({ history: [{ message: 'Initial commit', files: app }], remote: { pushed: 0, ahead: [{ message: 'Teammate adds docs', files: { ...app, 'docs.txt': 'guide\n' } }] } }),
+    (s) => text(s, 'docs.txt') === 'guide\n',
+    { group: 'remote' }),
 ];
 
 const config = (mode: string) => ({ 'config.txt': `mode=${mode}\n` });
@@ -172,8 +243,43 @@ export const gitChallenges: Challenge[] = [
     ],
     check: (s) => head(s)?.parents.length === 2 && text(s, 'config.txt') === 'mode=secure\n' && headFiles(repoOf(s)!)['config.txt'] === 'mode=secure\n',
   },
+  {
+    id: 'hotfix', difficulty: 3, points: 300,
+    title: { uz: 'Faqat tuzatiş', en: 'Only the fix', ru: 'Только исправление' },
+    story: { uz: 'main\'da xato bor (timeout=0). Tuzatiş feature shoxida, tugallanmagan ish bilan yonma-yon yotibdi.', en: 'main has a bug (timeout=0). The fix sits on feature, next to unfinished work.', ru: 'В main есть ошибка (timeout=0). Исправление лежит в feature рядом с незаконченной работой.' },
+    task: { uz: 'Faqat tuzatişni main\'ga oling: config.txt da timeout=30 bölsin, ui.txt esa köçmasin.', en: 'Bring only the fix into main: config.txt must say timeout=30 and ui.txt must not come along.', ru: 'Заберите в main только исправление: в config.txt должно быть timeout=30, а ui.txt переноситься не должен.' },
+    setup: gitFolder({
+      history: [{ message: 'Add config', files: { 'config.txt': 'timeout=0\n' } }, { message: 'WIP new UI', files: { 'config.txt': 'timeout=0\n', 'ui.txt': 'half done\n' } }, { message: 'Fix timeout', files: { 'config.txt': 'timeout=30\n', 'ui.txt': 'half done\n' } }],
+      refs: { main: 0, feature: 2 }, head: 'main',
+    }),
+    hints: [
+      { uz: 'git log feature --oneline feature tarixini körsatadi.', en: 'git log feature --oneline shows the history of feature.', ru: 'git log feature --oneline показывает историю feature.' },
+      { uz: 'git cherry-pick feature — shoxning faqat oxirgi commit\'ini oladi.', en: 'git cherry-pick feature takes only the last commit of that branch.', ru: 'git cherry-pick feature берёт только последний коммит ветки.' },
+    ],
+    check: (s) => repoOf(s)?.head === 'main' && text(s, 'config.txt') === 'timeout=30\n' && text(s, 'ui.txt') === undefined && head(s)?.parents.length === 1,
+  },
+  {
+    id: 'sync', difficulty: 3, points: 300,
+    title: { uz: 'Rad etilgan push', en: 'Rejected push', ru: 'Отклонённый push' },
+    story: { uz: 'Siz commit qildingiz, hamkasbingiz esa sizdan oldin serverga boşqa fayl yubordi. Oddiy push rad etiladi.', en: 'You committed, but a teammate pushed another file before you. A plain push is rejected.', ru: 'Вы сделали коммит, но коллега раньше отправил на сервер другой файл. Обычный push отклоняется.' },
+    task: { uz: 'Hamkasbingiz ishini oling va ikkala ishni ham serverga yuboring.', en: 'Get your teammate\'s work and push both pieces of work to the server.', ru: 'Получите работу коллеги и отправьте обе работы на сервер.' },
+    setup: gitFolder({
+      history: [{ message: 'Initial commit', files: app }, { message: 'Add my notes', files: { ...app, 'mine.txt': 'my notes\n' } }],
+      remote: { pushed: 0, ahead: [{ message: 'Teammate adds docs', files: { ...app, 'remote.txt': 'from teammate\n' } }] },
+    }),
+    hints: [
+      { uz: 'git push ni sinab, nima deyishini o\'qing.', en: 'Try git push and read what it says.', ru: 'Попробуйте git push и прочитайте сообщение.' },
+      { uz: 'Avval git pull, keyin git push.', en: 'First git pull, then git push.', ru: 'Сначала git pull, потом git push.' },
+    ],
+    check: (s) => {
+      const repo = repoOf(s);
+      const tip = head(s);
+      return !!repo?.remote && !!tip && repo.remote.refs.main === tip.id && 'mine.txt' in tip.files && 'remote.txt' in tip.files;
+    },
+  },
 ];
 
 export const gitPlayground = gitFolder({
   history: [{ message: 'Initial commit', files: { 'readme.txt': 'Git practice. Type help.\n', 'app.txt': 'version 1\n' } }],
+  remote: { pushed: 0 },
 });

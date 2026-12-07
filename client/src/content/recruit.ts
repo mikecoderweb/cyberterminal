@@ -14,7 +14,7 @@ export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -269,7 +269,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -284,7 +284,7 @@ export const levels: Record<OS, Level> = {
   macos: { plan: unixPlan, lessons: [...unixLessons, openLesson, ...byGroup([...commonLessons, ...unixBoth, ...macOnly, ...programLessons])], challenges: [...unixChallenges, ...unixCtf], sandbox },
   windows: { plan: { basics: ['base', 'hunt'], system: ['pieces'], search: ['needle'], text: ['bruteforce'], access: ['unhide'], process: ['cleanup'], network: ['port'] }, lessons: [...windowsLessons, ...basics(windowsMore), ...byGroup(grouped(windowsMore))], challenges: [...windowsChallenges, ...windowsCtf], sandbox },
   git: {
-    plan: { basics: ['first'], history: ['oops', 'history'], branches: ['conflict'] },
+    plan: { basics: ['first'], history: ['oops', 'history'], branches: ['conflict'], advanced: ['hotfix'], remote: ['sync'] },
     lessons: [...basics(gitLessons), ...byGroup(grouped(gitLessons))],
     challenges: gitChallenges,
     sandbox: { ...sandbox, setup: gitPlayground, story: { uz: 'Vazifa yöq: Git buyruqlarini erkin sinab köring. help — röyxat.', en: 'No task: try any Git command freely. help lists them.', ru: 'Без задания: пробуйте команды Git. help — список.' } },
