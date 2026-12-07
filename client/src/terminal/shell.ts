@@ -9,6 +9,7 @@ import { docker, dockerCurl } from './docker';
 import { withNet } from './net';
 import { sql } from './sql';
 import { rx } from './rx';
+import { ssh } from './ssh';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
 
@@ -91,6 +92,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     git: { ...unix, ...textTools, ...editors, ...unixShared, ...git },
     bash: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools },
     docker: dockerTable(),
+    ssh: { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools, ...ssh },
     regex: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...rx },
     sql: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...sql },
     nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),

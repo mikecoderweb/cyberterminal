@@ -102,6 +102,17 @@ const solutions: Record<OS, Record<string, string[]>> = {
     guard: ["echo 'if [ -f $1 ]; then echo found; else echo missing; fi' > check.sh", 'bash check.sh notes.txt', 'bash check.sh nope.txt'],
     logreport: ['for f in logs/*.log; do echo "$f: $(grep -c ERROR $f)"; done > report.txt'],
   },
+  ssh: {
+    keygen: ['ssh-keygen -t ed25519'], pubkey: ['cat ~/.ssh/id_ed25519.pub'], perms: ['chmod 600 ~/.ssh/old_key'],
+    connect: ['ssh -i ~/.ssh/deploy_key deploy@10.1.0.5', 'yes'], command: ['ssh -i ~/.ssh/deploy_key deploy@web ls'],
+    fingerprint: ['ssh-keygen -lf ~/.ssh/id_ed25519.pub'], known: ['cat ~/.ssh/known_hosts'], copyid: ['ssh-copy-id -i ~/.ssh/id_ed25519.pub agent@10.1.0.8'],
+    authorized: ["ssh -i ~/.ssh/deploy_key deploy@web 'cat ~/.ssh/authorized_keys'"], port: ['ssh -i ~/.ssh/deploy_key -p 2222 deploy@10.1.0.6 hostname'],
+    config: ["printf 'Host db\\n  HostName 10.1.0.6\\n  User deploy\\n  Port 2222\\n  IdentityFile ~/.ssh/deploy_key\\n' > ~/.ssh/config", 'ssh db hostname'],
+    scpup: ['scp -i ~/.ssh/deploy_key report.txt deploy@10.1.0.5:'], scpdown: ['scp -i ~/.ssh/deploy_key deploy@10.1.0.5:notes.txt .'],
+    jump: ["ssh -i ~/.ssh/deploy_key deploy@10.1.0.5 'cat secret.txt'", 'submit CT{ssh_jump_ok}'],
+    locked: ['chmod 600 ~/.ssh/ops_key', "ssh -i ~/.ssh/ops_key ops@10.1.0.9 'cat vault.txt'", 'submit CT{ch3ck_k3y_p3rms}'],
+    alias: ["printf 'Host vault\\n  HostName 10.1.0.7\\n  User ops\\n  Port 2200\\n  IdentityFile ~/.ssh/ops_key\\n' > ~/.ssh/config", 'ssh vault cat flag.txt', 'submit CT{conf1g_4lias}'],
+  },
   regex: {
     literal: ['grep error app.log'], start: ["grep '^ERROR' app.log"], end: ["grep 'failed$' app.log"], dot: ["grep 'c.t' words.txt"], class: ["grep 'item-[0-9]' ids.txt"],
     plus: ["grep -oE '[0-9]+' app.log"], alt: ["grep -E 'cat|dog' pets.txt"], braces: ["grep -E '^[0-9]{3}-[0-9]{4}$' phones.txt"], optional: ["grep -E 'colou?r' spell.txt"],
@@ -175,7 +186,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -191,7 +202,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -199,7 +210,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

@@ -19,6 +19,7 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
   linux: { title: 'agent@cyber: ~', background: '#0a0f1c', foreground: '#e6edf7', cursor: '#39ff88', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
   macos: { title: 'agent — -zsh — 80×24', background: '#1e1e1e', foreground: '#f2f2f2', cursor: '#cbd5e1', banner: 'Last login: Sat Dec  5 21:45:02 on ttys000\n' },
   windows: { title: 'Command Prompt', background: '#0c0c0c', foreground: '#cccccc', cursor: '#cccccc', banner: 'Microsoft Windows [Version 10.0.26100.1]\n(c) Microsoft Corporation. All rights reserved.\n' },
+  ssh: { title: 'agent@cyber: ~ (ssh)', background: '#0a1716', foreground: '#dff7f3', cursor: '#2dd4bf', banner: 'SSH lab (simulated): ssh, ssh-keygen, scp\n' },
   regex: { title: 'agent@cyber: ~ (regex)', background: '#16140a', foreground: '#fdf6d3', cursor: '#facc15', banner: 'Regex sandbox (simulated): grep, sed\n' },
   sql: { title: 'agent@cyber: ~ (sqlite)', background: '#120f1c', foreground: '#ece8fa', cursor: '#a78bfa', banner: 'SQL sandbox (simulated): sqlite3 shop.db\n' },
   nmap: { title: 'agent@cyber: ~ (network lab)', background: '#170d12', foreground: '#fbe8ee', cursor: '#f43f5e', banner: 'Network lab (simulated): nmap, nc, ping, tshark\n' },

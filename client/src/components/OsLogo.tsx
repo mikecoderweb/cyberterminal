@@ -26,6 +26,10 @@ const shapes: Record<OS, React.ReactNode> = {
     </>
   ),
   // Konteynerlar ko'tarib yurgan kit
+  // SSH: kalit
+  ssh: (
+    <path fillRule="evenodd" d="M30 14a26 26 0 0 0-8 50.7V88l10 8 10-8v-6l-6-6 6-6V64.7A26 26 0 0 0 30 14Zm0 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm46 4h22v10H76Zm0 20h16v10H76Zm0 20h22v10H76Z" />
+  ),
   // Regex belgisi: .* yulduz
   regex: (
     <path fillRule="evenodd" d="M12 70a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm41-60h14v24l21-12 7 12-21 12 21 12-7 12-21-12v24H53V58L32 70l-7-12 21-12-21-12 7-12 21 12Z" />

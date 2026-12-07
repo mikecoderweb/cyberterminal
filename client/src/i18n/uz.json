@@ -29,7 +29,8 @@
     "docker": "Konteynerlar: image'larni yuklang, konteyner ishga tushiring, Dockerfile va compose yozing.",
     "nmap": "Tarmoq: nmap bilan skanerlang, tshark bilan paketlarni o'qing.",
     "sql": "Ma'lumotlar bazasi: SQL so'rovlari, JOIN va jadvallarni o'zgartirish.",
-    "regex": "Muntazam ifodalar: grep va sed bilan matnni qidirish va almashtirish."
+    "regex": "Muntazam ifodalar: grep va sed bilan matnni qidirish va almashtirish.",
+    "ssh": "SSH: kalitlar, serverga xavfsiz ulanish, config va fayl ko'chirish."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -98,7 +99,9 @@
     "queries": "So'rovlar",
     "tables": "Jadvallar",
     "patterns": "Andozalar",
-    "replace": "Almashtirish"
+    "replace": "Almashtirish",
+    "keys": "Kalitlar",
+    "servers": "Serverlar"
   },
   "game": {
     "rank": "Daraja",

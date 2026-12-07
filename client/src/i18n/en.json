@@ -29,7 +29,8 @@
     "docker": "Containers: pull images, run containers, write Dockerfiles and compose files.",
     "nmap": "Network: scan with nmap and read packets with tshark.",
     "sql": "Databases: SQL queries, JOINs and changing tables.",
-    "regex": "Regular expressions: search and replace text with grep and sed."
+    "regex": "Regular expressions: search and replace text with grep and sed.",
+    "ssh": "SSH: keys, secure server access, config and file transfer."
   },
   "map": {
     "back": "Choose system",
@@ -98,7 +99,9 @@
     "queries": "Queries",
     "tables": "Tables",
     "patterns": "Patterns",
-    "replace": "Replacing"
+    "replace": "Replacing",
+    "keys": "Keys",
+    "servers": "Servers"
   },
   "game": {
     "rank": "Rank",

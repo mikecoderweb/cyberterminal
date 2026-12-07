@@ -27,6 +27,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
       "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
     },
+    "/ssh": {
+      "title": "SSH va kalitlar — serverga xavfsiz ulaning | CyberTerminal",
+      "description": "SSH'ni brauzerda maşq qilib örganing: ssh-keygen, kalitlar, config va scp."
+    },
     "/regex": {
       "title": "Regex — muntazam ifodalarni grep va sed bilan örganing | CyberTerminal",
       "description": "Regex'ni brauzerda maşq qilib örganing: grep, sed, guruhlar, takrorlar va almashtirish."
@@ -77,6 +81,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git commands — learn history and branches | CyberTerminal",
       "description": "Practise Git in your browser: commits, branches, merges and conflicts."
     },
+    "/ssh": {
+      "title": "SSH and keys — connect to servers safely | CyberTerminal",
+      "description": "Practise SSH in your browser: ssh-keygen, keys, config and scp."
+    },
     "/regex": {
       "title": "Regex — learn regular expressions with grep and sed | CyberTerminal",
       "description": "Practise regex in your browser: grep, sed, groups, repeats and replacements."
@@ -126,6 +134,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/git": {
       "title": "Команды Git — история и ветки | CyberTerminal",
       "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
+    },
+    "/ssh": {
+      "title": "SSH и ключи — безопасное подключение к серверам | CyberTerminal",
+      "description": "Тренируйте SSH в браузере: ssh-keygen, ключи, config и scp."
     },
     "/regex": {
       "title": "Regex — регулярные выражения с grep и sed | CyberTerminal",
