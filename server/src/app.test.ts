@@ -186,3 +186,22 @@ test('profile: names, username, avatar and opt-in sharing', async () => {
   assert.equal((await avatar(jpeg + 'A'.repeat(160_000))).status, 400);
   assert.equal((await avatar('')).body.user.avatar, '');
 });
+
+test('quiz results are stored separately and do not touch xp or progress', async () => {
+  const name = 'quizzer';
+  const reg = await call('/auth/register', { username: name, password });
+  assert.equal(reg.status, 201);
+  const cookie = reg.cookie;
+  const before = (await call('/auth/me', undefined, cookie)).body;
+  assert.equal((await call('/quiz', { score: 7, total: 10 })).status, 401);
+  assert.equal((await call('/quiz', { score: 11, total: 10 }, cookie)).status, 400);
+  assert.equal((await call('/quiz', { score: 'x', total: 10 }, cookie)).status, 400);
+  await call('/quiz', { score: 6, total: 10 }, cookie);
+  const done = await call('/quiz', { score: 9, total: 10 }, cookie);
+  assert.equal(done.status, 200);
+  assert.deepEqual([done.body.attempts, done.body.best, done.body.average], [2, 90, 75]);
+  assert.equal(done.body.recent[0].score, 9);
+  assert.equal((await call('/quiz/me', undefined, cookie)).body.attempts, 2);
+  const after = (await call('/auth/me', undefined, cookie)).body;
+  assert.equal(JSON.stringify(after.progress ?? after.user?.xp), JSON.stringify(before.progress ?? before.user?.xp));
+});

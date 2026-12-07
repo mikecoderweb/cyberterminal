@@ -1,14 +1,19 @@
-import { MAX_HISTORY, type GameResult, type Group, type Store, type User } from './types';
+import { MAX_HISTORY, MAX_QUIZ, summarizeQuiz, type GameResult, type Group, type QuizResult, type Store, type User } from './types';
 
 export function memoryStore(): Store {
   const users = new Map<string, User>();
   let lastId = 0;
   const groups = new Map<string, Group>();
   const history = new Map<string, GameResult[]>();
+  const quiz = new Map<string, QuizResult[]>();
   const copy = (user?: User) => (user ? structuredClone(user) : null);
   const byName = (name: string) => [...users.values()].find((u) => u.username.toLowerCase() === name.toLowerCase());
 
   return {
+    addQuiz: async (userId, score, total) => {
+      if (users.has(userId)) quiz.set(userId, [{ score, total, at: new Date() }, ...(quiz.get(userId) ?? [])].slice(0, MAX_QUIZ));
+    },
+    quizSummary: async (userId) => summarizeQuiz(quiz.get(userId) ?? []),
     addGame: async (userId, result) => {
       const list = history.get(userId) ?? [];
       if (users.has(userId) && !list.some((g) => g.id === result.id)) history.set(userId, [result, ...list].slice(0, MAX_HISTORY));

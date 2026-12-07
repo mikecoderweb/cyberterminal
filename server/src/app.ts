@@ -10,6 +10,7 @@ import { liveRoutes } from './routes/live';
 import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
 import { profileRoutes, publicProfileRoutes } from './routes/profile';
+import { quizRoutes } from './routes/quiz';
 import { progressRoutes } from './routes/progress';
 import type { Store, User } from './store/types';
 import { serveClient } from './web';
@@ -46,6 +47,7 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/admin', adminRoutes(store, secret));
   app.use('/api/group', groupRoutes(store, secret));
   app.use('/api/history', historyRoutes(store, secret));
+  app.use('/api/quiz', quizRoutes(store, secret));
   app.use('/api/live', liveRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));
   app.use('/api/users', publicProfileRoutes(store, secret));

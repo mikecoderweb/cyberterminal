@@ -2,6 +2,10 @@ export type Role = 'user' | 'admin';
 /** Akkaunt egasining bitta jonli o'yindagi natijasi */
 export type GameResult = { id: string; name: string; host: string; os: string; place: number; players: number; score: number; correct: number; total: number; at: Date };
 export const MAX_HISTORY = 200;
+/** Viktorinaning bitta urinishi: akkaunt XP'iga ta'sir qilmaydi */
+export type QuizResult = { score: number; total: number; at: Date };
+export type QuizSummary = { attempts: number; best: number; average: number; recent: QuizResult[] };
+export const MAX_QUIZ = 100;
 export type Group = { id: string; name: string; code: string; ownerId: string; createdAt: Date };
 export type User = {
   id: string;
@@ -35,6 +39,9 @@ export type StatRow = Pick<User, 'role' | 'done' | 'hints' | 'xp' | 'createdAt' 
 export type ProfilePatch = Partial<Pick<User, 'username' | 'firstName' | 'lastName' | 'avatar' | 'publicProfile'>>;
 
 export interface Store {
+  /** Natija alohida yoziladi; har bir akkauntda oxirgi MAX_QUIZ tasi saqlanadi */
+  addQuiz(userId: string, score: number, total: number): Promise<void>;
+  quizSummary(userId: string): Promise<QuizSummary>;
   /** Bir o'yin bir marta yoziladi; eng eskilari MAX_HISTORY dan oshsa tushib qoladi */
   addGame(userId: string, result: GameResult): Promise<void>;
   /** Eng yangisi birinchi */
@@ -75,4 +82,15 @@ export interface Store {
   remove(id: string): Promise<boolean>;
   setRole(username: string, role: Role): Promise<boolean>;
   setPassword(id: string, passwordHash: string): Promise<User | null>;
+}
+
+/** Eng yangisi birinchi bo'lgan natijalar ro'yxatidan xulosa */
+export function summarizeQuiz(list: QuizResult[]): QuizSummary {
+  const percent = (r: QuizResult) => (r.total ? (r.score / r.total) * 100 : 0);
+  return {
+    attempts: list.length,
+    best: list.length ? Math.round(Math.max(...list.map(percent))) : 0,
+    average: list.length ? Math.round(list.reduce((sum, r) => sum + percent(r), 0) / list.length) : 0,
+    recent: list.slice(0, 5).map((r) => ({ score: r.score, total: r.total, at: r.at })),
+  };
 }

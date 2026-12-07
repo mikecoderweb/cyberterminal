@@ -613,7 +613,7 @@
   },
   "quiz": {
     "title": "Quiz",
-    "intro": "{{n}} random questions to test your terminal, network and security knowledge. The result is just for you.",
+    "intro": "{{n}} random questions to test your terminal, network and security knowledge. Results are saved separately on your account and never affect XP or certificates.",
     "score": "Correct",
     "next": "Next",
     "finish": "See result",
@@ -624,6 +624,7 @@
     "best": "Best score",
     "again": "Play again",
     "learnLink": "Go to lessons",
-    "nav": "Quiz"
+    "nav": "Quiz",
+    "saved": "Saved to your account: {{n}} attempts · best {{best}}% · average {{avg}}%"
   }
 }

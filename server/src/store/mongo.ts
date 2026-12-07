@@ -1,7 +1,8 @@
 import mongoose, { isValidObjectId } from 'mongoose';
 import { GroupModel } from '../models/group';
+import { QuizModel } from '../models/quiz';
 import { UserModel } from '../models/user';
-import { MAX_HISTORY, type GameResult, type Group, type Store, type User } from './types';
+import { MAX_HISTORY, MAX_QUIZ, summarizeQuiz, type GameResult, type Group, type Store, type User } from './types';
 
 type GroupRow = { _id: unknown; name: string; code: string; ownerId?: string; createdAt: Date };
 const toGroup = (row: GroupRow | null): Group | null => row && { id: String(row._id), name: row.name, code: row.code, ownerId: row.ownerId ?? '', createdAt: row.createdAt };
@@ -48,6 +49,17 @@ const toUser = (row: Row | null): User | null =>
   };
 
 export const mongoStore: Store = {
+  addQuiz: async (userId, score, total) => {
+    if (!isValidObjectId(userId)) return;
+    await QuizModel.create({ userId, score, total });
+    const extra = await QuizModel.find({ userId }).sort({ at: -1 }).skip(MAX_QUIZ).select('_id').lean();
+    if (extra.length) await QuizModel.deleteMany({ _id: { $in: extra.map((row) => row._id) } });
+  },
+  quizSummary: async (userId) => {
+    if (!isValidObjectId(userId)) return summarizeQuiz([]);
+    const rows = await QuizModel.find({ userId }).sort({ at: -1 }).limit(MAX_QUIZ).lean<{ score: number; total: number; at: Date }[]>();
+    return summarizeQuiz(rows.map(({ score, total, at }) => ({ score, total, at })));
+  },
   addGame: async (userId, result) => {
     if (!isValidObjectId(userId)) return;
     await UserModel.updateOne({ _id: userId, 'games.id': { $ne: result.id } }, { $push: { games: { $each: [result], $position: 0, $slice: MAX_HISTORY } } });

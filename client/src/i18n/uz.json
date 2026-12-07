@@ -613,7 +613,7 @@
   },
   "quiz": {
     "title": "Viktorina",
-    "intro": "{{n}} ta tasodifiy savol: terminal, tarmoq va xavfsizlik bo'yicha bilimingizni sinang. Natija faqat o'zingiz uchun.",
+    "intro": "{{n}} ta tasodifiy savol: terminal, tarmoq va xavfsizlik bo'yicha bilimingizni sinang. Natija akkauntingizda alohida saqlanadi va XP yoki sertifikatga ta'sir qilmaydi.",
     "score": "To'g'ri",
     "next": "Keyingisi",
     "finish": "Natijani ko'rish",
@@ -624,6 +624,7 @@
     "best": "Eng yaxşi natija",
     "again": "Qayta boşlaş",
     "learnLink": "Darslarga o'tiş",
-    "nav": "Viktorina"
+    "nav": "Viktorina",
+    "saved": "Akkauntingizda saqlangan: {{n}} urinish · eng yaxşi {{best}}% · o'rtacha {{avg}}%"
   }
 }
