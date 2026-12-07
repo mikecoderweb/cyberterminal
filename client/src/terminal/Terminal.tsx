@@ -22,6 +22,7 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
   soc: { title: 'analyst@soc: ~ (logs)', background: '#10160a', foreground: '#ecf6d9', cursor: '#84cc16', banner: 'SOC log lab (simulated): grep, awk, sort, uniq, iptables\n' },
   web: { title: 'agent@cyber: ~ (web lab)', background: '#1a0e1c', foreground: '#f8e7fb', cursor: '#e879f9', banner: 'Web security lab (simulated): curl http://shop.local\n' },
   forensics: { title: 'analyst@forensics: ~ (evidence)', background: '#0f1417', foreground: '#e4eef2', cursor: '#22d3ee', banner: 'Forensics lab (simulated): file, xxd, strings, exiftool\n' },
+  python: { title: "agent@py: ~ (python)", background: '#0a1220', foreground: '#dbe7fb', cursor: '#3b82f6', banner: "Python lab (simulated): python3 -c \"...\" or python3 script.py\n" },
   cloud: { title: "auditor@aws: ~ (cloud lab)", background: '#1a1305', foreground: '#fdf0cf', cursor: '#f59e0b', banner: "Cloud security lab (simulated AWS): aws s3, iam, ec2\n" },
   ir: { title: "responder@srv: ~ (incident response)", background: '#1a0b0b', foreground: '#fde4e4', cursor: '#ef4444', banner: "Incident response lab (simulated): ps, grep, kill, ufw, rm\n" },
   netdef: { title: "analyst@net: ~ (network defence)", background: '#06161a', foreground: '#d8f6fb', cursor: '#06b6d4', banner: "Network defence lab (simulated): tshark, ufw, iptables\n" },

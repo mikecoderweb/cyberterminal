@@ -47,6 +47,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensika — dalillarni tahlil qilişni örganing | CyberTerminal",
       "description": "file, xxd, strings va exiftool bilan yolğon kengaytma, metama'lumot va yashirin matnni topiş."
     },
+    "/python": {
+      "title": "Python for Security — xavfsizlik uchun Python | CyberTerminal",
+      "description": "Python skriptlari bilan log tahlili, xeshlar va parol tekshiruvini brauzerda mashq qilib örganing."
+    },
     "/cloud": {
       "title": "Cloud Security — AWS xavfsizligini örganing | CyberTerminal",
       "description": "S3, IAM va security group xatolarini simulyatsiya qilingan AWS da topib tuzatishni brauzerda mashq qiling."
@@ -133,6 +137,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensics — analyse digital evidence | CyberTerminal",
       "description": "Find lying extensions, metadata and hidden text with file, xxd, strings and exiftool."
     },
+    "/python": {
+      "title": "Python for Security — scripting for defenders | CyberTerminal",
+      "description": "Practise log analysis, hashing and password checks with Python scripts right in the browser."
+    },
     "/cloud": {
       "title": "Cloud Security — learn AWS security | CyberTerminal",
       "description": "Practise finding and fixing S3, IAM and security group mistakes in a simulated AWS right in the browser."
@@ -218,6 +226,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/forensics": {
       "title": "Форензика — анализ цифровых улик | CyberTerminal",
       "description": "Находите лживые расширения, метаданные и скрытый текст через file, xxd, strings и exiftool."
+    },
+    "/python": {
+      "title": "Python for Security — Python для безопасности | CyberTerminal",
+      "description": "Тренируйте анализ логов, хеширование и проверку паролей на Python прямо в браузере."
     },
     "/cloud": {
       "title": "Cloud Security — безопасность AWS | CyberTerminal",

@@ -38,7 +38,8 @@
     "hardening": "Server hardening: SSH, permissions, firewall and services.",
     "netdef": "Network defence: read traffic, spot the attack and block it with a firewall.",
     "ir": "Incident response: detect, contain, clean up and report an attack.",
-    "cloud": "Cloud security: find and fix S3, IAM and security group mistakes (simulated AWS)."
+    "cloud": "Cloud security: find and fix S3, IAM and security group mistakes (simulated AWS).",
+    "python": "Python: scripts for security — files, hashes and log analysis."
   },
   "map": {
     "back": "Choose system",
@@ -554,6 +555,12 @@
       "why": "In the cloud one wrong checkbox can expose a whole customer database. Many of the biggest leaks come from misconfiguration.",
       "life": "Most apps, sites and mobile services run in the cloud today: Uber, Netflix, many bank services.",
       "projects": "AWS, Azure and Google Cloud audits; CSPM tools such as Prowler and ScoutSuite look for these mistakes automatically; DevSecOps teams."
+    },
+    "python": {
+      "what": "Python for Security means writing scripts that automate security tasks: log analysis, hashing and password checks.",
+      "why": "You cannot read thousands of lines by hand. A script does it in seconds and repeats without mistakes.",
+      "life": "Security specialists use small Python scripts every day to filter logs, check files and prepare reports.",
+      "projects": "Pentest tools (Impacket, Scapy), SOAR automation, malware analysis and many CTF tasks are written in Python."
     }
   },
   "news": {

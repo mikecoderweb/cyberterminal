@@ -38,7 +38,8 @@
     "hardening": "Serverni mustahkamlash: SSH, ruxsatlar, firewall va xizmatlarni xavfsiz sozlash.",
     "netdef": "Tarmoq himoyasi: trafikni tahlil qilib hujumni topiş va firewall bilan bloklaş.",
     "ir": "Hodisaga javob: hujumni aniqlash, to'xtatish, tozalash va hisobot yozish.",
-    "cloud": "Bulut xavfsizligi: S3, IAM va security group xatolarini topib tuzatish (AWS simulyatsiyasi)."
+    "cloud": "Bulut xavfsizligi: S3, IAM va security group xatolarini topib tuzatish (AWS simulyatsiyasi).",
+    "python": "Python: xavfsizlik uchun skriptlar — fayllar, xeshlar va logni tahlil qilish."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -554,6 +555,12 @@
       "why": "Bulutda bir noto'g'ri belgi butun mijozlar bazasini internetga ochib qo'yishi mumkin. Eng katta sizib chiqishlarning ko'pi aynan sozlama xatosidan.",
       "life": "Bugungi ilova, sayt va mobil ilovalarning aksariyati bulutda ishlaydi: Uber, Netflix, banklarning ko'p xizmatlari.",
       "projects": "AWS, Azure va Google Cloud auditlari; CSPM vositalari (masalan, Prowler, ScoutSuite) shu xatolarni avtomatik qidiradi; DevSecOps jamoalari."
+    },
+    "python": {
+      "what": "Python for Security — xavfsizlik vazifalarini avtomatlashtiruvchi skriptlar yozish: log tahlili, xeshlar, parol tekshiruvi.",
+      "why": "Qo'lda minglab qatorni ko'rib chiqish mumkin emas. Skript sekundlarda bajaradi va xatosiz takrorlanadi.",
+      "life": "Xavfsizlik mutaxassisi har kuni kichik Python skriptlar bilan loglarni filtrlaydi, fayllarni tekshiradi va hisobot tayyorlaydi.",
+      "projects": "Pentest vositalari (Impacket, Scapy), SOAR avtomatlashtirish, zararli dastur tahlili va CTF masalalari ko'pincha Python'da yoziladi."
     }
   },
   "news": {

@@ -17,6 +17,7 @@ import { sshChallenges, sshLessons, sshPlayground } from './ssh';
 import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
 import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
+import { pythonChallenges, pythonLessons, pythonPlayground } from './python';
 import { cloudChallenges, cloudLessons, cloudPlayground } from './cloud';
 import { irChallenges, irLessons, irPlayground } from './ir';
 import { netdefChallenges, netdefLessons, netdefPlayground } from './netdef';
@@ -367,6 +368,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(cloudLessons), ...byGroup(grouped(cloudLessons))],
     challenges: cloudChallenges,
     sandbox: { ...sandbox, setup: cloudPlayground, story: {"uz": "Vazifa yöq: aws s3, iam va ec2 buyruqlari bilan simulyatsiya qilingan bulutni erkin tekşiring. help — röyxat.", "en": "No task: explore the simulated cloud with aws s3, iam and ec2. help lists the commands.", "ru": "Без задания: свободно изучайте симулированное облако через aws s3, iam и ec2. help — список."} },
+  },
+  python: {
+    plan: { basics: ['pwlen'], loops: ['failed'], advanced: ['crackpy'] },
+    lessons: [...basics(pythonLessons), ...byGroup(grouped(pythonLessons))],
+    challenges: pythonChallenges,
+    sandbox: { ...sandbox, setup: pythonPlayground, story: {"uz": "Vazifa yöq: python3 -c \"...\" yoki python3 skript.py bilan erkin tajriba qiling. help — röyxat.", "en": "No task: experiment freely with python3 -c \"...\" or python3 script.py. help lists the commands.", "ru": "Без задания: свободно экспериментируйте с python3 -c \"...\" или python3 скрипт.py. help — список."} },
   },
   forensics: {
     plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },

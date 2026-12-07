@@ -13,6 +13,7 @@ export const systems = [
   { id: 'web', kind: 'tool', name: 'Web Security', color: '#e879f9', prompt: 'agent@cyber:~$', commands: ['curl', 'SQLi', 'XSS'] },
   { id: 'crypto', kind: 'tool', name: 'Cryptography', color: '#fbbf24', prompt: 'agent@cyber:~$', commands: ['sha256sum', 'crack', 'base64'] },
   { id: 'forensics', kind: 'tool', name: 'Forensics', color: '#22d3ee', prompt: 'analyst@forensics:~$', commands: ['file', 'strings', 'exiftool'] },
+  { id: 'python', kind: 'tool', name: "Python for Security", color: '#3b82f6', prompt: 'agent@py:~$', commands: ['python3', 'hashlib', 'open()'] },
   { id: 'cloud', kind: 'tool', name: "Cloud Security", color: '#f59e0b', prompt: 'auditor@aws:~$', commands: ['aws s3', 'aws iam', 'aws ec2'] },
   { id: 'ir', kind: 'tool', name: "Incident Response", color: '#ef4444', prompt: 'responder@srv:~$', commands: ['ps', 'kill', 'ufw'] },
   { id: 'netdef', kind: 'tool', name: "Network Defense", color: '#06b6d4', prompt: 'analyst@net:~$', commands: ['tshark', 'ufw', 'iptables'] },
