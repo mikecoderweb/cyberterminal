@@ -29,7 +29,7 @@ export function solves(os: OS, id: string, commands: string[]): boolean {
   const shell = createShell(task.item.setup, os, task.item.hidden);
   for (const line of commands) {
     const result = execute(shell, line);
-    if (task.item.check(shell, line.trim(), result)) return true;
+    if (!result.more && task.item.check(shell, result.command ?? line.trim(), result)) return true;
     if (countNodes(shell.root) + (shell.remote ? countNodes(shell.remote.root) : 0) > 1000) return false;
   }
   return false;

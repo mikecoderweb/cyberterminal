@@ -90,6 +90,8 @@ const solutions: Record<OS, Record<string, string[]>> = {
     run: ['bash hello.sh'], executable: ['chmod +x backup.sh', './backup.sh'], write: ["echo 'echo Hi!' > hi.sh", 'bash hi.sh'], args: ['bash greet.sh Aziz'],
     variable: ['city=Tashkent', 'echo $city'], export: ['GREETING=Salom', 'bash show.sh', 'export GREETING', 'bash show.sh'],
     substitution: ['count=$(ls | wc -l)', 'echo $count'], arithmetic: ['price=12', 'qty=5', 'total=$((price * qty))', 'echo $total'],
+    read: ['read name', 'Aziz', 'echo "Hello, $name!"'], default: ['echo "Hello, ${user:-guest}!"', 'user=Aziz', 'echo "Hello, ${user:-guest}!"'],
+    both: ['[[ -f notes.txt && -f todo.txt ]] && echo both || echo missing'], case: ['cmd=stop; case $cmd in start) echo starting;; stop) echo stopping;; *) echo unknown;; esac'],
     test: ['[ -f notes.txt ] && echo exists'], if: ['if [ -f report.txt ]; then echo ready; else echo missing; fi'],
     compare: ['age=20; if [ $age -ge 18 ]; then echo adult; else echo minor; fi'],
     for: ['for f in *.txt; do echo "file: $f"; done'], seq: ['sum=0; for i in $(seq 1 5); do sum=$((sum + i)); done; echo $sum'],

@@ -92,7 +92,7 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
       cursor = shell.history.length;
       if (result.clear) clear();
       write(result.output);
-      const note = typed.trim() && handler.current(typed.trim(), result);
+      const note = typed.trim() && !result.more && handler.current(result.command ?? typed.trim(), result);
       if (note) write(`\x1b[1;32m${note}\x1b[0m`);
       fresh();
     };
@@ -136,6 +136,7 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
       '\x03': () => {
         set(line);
         term.write('^C\r\n');
+        if (shell.session?.continuation) execute(shell, '\x03');
         fresh();
       },
       '\x0c': () => {

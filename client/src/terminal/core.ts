@@ -13,7 +13,7 @@ export type Shell = {
   /** Terminalga kiritilgan hamma qatorlar (muharrir ichidagilari ham): server shularni qayta bajaradi */
   input: string[];
   /** Interaktiv dastur ochiq bo'lsa, qatorlar unga boradi */
-  session?: { prompt: () => string; input: (line: string) => Reply };
+  session?: { prompt: () => string; input: (line: string) => Reply; /** Tugallanmagan buyruqning davomi (`> `) */ continuation?: boolean };
   /** Mashq serveri (ssh, scp, ftp uchun) */
   remote?: Shell;
   nested?: boolean;
@@ -28,7 +28,7 @@ export type Shell = {
 };
 
 /** out = stdout (pipe va > ga ketadi), err = stderr (faqat ekranga) */
-export type Reply = { out?: string; err?: string; ok?: boolean; clear?: boolean; code?: number };
+export type Reply = { out?: string; err?: string; ok?: boolean; clear?: boolean; code?: number; more?: boolean; command?: string };
 export type Context = { shell: Shell; args: string[]; stdin?: string; tty: boolean; root?: boolean };
 export type Command = { help: string; run: (context: Context) => Reply };
 

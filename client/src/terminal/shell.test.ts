@@ -53,7 +53,11 @@ test('quotes, redirects and unknown input', () => {
   run(shell, 'echo "a > b" > f.txt');
   run(shell, 'echo -n x >> f.txt');
   assert.equal(out(shell, 'cat f.txt'), 'a > b\nx');
-  assert.equal(run(shell, 'echo "open').ok, false);
+  // Ochiq qo'shtirnoq: terminal davomini kutadi, Ctrl-C bekor qiladi
+  assert.equal(run(shell, 'echo "open').more, true);
+  assert.ok(shell.session?.continuation);
+  assert.equal(run(shell, '\x03').ok, false);
+  assert.equal(shell.session, undefined);
   assert.equal(out(shell, 'constructor'), 'bash: constructor: command not found');
   assert.equal(run(shell, 'man toString').ok, false);
   assert.equal(run(shell, 'mkdir __proto__').ok, true);

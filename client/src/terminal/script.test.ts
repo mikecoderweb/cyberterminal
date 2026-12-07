@@ -98,7 +98,8 @@ test('skript yaratish echo bilan va xatolar', () => {
   const s = shell();
   out(s, "echo 'for i in 1 2 3; do echo line $i; done' > loop.sh");
   assert.equal(out(s, 'bash loop.sh'), 'line 1\nline 2\nline 3');
-  assert.match(out(s, 'if true; then echo x'), /unexpected end of file/);
+  assert.equal(execute(s, 'if true; then echo x').more, true);
+  assert.equal(execute(s, 'fi').output, 'x');
   assert.match(out(s, 'fi'), /unexpected token/);
   const rec = shell({ 'r.sh': 'bash r.sh\n' });
   assert.match(out(rec, 'bash r.sh'), /maximum nesting/);
@@ -108,4 +109,28 @@ test('Linux va macOS da ham ishlaydi, Windows ga tegmaydi', () => {
   assert.equal(out(shell({}, 'linux'), 'x=2; echo $((x*x))'), '4');
   const win = createShell({}, 'windows');
   assert.match(execute(win, 'echo %USERNAME%').output, /agent/);
+});
+
+test('ko\'p qatorli kiritish, case, read, ${var:-x}, ${#var} va [[ ]]', () => {
+  const s = shell({ 'a.txt': '', 'b.txt': '' });
+  assert.equal(execute(s, 'for i in 1 2').more, true);
+  assert.equal(execute(s, 'do').more, true);
+  assert.equal(execute(s, '  echo n$i').more, true);
+  const last = execute(s, 'done');
+  assert.equal(last.output, 'n1\nn2');
+  assert.equal(last.command, 'for i in 1 2\ndo\n  echo n$i\ndone');
+  assert.equal(s.history.at(-1), last.command);
+  assert.equal(out(s, 'x=b; case $x in a) echo A;; b|c) echo BC;; *) echo other;; esac'), 'BC');
+  assert.equal(out(s, 'case zzz in a*) echo A;; *) echo other;; esac'), 'other');
+  assert.equal(execute(s, 'read name').output, '');
+  assert.ok(s.session);
+  assert.equal(execute(s, 'Aziz Karimov').ok, true);
+  assert.equal(out(s, 'echo "[$name]"'), '[Aziz Karimov]');
+  assert.equal(out(s, 'echo ${missing:-fallback} ${name:-x} ${#name}'), 'fallback Aziz Karimov 12');
+  assert.equal(out(s, '[[ -f a.txt && -f b.txt ]] && echo both'), 'both');
+  assert.equal(out(s, '[[ -f a.txt && -f nope ]] || echo notboth'), 'notboth');
+  assert.equal(out(s, 'f=report.txt; [[ $f == *.txt ]] && echo text'), 'text');
+  const piped = shell({ 'ask.sh': 'read -p "Name? " who\necho "Hi $who"\n' });
+  assert.equal(out(piped, 'echo Aziz | bash ask.sh'), 'Hi Aziz');
+  assert.equal(out(piped, 'bash ask.sh'), 'Hi ');
 });

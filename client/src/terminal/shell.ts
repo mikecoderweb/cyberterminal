@@ -5,12 +5,12 @@ import { fromWindows, toWindows, windows } from './windows';
 import { editors, legacyNetwork } from './programs';
 import { cmdletNames, powershell } from './powershell';
 import { git } from './git';
-import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements } from './script';
+import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
 
 export { createShell, type OS, type Shell } from './core';
 
-export type Result = { output: string; ok: boolean; clear?: boolean; code?: number };
+export type Result = { output: string; ok: boolean; clear?: boolean; code?: number; /** Buyruq tugallanmagan: terminal davom qatorini kutyapti */ more?: boolean; /** Ko'p qatorli buyruq tugagach, uning to'liq matni */ command?: string };
 
 const shared: Record<string, Command> = {
   // Flagni challenge o'zi tekshiradi
@@ -112,7 +112,7 @@ export function tokenize(line: string, shell: Shell): Token[] | null {
   const variables: Record<string, string> = win
     ? { USERNAME: 'agent', USERPROFILE: 'C:\\Users\\agent', COMPUTERNAME: 'CYBER', CD: toWindows(shell.cwd) }
     : { ...variablesOf(shell), ...shell.locals };
-  const variable = ps ? /^\$env:(\w+)/i : win ? /^%(\w+)%/ : /^\$(?:\{(\w+)\}|(\w+)|([?#@*]))/;
+  const variable = ps ? /^\$env:(\w+)/i : win ? /^%(\w+)%/ : /^\$(?:\{(#?)(\w+)(?::-([^}]*))?\}|(\w+)|([?#@*]))/;
   const operators = win && !ps ? ['&&', '||', '>>', '>', '|', '&'] : ['&&', '||', '>>', '>', '|', ';'];
 
   const tokens: Token[] = [];
@@ -146,9 +146,13 @@ export function tokenize(line: string, shell: Shell): Token[] | null {
     }
     const found = quote !== "'" ? variable.exec(line.slice(i)) : null;
     if (found) {
-      const name = found[1] ?? found[2] ?? found[3];
+      const unix = !win && !ps;
+      const name = unix ? (found[2] ?? found[4] ?? found[5]) : found[1];
       const key = win ? name.toUpperCase() : name;
-      add(Object.hasOwn(variables, key) ? variables[key] : win ? found[0] : '');
+      const value = Object.hasOwn(variables, key) ? variables[key] : undefined;
+      if (unix && found[1]) add(String((value ?? '').length));
+      else if (unix && found[3] !== undefined && !value) add(found[3]);
+      else add(value ?? (win ? found[0] : ''));
       i += found[0].length - 1;
     } else if (quote) {
       if (char === quote) quote = '';
@@ -319,14 +323,46 @@ export function execute(shell: Shell, line: string): Result {
   if (shell.session) {
     shell.input.push(line);
     const reply = shell.session.input(line);
-    return { output: [reply.err, reply.out].filter(Boolean).join('\n').slice(0, MAX_TEXT), ok: reply.ok ?? true, clear: reply.clear };
+    return {
+      output: [reply.err, reply.out].filter(Boolean).join('\n').slice(0, MAX_TEXT),
+      ok: reply.ok ?? true,
+      clear: reply.clear,
+      ...(reply.code === undefined ? {} : { code: reply.code }),
+      ...(reply.more ? { more: true } : {}),
+      ...(reply.command ? { command: reply.command } : {}),
+    };
   }
   if (!line.trim()) return { output: '', ok: true };
   shell.input.push(line.trim());
+  if (!isWindows(shell.os) && unfinished(line)) return continueInput(shell, line.trim());
   shell.history.push(line.trim());
   const result = run(shell, line);
   if (!isWindows(shell.os)) shell.locals['?'] = String(result.code ?? (result.ok ? 0 : 1));
   return result;
+}
+
+/** Tugallanmagan buyruq (ochiq qo'shtirnoq, if/for/while/case): `> ` bilan davom qatorlarini yig'adi */
+function continueInput(shell: Shell, first: string): Result {
+  const buffer = [first];
+  shell.session = {
+    continuation: true,
+    prompt: () => '> ',
+    input: (next) => {
+      if (next === '\x03') {
+        shell.session = undefined;
+        return { ok: false };
+      }
+      buffer.push(next);
+      const text = buffer.join('\n');
+      if (unfinished(text)) return { ok: true, more: true };
+      shell.session = undefined;
+      shell.history.push(text);
+      const result = run(shell, text);
+      shell.locals['?'] = String(result.code ?? (result.ok ? 0 : 1));
+      return { out: result.output, ok: result.ok, clear: result.clear, code: result.code, command: text };
+    },
+  };
+  return { output: '', ok: true, more: true };
 }
 
 /** Skript konstruksiyalari ($?, if, for...) bor yoki `;` dan keyin o'zgaruvchi ishlatilgan qatorlar buyruq-ba-buyruq bajariladi */
@@ -343,6 +379,8 @@ function run(shell: Shell, line: string): Result {
 
 export function evaluate(shell: Shell, line: string): Result {
   if (!isWindows(shell.os) && /^\s*#/.test(line)) return { output: '', ok: true };
+  // [[ a && b ]] ichidagi && va || test'ning -a va -o siga aylantiriladi
+  if (!isWindows(shell.os) && line.includes('[[')) line = line.replace(/\[\[\s([\s\S]*?)\s\]\]/g, (_, inner: string) => `[[ ${inner.replace(/\s&&\s/g, ' -a ').replace(/\s\|\|\s/g, ' -o ').replace(/(==|!=|=)\s+([^\s'"]*[*?][^\s'"]*)/g, "$1 '$2'")} ]]`);
   const syntaxError = (message: string): Result => ({ output: message, ok: false });
   let tokens: Token[] | null;
   try {

@@ -1,7 +1,7 @@
 // Bash skriptlari: if / for / while / funksiyalar, test, $(...) va $((...)). Hammasi simulyatsiya
-import { MAX_TEXT, canRead, canWrite, done, fail, locate, writeFile, type Command, type Reply, type Shell } from './core';
+import { MAX_TEXT, canRead, canWrite, done, fail, lines, locate, writeFile, type Command, type Reply, type Shell } from './core';
 import { evaluate, words } from './shell';
-import { variablesOf } from './unix';
+import { variablesOf, wildcard } from './unix';
 
 export class ScriptError extends Error {}
 export type ScriptResult = { output: string; ok: boolean; code: number; clear?: boolean };
@@ -20,6 +20,8 @@ let steps = 0;
 /** Funksiya ichida `local` bilan e'lon qilingan nomlar */
 const frames: Set<string>[] = [];
 const functions = new WeakMap<Shell, Map<string, Node[]>>();
+/** `echo x | bash script.sh`: skriptdagi read shu qatorlarni oladi */
+let inputLines: string[] = [];
 
 /* ---------- o'zgaruvchilar ---------- */
 
@@ -163,6 +165,10 @@ export function splitStatements(text: string): string[] | undefined {
       buffer += char;
     } else if (!quote && !nested && char === '#' && (!buffer || /\s/.test(buffer[buffer.length - 1]))) {
       while (i + 1 < text.length && text[i + 1] !== '\n') i++;
+    } else if (!quote && !nested && char === ';' && text[i + 1] === ';') {
+      push();
+      out.push(';;');
+      i++;
     } else if (!quote && !nested && (char === ';' || char === '\n')) push();
     else buffer += char;
   }
@@ -172,7 +178,8 @@ export function splitStatements(text: string): string[] | undefined {
 }
 
 type Entry = { kw?: string; text: string };
-const KEYWORD = /^(if|then|elif|else|fi|for|do|done|while|until|\{|\})(?:\s+([\s\S]*))?$/;
+const KEYWORD = /^(if|then|elif|else|fi|for|do|done|while|until|case|esac|\{|\})(?:\s+([\s\S]*))?$/;
+const CLAUSE = /^\(?\s*([^\s()][^()]*?)\s*\)\s*([\s\S]*)$/;
 const FUNCTION = [
   /^([A-Za-z_][\w-]*)\s*\(\s*\)\s*(\{)?\s*([\s\S]*)$/,
   /^function\s+([A-Za-z_][\w-]*)\s*(?:\(\s*\))?\s*(\{)?\s*([\s\S]*)$/,
@@ -182,13 +189,32 @@ const FUNCTION = [
 function entries(statements: string[]): Entry[] {
   const out: Entry[] = [];
   const queue = [...statements];
+  let cases = 0;
   while (queue.length) {
     const text = queue.shift()!;
+    if (text === ';;') {
+      out.push({ kw: ';;', text: '' });
+      continue;
+    }
+    if (cases) {
+      const clause = CLAUSE.exec(text);
+      if (clause && !KEYWORD.test(text)) {
+        out.push({ kw: 'clause', text: clause[1] });
+        if (clause[2].trim()) queue.unshift(clause[2].trim());
+        continue;
+      }
+    }
     const keyword = KEYWORD.exec(text);
     if (keyword) {
       const [, word, rest = ''] = keyword;
       if (word === 'for') out.push({ kw: word, text: rest.trim() });
-      else {
+      else if (word === 'case') {
+        const [subject, ...after] = rest.split(/\s+in(?:\s+|$)/);
+        out.push({ kw: word, text: subject.trim() });
+        cases++;
+        if (after.join(' ').trim()) queue.unshift(after.join(' ').trim());
+      } else {
+        if (word === 'esac') cases = Math.max(0, cases - 1);
         if (word !== '{') out.push({ kw: word, text: '' });
         if (rest.trim()) queue.unshift(rest.trim());
       }
@@ -210,6 +236,7 @@ type Node =
   | { kind: 'if'; branches: { cond: Node[]; body: Node[] }[]; other?: Node[]; redirect?: string }
   | { kind: 'for'; name: string; items?: string; body: Node[]; redirect?: string }
   | { kind: 'while'; until: boolean; cond: Node[]; body: Node[]; redirect?: string }
+  | { kind: 'case'; word: string; clauses: { patterns: string[]; body: Node[] }[] }
   | { kind: 'func'; name: string; body: Node[] };
 
 function parse(list: Entry[]): Node[] {
@@ -274,6 +301,18 @@ function parse(list: Entry[]): Node[] {
         const body = block(['done']);
         expect('done');
         nodes.push({ kind: 'while', until: entry.kw === 'until', cond, body, redirect: redirect() });
+      } else if (entry.kw === 'case') {
+        at++;
+        const clauses: { patterns: string[]; body: Node[] }[] = [];
+        while (list[at]?.kw === 'clause') {
+          const patterns = list[at].text.split('|').map((p) => p.trim().replace(/^["']|["']$/g, ''));
+          at++;
+          const body = block([';;', 'esac', 'clause']);
+          if (list[at]?.kw === ';;') at++;
+          clauses.push({ patterns, body });
+        }
+        expect('esac');
+        nodes.push({ kind: 'case', word: entry.text, clauses });
       } else if (entry.kw === 'func') {
         at++;
         const body = block(['}']);
@@ -379,6 +418,11 @@ function runNodes(run: Run, nodes: Node[]) {
         }
       }
       if (!signal) setStatus(run, 0);
+    } else if (node.kind === 'case') {
+      const value = words(shell, node.word)?.join(' ') ?? '';
+      const clause = node.clauses.find(({ patterns }) => patterns.some((p) => wildcard(p).test(value)));
+      if (clause) runNodes(run, clause.body);
+      else setStatus(run, 0);
     } else {
       let table = functions.get(shell);
       if (!table) functions.set(shell, (table = new Map()));
@@ -398,6 +442,13 @@ function compile(source: string): Node[] | string {
     if (error instanceof ScriptError) return error.message;
     throw error;
   }
+}
+
+/** Buyruq tugallanmagan (ochiq qo'shtirnoq, if/for/while/case yopilmagan) bo'lsa true: terminal davomini kutadi */
+export function unfinished(text: string): boolean {
+  if (/\\$/.test(text.trimEnd()) && text.trimEnd() === text.replace(/\s+$/, '')) return true;
+  const result = compile(text);
+  return typeof result === 'string' && result.includes('unexpected end of file');
 }
 
 export const compound = (line: string): boolean =>
@@ -482,15 +533,15 @@ export function callFunction(shell: Shell, name: string, args: string[]): Reply 
 
 class TestError extends Error {}
 
-function test(shell: Shell, args: string[], root?: boolean): boolean {
+function test(shell: Shell, args: string[], root?: boolean, pattern = false): boolean {
   if (args.length >= 3) {
     const or = args.indexOf('-o');
-    if (or > 0) return test(shell, args.slice(0, or), root) || test(shell, args.slice(or + 1), root);
+    if (or > 0) return test(shell, args.slice(0, or), root, pattern) || test(shell, args.slice(or + 1), root, pattern);
     const and = args.indexOf('-a');
-    if (and > 0) return test(shell, args.slice(0, and), root) && test(shell, args.slice(and + 1), root);
+    if (and > 0) return test(shell, args.slice(0, and), root, pattern) && test(shell, args.slice(and + 1), root, pattern);
   }
   if (!args.length) return false;
-  if (args[0] === '!') return !test(shell, args.slice(1), root);
+  if (args[0] === '!') return !test(shell, args.slice(1), root, pattern);
   if (args.length === 1) return args[0] !== '';
   if (args.length === 2) {
     const [op, value] = args;
@@ -511,8 +562,8 @@ function test(shell: Shell, args: string[], root?: boolean): boolean {
   }
   if (args.length === 3) {
     const [left, op, right] = args;
-    if (op === '=' || op === '==') return left === right;
-    if (op === '!=') return left !== right;
+    if (op === '=' || op === '==') return pattern ? wildcard(right).test(left) : left === right;
+    if (op === '!=') return pattern ? !wildcard(right).test(left) : left !== right;
     const numeric = ['-eq', '-ne', '-lt', '-le', '-gt', '-ge'].indexOf(op);
     if (numeric < 0) throw new TestError(`${op}: binary operator expected`);
     for (const side of [left, right]) if (!/^[-+]?\d+$/.test(side)) throw new TestError(`${side}: integer expression expected`);
@@ -527,7 +578,7 @@ const bracket = (closing: string): Command => ({
   run: ({ shell, args, root }) => {
     if (args[args.length - 1] !== closing) return { err: `${closing === ']' ? '[' : '[['}: missing '${closing}'`, ok: false, code: 2 };
     try {
-      const ok = test(shell, args.slice(0, -1), root);
+      const ok = test(shell, args.slice(0, -1), root, closing === ']]');
       return { ok, code: ok ? 0 : 1 };
     } catch (error) {
       if (error instanceof TestError) return { err: `[: ${error.message}`, ok: false, code: 2 };
@@ -538,13 +589,19 @@ const bracket = (closing: string): Command => ({
 
 const interpreter = (name: string): Command => ({
   help: `run a script: ${name} file [args] | ${name} -c "commands"`,
-  run: ({ shell, args, root }) => {
-    if (args[0] === '-c') {
-      if (args[1] === undefined) return { err: `${name}: -c: option requires an argument`, ok: false, code: 2 };
-      return replyOf(runScript(shell, args[1], args.slice(3), { name: args[2] ?? name, isolated: true }));
+  run: ({ shell, args, root, stdin }) => {
+    const outer = inputLines;
+    inputLines = stdin === undefined ? [] : lines(stdin);
+    try {
+      if (args[0] === '-c') {
+        if (args[1] === undefined) return { err: `${name}: -c: option requires an argument`, ok: false, code: 2 };
+        return replyOf(runScript(shell, args[1], args.slice(3), { name: args[2] ?? name, isolated: true }));
+      }
+      if (!args[0]) return fail(`usage: ${name} script [arguments]`);
+      return runFile(shell, name, args[0], args.slice(1), { isolated: true, root });
+    } finally {
+      inputLines = outer;
     }
-    if (!args[0]) return fail(`usage: ${name} script [arguments]`);
-    return runFile(shell, name, args[0], args.slice(1), { isolated: true, root });
   },
 });
 
@@ -569,6 +626,46 @@ export const scriptTools: Record<string, Command> = {
   },
   '[': bracket(']'),
   '[[': bracket(']]'),
+  read: {
+    help: 'read a line into variables: read [-p prompt] NAME...',
+    run: ({ shell, args, stdin }) => {
+      let prompt = '';
+      const names: string[] = [];
+      for (let i = 0; i < args.length; i++) {
+        if (args[i] === '-p') prompt = args[++i] ?? '';
+        else if (!/^-[rs]+$/.test(args[i])) names.push(args[i]);
+      }
+      if (!names.length) names.push('REPLY');
+      const bad = names.find((n) => !/^[A-Za-z_]\w*$/.test(n));
+      if (bad) return fail(`read: \`${bad}': not a valid identifier`);
+      const assign = (line: string) => {
+        const parts = line.trim().split(/\s+/);
+        names.forEach((name, i) => setVariable(shell, name, i === names.length - 1 ? parts.slice(i).join(' ') : (parts[i] ?? '')));
+      };
+      if (depth > 0) {
+        const line = inputLines.shift();
+        if (line === undefined) {
+          names.forEach((name) => setVariable(shell, name, ''));
+          return { ok: false, code: 1 };
+        }
+        assign(line);
+        return done();
+      }
+      if (stdin) {
+        assign(lines(stdin)[0] ?? '');
+        return done();
+      }
+      shell.session = {
+        prompt: () => prompt,
+        input: (line) => {
+          shell.session = undefined;
+          assign(line);
+          return done();
+        },
+      };
+      return done();
+    },
+  },
   true: { help: 'do nothing, successfully', run: () => ({ ok: true, code: 0 }) },
   false: { help: 'do nothing, unsuccessfully', run: () => ({ ok: false, code: 1 }) },
   exit: {
