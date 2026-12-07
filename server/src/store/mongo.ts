@@ -1,8 +1,9 @@
 import mongoose, { isValidObjectId } from 'mongoose';
 import { GroupModel } from '../models/group';
+import { NoteModel } from '../models/note';
 import { QuizModel } from '../models/quiz';
 import { UserModel } from '../models/user';
-import { MAX_HISTORY, MAX_QUIZ, summarizeQuiz, type GameResult, type Group, type Store, type User } from './types';
+import { MAX_HISTORY, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type GameResult, type Note, type Group, type Store, type User } from './types';
 
 type GroupRow = { _id: unknown; name: string; code: string; ownerId?: string; createdAt: Date };
 const toGroup = (row: GroupRow | null): Group | null => row && { id: String(row._id), name: row.name, code: row.code, ownerId: row.ownerId ?? '', createdAt: row.createdAt };
@@ -48,7 +49,32 @@ const toUser = (row: Row | null): User | null =>
     log: (row.log ?? []).map(({ key, at }) => ({ key, at })),
   };
 
+type NoteRow = { _id: unknown; title: string; body: string; track?: string; lesson?: string; images?: string[]; createdAt: Date; updatedAt: Date };
+const toNote = (row: NoteRow): Note => ({ id: String(row._id), title: row.title, body: row.body, track: row.track ?? '', lesson: row.lesson ?? '', images: row.images ?? [], createdAt: row.createdAt, updatedAt: row.updatedAt });
+
 export const mongoStore: Store = {
+  saveNote: async (userId, input, id) => {
+    if (id) {
+      if (!isValidObjectId(id)) return null;
+      const row = await NoteModel.findOneAndUpdate({ _id: id, userId }, { $set: input }, { new: true }).lean<NoteRow | null>();
+      return row ? toNote(row) : null;
+    }
+    if ((await NoteModel.countDocuments({ userId })) >= MAX_NOTES) return 'limit';
+    return toNote((await NoteModel.create({ userId, ...input })).toObject() as NoteRow);
+  },
+  listNotes: async (userId) => {
+    const rows = await NoteModel.find({ userId }).sort({ updatedAt: -1 }).limit(MAX_NOTES).lean<NoteRow[]>();
+    return rows.map((row) => {
+      const { images, ...rest } = toNote(row);
+      return { ...rest, images: images.length };
+    });
+  },
+  getNote: async (userId, id) => {
+    if (!isValidObjectId(id)) return null;
+    const row = await NoteModel.findOne({ _id: id, userId }).lean<NoteRow | null>();
+    return row ? toNote(row) : null;
+  },
+  removeNote: async (userId, id) => isValidObjectId(id) && (await NoteModel.deleteOne({ _id: id, userId })).deletedCount > 0,
   addQuiz: async (userId, score, total) => {
     if (!isValidObjectId(userId)) return;
     await QuizModel.create({ userId, score, total });

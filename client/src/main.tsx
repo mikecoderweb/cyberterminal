@@ -13,6 +13,7 @@ import Admin from './pages/Admin';
 import Home from './pages/Home';
 import Leaderboard from './pages/Leaderboard';
 import News from './pages/News';
+import Notes from './pages/Notes';
 import Quiz from './pages/Quiz';
 import Threats from './pages/Threats';
 import GroupsPage from './pages/GroupsPage';
@@ -40,6 +41,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="account" element={<Account />} />
             <Route path="leaderboard" element={<Leaderboard />} />
             <Route path="news" element={<News />} />
+            <Route path="notes" element={<Notes />} />
             <Route path="quiz" element={<Quiz />} />
             <Route path="attacks" element={<Threats />} />
             <Route path=":os" element={<Mission />} />

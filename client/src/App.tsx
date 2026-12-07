@@ -5,6 +5,7 @@ import { useAccount } from './account';
 import Avatar from './components/Avatar';
 import BootScreen from './components/BootScreen';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import NotesPanel from './components/NotesPanel';
 import { useSeo } from './seo';
 
 export default function App() {
@@ -51,6 +52,7 @@ export default function App() {
           <Link to="/live" className="font-bold text-violet hover:text-neon">🎮 {t('live.title')}</Link>
           {user && <Link to="/stats" className="text-muted hover:text-neon">📊 {t('stats.title')}</Link>}
           {owns && <Link to="/groups" className="text-muted hover:text-neon">👥 {t('admin.tabs.groups')}</Link>}
+          {user && <Link to="/notes" className="text-muted hover:text-neon">✎ {t('notes.nav')}</Link>}
           <Link to="/quiz" className="text-muted hover:text-neon">❓ {t('quiz.nav')}</Link>
           <Link to="/attacks" className="text-muted hover:text-neon">🛡 {t('threats.nav')}</Link>
           <Link to="/news" className="text-muted hover:text-neon">📰 {t('news.nav')}</Link>
@@ -87,6 +89,7 @@ export default function App() {
         {/* Progress kimniki ekani aniq bo'lgach sahifa chiziladi; akkaunt almashsa qaytadan boshlanadi */}
         {ready && <Outlet key={user?.id ?? 'guest'} />}
       </main>
+      {ready && username && <NotesPanel />}
     </div>
   );
 }

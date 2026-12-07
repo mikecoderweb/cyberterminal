@@ -1,4 +1,4 @@
-import { MAX_HISTORY, MAX_QUIZ, summarizeQuiz, type GameResult, type Group, type QuizResult, type Store, type User } from './types';
+import { MAX_HISTORY, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type GameResult, type Group, type Note, type QuizResult, type Store, type User } from './types';
 
 export function memoryStore(): Store {
   const users = new Map<string, User>();
@@ -6,10 +6,33 @@ export function memoryStore(): Store {
   const groups = new Map<string, Group>();
   const history = new Map<string, GameResult[]>();
   const quiz = new Map<string, QuizResult[]>();
+  const notes = new Map<string, Note[]>();
   const copy = (user?: User) => (user ? structuredClone(user) : null);
   const byName = (name: string) => [...users.values()].find((u) => u.username.toLowerCase() === name.toLowerCase());
 
   return {
+    saveNote: async (userId, input, id) => {
+      const list = notes.get(userId) ?? [];
+      const now = new Date();
+      if (id) {
+        const found = list.find((n) => n.id === id);
+        if (!found) return null;
+        Object.assign(found, input, { updatedAt: now });
+        return structuredClone(found);
+      }
+      if (list.length >= MAX_NOTES) return 'limit';
+      const note: Note = { ...input, id: `n${++lastId}`, createdAt: now, updatedAt: now };
+      notes.set(userId, [note, ...list]);
+      return structuredClone(note);
+    },
+    listNotes: async (userId) =>
+      [...(notes.get(userId) ?? [])].sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime()).map(({ images, ...rest }) => ({ ...rest, images: images.length })),
+    getNote: async (userId, id) => structuredClone((notes.get(userId) ?? []).find((n) => n.id === id) ?? null),
+    removeNote: async (userId, id) => {
+      const list = notes.get(userId) ?? [];
+      notes.set(userId, list.filter((n) => n.id !== id));
+      return list.some((n) => n.id === id);
+    },
     addQuiz: async (userId, score, total) => {
       if (users.has(userId)) quiz.set(userId, [{ score, total, at: new Date() }, ...(quiz.get(userId) ?? [])].slice(0, MAX_QUIZ));
     },

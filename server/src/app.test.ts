@@ -12,10 +12,10 @@ let base = '';
 before(() => void (base = `http://localhost:${(server.address() as AddressInfo).port}/api`));
 after(() => void server.close());
 
-async function call(path: string, body?: unknown, cookie = '', method?: string) {
+async function call(path: string, body?: unknown, cookie = '', method?: string, ip?: string) {
   const response = await fetch(base + path, {
     method: method ?? (body === undefined ? 'GET' : 'POST'),
-    headers: { 'content-type': 'application/json', cookie },
+    headers: { 'content-type': 'application/json', cookie, ...(ip ? { 'x-forwarded-for': ip } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const setCookie = response.headers.get('set-cookie') ?? '';
@@ -204,4 +204,32 @@ test('quiz results are stored separately and do not touch xp or progress', async
   assert.equal((await call('/quiz/me', undefined, cookie)).body.attempts, 2);
   const after = (await call('/auth/me', undefined, cookie)).body;
   assert.equal(JSON.stringify(after.progress ?? after.user?.xp), JSON.stringify(before.progress ?? before.user?.xp));
+});
+
+// Kichkina haqiqiy JPEG sarlavhasi (faqat tekshiruvdan o'tish uchun)
+const tinyJpeg = `data:image/jpeg;base64,${Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0xff, 0xd9]).toString('base64')}`;
+
+test('notes: create, update, list, read with image, delete; private to the owner', async () => {
+  const regA = await call('/auth/register', { username: 'notea', password }, '', undefined, '10.9.9.1');
+  assert.equal(regA.status, 201, JSON.stringify(regA.body));
+  const a = regA.cookie;
+  const b = (await call('/auth/register', { username: 'noteb', password }, '', undefined, '10.9.9.2')).cookie;
+  assert.equal((await call('/notes')).status, 401);
+  assert.equal((await call('/notes', { title: '', body: '   ' }, a)).status, 400);
+  assert.equal((await call('/notes', { body: 'x', track: 'nope' }, a)).status, 400);
+  assert.equal((await call('/notes', { body: 'x', images: ['data:image/png;base64,AAAA'] }, a)).status, 400);
+  const made = await call('/notes', { title: 'grep', body: 'grep -c counts lines', track: 'soc', lesson: 'count', images: [tinyJpeg] }, a);
+  assert.equal(made.status, 201);
+  const id = made.body.id;
+  const updated = await call(`/notes/${id}`, { title: 'grep', body: 'grep -c counts lines\nmore', track: 'soc', lesson: 'count', images: [] }, a, 'PUT');
+  assert.equal(updated.status, 200);
+  const list = (await call('/notes', undefined, a)).body.notes;
+  assert.equal(list.length, 1);
+  assert.equal(list[0].images, 0);
+  assert.match((await call(`/notes/${id}`, undefined, a)).body.body, /more/);
+  assert.equal((await call(`/notes/${id}`, undefined, b)).status, 404);
+  assert.equal((await call(`/notes/${id}`, undefined, b, 'DELETE')).status, 404);
+  assert.equal((await call('/notes', undefined, b)).body.notes.length, 0);
+  assert.equal((await call(`/notes/${id}`, undefined, a, 'DELETE')).status, 200);
+  assert.equal((await call('/notes', undefined, a)).body.notes.length, 0);
 });

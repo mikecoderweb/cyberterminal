@@ -10,6 +10,7 @@ import { systems } from '../systems';
 import { LESSON_XP, countOf, keyOf as keyFor, rankOf, sectionsOf, xpOf, isUnlocked } from '../game';
 import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '../content/recruit';
 import { score } from '../progress';
+import { setNoteContext } from '../notes';
 import Terminal from '../terminal/Terminal';
 import { briefs, chapters, clues } from '../content/story';
 import { createShell, isOS, type OS, type Result } from '../terminal/shell';
@@ -60,6 +61,12 @@ function Level({ os }: { os: OS }) {
   const solved = isDone(item.id);
   const hintsUsed = progress.hints[key] ?? 0;
   const doneCount = countOf(progress, os).done;
+  // Yozuvlar paneli hozirgi dars bilan bog'lanadi
+  const noteLesson = 'command' in item ? item.command : item.title[lang];
+  useEffect(() => {
+    setNoteContext({ track: os, lesson: about ? '' : noteLesson });
+    return () => setNoteContext(null);
+  }, [os, noteLesson, about]);
 
   useEffect(() => {
     if (!reward) return;

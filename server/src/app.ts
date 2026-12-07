@@ -10,6 +10,7 @@ import { liveRoutes } from './routes/live';
 import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
 import { profileRoutes, publicProfileRoutes } from './routes/profile';
+import { noteRoutes } from './routes/notes';
 import { quizRoutes } from './routes/quiz';
 import { progressRoutes } from './routes/progress';
 import type { Store, User } from './store/types';
@@ -31,6 +32,8 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.set('trust proxy', options.trustProxy ?? 'loopback');
   // Rasm yuklash uchun kattaroq chegara faqat shu manzilda
   app.use('/api/profile/avatar', express.json({ limit: '200kb' }));
+  // Yozuvlarga 3 tagacha siqilgan rasm qo'shilishi mumkin
+  app.use('/api/notes', express.json({ limit: '1800kb' }));
   app.use(express.json({ limit: '40kb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -48,6 +51,7 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/group', groupRoutes(store, secret));
   app.use('/api/history', historyRoutes(store, secret));
   app.use('/api/quiz', quizRoutes(store, secret));
+  app.use('/api/notes', noteRoutes(store, secret));
   app.use('/api/live', liveRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));
   app.use('/api/users', publicProfileRoutes(store, secret));
