@@ -27,6 +27,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
       "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
     },
+    "/docker": {
+      "title": "Docker konteynerlari — image va compose bilan örganing | CyberTerminal",
+      "description": "Docker'ni brauzerda maşq qilib örganing: konteynerlar, portlar, Dockerfile va compose."
+    },
     "/bash": {
       "title": "Bash skriptlari — skript yozib örganing | CyberTerminal",
       "description": "Bash'ni brauzerda maşq qilib örganing: skriptlar, özgaruvçilar, if, for va funksiyalar."
@@ -61,6 +65,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git commands — learn history and branches | CyberTerminal",
       "description": "Practise Git in your browser: commits, branches, merges and conflicts."
     },
+    "/docker": {
+      "title": "Docker containers — learn images and compose | CyberTerminal",
+      "description": "Practise Docker in your browser: containers, ports, Dockerfiles and compose."
+    },
     "/bash": {
       "title": "Bash scripting — learn by writing scripts | CyberTerminal",
       "description": "Practise Bash in your browser: scripts, variables, if, for loops and functions."
@@ -94,6 +102,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/git": {
       "title": "Команды Git — история и ветки | CyberTerminal",
       "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
+    },
+    "/docker": {
+      "title": "Контейнеры Docker — образы и compose | CyberTerminal",
+      "description": "Тренируйте Docker в браузере: контейнеры, порты, Dockerfile и compose."
     },
     "/bash": {
       "title": "Скрипты Bash — учимся писать скрипты | CyberTerminal",

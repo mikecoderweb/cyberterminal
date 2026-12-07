@@ -25,6 +25,10 @@ const shapes: Record<OS, React.ReactNode> = {
       <path d="M30 72h10v12H30Z" />
     </>
   ),
+  // Konteynerlar ko'tarib yurgan kit
+  docker: (
+    <path fillRule="evenodd" d="M14 36h14v12H14ZM31 36h14v12H31ZM48 36h14v12H48ZM31 21h14v12H31ZM48 21h14v12H48ZM65 36h14v12H65ZM48 6h14v12H48ZM2 52h82c6 0 11-3 13-9 5 2 6 6 3 11-5 20-24 32-50 32C26 86 8 74 2 52Z" />
+  ),
   // Terminal oynasi ichida $_
   bash: (
     <path fillRule="evenodd" d="M12 14h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8ZM20 30l-5 7 20 14-20 14 5 7 28-21Zm28 34v9h30v-9Z" />

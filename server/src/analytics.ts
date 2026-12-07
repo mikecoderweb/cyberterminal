@@ -1,10 +1,11 @@
 import { ranks, rankOf, sectionsOf, keyOf } from '../../client/src/game';
 import { levels } from '../../client/src/content/recruit';
+import { OS_LIST } from '../../client/src/terminal/core';
 import type { StatRow } from './store/types';
 
 export const DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;
-const systems = ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const;
+const systems = OS_LIST;
 
 const dayKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 

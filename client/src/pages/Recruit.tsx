@@ -12,11 +12,11 @@ import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '..
 import { score } from '../progress';
 import Terminal from '../terminal/Terminal';
 import { briefs, chapters, clues } from '../content/story';
-import { createShell, type OS, type Result } from '../terminal/shell';
+import { createShell, isOS, type OS, type Result } from '../terminal/shell';
 
 export default function Recruit() {
   const { os } = useParams();
-  if (os !== 'linux' && os !== 'macos' && os !== 'windows' && os !== 'powershell' && os !== 'git' && os !== 'bash') return <Navigate to="/" replace />;
+  if (!isOS(os)) return <Navigate to="/" replace />;
   // key: tizim almashganda holat qaytadan boshlanadi
   return <Level key={os} os={os} />;
 }

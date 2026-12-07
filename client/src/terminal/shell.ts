@@ -5,10 +5,11 @@ import { fromWindows, toWindows, windows } from './windows';
 import { editors, legacyNetwork } from './programs';
 import { cmdletNames, powershell } from './powershell';
 import { git } from './git';
+import { docker, dockerCurl } from './docker';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
 
-export { createShell, type OS, type Shell } from './core';
+export { OS_LIST, createShell, isOS, type OS, type Shell } from './core';
 
 export type Result = { output: string; ok: boolean; clear?: boolean; code?: number; /** Buyruq tugallanmagan: terminal davom qatorini kutyapti */ more?: boolean; /** Ko'p qatorli buyruq tugagach, uning to'liq matni */ command?: string };
 
@@ -86,9 +87,15 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     macos: { ...unix, ...textTools, ...macos, ...editors, ...unixShared, ...scriptTools },
     git: { ...unix, ...textTools, ...editors, ...unixShared, ...git },
     bash: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools },
+    docker: dockerTable(),
     windows: { ...windows, ...windowsShared },
     powershell,
   })[shell.os];
+function dockerTable(): Record<string, Command> {
+  const base: Record<string, Command> = { ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools, ...docker };
+  base.curl = dockerCurl(base.curl);
+  return base;
+}
 export const commandNames = (shell: Shell) => (shell.os === 'powershell' ? [...cmdletNames].sort() : Object.keys(tableFor(shell)).sort());
 const helpText = (shell: Shell) =>
   commandNames(shell).map((name) => `${name.padEnd(12)}${tableFor(shell)[name].help}`).join('\n');

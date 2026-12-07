@@ -2,12 +2,13 @@
 import { levels } from '../../client/src/content/recruit';
 import { keyOf, sectionsOf } from '../../client/src/game';
 import { countNodes } from '../../client/src/terminal/core';
+import { isOS } from '../../client/src/terminal/core';
 import { createShell, execute, type OS } from '../../client/src/terminal/shell';
 
 export const MAX_COMMANDS = 150;
 export const MAX_LINE = 200;
 
-export const isOS = (value: unknown): value is OS => value === 'linux' || value === 'macos' || value === 'windows' || value === 'powershell' || value === 'git' || value === 'bash';
+export { isOS };
 
 export function findTask(os: OS, id: string) {
   const entries = sectionsOf(os).flatMap((s) => s.entries);

@@ -102,6 +102,16 @@ const solutions: Record<OS, Record<string, string[]>> = {
     guard: ["echo 'if [ -f $1 ]; then echo found; else echo missing; fi' > check.sh", 'bash check.sh notes.txt', 'bash check.sh nope.txt'],
     logreport: ['for f in logs/*.log; do echo "$f: $(grep -c ERROR $f)"; done > report.txt'],
   },
+  docker: {
+    hello: ['docker run hello-world'], pull: ['docker pull alpine'], images: ['docker images'], run: ['docker run alpine echo hello'], ps: ['docker ps -a'],
+    detach: ['docker run -d --name web nginx'], ports: ['docker run -d -p 8080:80 nginx', 'curl localhost:8080'], logs: ['docker logs web'],
+    exec: ['docker exec web cat /usr/share/nginx/html/index.html'], interactive: ['docker run -it alpine sh', 'cat /etc/os-release', 'exit'],
+    env: ['docker run -e MODE=prod alpine env'], stop: ['docker stop web'], start: ['docker start web'], rm: ['docker rm old', 'docker rm -f web'],
+    dockerfile: ['docker build -t myapp .', 'docker run myapp'], volume: ['docker volume create data', 'docker run -v data:/data alpine echo saved'],
+    network: ['docker network create backend', 'docker run -d --name api --network backend alpine sleep 300'], compose: ['cd shop', 'docker compose up -d'],
+    webserver: ['docker run -d -p 8080:80 cyber/site:1.0', 'curl localhost:8080', 'submit CT{d0ck3r_p0rts}'], cleanup: ['docker rm old1 old2 old3'],
+    rescue: ['docker logs api', 'docker rm api', 'docker run -d --name api -e DB_HOST=db cyber/api:2.0'],
+  },
   git: {
     init: ['git init'], status: ['git status'], add: ['git add notes.txt'], commit: ['git commit -m "Add notes"'], log: ['git log --oneline'],
     diff: ['git diff'], restore: ['git restore app.txt'], unstage: ['git restore --staged passwords.txt'], reset: ['git reset --hard HEAD~1'],
@@ -134,7 +144,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -150,7 +160,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as c
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -158,7 +168,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

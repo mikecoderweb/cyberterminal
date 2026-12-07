@@ -25,7 +25,8 @@
     "windows": "The classic Windows command line (CMD).",
     "powershell": "The modern Windows shell with Verb-Noun commands.",
     "git": "Version control: save changes, read history and work in branches.",
-    "bash": "Write scripts: variables, conditions, loops and functions."
+    "bash": "Write scripts: variables, conditions, loops and functions.",
+    "docker": "Containers: pull images, run containers, write Dockerfiles and compose files."
   },
   "map": {
     "back": "Choose system",
@@ -86,7 +87,9 @@
     "logic": "Conditions",
     "loops": "Loops and functions",
     "advanced": "Power tools",
-    "remote": "Remote repositories"
+    "remote": "Remote repositories",
+    "containers": "Containers",
+    "images": "Images and Compose"
   },
   "game": {
     "rank": "Rank",

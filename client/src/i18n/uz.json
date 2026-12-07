@@ -25,7 +25,8 @@
     "windows": "Klassik Windows buyruq qatori (CMD).",
     "powershell": "Windows'ning zamonaviy qobiği: Fe'l-Ot buyruqlari.",
     "git": "Versiyalarni boşqarish: o'zgarişlarni saqlang, tarixni köring, shoxlarda ishlang.",
-    "bash": "Skript yozing: özgaruvçilar, şartlar, tsikllar va funksiyalar."
+    "bash": "Skript yozing: özgaruvçilar, şartlar, tsikllar va funksiyalar.",
+    "docker": "Konteynerlar: image'larni yuklang, konteyner ishga tushiring, Dockerfile va compose yozing."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -86,7 +87,9 @@
     "logic": "Şartlar",
     "loops": "Tsikllar va funksiyalar",
     "advanced": "Qöşimça vositalar",
-    "remote": "Masofaviy ombor"
+    "remote": "Masofaviy ombor",
+    "containers": "Konteynerlar",
+    "images": "Image va Compose"
   },
   "game": {
     "rank": "Daraja",
