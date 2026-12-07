@@ -138,6 +138,18 @@ function Level({ os }: { os: OS }) {
         </div>
       </div>
 
+      <details className="group mt-4 rounded-lg border border-white/10 bg-panel px-4 py-3 text-sm">
+        <summary className="cursor-pointer font-mono text-cyan">ⓘ {t('about.title')}: {systems.find((s) => s.id === os)!.name}</summary>
+        <dl className="mt-3 grid gap-3 md:grid-cols-2">
+          {(['what', 'why', 'life', 'projects'] as const).map((key) => (
+            <div key={key}>
+              <dt className="font-mono text-xs uppercase text-neon">{t(`about.${key}`)}</dt>
+              <dd className="mt-1 text-muted">{t(`about.${os}.${key}`)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+
       <div className="mt-4 grid gap-5 md:grid-cols-[15rem_minmax(0,1fr)]">
         <button
           onClick={() => setMenu(!menu)}

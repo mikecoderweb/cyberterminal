@@ -253,7 +253,7 @@
     "color": "QR colour",
     "icon": "Centre icon",
     "myPhoto": "My photo",
-    "certSampleName": "Alex Morgan",
+    "certSampleName": "First Last",
     "certSample": "SAMPLE",
     "trackCertTitle": "TRACK CERTIFICATE",
     "trackCertReached": "Track completed in full on CyberTerminal",
@@ -409,5 +409,78 @@
     "host": "Host",
     "place": "place {{place}} of {{players}}",
     "guest": "You need an account to keep statistics."
+  },
+  "about": {
+    "title": "About this track",
+    "what": "What is it?",
+    "why": "Why was it created?",
+    "life": "Where is it used in real life?",
+    "projects": "Where is it used in real projects?",
+    "linux": {
+      "what": "Linux is an open operating system that runs most servers, phones (Android) and supercomputers. You mostly drive it from the terminal.",
+      "why": "In 1991 Linus Torvalds built a free, modifiable UNIX-like system as an alternative to expensive closed ones.",
+      "life": "Hosting and cloud servers, routers, smart TVs, Wi-Fi boxes. When you open a website, a Linux server often sends it.",
+      "projects": "Backend and DevOps engineers SSH into servers, read logs and restart services. Docker, CI/CD and security work (Kali Linux) build on it."
+    },
+    "macos": {
+      "what": "macOS is the system of Apple computers. It is built on UNIX, so terminal commands look a lot like Linux.",
+      "why": "Apple took the UNIX core of NeXT and added a polished interface and friendly developer tools.",
+      "life": "Developers, designers and video editors on MacBooks. iPhone apps are built on macOS too.",
+      "projects": "Many developers live in the macOS terminal (brew, git, ssh); iOS apps can only be built through Xcode on macOS."
+    },
+    "windows": {
+      "what": "Windows CMD is the classic command line of Windows. You control files, network and system with text commands.",
+      "why": "It descends from MS-DOS, when typing commands was the only way to drive a computer.",
+      "life": "Office PCs, gaming rigs, corporate networks. IT support runs ipconfig, ping and tasklist on a troubled computer.",
+      "projects": "Legacy scripts (.bat), installers and quick network checks. New automation usually picks PowerShell."
+    },
+    "powershell": {
+      "what": "PowerShell is Microsoft's powerful shell and scripting language. It works with objects, not text: a file, process or service is an object with properties.",
+      "why": "CMD was limited. In 2006 Microsoft built a modern tool that lets administrators automate the whole system.",
+      "life": "Managing Windows servers, Microsoft 365 and Azure, applying the same setting to many computers.",
+      "projects": "Sysadmin and DevOps scripts, CI/CD (Azure DevOps) and security checks. PowerShell also runs on Linux and macOS."
+    },
+    "git": {
+      "what": "Git is a version control system that remembers every change to your code. If something breaks, you can go back to any earlier state.",
+      "why": "Linus Torvalds made it in 2005 so thousands of people could write the Linux kernel together.",
+      "life": "Every kind of software: apps, sites, games. GitHub, GitLab and Bitbucket are built on Git.",
+      "projects": "In a team everyone works on a branch and merges through a pull request. Every deploy and code review relies on Git."
+    },
+    "bash": {
+      "what": "Bash is the standard shell and scripting language of Linux and macOS. It lets you save commands in a file and run them in one go.",
+      "why": "Made to automate jobs people repeat by hand: backups, cleanup, installs.",
+      "life": "Server setup scripts, daily backups, log analysis, deploys.",
+      "projects": "Daily cron jobs, CI/CD steps and the RUN lines in Dockerfiles are very often Bash."
+    },
+    "docker": {
+      "what": "Docker packs an app with everything it needs into a \"container\". A container behaves the same wherever it runs.",
+      "why": "Built to end \"it works on my machine\": the app, libraries and settings travel in one box.",
+      "life": "Spinning up sites and databases fast, test environments, microservices.",
+      "projects": "Almost every modern project uses it: tests in CI/CD, thousands of containers with Kubernetes, local setups with docker compose."
+    },
+    "nmap": {
+      "what": "Nmap finds devices and open ports on a network, while Wireshark (tshark) reads the packets that travelled through it.",
+      "why": "Made to \"see\" a network: what is connected, which service is open, who sends what.",
+      "life": "Network admins, security testers (pentest), troubleshooting.",
+      "projects": "Penetration test reports, attack analysis in a SOC, answering \"why is the site slow?\". Use it only on your own or authorised networks!"
+    },
+    "sql": {
+      "what": "SQL is the language for asking a database questions: who, how many, under which condition, all in one query.",
+      "why": "Made in the 1970s for table-based databases; it is still the most widespread data language.",
+      "life": "Shop orders, user lists, bank records, reports.",
+      "projects": "Every backend (PostgreSQL, MySQL, SQLite), analytics and BI reports, data engineering. Knowing SQL injection is key in security."
+    },
+    "regex": {
+      "what": "Regex (regular expressions) is a compact notation for describing text patterns: what a phone number, email or date looks like.",
+      "why": "Made so you do not check text by hand line by line: one pattern checks thousands of lines.",
+      "life": "Validating forms (email, phone), finding errors in logs, bulk text replacement.",
+      "projects": "Present in nearly every language (JavaScript, Python, Java). Log analysis with grep and sed, search-and-replace in code, security filters."
+    },
+    "ssh": {
+      "what": "SSH is a secure, encrypted connection to another computer. A key pair is used instead of a password.",
+      "why": "Old telnet sent passwords in plain text. In 1995 SSH arrived as a safe alternative that encrypts everything.",
+      "life": "Logging in to a remote server, copying files (scp), connecting Git to GitHub.",
+      "projects": "A daily DevOps tool: configuring servers, deploys, tunnels. Pushing to GitHub often uses an SSH key too."
+    }
   }
 }

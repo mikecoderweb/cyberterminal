@@ -253,7 +253,7 @@
     "color": "QR rangi",
     "icon": "Markazdagi belgi",
     "myPhoto": "Rasmim",
-    "certSampleName": "Aziz Karimov",
+    "certSampleName": "Ism Familiya",
     "certSample": "NAMUNA",
     "trackCertTitle": "YÖNALIŞ SERTIFIKATI",
     "trackCertReached": "CyberTerminal'da to'liq tugatgan yönalişi",
@@ -409,5 +409,78 @@
     "host": "Boşlovçi",
     "place": "{{place}}-örin / {{players}}",
     "guest": "Statistika saqlanişi uçun akkaunt kerak."
+  },
+  "about": {
+    "title": "Bu yönaliş haqida",
+    "what": "Bu nima?",
+    "why": "Nima uçun yaratilgan?",
+    "life": "Real hayotda qayerda ishlatiladi?",
+    "projects": "Real loyihalarda qayerda ishlatiladi?",
+    "linux": {
+      "what": "Linux — serverlar, telefonlar (Android) va superkompyuterlarning deyarli hammasida ishlaydigan ochiq operatsion tizim. Asosiy boshqaruv — terminal.",
+      "why": "1991-yilda Linus Torvalds bepul va hamma o'zgartira oladigan UNIX-ga o'xşaş tizim yaratdi; maqsad — qimmat yopiq tizimlarga alternativa.",
+      "life": "Hosting va bulut serverlari, routerlar, aqlli televizorlar, Wi-Fi qutilari. Sayt ochsangiz, uni ko'pincha Linux server yuboradi.",
+      "projects": "Backend va DevOps muhandislari serverga SSH bilan kirib, loglarni o'qiydi, xizmatlarni qayta ishga tushiradi. Docker, CI/CD va kiberxavfsizlik (Kali Linux) ham shu asosda."
+    },
+    "macos": {
+      "what": "macOS — Apple kompyuterlari tizimi. Ichida UNIX bor, shuning uchun terminal buyruqlari Linux'ga juda o'xşaydi.",
+      "why": "Apple NeXT'ning UNIX asosini olib, chiroyli interfeys va qulay dasturlash vositalarini qo'shdi.",
+      "life": "MacBook'larda ishlaydigan dasturçilar, dizaynerlar va video muharrirlar. iPhone ilovalari ham macOS'da yaratiladi.",
+      "projects": "Ko'p dasturçilar kundalik ishini macOS terminalida (brew, git, ssh) bajaradi; iOS ilovalarini faqat Xcode orqali macOS'da yig'sa böladi."
+    },
+    "windows": {
+      "what": "Windows CMD — Windows'ning klassik buyruq satri. Fayllar, tarmoq va tizimni matn buyruqlari bilan boshqarasiz.",
+      "why": "MS-DOS davridan qolgan: grafik interfeys yöq paytda kompyuterni boshqarishning yagona yöli shu edi.",
+      "life": "Ofis kompyuterlari, o'yin PC'lari, korporativ tarmoqlar. IT yordam xodimlari muammoli kompyuterda ipconfig, ping, tasklist ishlatadi.",
+      "projects": "Eski skriptlar (.bat), o'rnatuvçi dasturlar va tezkor tarmoq tekşiruvi. Yangi avtomatlashtirişda ko'pincha PowerShell tanlanadi."
+    },
+    "powershell": {
+      "what": "PowerShell — Microsoft'ning kuçli buyruq qobig'i va skript tili. Matn emas, ob'yektlar bilan ishlaydi: fayl, jarayon, xizmat — hammasi xossalari bor ob'yekt.",
+      "why": "CMD cheklangan edi. 2006-yilda Microsoft administratorlar uçun tizimni to'liq avtomatlashtiradigan zamonaviy vosita yaratdi.",
+      "life": "Windows serverlarni boshqarish, Microsoft 365 va Azure, ko'plab kompyuterlarga bir xil sozlamani qo'llash.",
+      "projects": "Sysadmin va DevOps skriptlari, CI/CD (Azure DevOps), xavfsizlik tekşiruvlari. PowerShell Linux va macOS'da ham ishlaydi."
+    },
+    "git": {
+      "what": "Git — kodning har bir o'zgarişini eslab qoladigan versiyalar nazorati tizimi. Xato bölsa, istalgan eski holatga qaytsa böladi.",
+      "why": "2005-yilda Linus Torvalds Linux yadrosini minglab odam bilan birga yozişi uçun yaratdi.",
+      "life": "Hamma dasturlar: ilovalar, saytlar, o'yinlar. GitHub, GitLab va Bitbucket Git ustida qurilgan.",
+      "projects": "Jamoada har kim o'z shoxida ishlaydi, keyin pull request orqali birlashtiradi. Har bir deploy va kod ko'rib çiqişi Git'ga tayanadi."
+    },
+    "bash": {
+      "what": "Bash — Linux va macOS'dagi standart qobiq va skript tili. Buyruqlarni faylga yozib, bir bosişda ishga tushirişga imkon beradi.",
+      "why": "Qo'lda takrorlanadigan ishlarni (zaxira, tozalaş, o'rnatış) avtomatlashtirişga kerak bölgan.",
+      "life": "Server o'rnatış skriptlari, kunlik zaxira nusxa, loglarni tahlil, deploy.",
+      "projects": "Cron bilan har kuni ishlaydigan vazifalar, CI/CD qadamlari, Dockerfile'lardagi RUN buyruqlari — hammasi ko'pincha Bash."
+    },
+    "docker": {
+      "what": "Docker dasturni barcha kerakli narsalari bilan «konteyner»ga joylaydi. Konteyner qayerda ishga tushirilsa, bir xil ishlaydi.",
+      "why": "«Mening kompyuterimda ishlayapti-ku!» muammosini yöqotiş uçun: dastur, kutubxonalar va sozlamalar bitta qutida yuradi.",
+      "life": "Saytlar va bazalarni serverda tez ko'tarişda, test muhitlarida, mikroservislarda.",
+      "projects": "Deyarli har bir zamonaviy loyiha Docker'da: CI/CD'da test, Kubernetes bilan minglab konteyner, docker compose bilan lokal muhit."
+    },
+    "nmap": {
+      "what": "Nmap tarmoqdagi qurilmalar va ochiq portlarni topadi, Wireshark (tshark) esa tarmoqdan o'tgan paketlarni o'qiydi.",
+      "why": "Tarmoqni «ko'rish» uçun: nima ulangan, qaysi xizmat ochiq, kim nima yubormoqda.",
+      "life": "Tarmoq administratorlari, xavfsizlik tekşiruvçilari (pentest), muammoni qidirişda.",
+      "projects": "Penetration test hisobotlari, SOC jamoasida hujumni tahlil, «nega sayt sekin?» savoliga javob. Faqat o'zingizning yoki ruxsat berilgan tarmoqda ishlatiladi!"
+    },
+    "sql": {
+      "what": "SQL — ma'lumotlar bazasidan savol berish tili: kimni, nechta, qaysi shartda — hammasini bir so'rov bilan olasiz.",
+      "why": "1970-yillarda jadvalli bazalar uçun yaratilgan; bugun ham eng keng tarqalgan ma'lumot tili.",
+      "life": "Do'kon buyurtmalari, foydalanuvçilar ro'yxati, bank yozuvlari, hisobotlar.",
+      "projects": "Har bir backend (PostgreSQL, MySQL, SQLite), analitika va BI hisobotlari, ma'lumotlar muhandisligi. SQL injection xavfini bilişi esa xavfsizlikda muhim."
+    },
+    "regex": {
+      "what": "Regex (muntazam ifoda) — matndan andoza bo'yicha qidirişga o'xşaş «maxsus yozuv»: telefon raqami, email, sana qanday ko'rinişda ekanini tasvirlaydi.",
+      "why": "Matnni qo'lda, qator-qator tekşirişdan qutulış uçun: bitta andoza minglab qatorni tekşiradi.",
+      "life": "Formalarni tekşiriş (email, telefon), loglardan xatolarni topiş, matnni ommaviy almaştiriş.",
+      "projects": "Deyarli har bir tilda bor (JavaScript, Python, Java). grep va sed bilan loglarni tahlil, kodni qidir-almaştiriş, xavfsizlik filtrlari."
+    },
+    "ssh": {
+      "what": "SSH — boşqa kompyuterga xavfsiz, şifrlangan ulanış. Parol o'rniga kalit juftligi ishlatiladi.",
+      "why": "Eski telnet parolni ochiq matnda yuborardi. 1995-yilda SSH hamma narsani şifrlaydigan xavfsiz alternativa bölib çiqdi.",
+      "life": "Uzoqdagi serverga kiriş, fayl ko'çiriş (scp), Git bilan GitHub'ga ulanış.",
+      "projects": "DevOps uçun kundalik vosita: serverlarni sozlaş, deploy, tunnel. GitHub'ga push qilganda ham aksar SSH kaliti ishlatiladi."
+    }
   }
 }

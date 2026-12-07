@@ -55,3 +55,13 @@ test('track certificates: texts in every language and a full ladder of sections'
   assert.ok(text.skills.includes('docker run'));
   assert.match(linkedInUrl('CyberTerminal — Docker', owner), /^https:\/\/www\.linkedin\.com\/profile\/add\?startTask=CERTIFICATION_NAME&name=/);
 });
+
+test('every track has an "about" text in every language and the sample name is a placeholder', async () => {
+  const { systems } = await import('./systems');
+  for (const lang of ['uz', 'en', 'ru']) {
+    const data = JSON.parse(readFileSync(new URL(`./i18n/${lang}.json`, import.meta.url), 'utf8'));
+    for (const key of ['title', 'what', 'why', 'life', 'projects']) assert.ok(data.about[key]?.length, `${lang} about.${key}`);
+    for (const system of systems) for (const key of ['what', 'why', 'life', 'projects']) assert.ok(data.about[system.id]?.[key]?.length > 20, `${lang} about.${system.id}.${key}`);
+    assert.ok(!/Aziz|Karimov|Alex|Morgan|Mike/i.test(data.profile.certSampleName), 'sample name must not be a real person');
+  }
+});
