@@ -101,7 +101,8 @@
     "patterns": "Шаблоны",
     "replace": "Замена",
     "keys": "Ключи",
-    "servers": "Серверы"
+    "servers": "Серверы",
+    "objects": "Объекты"
   },
   "game": {
     "rank": "Ранг",

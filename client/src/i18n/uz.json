@@ -101,7 +101,8 @@
     "patterns": "Andozalar",
     "replace": "Almashtirish",
     "keys": "Kalitlar",
-    "servers": "Serverlar"
+    "servers": "Serverlar",
+    "objects": "Ob'yektlar"
   },
   "game": {
     "rank": "Daraja",

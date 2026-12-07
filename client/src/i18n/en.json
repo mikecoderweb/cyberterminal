@@ -101,7 +101,8 @@
     "patterns": "Patterns",
     "replace": "Replacing",
     "keys": "Keys",
-    "servers": "Servers"
+    "servers": "Servers",
+    "objects": "Objects"
   },
   "game": {
     "rank": "Rank",

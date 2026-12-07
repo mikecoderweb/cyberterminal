@@ -10,6 +10,7 @@ import { withNet } from './net';
 import { sql } from './sql';
 import { rx } from './rx';
 import { ssh } from './ssh';
+import { psNeedsScript, psRun, psUnfinished } from './psscript';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
 
@@ -350,6 +351,7 @@ export function execute(shell: Shell, line: string): Result {
   if (!line.trim()) return { output: '', ok: true };
   shell.input.push(line.trim());
   if (!isWindows(shell.os) && unfinished(line)) return continueInput(shell, line.trim());
+  if (shell.os === 'powershell' && psUnfinished(line)) return continueInput(shell, line.trim());
   shell.history.push(line.trim());
   const result = run(shell, line);
   if (!isWindows(shell.os)) shell.locals['?'] = String(result.code ?? (result.ok ? 0 : 1));
@@ -369,7 +371,7 @@ function continueInput(shell: Shell, first: string): Result {
       }
       buffer.push(next);
       const text = buffer.join('\n');
-      if (unfinished(text)) return { ok: true, more: true };
+      if (shell.os === 'powershell' ? psUnfinished(text) : unfinished(text)) return { ok: true, more: true };
       shell.session = undefined;
       shell.history.push(text);
       const result = run(shell, text);
@@ -382,6 +384,10 @@ function continueInput(shell: Shell, first: string): Result {
 
 /** Skript konstruksiyalari ($?, if, for...) bor yoki `;` dan keyin o'zgaruvchi ishlatilgan qatorlar buyruq-ba-buyruq bajariladi */
 function run(shell: Shell, line: string): Result {
+  if (shell.os === 'powershell' && !shell.session && psNeedsScript(line, shell)) {
+    const { output, ok } = psRun(shell, line);
+    return { output, ok };
+  }
   if (!isWindows(shell.os) && !shell.session) {
     const statements = splitStatements(line);
     if (compound(line) || (statements && statements.length > 1 && line.includes('$'))) {
