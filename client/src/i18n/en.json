@@ -486,5 +486,72 @@
       "life": "Logging in to a remote server, copying files (scp), connecting Git to GitHub.",
       "projects": "A daily DevOps tool: configuring servers, deploys, tunnels. Pushing to GitHub often uses an SSH key too."
     }
+  },
+  "news": {
+    "title": "Cyber news & attacks",
+    "intro": "The most common attacks right now, how to stop them, and the latest cybersecurity news from around the world.",
+    "attacks": "Top attacks",
+    "defense": "Defense",
+    "exploited": "Vulnerabilities exploited right now",
+    "exploitedNote": "CISA Known Exploited Vulnerabilities catalog: these are used in real attacks — patch them fast.",
+    "latest": "Latest news",
+    "ransom": "used by ransomware",
+    "updated": "Updated",
+    "failed": "Could not load the news. Please try again later.",
+    "loading": "Loading...",
+    "src": "Sources: The Hacker News, Krebs on Security, Dark Reading, CISA. Headlines link to the original.",
+    "nav": "News",
+    "list": {
+      "phishing": {
+        "name": "Phishing",
+        "what": "Fake emails, SMS or sites that trick you into giving passwords or card data. AI now makes them very convincing.",
+        "defense": "Check the address before clicking; enable 2FA; use a password manager."
+      },
+      "ransomware": {
+        "name": "Ransomware",
+        "what": "Encrypts your files and demands money to unlock them. Hospitals, schools and companies are hit often.",
+        "defense": "Keep offline backups; patch systems; do not open suspicious attachments."
+      },
+      "sqli": {
+        "name": "SQL injection",
+        "what": "Typing SQL code into a form field to read or change data in the database.",
+        "defense": "Use parameterised queries (prepared statements); validate input."
+      },
+      "xss": {
+        "name": "XSS (Cross-Site Scripting)",
+        "what": "Injecting malicious JavaScript into a site to steal other users' sessions and data.",
+        "defense": "Escape output; set a Content-Security-Policy."
+      },
+      "ddos": {
+        "name": "DDoS",
+        "what": "Thousands of devices flood a site with requests until it goes down.",
+        "defense": "Use a CDN and filters (WAF, rate limits); plan spare capacity."
+      },
+      "supplychain": {
+        "name": "Supply-chain attack",
+        "what": "Malicious code is slipped into a trusted library or update, infecting thousands of projects (npm, PyPI).",
+        "defense": "Pin dependencies with lockfiles; run `npm audit`; remove unneeded packages."
+      },
+      "stuffing": {
+        "name": "Credential stuffing",
+        "what": "Passwords leaked from one site are tried automatically on thousands of others.",
+        "defense": "Use a unique password per site; enable 2FA; check leaks at haveibeenpwned.com."
+      },
+      "zeroday": {
+        "name": "Zero-day vulnerability",
+        "what": "A flaw the vendor does not know about yet is exploited, sometimes with no patch available.",
+        "defense": "Install updates immediately; disable unneeded services; segment the network."
+      },
+      "social": {
+        "name": "Social engineering",
+        "what": "Fooling people instead of machines: \"I am from your bank\", \"the CEO needs this now\".",
+        "defense": "Never share SMS codes; confirm requests through another channel; do not rush."
+      },
+      "mitm": {
+        "name": "Man-in-the-Middle",
+        "what": "Traffic is intercepted or altered through open Wi-Fi or a fake access point.",
+        "defense": "Use HTTPS and a VPN; avoid banking on open Wi-Fi; never ignore certificate warnings."
+      }
+    }
   }
 }

@@ -486,5 +486,72 @@
       "life": "Uzoqdagi serverga kiriş, fayl ko'çiriş (scp), Git bilan GitHub'ga ulanış.",
       "projects": "DevOps uçun kundalik vosita: serverlarni sozlaş, deploy, tunnel. GitHub'ga push qilganda ham aksar SSH kaliti ishlatiladi."
     }
+  },
+  "news": {
+    "title": "Kiber yangiliklar va hujumlar",
+    "intro": "Hozir eng ko'p uçraydigan hujumlar, ularni qanday to'xtatiş va dunyodagi eng so'nggi kiberxavfsizlik yangiliklari.",
+    "attacks": "Eng xavfli hujumlar",
+    "defense": "Himoya",
+    "exploited": "Hozir ekspluatatsiya qilinayotgan zaifliklar",
+    "exploitedNote": "CISA «Known Exploited Vulnerabilities» ro'yxati: bular amalda hujumda ishlatilmoqda — tezda tuzating.",
+    "latest": "So'nggi yangiliklar",
+    "ransom": "ransomware bilan bog'liq",
+    "updated": "Yangilangan",
+    "failed": "Yangiliklarni yuklab bölmadi. Birozdan keyin qayta urinib köring.",
+    "loading": "Yuklanmoqda...",
+    "src": "Manbalar: The Hacker News, Krebs on Security, Dark Reading, CISA. Sarlavhalar o'z manbasiga olib boradi.",
+    "nav": "Yangiliklar",
+    "list": {
+      "phishing": {
+        "name": "Fişing (phishing)",
+        "what": "Soxta xat, SMS yoki sayt orqali parol, karta ma'lumotini «o'g'irlaş». Hozir sun'iy intellekt bilan juda ishonarli yozilmoqda.",
+        "defense": "Havolani bosmay, manzilni tekşiring; 2 bosqichli tasdiqlaş (2FA) yoqing; parol menejeri ishlating."
+      },
+      "ransomware": {
+        "name": "Ransomware (garov viruslari)",
+        "what": "Fayllarni şifrlab, qaytarış uçun pul talab qiladi. Kasalxona, maktab va kompaniyalar tez-tez nişonga olinadi.",
+        "defense": "Zaxira nusxani tarmoqdan alohida saqlang; tizimni yangilab turing; shubhali ilovani ochmang."
+      },
+      "sqli": {
+        "name": "SQL injection",
+        "what": "Forma maydoniga SQL kod yozib, bazadan yashirin ma'lumotni olish yoki o'zgartirish.",
+        "defense": "Parametrli so'rovlar (prepared statements) ishlating; kiritilgan matnni tekşiring."
+      },
+      "xss": {
+        "name": "XSS (Cross-Site Scripting)",
+        "what": "Saytga zararli JavaScript kiritib, boşqa foydalanuvchilarning seans va ma'lumotlarini o'g'irlaş.",
+        "defense": "Chiqarilayotgan matnni ekranlang; Content-Security-Policy qo'ying."
+      },
+      "ddos": {
+        "name": "DDoS",
+        "what": "Minglab qurilmadan bir vaqtda so'rov yuborib, saytni ishdan çiqarış.",
+        "defense": "CDN va yuk filtrlari (WAF, rate limit) ishlating; resurslarni zaxira bilan rejalashtiring."
+      },
+      "supplychain": {
+        "name": "Ta'minot zanjiri hujumi",
+        "what": "Ishonchli kutubxona yoki yangilanişga zararli kod qo'şiladi — minglab loyiha birdan zararlanadi (npm, PyPI).",
+        "defense": "Bog'liqliklarni qulflang (lockfile); `npm audit` ishlating; keraksiz paketlarni olib tashlang."
+      },
+      "stuffing": {
+        "name": "Credential stuffing",
+        "what": "Boşqa saytdan sizib çiqqan login-parollar minglab saytda sinab köriladi.",
+        "defense": "Har sayt uçun alohida parol; 2FA; sizib çiqqanini haveibeenpwned.com'da tekşiring."
+      },
+      "zeroday": {
+        "name": "Zero-day zaiflik",
+        "what": "Ishlab çiqaruvçi hali bilmagan zaiflik hujumçilar tomonidan ishlatiladi; tuzatma çiqmagan bölishi mumkin.",
+        "defense": "Yangilanişlarni darhol o'rnating; keraksiz xizmatlarni öçiring; tarmoqni bölib qöying."
+      },
+      "social": {
+        "name": "Ijtimoiy muhandislik",
+        "what": "Texnikani emas, odamni aldaş: «bank xodimiman», «direktor so'rayapti» deb kod yoki pul so'raş.",
+        "defense": "Hech kimga SMS kodni aytmang; so'rovni boşqa kanal orqali tasdiqlang; shoshilmang."
+      },
+      "mitm": {
+        "name": "Man-in-the-Middle",
+        "what": "Ochiq Wi-Fi yoki soxta nuqta orqali trafik ushlanadi va o'zgartiriladi.",
+        "defense": "HTTPS va VPN ishlating; ochiq Wi-Fi'da bank ilovasini ochmang; sertifikat ogohlantirişini e'tiborsiz qoldirmang."
+      }
+    }
   }
 }

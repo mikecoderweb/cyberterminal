@@ -7,6 +7,7 @@ import { authRoutes } from './routes/auth';
 import { groupRoutes } from './routes/group';
 import { historyRoutes } from './routes/history';
 import { liveRoutes } from './routes/live';
+import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
 import { profileRoutes, publicProfileRoutes } from './routes/profile';
 import { progressRoutes } from './routes/progress';
@@ -18,6 +19,8 @@ export type AppOptions = {
   staticDir?: string;
   /** Oldimizdagi proxy'lar soni (yoki 'loopback'): urinishlar cheklovi haqiqiy IP bo'yicha ishlashi uchun */
   trustProxy?: number | string;
+  /** Yangiliklar manbasi (testlarda almashtiriladi) */
+  news?: Parameters<typeof newsRoutes>[0];
 };
 
 export function createApp(store: Store, secret: string, oauth: OAuthConfig = { appUrl: 'http://localhost:5174' }, options: AppOptions = {}) {
@@ -32,6 +35,7 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, db: store.ready() ? 'connected' : 'disconnected' });
   });
+  app.use('/api/news', newsRoutes(options.news));
   app.use('/api', (_req, res, next) => {
     if (store.ready()) next();
     else res.status(503).json({ error: 'offline' });
