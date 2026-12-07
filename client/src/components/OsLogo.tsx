@@ -42,6 +42,10 @@ const shapes: Record<OS, React.ReactNode> = {
   forensics: (
     <path fillRule="evenodd" d="M40 6a34 34 0 1 0 20 61l26 26 8-8-26-26A34 34 0 0 0 40 6Zm0 10a24 24 0 1 1 0 48 24 24 0 0 1 0-48Zm-2 8c-8 0-14 6-14 14h8c0-4 2-6 6-6s6 2 6 6c0 6-8 8-8 16h8c0-6 8-8 8-16 0-8-6-14-14-14Z" />
   ),
+  // Cloud Security
+  cloud: (
+    <path fillRule="evenodd" d="M72 36c-2-14-13-24-26-24-11 0-21 7-24 17C10 31 2 41 2 53c0 14 11 25 25 25h45c14 0 24-11 24-24 0-11-8-20-24-18Zm-6 14h12l-16 20L46 50h10V36h10v14Z" />
+  ),
   // Incident Response
   ir: (
     <path fillRule="evenodd" d="M50 4 8 88h84L50 4Zm0 24 26 48H24l26-48Zm-5 14v16h10V42H45Zm0 22v10h10V64H45Z" />

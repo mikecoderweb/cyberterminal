@@ -37,7 +37,8 @@
     "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries.",
     "hardening": "Server hardening: SSH, permissions, firewall and services.",
     "netdef": "Network defence: read traffic, spot the attack and block it with a firewall.",
-    "ir": "Incident response: detect, contain, clean up and report an attack."
+    "ir": "Incident response: detect, contain, clean up and report an attack.",
+    "cloud": "Cloud security: find and fix S3, IAM and security group mistakes (simulated AWS)."
   },
   "map": {
     "back": "Choose system",
@@ -118,7 +119,9 @@
     "ciphers": "Ciphers",
     "metadata": "Metadata",
     "hidden": "Hidden data",
-    "recover": "Recover and report"
+    "recover": "Recover and report",
+    "storage": "Storage (S3)",
+    "iam": "Access (IAM)"
   },
   "game": {
     "rank": "Rank",
@@ -545,6 +548,12 @@
       "why": "Panic is the biggest mistake in an attack. A clear playbook limits damage and preserves evidence.",
       "life": "When a bank or shop site is attacked or an employee machine gets malware, IR teams work through exactly these phases.",
       "projects": "CSIRT/SOC teams, NIST and SANS methodologies, SIEM and EDR tools; post-mortem reports follow every major incident."
+    },
+    "cloud": {
+      "what": "Cloud Security means making files, users and network settings safe in a cloud like AWS.",
+      "why": "In the cloud one wrong checkbox can expose a whole customer database. Many of the biggest leaks come from misconfiguration.",
+      "life": "Most apps, sites and mobile services run in the cloud today: Uber, Netflix, many bank services.",
+      "projects": "AWS, Azure and Google Cloud audits; CSPM tools such as Prowler and ScoutSuite look for these mistakes automatically; DevSecOps teams."
     }
   },
   "news": {

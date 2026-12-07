@@ -172,6 +172,16 @@ const solutions: Record<OS, Record<string, string[]>> = {
     identify: ['grep Accepted auth.log', 'submit CT{198_51_100_77}'], breach: ['grep 198.51.100.77 auth.log', 'submit CT{10_11}'],
     contain: ['kill 1337', 'sudo ufw deny from 198.51.100.77'], cleanup: ['rm cron.d/update', 'rm backdoor.sh'],
   },
+  cloud: {
+    whoami: ['aws sts get-caller-identity'], s3ls: ['aws s3 ls'], s3obj: ['aws s3 ls s3://customer-exports'],
+    acl: ['aws s3api get-bucket-acl --bucket customer-exports'], private: ['aws s3api put-bucket-acl --bucket customer-exports --acl private'],
+    users: ['aws iam list-users'], mfa: ['aws iam list-mfa-devices --user-name intern'], policies: ['aws iam list-attached-user-policies --user-name intern'],
+    sg: ['aws ec2 describe-security-groups | grep 0.0.0.0/0'], revoke: ['aws ec2 revoke-security-group-ingress --group-id sg-web --protocol tcp --port 22 --cidr 0.0.0.0/0'],
+    findleak: ['aws s3 ls', 'aws s3api get-bucket-acl --bucket customer-exports', 'submit CT{customer_exports}'],
+    lockdown: ['aws s3api put-bucket-acl --bucket customer-exports --acl private'],
+    leastpriv: ['aws iam detach-user-policy --user-name intern --policy-arn arn:aws:iam::aws:policy/AdministratorAccess'],
+    closeports: ['aws ec2 revoke-security-group-ingress --group-id sg-web --protocol tcp --port 22 --cidr 0.0.0.0/0'],
+  },
   forensics: {
     file: ['file holiday.jpg'], xxd: ['xxd invoice.pdf | head -1'], exif: ['exiftool photo.png'], gps: ['exiftool photo.png | grep GPS'],
     strings: ['strings tool.bin'], stringsgrep: ['strings tool.bin | grep https'], history: ['cat .bash_history'],
@@ -258,7 +268,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir', 'cloud'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -274,7 +284,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir', 'cloud'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -282,7 +292,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir', 'cloud'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

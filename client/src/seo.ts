@@ -47,6 +47,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensika — dalillarni tahlil qilişni örganing | CyberTerminal",
       "description": "file, xxd, strings va exiftool bilan yolğon kengaytma, metama'lumot va yashirin matnni topiş."
     },
+    "/cloud": {
+      "title": "Cloud Security — AWS xavfsizligini örganing | CyberTerminal",
+      "description": "S3, IAM va security group xatolarini simulyatsiya qilingan AWS da topib tuzatishni brauzerda mashq qiling."
+    },
     "/ir": {
       "title": "Incident Response — kiberhodisaga javob berishni örganing | CyberTerminal",
       "description": "Hujumni aniqlash, to'xtatish, tozalash va hisobot yozishni brauzerda mashq qilib örganing."
@@ -129,6 +133,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Forensics — analyse digital evidence | CyberTerminal",
       "description": "Find lying extensions, metadata and hidden text with file, xxd, strings and exiftool."
     },
+    "/cloud": {
+      "title": "Cloud Security — learn AWS security | CyberTerminal",
+      "description": "Practise finding and fixing S3, IAM and security group mistakes in a simulated AWS right in the browser."
+    },
     "/ir": {
       "title": "Incident Response — handle a cyber incident | CyberTerminal",
       "description": "Practise detecting, containing, cleaning up and reporting an attack right in the browser."
@@ -210,6 +218,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/forensics": {
       "title": "Форензика — анализ цифровых улик | CyberTerminal",
       "description": "Находите лживые расширения, метаданные и скрытый текст через file, xxd, strings и exiftool."
+    },
+    "/cloud": {
+      "title": "Cloud Security — безопасность AWS | CyberTerminal",
+      "description": "Тренируйте поиск и исправление ошибок S3, IAM и security group в симулированном AWS прямо в браузере."
     },
     "/ir": {
       "title": "Incident Response — реагирование на инциденты | CyberTerminal",

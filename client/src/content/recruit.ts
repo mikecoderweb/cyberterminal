@@ -17,6 +17,7 @@ import { sshChallenges, sshLessons, sshPlayground } from './ssh';
 import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
 import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
+import { cloudChallenges, cloudLessons, cloudPlayground } from './cloud';
 import { irChallenges, irLessons, irPlayground } from './ir';
 import { netdefChallenges, netdefLessons, netdefPlayground } from './netdef';
 import { hardeningChallenges, hardeningLessons, hardeningPlayground } from './hardening';
@@ -26,7 +27,7 @@ export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -281,7 +282,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden', 'recover'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden', 'recover', 'storage', 'iam'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -360,6 +361,12 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(irLessons), ...byGroup(grouped(irLessons))],
     challenges: irChallenges,
     sandbox: { ...sandbox, setup: irPlayground, story: {"uz": "Vazifa yöq: auth.log, history.txt va cron.d ni erkin tekşiring. help — röyxat.", "en": "No task: explore auth.log, history.txt and cron.d freely. help lists the commands.", "ru": "Без задания: свободно изучайте auth.log, history.txt и cron.d. help — список."} },
+  },
+  cloud: {
+    plan: { basics: ['findleak'], storage: ['lockdown'], iam: ['leastpriv'], network: ['closeports'] },
+    lessons: [...basics(cloudLessons), ...byGroup(grouped(cloudLessons))],
+    challenges: cloudChallenges,
+    sandbox: { ...sandbox, setup: cloudPlayground, story: {"uz": "Vazifa yöq: aws s3, iam va ec2 buyruqlari bilan simulyatsiya qilingan bulutni erkin tekşiring. help — röyxat.", "en": "No task: explore the simulated cloud with aws s3, iam and ec2. help lists the commands.", "ru": "Без задания: свободно изучайте симулированное облако через aws s3, iam и ec2. help — список."} },
   },
   forensics: {
     plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },
