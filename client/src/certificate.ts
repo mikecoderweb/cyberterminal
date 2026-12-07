@@ -396,7 +396,7 @@ function stepper(g: G, names: string[], current: number) {
 
   if (current > 0) {
     const line = g.createLinearGradient(x(0), 0, x(current), 0);
-    for (let i = 0; i <= current; i++) line.addColorStop(i / current, RANK_COLORS[i][1]);
+    for (let i = 0; i <= current; i++) line.addColorStop(i / current, RANK_COLORS[i % RANK_COLORS.length][1]);
     g.strokeStyle = line;
     g.lineWidth = 6;
     g.beginPath();

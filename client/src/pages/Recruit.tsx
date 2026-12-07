@@ -41,7 +41,7 @@ function Level({ os }: { os: OS }) {
   const [reward, setReward] = useState<Reward | null>(null);
   const [menu, setMenu] = useState(false);
   // Sertifikat beradigan yangi daraja olinganda burchakda havola ko'rinadi
-  const [certNotice, setCertNotice] = useState(false);
+  const [certNotice, setCertNotice] = useState<'rank' | 'track' | false>(false);
   useEffect(() => {
     if (!certNotice) return;
     const timer = setTimeout(() => setCertNotice(false), 15_000);
@@ -95,11 +95,15 @@ function Level({ os }: { os: OS }) {
       const after = { ...progress, done: [...progress.done, key] };
       const section = sections.find((s) => s.entries.some((e) => e.id === item.id));
       const levelUp = rankOf(xpOf(after)).index > rankOf(xpOf(progress)).index;
-      if (levelUp && rankOf(xpOf(after)).index >= 1) setCertNotice(true);
+      if (levelUp && rankOf(xpOf(after)).index >= 1) setCertNotice('rank');
+      const trackDone = sections.every((s) => s.entries.every((e) => after.done.includes(keyOf(e.id))));
+      if (trackDone) setCertNotice('track');
       const cleared = !!section?.entries.every((e) => after.done.includes(keyOf(e.id)));
       const name = section && t(`groups.${section.id}`);
       setReward(
-        levelUp
+        trackDone
+          ? { title: 'TRACK COMPLETE', detail: `${systems.find((s) => s.id === os)!.name} · +${gained} XP`, big: true }
+          : levelUp
           ? { title: 'LEVEL UP', detail: `${t(`levels.${rankOf(xpOf(after)).id}.name`)} · +${gained} XP`, big: true }
           : cleared
             ? { title: t('game.cleared'), detail: `${name} · +${gained} XP`, big: true }
@@ -270,7 +274,7 @@ function Level({ os }: { os: OS }) {
       {certNotice && (
         <div role="status" className="fixed right-4 bottom-4 z-20 flex items-center gap-3 rounded-lg border border-neon bg-panel px-4 py-3 shadow-lg">
           <span aria-hidden className="text-xl">🎓</span>
-          <Link to="/account" className="font-bold text-neon underline">{username ? t('certs.ready') : t('certs.signInShort')} →</Link>
+          <Link to="/account" className="font-bold text-neon underline">{username ? t(certNotice === 'track' ? 'certs.trackReady' : 'certs.ready') : t('certs.signInShort')} →</Link>
           <button type="button" onClick={() => setCertNotice(false)} aria-label={t('certs.close')} className="cursor-pointer text-muted hover:text-neon">✕</button>
         </div>
       )}

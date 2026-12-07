@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
 import { RANK_COLORS, certificatePreview } from '../certificate';
-import { certificateText, linkedInUrl, lockedOwner, ownerOf, sampleOwner, saveCertificate, saveTrackCertificate, trackCertificateText, type CertificateOwner, type TrackOwner } from '../certificates';
+import { certificateText, linkedInUrl, lockedOwner, ownerOf, sampleOwner, saveCertificate, saveTrackCertificate, trackCertificateText, trackDone, trackLockedOwner, trackOwnerOf, trackSampleOwner, type CertificateOwner, type TrackOwner } from '../certificates';
 import type { CertificateText } from '../certificate';
 import type { TFunction } from 'i18next';
-import { rankOf, ranks, xpOf } from '../game';
+import { countOf, rankOf, ranks, xpOf } from '../game';
 import { languages } from '../i18n';
 import { systems } from '../systems';
 
@@ -45,6 +45,31 @@ export default function CertificateShowcase() {
 
   const [thumbs, setThumbs] = useState<Record<number, string>>({});
   const [open, setOpen] = useState<number | null>(null);
+  const [trackOpen, setTrackOpen] = useState<TrackOwner | null>(null);
+  const [trackThumbs, setTrackThumbs] = useState<Record<string, string>>({});
+  const trackOwner = (os: (typeof systems)[number]['id']): { owner: TrackOwner; sample: boolean } => {
+    if (user && trackDone(progress, os)) return { owner: trackOwnerOf(user, progress, os), sample: false };
+    if (user) return { owner: trackLockedOwner(trackOwnerOf(user, progress, os)), sample: true };
+    return { owner: trackSampleOwner(fixed, os), sample: true };
+  };
+  const trackSignature = JSON.stringify([lang, Boolean(user), user && systems.map((s) => trackDone(progress, s.id))]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setTrackThumbs({});
+    void (async () => {
+      for (const system of systems) {
+        const { owner, sample } = trackOwner(system.id);
+        const url = await image(`t|${trackSignature}|${system.id}|${JSON.stringify(owner)}`, () => certificatePreview(trackCertificateText(fixed, lang, owner, sample), 480));
+        if (cancelled) return;
+        setTrackThumbs((old) => ({ ...old, [system.id]: url }));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trackSignature, fixed]);
 
   useEffect(() => {
     let cancelled = false;
@@ -126,6 +151,39 @@ export default function CertificateShowcase() {
           );
         })}
       </ul>
+
+      <div className="pt-4">
+        <h3 className="font-mono text-cyan">$ {t('certs.trackTitle')}</h3>
+        <p className="mt-2 max-w-2xl text-sm text-muted">{t('certs.trackSubtitle')}</p>
+      </div>
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {systems.map((system, offset) => {
+          const earned = !!user && trackDone(progress, system.id);
+          const { done, total } = countOf(progress, system.id);
+          return (
+            <motion.li key={system.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (offset % 4) * 0.05 }}>
+              <button
+                type="button"
+                onClick={() => setTrackOpen(trackOwner(system.id).owner)}
+                aria-label={`${system.name}: ${t('certs.example')}`}
+                className="block w-full cursor-pointer overflow-hidden rounded-xl border bg-panel text-left transition hover:-translate-y-1 focus-visible:-translate-y-1"
+                style={{ borderColor: earned ? system.color : 'rgba(255,255,255,0.1)' }}
+              >
+                <div className="relative aspect-[1600/1131] bg-white/5">
+                  {trackThumbs[system.id] ? <img src={trackThumbs[system.id]} alt="" className={`size-full object-cover ${earned ? '' : 'opacity-80'}`} /> : <div className="size-full animate-pulse" aria-hidden />}
+                </div>
+                <div className="flex items-center justify-between gap-2 p-3">
+                  <span className="truncate text-sm font-bold">{system.name}</span>
+                  <span className="shrink-0 font-mono text-[11px] font-bold" style={{ color: earned ? system.color : '#8b98ad' }}>
+                    {earned ? `✓ ${t('certs.earned')}` : user ? `🔒 ${t('certs.trackLocked', { n: total - done })}` : t('certs.example')}
+                  </span>
+                </div>
+              </button>
+            </motion.li>
+          );
+        })}
+      </ul>
+      {trackOpen && <TrackLightbox owner={trackOpen} sample={!(user && trackDone(progress, trackOpen.os))} onClose={() => setTrackOpen(null)} />}
 
       {open !== null && <Lightbox index={open} onClose={() => setOpen(null)} sample={ownerFor(open).sample} owner={ownerFor(open).owner} />}
     </section>

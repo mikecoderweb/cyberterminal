@@ -281,7 +281,11 @@
     "sampleNote": "Namuna: {{rank}} darajasiga yetgaç, sertifikat sizning ismingiz bilan beriladi.",
     "ready": "Yangi sertifikat tayyor!",
     "linkedin": "LinkedIn'ga qöşiş",
-    "trackSampleNote": "Namuna: {{track}} yönalişini tugatgaç, sertifikat sizning ismingiz bilan beriladi."
+    "trackSampleNote": "Namuna: {{track}} yönalişini tugatgaç, sertifikat sizning ismingiz bilan beriladi.",
+    "trackTitle": "Yönaliş sertifikatlari",
+    "trackSubtitle": "Har bir yönalişni (Regex, Docker, SQL...) tugatsangiz, shu yönaliş uçun alohida sertifikat olasiz. Namunani bosib köring.",
+    "trackReady": "Yönaliş tugadi — sertifikat tayyor!",
+    "trackLocked": "{{n}} ta vazifa qoldi"
   },
   "analytics": {
     "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar kuzatilmaydi.",

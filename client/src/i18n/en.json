@@ -281,7 +281,11 @@
     "sampleNote": "Sample: once you reach {{rank}}, the certificate is issued with your name.",
     "ready": "New certificate ready!",
     "linkedin": "Add to LinkedIn",
-    "trackSampleNote": "Sample: once you finish the {{track}} track, the certificate is issued with your name."
+    "trackSampleNote": "Sample: once you finish the {{track}} track, the certificate is issued with your name.",
+    "trackTitle": "Track certificates",
+    "trackSubtitle": "Finish a whole track (Regex, Docker, SQL...) and you earn a separate certificate for it. Tap a sample to see it.",
+    "trackReady": "Track completed — certificate ready!",
+    "trackLocked": "{{n}} tasks left"
   },
   "analytics": {
     "scope": "Admins are not counted. Guests are not tracked.",
