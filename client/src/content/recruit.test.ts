@@ -102,6 +102,15 @@ const solutions: Record<OS, Record<string, string[]>> = {
     guard: ["echo 'if [ -f $1 ]; then echo found; else echo missing; fi' > check.sh", 'bash check.sh notes.txt', 'bash check.sh nope.txt'],
     logreport: ['for f in logs/*.log; do echo "$f: $(grep -c ERROR $f)"; done > report.txt'],
   },
+  regex: {
+    literal: ['grep error app.log'], start: ["grep '^ERROR' app.log"], end: ["grep 'failed$' app.log"], dot: ["grep 'c.t' words.txt"], class: ["grep 'item-[0-9]' ids.txt"],
+    plus: ["grep -oE '[0-9]+' app.log"], alt: ["grep -E 'cat|dog' pets.txt"], braces: ["grep -E '^[0-9]{3}-[0-9]{4}$' phones.txt"], optional: ["grep -E 'colou?r' spell.txt"],
+    group: ["grep -E '^(ha)+$' laugh.txt"], shorthand: ["grep -P '^\\w+@\\w+\\.\\w+$' emails.txt"], word: ['grep -w cat wordlist.txt'],
+    sed: ["sed 's/cat/dog/' pets.txt"], backref: ["sed -E 's/([a-z]+)@([a-z]+)\\.com/\\2:\\1/' contacts.txt"], mask: ["sed -E 's/[0-9]{4} /**** /g' card.txt"], del: ["sed '/^#/d' config.txt"],
+    tokens: ["grep -oE 'CT\\{[a-z0-9_]+\\}' audit.log", 'submit CT{gr3p_th3_t0k3n}'],
+    attacker: ["grep Failed auth.log | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+' | sort | uniq -c", 'submit CT{203_0_113_9}'],
+    scrub: ["sed -i -E 's/[A-Za-z0-9_.]+@[A-Za-z0-9.]+/<hidden>/' clients.txt"],
+  },
   sql: {
     tables: ['sqlite3 shop.db ".tables"'], select: ['sqlite3 shop.db "SELECT * FROM users;"'], columns: ['sqlite3 shop.db "SELECT name, city FROM users;"'],
     where: ['sqlite3 shop.db "SELECT * FROM users WHERE city = \'Tashkent\';"'], order: ['sqlite3 shop.db "SELECT name, age FROM users ORDER BY age DESC LIMIT 2;"'],
@@ -166,7 +175,7 @@ const solutions: Record<OS, Record<string, string[]>> = {
   },
 };
 
-for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql'] as const) {
+for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex'] as const) {
   for (const item of [...levels[os].lessons, ...levels[os].challenges]) {
     test(`${os} ${item.id}: solvable, and not solved before the last step`, () => {
       const shell = createShell(item.setup, os, item.hidden);
@@ -182,7 +191,7 @@ for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'doc
 }
 
 test('task ids are unique within each system', () => {
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex'] as const) {
     const ids = [...levels[os].lessons, ...levels[os].challenges].map((i) => i.id);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], os);
   }
@@ -190,7 +199,7 @@ test('task ids are unique within each system', () => {
 
 test('every section ends with a challenge and every challenge is placed once', async () => {
   const { sectionsOf } = await import('../game');
-  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql'] as const) {
+  for (const os of ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex'] as const) {
     const sections = sectionsOf(os);
     for (const section of sections) assert.ok('points' in section.entries.at(-1)!, `${os} ${section.id}`);
     const placed = sections.flatMap((s) => s.entries).filter((e) => 'points' in e).map((e) => e.id).sort();

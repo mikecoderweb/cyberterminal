@@ -28,7 +28,8 @@
     "bash": "Write scripts: variables, conditions, loops and functions.",
     "docker": "Containers: pull images, run containers, write Dockerfiles and compose files.",
     "nmap": "Network: scan with nmap and read packets with tshark.",
-    "sql": "Databases: SQL queries, JOINs and changing tables."
+    "sql": "Databases: SQL queries, JOINs and changing tables.",
+    "regex": "Regular expressions: search and replace text with grep and sed."
   },
   "map": {
     "back": "Choose system",
@@ -95,7 +96,9 @@
     "scanning": "Scanning",
     "packets": "Packets",
     "queries": "Queries",
-    "tables": "Tables"
+    "tables": "Tables",
+    "patterns": "Patterns",
+    "replace": "Replacing"
   },
   "game": {
     "rank": "Rank",

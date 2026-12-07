@@ -27,6 +27,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git buyruqlari — tarix va shoxlar bilan örganing | CyberTerminal",
       "description": "Git'ni brauzerda maşq qilib örganing: commit, shox, merge va konfliktlar."
     },
+    "/regex": {
+      "title": "Regex — muntazam ifodalarni grep va sed bilan örganing | CyberTerminal",
+      "description": "Regex'ni brauzerda maşq qilib örganing: grep, sed, guruhlar, takrorlar va almashtirish."
+    },
     "/sql": {
       "title": "SQL so'rovlari — ma'lumotlar bazasini örganing | CyberTerminal",
       "description": "SQL'ni brauzerda maşq qilib örganing: SELECT, JOIN, GROUP BY va jadvallarni özgartirish."
@@ -73,6 +77,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Git commands — learn history and branches | CyberTerminal",
       "description": "Practise Git in your browser: commits, branches, merges and conflicts."
     },
+    "/regex": {
+      "title": "Regex — learn regular expressions with grep and sed | CyberTerminal",
+      "description": "Practise regex in your browser: grep, sed, groups, repeats and replacements."
+    },
     "/sql": {
       "title": "SQL queries — learn databases | CyberTerminal",
       "description": "Practise SQL in your browser: SELECT, JOIN, GROUP BY and changing tables."
@@ -118,6 +126,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/git": {
       "title": "Команды Git — история и ветки | CyberTerminal",
       "description": "Тренируйте Git в браузере: коммиты, ветки, слияния и конфликты."
+    },
+    "/regex": {
+      "title": "Regex — регулярные выражения с grep и sed | CyberTerminal",
+      "description": "Тренируйте regex в браузере: grep, sed, группы, повторы и замены."
     },
     "/sql": {
       "title": "SQL-запросы — изучаем базы данных | CyberTerminal",

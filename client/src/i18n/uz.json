@@ -28,7 +28,8 @@
     "bash": "Skript yozing: özgaruvçilar, şartlar, tsikllar va funksiyalar.",
     "docker": "Konteynerlar: image'larni yuklang, konteyner ishga tushiring, Dockerfile va compose yozing.",
     "nmap": "Tarmoq: nmap bilan skanerlang, tshark bilan paketlarni o'qing.",
-    "sql": "Ma'lumotlar bazasi: SQL so'rovlari, JOIN va jadvallarni o'zgartirish."
+    "sql": "Ma'lumotlar bazasi: SQL so'rovlari, JOIN va jadvallarni o'zgartirish.",
+    "regex": "Muntazam ifodalar: grep va sed bilan matnni qidirish va almashtirish."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -95,7 +96,9 @@
     "scanning": "Skanerlash",
     "packets": "Paketlar",
     "queries": "So'rovlar",
-    "tables": "Jadvallar"
+    "tables": "Jadvallar",
+    "patterns": "Andozalar",
+    "replace": "Almashtirish"
   },
   "game": {
     "rank": "Daraja",
