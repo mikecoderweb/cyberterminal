@@ -253,7 +253,17 @@
     "icon": "Markazdagi belgi",
     "myPhoto": "Rasmim",
     "certSampleName": "Aziz Karimov",
-    "certSample": "NAMUNA"
+    "certSample": "NAMUNA",
+    "trackCertTitle": "YÖNALIŞ SERTIFIKATI",
+    "trackCertReached": "CyberTerminal'da to'liq tugatgan yönalişi",
+    "trackCertDone": "{{n}} ta vazifa bajarildi",
+    "trackCertSections": "Bölimlar",
+    "trackCertTrack": "Yönaliş",
+    "trackCerts": "Yönaliş sertifikatlari",
+    "trackCertHint": "Yönalişdagi hamma dars va vazifani bajarsangiz, shu yönaliş uçun alohida sertifikat olasiz.",
+    "trackCertProgress": "{{total}} tadan {{n}} ta yönaliş tugatildi",
+    "trackCertLeft": "{{n}} ta vazifa qoldi",
+    "trackCertOpen": "Yönalişga öçiş"
   },
   "certs": {
     "title": "Sertifikatlar",
@@ -268,7 +278,9 @@
     "view": "Köriş",
     "close": "Yopiş",
     "sampleNote": "Namuna: {{rank}} darajasiga yetgaç, sertifikat sizning ismingiz bilan beriladi.",
-    "ready": "Yangi sertifikat tayyor!"
+    "ready": "Yangi sertifikat tayyor!",
+    "linkedin": "LinkedIn'ga qöşiş",
+    "trackSampleNote": "Namuna: {{track}} yönalişini tugatgaç, sertifikat sizning ismingiz bilan beriladi."
   },
   "analytics": {
     "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar kuzatilmaydi.",

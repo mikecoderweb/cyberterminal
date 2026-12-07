@@ -253,7 +253,17 @@
     "icon": "Centre icon",
     "myPhoto": "My photo",
     "certSampleName": "Alex Morgan",
-    "certSample": "SAMPLE"
+    "certSample": "SAMPLE",
+    "trackCertTitle": "TRACK CERTIFICATE",
+    "trackCertReached": "Track completed in full on CyberTerminal",
+    "trackCertDone": "{{n}} tasks completed",
+    "trackCertSections": "Sections",
+    "trackCertTrack": "Track",
+    "trackCerts": "Track certificates",
+    "trackCertHint": "Finish every lesson and challenge of a track to earn a separate certificate for that track.",
+    "trackCertProgress": "{{n}} of {{total}} tracks completed",
+    "trackCertLeft": "{{n}} tasks left",
+    "trackCertOpen": "Go to the track"
   },
   "certs": {
     "title": "Certificates",
@@ -268,7 +278,9 @@
     "view": "View",
     "close": "Close",
     "sampleNote": "Sample: once you reach {{rank}}, the certificate is issued with your name.",
-    "ready": "New certificate ready!"
+    "ready": "New certificate ready!",
+    "linkedin": "Add to LinkedIn",
+    "trackSampleNote": "Sample: once you finish the {{track}} track, the certificate is issued with your name."
   },
   "analytics": {
     "scope": "Admins are not counted. Guests are not tracked.",

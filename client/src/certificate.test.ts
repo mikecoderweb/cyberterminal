@@ -36,3 +36,22 @@ test('certificate texts exist in every language, including all rank names and sk
     for (const rank of ranks) assert.ok(data.levels[rank.id].name && data.levels[rank.id].about, `${lang} levels.${rank.id}`);
   }
 });
+
+test('track certificates: texts in every language and a full ladder of sections', async () => {
+  const { trackCertificateText, trackSampleOwner, linkedInUrl } = await import('./certificates');
+  const { sectionsOf } = await import('./game');
+  for (const lang of ['uz', 'en', 'ru']) {
+    const data = JSON.parse(readFileSync(new URL(`./i18n/${lang}.json`, import.meta.url), 'utf8'));
+    for (const key of ['trackCertTitle', 'trackCertReached', 'trackCertDone', 'trackCertSections', 'trackCertTrack', 'trackCerts', 'trackCertHint', 'trackCertProgress', 'trackCertLeft']) assert.ok(data.profile[key]?.length, `${lang} profile.${key}`);
+    for (const key of ['linkedin', 'trackSampleNote']) assert.ok(data.certs[key]?.length, `${lang} certs.${key}`);
+  }
+  const t = ((key: string) => key) as never;
+  const owner = trackSampleOwner(t, 'docker');
+  const text = trackCertificateText(t, 'en', owner, true);
+  assert.equal(text.rank, 'Docker');
+  assert.equal(text.ladder.length, sectionsOf('docker').length);
+  assert.equal(text.current, text.ladder.length - 1);
+  assert.equal(text.stats[0].value, `${owner.total}/${owner.total}`);
+  assert.ok(text.skills.includes('docker run'));
+  assert.match(linkedInUrl('CyberTerminal — Docker', owner), /^https:\/\/www\.linkedin\.com\/profile\/add\?startTask=CERTIFICATION_NAME&name=/);
+});

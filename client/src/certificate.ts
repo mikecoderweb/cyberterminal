@@ -59,6 +59,9 @@ export type CertificateText = {
   /** Daraja tartibi (0 dan) va barcha daraja nomlari (zina uchun) */
   rankIndex: number;
   ladder: string[];
+  /** Yo'nalish sertifikati: zinadagi joriy bosqich va medal belgisi (berilmasa daraja ishlatiladi) */
+  current?: number;
+  medal?: string;
   xp: string;
   /** Uchta ko'rsatkich kartasi */
   stats: { label: string; value: string }[];
@@ -426,7 +429,8 @@ function stepper(g: G, names: string[], current: number) {
 
     g.fillStyle = here ? color[1] : reached ? '#475467' : '#98a2b3';
     g.font = `${here ? 800 : 500} ${here ? 21 : 18}px ${SANS}`;
-    g.fillText(name, x(i), y + 62);
+    const half = g.measureText(name).width / 2;
+    g.fillText(name, Math.min(Math.max(x(i), LEFT + half), RIGHT - half), y + 62);
   });
 }
 
@@ -554,10 +558,10 @@ async function render(text: CertificateText, scale: number): Promise<HTMLCanvasE
 
   scene(g, colors);
   header(g, colors, serial(`${text.name}|${text.rank}|${text.xp}|${text.date}`));
-  medal(g, colors, ROMAN[index]);
+  medal(g, colors, text.medal ?? ROMAN[index]);
   const rankY = identity(g, text, colors);
   chips(g, text.skills, colors, rankY + 30);
-  stepper(g, text.ladder, index);
+  stepper(g, text.ladder, Math.min(text.current ?? index, text.ladder.length - 1));
   statCards(g, text.stats, colors);
   facts(g, text);
   await qrBlock(g, text.qr, text.qrLabel, colors);

@@ -9,8 +9,11 @@ import Avatar from '../components/Avatar';
 import RankBar from '../components/RankBar';
 import ShareProfile from '../components/ShareProfile';
 import { RANK_COLORS } from '../certificate';
-import { lockedOwner, ownerOf, saveCertificate } from '../certificates';
-import { Lightbox } from '../components/CertificateShowcase';
+import { lockedOwner, ownerOf, saveCertificate, saveTrackCertificate, trackDone, trackLockedOwner, trackOwnerOf } from '../certificates';
+import { Lightbox, TrackLightbox } from '../components/CertificateShowcase';
+import { systems } from '../systems';
+import { countOf } from '../game';
+import type { OS } from '../terminal/shell';
 import { languages } from '../i18n';
 import { rankOf, ranks, xpOf } from '../game';
 import { toAvatar } from '../image';
@@ -39,6 +42,7 @@ export default function Account() {
   const [certificate, setCertificate] = useState<Status>(null);
   // Sertifikat tili sayt tilidan mustaqil: boshida joriy til tanlangan bo'ladi
   const [preview, setPreview] = useState<number | null>(null);
+  const [trackPreview, setTrackPreview] = useState<OS | null>(null);
   const [certLang, setCertLang] = useState<(typeof languages)[number] | null>(null);
 
   if (!user) return <AuthForm />;
@@ -259,6 +263,70 @@ export default function Account() {
             sample={preview > current}
             owner={preview > current ? lockedOwner(ownerOf(user, progress), preview) : ownerOf(user, progress)}
             onClose={() => setPreview(null)}
+          />
+        )}
+      </Card>
+
+      <Card title={t('profile.trackCerts')} status={certificate}>
+        <p className="text-sm text-muted">{t('profile.trackCertHint')}</p>
+        <p className="font-mono text-sm text-neon">{t('profile.trackCertProgress', { n: systems.filter((s) => trackDone(progress, s.id)).length, total: systems.length })}</p>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {systems.map((system) => {
+            const { done, total } = countOf(progress, system.id);
+            const complete = trackDone(progress, system.id);
+            const percent = total ? Math.round((done / total) * 100) : 0;
+            return (
+              <li key={system.id} className={`rounded-lg border p-4 ${complete ? 'border-white/20 bg-bg/60' : 'border-white/10 bg-bg/30'}`}>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-full text-lg font-bold text-bg ${complete ? '' : 'opacity-40 grayscale'}`} style={{ background: system.color }}>
+                    {complete ? '✓' : system.name[0]}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className={`truncate font-bold ${complete ? '' : 'text-muted'}`}>{system.name}</p>
+                    <p className="truncate font-mono text-xs text-muted">{done}/{total}</p>
+                  </div>
+                </div>
+                <div role="progressbar" aria-label={system.name} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-1.5 overflow-hidden rounded bg-white/10">
+                  <div className="h-full" style={{ width: `${percent}%`, background: system.color }} />
+                </div>
+                {complete ? (
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      className={`${primary} flex-1 text-sm`}
+                      onClick={async () => {
+                        const lang = certLang ?? languages.find((l) => l === i18n.language) ?? 'uz';
+                        try {
+                          await saveTrackCertificate(i18n.getFixedT(lang), lang, trackOwnerOf(user, progress, system.id), user.username);
+                          setCertificate(null);
+                        } catch {
+                          setCertificate({ ok: false, text: t('auth.errors.server') });
+                        }
+                      }}
+                    >
+                      {t('profile.certificateDownload')}
+                    </button>
+                    <button type="button" className="cursor-pointer rounded border border-white/15 px-3 text-sm text-muted hover:text-neon" onClick={() => setTrackPreview(system.id)}>
+                      {t('certs.view')}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <p className="font-mono text-xs text-muted">🔒 {t('profile.trackCertLeft', { n: total - done })}</p>
+                    <button type="button" className="cursor-pointer text-xs text-muted underline hover:text-neon" onClick={() => setTrackPreview(system.id)}>
+                      {t('certs.example')}
+                    </button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {trackPreview !== null && (
+          <TrackLightbox
+            owner={trackDone(progress, trackPreview) ? trackOwnerOf(user, progress, trackPreview) : trackLockedOwner(trackOwnerOf(user, progress, trackPreview))}
+            sample={!trackDone(progress, trackPreview)}
+            onClose={() => setTrackPreview(null)}
           />
         )}
       </Card>

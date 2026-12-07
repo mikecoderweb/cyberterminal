@@ -4,9 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
 import { RANK_COLORS, certificatePreview } from '../certificate';
-import { certificateText, lockedOwner, ownerOf, sampleOwner, saveCertificate, type CertificateOwner } from '../certificates';
+import { certificateText, linkedInUrl, lockedOwner, ownerOf, sampleOwner, saveCertificate, saveTrackCertificate, trackCertificateText, type CertificateOwner, type TrackOwner } from '../certificates';
+import type { CertificateText } from '../certificate';
+import type { TFunction } from 'i18next';
 import { rankOf, ranks, xpOf } from '../game';
 import { languages } from '../i18n';
+import { systems } from '../systems';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const cache = new Map<string, string>();
@@ -129,28 +132,41 @@ export default function CertificateShowcase() {
   );
 }
 
+type ViewerProps = {
+  id: string;
+  title: string;
+  /** Matn tilga qarab quriladi */
+  make: (fixed: TFunction, lang: string) => CertificateText;
+  owner: CertificateOwner;
+  sample: boolean;
+  note?: string;
+  /** Faqat haqiqiy sertifikatda: yuklab olish va LinkedIn */
+  download?: (fixed: TFunction, lang: string) => Promise<void>;
+  linkedin?: string;
+  onClose: () => void;
+};
+
 /** Kattalashtirilgan ko'rinish: Esc yoki tashqariga bosilsa yopiladi */
-export function Lightbox({ index, owner, sample, onClose }: { index: number; owner: CertificateOwner; sample: boolean; onClose: () => void }) {
+function Viewer({ id, title, make, owner, sample, note, download, linkedin, onClose }: ViewerProps) {
   const { t, i18n } = useTranslation();
   const { user } = useAccount();
   const lang = languages.find((l) => l === i18n.language) ?? 'uz';
   const fixed = useMemo(() => i18n.getFixedT(lang), [i18n, lang]);
   const [url, setUrl] = useState('');
   const [failed, setFailed] = useState(false);
-  const rank = ranks[index];
   const ownerKey = JSON.stringify(owner);
 
   useEffect(() => {
     let cancelled = false;
     setUrl('');
-    image(`l|${lang}|${index}|${sample}|${ownerKey}`, () => certificatePreview(certificateText(fixed, lang, index, owner, sample), 1400))
+    image(`l|${lang}|${id}|${sample}|${ownerKey}`, () => certificatePreview(make(fixed, lang), 1400))
       .then((value) => !cancelled && setUrl(value))
       .catch(() => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fixed, lang, index, sample, ownerKey]);
+  }, [fixed, lang, id, sample, ownerKey]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
@@ -163,27 +179,22 @@ export function Lightbox({ index, owner, sample, onClose }: { index: number; own
   }, [onClose]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t(`levels.${rank.id}.name`)}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-    >
+    <div role="dialog" aria-modal="true" aria-label={title} onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div onClick={(event) => event.stopPropagation()} className="max-h-full w-full max-w-5xl space-y-3 overflow-y-auto rounded-xl border border-white/10 bg-panel p-4">
         <div className="relative aspect-[1600/1131] w-full overflow-hidden rounded-lg bg-white/5">
-          {url ? <img src={url} alt={t(`levels.${rank.id}.name`)} className="size-full object-contain" /> : <p className="grid size-full place-items-center text-muted">{failed ? t('auth.errors.server') : '…'}</p>}
+          {url ? <img src={url} alt={title} className="size-full object-contain" /> : <p className="grid size-full place-items-center text-muted">{failed ? t('auth.errors.server') : '…'}</p>}
         </div>
-        {sample && <p className="text-sm text-muted">{t('certs.sampleNote', { rank: t(`levels.${rank.id}.name`) })}</p>}
+        {sample && note && <p className="text-sm text-muted">{note}</p>}
         <div className="flex flex-wrap justify-end gap-3">
-          {user && !sample && (
-            <button
-              type="button"
-              className="cursor-pointer rounded bg-neon px-4 py-2 font-bold text-bg"
-              onClick={() => void saveCertificate(fixed, lang, index, owner, user.username)}
-            >
+          {user && !sample && download && (
+            <button type="button" className="cursor-pointer rounded bg-neon px-4 py-2 font-bold text-bg" onClick={() => void download(fixed, lang)}>
               {t('profile.certificateDownload')}
             </button>
+          )}
+          {user && !sample && linkedin && (
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="rounded border border-cyan px-4 py-2 font-bold text-cyan hover:bg-cyan hover:text-bg">
+              {t('certs.linkedin')}
+            </a>
           )}
           {!user && (
             <Link to="/account" onClick={onClose} className="rounded bg-neon px-4 py-2 font-bold text-bg">{t('certs.signIn')}</Link>
@@ -194,5 +205,46 @@ export function Lightbox({ index, owner, sample, onClose }: { index: number; own
         </div>
       </div>
     </div>
+  );
+}
+
+/** Daraja sertifikati */
+export function Lightbox({ index, owner, sample, onClose }: { index: number; owner: CertificateOwner; sample: boolean; onClose: () => void }) {
+  const { t } = useTranslation();
+  const { user } = useAccount();
+  const rank = ranks[index];
+  const name = t(`levels.${rank.id}.name`);
+  return (
+    <Viewer
+      id={`rank${index}`}
+      title={name}
+      owner={owner}
+      sample={sample}
+      note={t('certs.sampleNote', { rank: name })}
+      make={(fixed, lang) => certificateText(fixed, lang, index, owner, sample)}
+      download={user ? (fixed, lang) => saveCertificate(fixed, lang, index, owner, user.username) : undefined}
+      linkedin={linkedInUrl(`CyberTerminal — ${name}`, owner)}
+      onClose={onClose}
+    />
+  );
+}
+
+/** Yo'nalish sertifikati */
+export function TrackLightbox({ owner, sample, onClose }: { owner: TrackOwner; sample: boolean; onClose: () => void }) {
+  const { t } = useTranslation();
+  const { user } = useAccount();
+  const name = systems.find((s) => s.id === owner.os)!.name;
+  return (
+    <Viewer
+      id={`track${owner.os}`}
+      title={name}
+      owner={owner}
+      sample={sample}
+      note={t('certs.trackSampleNote', { track: name })}
+      make={(fixed, lang) => trackCertificateText(fixed, lang, owner, sample)}
+      download={user ? (fixed, lang) => saveTrackCertificate(fixed, lang, owner, user.username) : undefined}
+      linkedin={linkedInUrl(`CyberTerminal — ${name}`, owner)}
+      onClose={onClose}
+    />
   );
 }
