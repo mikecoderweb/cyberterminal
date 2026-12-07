@@ -40,8 +40,8 @@ function Level({ os }: { os: OS }) {
   const [attempt, setAttempt] = useState(0);
   const [reward, setReward] = useState<Reward | null>(null);
   const [menu, setMenu] = useState(false);
-  // Yo'nalishga birinchi kirganda avval «... haqida» sahifasi ochiladi
-  const [about, setAbout] = useState(() => !params.get('task') && !items.some((i) => progress.done.includes(keyFor(os, i.id))));
+  // Yo'nalishga har safar kirganda avval «... haqida» sahifasi ochiladi
+  const [about, setAbout] = useState(() => !params.get('task'));
   const system = systems.find((s) => s.id === os)!;
   // Sertifikat beradigan yangi daraja olinganda burchakda havola ko'rinadi
   const [certNotice, setCertNotice] = useState<'rank' | 'track' | false>(false);
@@ -220,7 +220,11 @@ function Level({ os }: { os: OS }) {
                 </div>
               ))}
             </dl>
-            <button onClick={() => setAbout(false)} className="mt-5 cursor-pointer rounded bg-neon px-5 py-2 font-bold text-bg">{t('about.start')}</button>
+            <button onClick={() => {
+                const next = items.find((i) => !('sandbox' in i) && !progress.done.includes(keyFor(os, i.id)) && isOpen(i.id));
+                if (next) setCurrentId(next.id);
+                setAbout(false);
+              }} className="mt-5 cursor-pointer rounded bg-neon px-5 py-2 font-bold text-bg">{t('about.start')}</button>
           </section>
         ) : (
         <section className="grid content-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
