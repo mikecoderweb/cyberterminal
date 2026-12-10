@@ -16,7 +16,7 @@ export default function BootScreen({ onDone }: { onDone: () => void }) {
   }, [count, lines.length, onDone]);
 
   return (
-    <div className="min-h-screen p-6 font-mono text-sm text-neon">
+    <div className="dark-scope relative isolate min-h-screen bg-bg p-6 font-mono text-sm text-neon">
       {lines.slice(0, count).map((line) => (
         <p key={line}>[ OK ] {line}</p>
       ))}

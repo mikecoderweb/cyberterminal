@@ -28,16 +28,17 @@ export default function NotesPanel() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="fixed bottom-4 left-4 z-30 cursor-pointer rounded-full border border-neon bg-panel px-4 py-2 font-bold text-neon shadow-lg hover:bg-neon hover:text-bg"
+        aria-label={t('notes.title')}
+        className="fixed right-4 bottom-20 z-20 cursor-pointer rounded-full border border-line bg-raised px-3.5 py-2.5 text-sm font-semibold text-neon shadow-lg hover:border-neon lg:bottom-4"
       >
-        ✎ {t('notes.title')}
+        ✎<span className="hidden sm:inline"> {t('notes.title')}</span>
       </button>
       <aside
         aria-label={t('notes.title')}
         aria-hidden={!open}
-        className={`fixed top-0 right-0 z-40 flex h-full w-[min(26rem,100vw)] flex-col border-l border-white/15 bg-panel shadow-2xl transition-transform duration-200 ${open ? 'translate-x-0' : 'pointer-events-none translate-x-full'}`}
+        className={`fixed top-0 right-0 z-50 flex h-full w-[min(26rem,100vw)] flex-col border-l border-line bg-panel shadow-2xl transition-transform duration-200 ${open ? 'translate-x-0' : 'pointer-events-none translate-x-full'}`}
       >
-        <header className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+        <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
           <h2 className="font-mono font-bold text-neon">✎ {t('notes.title')}</h2>
           <div className="flex items-center gap-3 text-sm">
             <button type="button" onClick={() => setRound(round + 1)} className="cursor-pointer text-muted hover:text-neon">＋ {t('notes.new')}</button>

@@ -46,6 +46,19 @@ const shapes: Record<OS, React.ReactNode> = {
   python: (
     <path fillRule="evenodd" d="M50 4c-20 0-18 9-18 9v9h19v3H24S10 23 10 46s12 22 12 22h7V57s0-12 12-12h19s11 0 11-11V15S73 4 50 4Zm-10 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm30 24v11s0 12-12 12H39s-11 0-11 11v19s-2 11 22 11 18-9 18-9v-9H49v-3h27s14 2 14-21-12-22-12-22h-8Zm-10 40a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" />
   ),
+  // Tarmoq: uchta ulangan tugun
+  netbasics: <path d="M38 6h24v22H55v14h25v22h7v30H63V64h7V52H30v12h7v30H13V64h7V42h25V28h-7Z" />,
+  // Kubernetes: olti burchak va markaz
+  k8s: <path fillRule="evenodd" d="M50 3 91 26v48L50 97 9 74V26Zm0 24a23 23 0 1 0 0 46 23 23 0 0 0 0-46Zm0 13a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z" />,
+  // npm: paket qutisi
+  npm: <path fillRule="evenodd" d="M6 20h88v60H6Zm14 14v32h18V48h12v18h8V34Zm46 0v32h14V34Z" />,
+  osint: <path fillRule="evenodd" d="M42 6a36 36 0 0 1 29 58l23 23-8 8-23-23A36 36 0 1 1 42 6Zm0 12a24 24 0 1 0 0 48 24 24 0 0 0 0-48Z" />,
+  webfuzz: <path d="M8 16h84v12H8Zm10 28h64v12H18Zm10 28h44v12H28Z" />,
+  hydra: <path d="M50 4c13 0 23 10 23 23v13h9v54H18V40h9V27C27 14 37 4 50 4Zm0 12c-6 0-11 5-11 11v13h22V27c0-6-5-11-11-11Zm-6 42v22h12V58Z" />,
+  burp: <path d="M56 3 20 56h22l-6 41 44-60H56Z" />,
+  owasp: <path fillRule="evenodd" d="M50 4a46 46 0 1 1 0 92 46 46 0 0 1 0-92Zm-6 20v34h12V24Zm0 42v12h12V66Z" />,
+  wazuh: <path d="M6 46h20l10-30 16 56 12-36 8 10h22v10H66l-4-5-12 37-15-52-4 20H6Z" />,
+  metasploit: <path d="M50 4 94 90H74L50 42 26 90H6Zm0 58 13 28H37Z" />,
   // Cloud Security
   cloud: (
     <path fillRule="evenodd" d="M72 36c-2-14-13-24-26-24-11 0-21 7-24 17C10 31 2 41 2 53c0 14 11 25 25 25h45c14 0 24-11 24-24 0-11-8-20-24-18Zm-6 14h12l-16 20L46 50h10V36h10v14Z" />

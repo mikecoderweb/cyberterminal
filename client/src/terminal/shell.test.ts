@@ -152,3 +152,8 @@ test('links and setuid', () => {
   run(shell, 'chmod u+s h');
   assert.match(out(shell, 'ls -l h'), /-rwS/);
 });
+
+test('clear and cls clean the screen in every terminal, in any letter case', () => {
+  for (const os of ['linux', 'macos', 'windows', 'powershell'] as const)
+    for (const line of ['clear', 'cls', 'Clear', ' CLS ']) assert.equal(execute(createShell({}, os), line).clear, true, `${os} ${line}`);
+});

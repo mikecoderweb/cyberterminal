@@ -101,7 +101,7 @@ export default function NoteEditor({ initial, context, onSaved, compact }: { ini
         onChange={(e) => change({ title: e.target.value.slice(0, 120) })}
         placeholder={t('notes.titlePlaceholder')}
         aria-label={t('notes.titlePlaceholder')}
-        className="rounded border border-white/15 bg-bg px-3 py-2 font-bold focus:border-neon focus:outline-none"
+        className="field px-3 py-2 font-bold focus:border-neon focus:outline-none"
       />
       <textarea
         value={draft.body}
@@ -123,24 +123,24 @@ export default function NoteEditor({ initial, context, onSaved, compact }: { ini
         placeholder={t('notes.bodyPlaceholder')}
         aria-label={t('notes.bodyPlaceholder')}
         rows={compact ? 10 : 16}
-        className="resize-y rounded border border-white/15 bg-bg px-3 py-2 font-mono text-sm leading-relaxed focus:border-neon focus:outline-none"
+        className="resize-y field px-3 py-2 font-mono text-sm leading-relaxed focus:border-neon focus:outline-none"
       />
       {draft.images.length > 0 && (
         <ul className="flex flex-wrap gap-2">
           {draft.images.map((src, i) => (
             <li key={i} className="relative">
-              <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={`${t('notes.image')} ${i + 1}`} className="h-20 rounded border border-white/15 object-cover" /></a>
-              <button type="button" onClick={() => change({ images: draft.images.filter((_, j) => j !== i) })} aria-label={t('notes.removeImage')} className="absolute -top-2 -right-2 grid size-5 cursor-pointer place-items-center rounded-full bg-red-500 text-xs text-white">✕</button>
+              <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={`${t('notes.image')} ${i + 1}`} className="h-20 rounded border border-line object-cover" /></a>
+              <button type="button" onClick={() => change({ images: draft.images.filter((_, j) => j !== i) })} aria-label={t('notes.removeImage')} className="absolute -top-2 -right-2 grid size-5 cursor-pointer place-items-center rounded-full bg-red-500 text-xs text-[#fff]">✕</button>
             </li>
           ))}
         </ul>
       )}
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" onClick={() => file.current?.click()} className="cursor-pointer rounded border border-white/20 px-3 py-1.5 hover:border-neon">🖼 {t('notes.addImage')}</button>
+        <button type="button" onClick={() => file.current?.click()} className="cursor-pointer rounded border border-line px-3 py-1.5 hover:border-neon">🖼 {t('notes.addImage')}</button>
         {typeof navigator !== 'undefined' && 'getDisplayMedia' in (navigator.mediaDevices ?? {}) && (
-          <button type="button" onClick={() => void screenshot()} className="cursor-pointer rounded border border-white/20 px-3 py-1.5 hover:border-neon">📸 {t('notes.screenshot')}</button>
+          <button type="button" onClick={() => void screenshot()} className="cursor-pointer rounded border border-line px-3 py-1.5 hover:border-neon">📸 {t('notes.screenshot')}</button>
         )}
-        <button type="button" onClick={() => void save()} className="cursor-pointer rounded bg-neon px-3 py-1.5 font-bold text-bg">💾 {t('notes.save')}</button>
+        <button type="button" onClick={() => void save()} className="btn btn-primary">💾 {t('notes.save')}</button>
         <span role="status" className={`font-mono text-xs ${status === 'error' || status === 'limit' ? 'text-red-400' : 'text-muted'}`}>{label}</span>
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void addImages([...(e.target.files ?? [])]); e.target.value = ''; }} />
       </div>

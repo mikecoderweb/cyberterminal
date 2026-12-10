@@ -1,34 +1,163 @@
 @import "tailwindcss";
 
+/*
+ * Dizayn tizimi: vazmin grafit fon, bitta yashil aksent, ingichka ramkalar.
+ * Monoshrift faqat terminal va buyruqlarda.
+ */
 @theme {
-  --color-bg: #070b14;
-  --color-panel: #0e1524;
-  --color-neon: #39ff88;
-  --color-cyan: #38e1ff;
-  --color-violet: #a78bfa;
-  --color-muted: #8c9ab5;
+  --color-bg: #0d1117;
+  --color-panel: #151b24;
+  --color-raised: #1e2631;
+  --color-line: #29333f;
+  --color-neon: #1fc08e;
+  --color-cyan: #6cb6ff;
+  --color-violet: #b3a4e8;
+  --color-muted: #94a2b5;
+  --font-sans: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #edf1f6;
+  --color-sunken: #0a0e13;
 }
+
+/* Qorong'i qiymatlar: .dark-scope (terminal, yuklanish ekrani) yorug' rejimda ham shularda qoladi */
+:root, .dark-scope { --tint: 100%; color-scheme: dark; }
+
+/*
+ * Yorug' rejim: o'sha o'zgaruvchilarning boshqa qiymatlari. --color-white ataylab to'q rangga
+ * almashtiriladi: "text-white" va "bg-white/8" kabi klasslar o'zi moslashadi.
+ */
+[data-theme="light"] {
+  --color-bg: #f7f8fa;
+  --color-panel: #ffffff;
+  --color-raised: #eff1f4;
+  --color-line: #e0e3e8;
+  --color-neon: #12724d;
+  --color-cyan: #1d6389;
+  --color-violet: #5b47a8;
+  --color-muted: #555e6b;
+  --color-ink: #161a20;
+  --color-sunken: #ffffff;
+  --color-white: #161a20;
+  --color-red-300: #b91c1c;
+  --color-red-400: #c81e1e;
+  --color-orange-400: #c2570a;
+  --color-amber-400: #a16207;
+  --color-yellow-300: #8a6100;
+  --tint: 55%;
+  color-scheme: light;
+}
+
+[data-theme="light"] .dark-scope {
+  --color-bg: #0d1117;
+  --color-panel: #151b24;
+  --color-raised: #1e2631;
+  --color-line: #29333f;
+  --color-neon: #1fc08e;
+  --color-cyan: #6cb6ff;
+  --color-violet: #b3a4e8;
+  --color-muted: #94a2b5;
+  --color-ink: #edf1f6;
+  --color-sunken: #0a0e13;
+  --color-white: #fff;
+  --tint: 100%;
+  color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--color-bg);
-  background-image:
-    linear-gradient(rgba(56, 225, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 225, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  color: #e6edf7;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  /* Telefonda hech bir element sahifani yon tomonga surmasin */
+  overflow-x: clip;
 }
 
-.glitch:hover { animation: glitch 0.3s steps(2) 2; }
+h1 { letter-spacing: -0.025em; }
+h2 { letter-spacing: -0.01em; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: color-mix(in srgb, var(--color-neon) 30%, transparent); }
+:focus-visible { outline: 2px solid var(--color-neon); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
 
-@keyframes glitch {
-  0% { text-shadow: 2px 0 var(--color-cyan), -2px 0 var(--color-violet); }
-  50% { text-shadow: -3px 0 var(--color-cyan), 3px 0 var(--color-violet); }
-  100% { text-shadow: none; }
+/* Sahifa kengligi */
+@utility page {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glitch:hover { animation: none; }
+/* Panel */
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-panel);
+}
+
+/* Bosiladigan panel */
+@utility card-hover {
+  transition: border-color 0.15s, background-color 0.15s;
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-muted) 55%, transparent);
+    background-color: var(--color-raised);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  min-height: 2.5rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  &:disabled { cursor: not-allowed; opacity: 0.45; }
+}
+
+@utility btn-primary {
+  background-color: var(--color-neon);
+  color: var(--color-bg);
+  &:hover:not(:disabled) { background-color: color-mix(in srgb, var(--color-neon) 86%, var(--color-ink)); }
+}
+
+@utility btn-secondary {
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  background-color: var(--color-panel);
+  &:hover:not(:disabled) { background-color: var(--color-raised); border-color: color-mix(in srgb, var(--color-muted) 55%, transparent); }
+}
+
+@utility btn-danger {
+  border: 1px solid rgb(248 113 113 / 0.35);
+  color: var(--color-red-300);
+  &:hover:not(:disabled) { background-color: rgb(248 113 113 / 0.1); }
+}
+
+@utility field {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background-color: var(--color-sunken);
+  &:focus { outline: none; border-color: var(--color-neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-neon) 14%, transparent); }
+}
+
+/* Bo'lim yorlig'i */
+@utility label-code {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+/* iOS kichik shriftli maydonga bosilganda sahifani kattalashtirib yubormasin */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]), select, textarea:not(.xterm-helper-textarea) { font-size: 16px; }
 }

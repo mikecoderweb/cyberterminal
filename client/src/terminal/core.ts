@@ -1,7 +1,7 @@
 import { clone, dir, file, getNode, matchCase, resolvePath, splitPath, type DirNode, type FsNode, type Tree } from './fs';
 
 /** Hamma yo'nalishlar: yangi yo'nalish shu ro'yxatga qo'shiladi */
-export const OS_LIST = ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir', 'cloud', 'python'] as const;
+export const OS_LIST = ['linux', 'macos', 'windows', 'powershell', 'git', 'bash', 'docker', 'nmap', 'sql', 'regex', 'ssh', 'soc', 'web', 'crypto', 'forensics', 'hardening', 'netdef', 'ir', 'cloud', 'python', 'netbasics', 'k8s', 'npm', 'osint', 'webfuzz', 'hydra', 'burp', 'owasp', 'wazuh', 'metasploit'] as const;
 export type OS = (typeof OS_LIST)[number];
 export const isOS = (value: unknown): value is OS => (OS_LIST as readonly unknown[]).includes(value);
 /** CMD va PowerShell: teskari chiziqli yo'llar, harf kattaligi farqsiz */
@@ -28,6 +28,11 @@ export type Shell = {
   services: Record<string, boolean>;
   packages: Set<string>;
   firewall: { enabled: boolean; rules: string[] };
+  /** alias, crontab, net user va shutdown holati: ishlatilgandagina paydo bo'ladi */
+  aliases?: Record<string, string>;
+  crontab?: string;
+  users?: string[];
+  shutdownAt?: number;
 };
 
 /** out = stdout (pipe va > ga ketadi), err = stderr (faqat ekranga) */
@@ -35,7 +40,7 @@ export type Reply = { out?: string; err?: string; ok?: boolean; clear?: boolean;
 export type Context = { shell: Shell; args: string[]; stdin?: string; tty: boolean; root?: boolean };
 export type Command = { help: string; run: (context: Context) => Reply };
 
-export const homes: Record<OS, string> = { linux: '/home/agent', macos: '/Users/agent', windows: '/Users/agent', powershell: '/Users/agent', git: '/home/agent', bash: '/home/agent', docker: '/home/agent', nmap: '/home/agent', sql: '/home/agent', regex: '/home/agent', ssh: '/home/agent', soc: '/home/agent', web: '/home/agent', crypto: '/home/agent', forensics: '/home/agent', hardening: '/home/agent', netdef: '/home/agent', ir: '/home/agent', cloud: '/home/agent', python: '/home/agent' };
+export const homes: Record<OS, string> = { osint: '/home/agent', webfuzz: '/home/agent', hydra: '/home/agent', burp: '/home/agent', owasp: '/home/agent', wazuh: '/home/agent', metasploit: '/home/agent', netbasics: '/home/agent', k8s: '/home/agent', npm: '/home/agent', linux: '/home/agent', macos: '/Users/agent', windows: '/Users/agent', powershell: '/Users/agent', git: '/home/agent', bash: '/home/agent', docker: '/home/agent', nmap: '/home/agent', sql: '/home/agent', regex: '/home/agent', ssh: '/home/agent', soc: '/home/agent', web: '/home/agent', crypto: '/home/agent', forensics: '/home/agent', hardening: '/home/agent', netdef: '/home/agent', ir: '/home/agent', cloud: '/home/agent', python: '/home/agent' };
 
 const linuxProcesses: [number, string, number, string][] = [[1, 'root', 0.0, 'systemd'], [412, 'root', 0.1, 'sshd'], [733, 'www', 0.4, 'nginx'], [901, 'agent', 0.2, 'bash'], [1337, 'nobody', 97.3, 'xmrig']];
 const processes: Record<OS, [number, string, number, string][]> = {
@@ -53,6 +58,16 @@ const processes: Record<OS, [number, string, number, string][]> = {
   forensics: linuxProcesses,
   python: linuxProcesses,
   cloud: linuxProcesses,
+  netbasics: linuxProcesses,
+  k8s: linuxProcesses,
+  npm: linuxProcesses,
+  osint: linuxProcesses,
+  webfuzz: linuxProcesses,
+  hydra: linuxProcesses,
+  burp: linuxProcesses,
+  owasp: linuxProcesses,
+  wazuh: linuxProcesses,
+  metasploit: linuxProcesses,
   ir: linuxProcesses,
   netdef: linuxProcesses,
   hardening: linuxProcesses,
@@ -61,7 +76,7 @@ const processes: Record<OS, [number, string, number, string][]> = {
   powershell: [[4, 'SYSTEM', 0.0, 'System'], [640, 'SYSTEM', 0.1, 'lsass.exe'], [1180, 'agent', 1.4, 'explorer.exe'], [2044, 'agent', 0.2, 'pwsh.exe'], [1337, 'agent', 97.3, 'miner.exe']],
 };
 
-const baseTrees: Record<Exclude<OS, 'git' | 'bash' | 'docker' | 'nmap' | 'sql' | 'regex' | 'ssh' | 'soc' | 'web' | 'crypto' | 'forensics' | 'hardening' | 'netdef' | 'ir' | 'cloud' | 'python'>, Tree> = {
+const baseTrees: Record<Exclude<OS, 'git' | 'bash' | 'docker' | 'nmap' | 'sql' | 'regex' | 'ssh' | 'soc' | 'web' | 'crypto' | 'forensics' | 'hardening' | 'netdef' | 'ir' | 'cloud' | 'python' | 'netbasics' | 'k8s' | 'npm' | 'osint' | 'webfuzz' | 'hydra' | 'burp' | 'owasp' | 'wazuh' | 'metasploit'>, Tree> = {
   linux: {
     etc: {
       hosts: '127.0.0.1 localhost\n10.0.0.5 target.local\n',
@@ -79,7 +94,7 @@ const baseTrees: Record<Exclude<OS, 'git' | 'bash' | 'docker' | 'nmap' | 'sql' |
   powershell: { Windows: { System32: { drivers: { etc: { hosts: '127.0.0.1 localhost\n10.0.0.5 target.local\n' } } } }, Temp: {} },
 };
 
-const systemTree: Record<OS, Tree> = { ...baseTrees, git: baseTrees.linux, bash: baseTrees.linux, docker: baseTrees.linux, nmap: baseTrees.linux, sql: baseTrees.linux, regex: baseTrees.linux, ssh: baseTrees.linux, soc: baseTrees.linux, web: baseTrees.linux, crypto: baseTrees.linux, forensics: baseTrees.linux, hardening: baseTrees.linux, netdef: baseTrees.linux, ir: baseTrees.linux, cloud: baseTrees.linux, python: baseTrees.linux };
+const systemTree: Record<OS, Tree> = { ...baseTrees, netbasics: baseTrees.linux, k8s: baseTrees.linux, npm: baseTrees.linux, osint: baseTrees.linux, webfuzz: baseTrees.linux, hydra: baseTrees.linux, burp: baseTrees.linux, owasp: baseTrees.linux, wazuh: baseTrees.linux, metasploit: baseTrees.linux, git: baseTrees.linux, bash: baseTrees.linux, docker: baseTrees.linux, nmap: baseTrees.linux, sql: baseTrees.linux, regex: baseTrees.linux, ssh: baseTrees.linux, soc: baseTrees.linux, web: baseTrees.linux, crypto: baseTrees.linux, forensics: baseTrees.linux, hardening: baseTrees.linux, netdef: baseTrees.linux, ir: baseTrees.linux, cloud: baseTrees.linux, python: baseTrees.linux };
 
 export function createShell(home: Tree = {}, os: OS = 'linux', hidden: string[] = []): Shell {
   const homePath = homes[os];

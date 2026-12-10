@@ -11,7 +11,7 @@ export default function Scoreboard({ players, gains, total }: { players: LivePla
   return (
     <ol className="mx-auto w-full max-w-xl space-y-2">
       {players.map((player) => (
-        <motion.li layout key={player.name} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className={`flex items-center gap-3 rounded-lg border bg-panel px-4 py-2 ${player.me ? 'border-neon' : 'border-white/10'}`}>
+        <motion.li layout key={player.name} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className={`flex items-center gap-3 card px-4 py-2 ${player.me ? 'border-neon' : 'border-line'}`}>
           <span className="w-8 text-center font-mono text-lg">{mark(player.place)}</span>
           <PlayerLook look={player.look} />
           <span className="min-w-0 flex-1 truncate font-bold">{player.name}</span>
@@ -30,7 +30,7 @@ export function Standings({ players }: { players: LivePlayer[] }) {
   return (
     <ol aria-label={t('live.standings')} className="flex max-h-24 flex-wrap gap-2 overflow-y-auto">
       {players.map((player) => (
-        <motion.li layout key={player.name} className={`flex items-center gap-2 rounded-full border bg-panel py-1 pr-3 pl-2 text-sm ${player.me ? 'border-neon' : 'border-white/10'}`}>
+        <motion.li layout key={player.name} className={`flex items-center gap-2 rounded-full border bg-panel py-1 pr-3 pl-2 text-sm ${player.me ? 'border-neon' : 'border-line'}`}>
           <span className="font-mono">{mark(player.place)}</span>
           <PlayerLook look={player.look} size={22} />
           <span className="max-w-28 truncate font-bold">{player.name}</span>

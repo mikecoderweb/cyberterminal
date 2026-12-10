@@ -23,7 +23,7 @@ export default function LiveToasts({ events }: { events: LiveEvent[] }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col items-end gap-2">
+    <div role="status" aria-live="polite" className="pointer-events-none fixed right-4 bottom-20 z-50 flex flex-col items-end gap-2 lg:bottom-4">
       <AnimatePresence>
         {shown.map((event) => (
           <motion.div
@@ -32,7 +32,7 @@ export default function LiveToasts({ events }: { events: LiveEvent[] }) {
             initial={{ opacity: 0, x: 80 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 80 }}
-            className={`flex items-center gap-3 rounded-lg border bg-panel px-4 py-2 shadow-lg ${event.type === 'join' ? 'border-neon' : 'border-red-400'}`}
+            className={`flex items-center gap-3 card px-4 py-2 shadow-lg ${event.type === 'join' ? 'border-neon' : 'border-red-400'}`}
           >
             <PlayerLook look={event.look} />
             <span>

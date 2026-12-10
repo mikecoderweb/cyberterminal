@@ -1,4 +1,19 @@
 {
+  "start": {
+    "title": "New here?",
+    "hint": "Follow these three steps in order. No experience needed.",
+    "linux": "Learn from zero how to control a computer by typing commands.",
+    "bash": "Automate repetitive work with a single script.",
+    "nmap": "See how networks work and how to check them."
+  },
+  "theme": {
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "notFound": {
+    "text": "This page does not exist. Check the address or go back home.",
+    "home": "Home"
+  },
   "boot": {
     "lines": [
       "Loading kernel",
@@ -8,8 +23,29 @@
     ],
     "skip": "Skip"
   },
+  "nav": {
+    "lessons": "Lessons",
+    "more": "More",
+    "menu": "Menu"
+  },
   "home": {
-    "title": "Master the terminal by playing",
+    "resume": "Pick up where you left off",
+    "next": "Next task",
+    "tasksDone": "tasks",
+    "search": "Search tracks",
+    "nothing": "Nothing found.",
+    "all": "All",
+    "systems": "Systems",
+    "dev": "Developer tools",
+    "security": "Cybersecurity",
+    "startNow": "Start learning",
+    "browse": "Browse tracks",
+    "statTracks": "tracks",
+    "statTasks": "tasks",
+    "statFree": "free",
+    "tracks": "Tracks",
+    "tracksHint": "Pick a track and start with the first lesson.",
+    "title": "Master the terminal.\nDefend the system.",
     "subtitle": "Learn commands, complete missions and build your cybersecurity skills.",
     "choose": "Operating systems",
     "chooseHint": "Pick the system you work on. Commands differ from one to another.",
@@ -17,7 +53,8 @@
     "toolsHint": "Independent of the system: scripting, versions and a modern shell.",
     "start": "Start",
     "continue": "Continue",
-    "completed": "Completed"
+    "completed": "Completed",
+    "size": "{{m}} modules · {{n}} tasks"
   },
   "os": {
     "linux": "The main system for servers and security specialists.",
@@ -39,7 +76,17 @@
     "netdef": "Network defence: read traffic, spot the attack and block it with a firewall.",
     "ir": "Incident response: detect, contain, clean up and report an attack.",
     "cloud": "Cloud security: find and fix S3, IAM and security group mistakes (simulated AWS).",
-    "python": "Python: scripts for security — files, hashes and log analysis."
+    "python": "Python: scripts for security — files, hashes and log analysis.",
+    "netbasics": "Networking from zero: IP, DNS and ports.",
+    "k8s": "Kubernetes: manage pods, deployments and services.",
+    "npm": "Node.js and npm: projects, libraries and scripts.",
+    "osint": "OSINT: reconnaissance from public sources.",
+    "webfuzz": "Gobuster, ffuf, dirb: find hidden pages.",
+    "hydra": "Hydra, John, Hashcat: test password strength.",
+    "burp": "Burp Suite: intercept and test web requests.",
+    "owasp": "OWASP Top 10: the most serious web risks.",
+    "wazuh": "Wazuh: a free SIEM that spots attacks.",
+    "metasploit": "Metasploit: prove a vulnerability."
   },
   "map": {
     "back": "Choose system",
@@ -83,7 +130,8 @@
     "hint": "Hint",
     "wrongFlag": "Wrong flag.",
     "welcome": "type help to list commands",
-    "pressEnter": "Press Enter for the next task"
+    "pressEnter": "Press Enter for the next task",
+    "syntax": "Syntax"
   },
   "groups": {
     "basics": "Basics",
@@ -122,7 +170,23 @@
     "hidden": "Hidden data",
     "recover": "Recover and report",
     "storage": "Storage (S3)",
-    "iam": "Access (IAM)"
+    "iam": "Access (IAM)",
+    "dns": "DNS",
+    "ports": "Ports",
+    "pods": "Pods",
+    "deploy": "Deployments",
+    "packages": "Packages",
+    "scripts": "Scripts",
+    "evidence": "Preserving evidence",
+    "timeline": "Timeline",
+    "functions": "Functions",
+    "automation": "Automation",
+    "exposure": "Exposed services",
+    "investigate": "Traffic investigation",
+    "accounts": "Accounts",
+    "updates": "Updates",
+    "analysis": "Analysis",
+    "reporting": "Reporting"
   },
   "game": {
     "rank": "Rank",
@@ -148,7 +212,7 @@
     "rules": "Name: 3–20 Latin letters, digits or _. Password: at least 8 characters. There is no password reset yet.",
     "noAccount": "No account? Sign up",
     "haveAccount": "Have an account? Log in",
-    "guest": "Guest mode: progress is not saved and is lost on reload.",
+    "guest": "Guest mode: progress is kept only in this browser. Sign up and it moves to your account.",
     "notSaved": "The last result was not saved. Press Restart and solve the task again.",
     "errors": {
       "username": "Name must be 3–20 Latin letters, digits or _.",
@@ -177,6 +241,7 @@
     "socialOnly": "Google/GitHub sign-in works only at {{url}}."
   },
   "board": {
+    "ladder": "Rank ladder",
     "title": "Leaderboard",
     "yourPlace": "Your place",
     "guest": "Sign up to see your place."
@@ -305,7 +370,29 @@
     "trackTitle": "Track certificates",
     "trackSubtitle": "Finish a whole track (Regex, Docker, SQL...) and you earn a separate certificate for it. Tap a sample to see it.",
     "trackReady": "Track completed — certificate ready!",
-    "trackLocked": "{{n}} tasks left"
+    "trackLocked": "{{n}} tasks left",
+    "intro": "A PDF with a QR code that proves what you know. Three kinds, all free.",
+    "zoom": "View larger",
+    "count": "{{n}} available",
+    "empty": "No certificates yet. Finish one of the goals below.",
+    "next": "Your closest goals",
+    "leftXp": "{{n}} XP to go",
+    "leftTasks": "{{n}} tasks to go",
+    "sampleNoteAny": "This is a sample. When you earn the \"{{name}}\" certificate it will show your own results.",
+    "kinds": {
+      "rank": {
+        "title": "Rank certificate",
+        "about": "Earn XP by solving tasks; awarded at every new rank."
+      },
+      "track": {
+        "title": "Track certificate",
+        "about": "Finish every task in one track."
+      },
+      "career": {
+        "title": "Career certificate",
+        "about": "Complete a whole career path from start to finish."
+      }
+    }
   },
   "analytics": {
     "scope": "Admins are not counted. Guests are not tracked.",
@@ -363,6 +450,11 @@
     "memberHint": "The group owner can see your progress."
   },
   "live": {
+    "how": {
+      "create": "Pick a track and open a game.",
+      "share": "Share the QR code or the 6-digit code.",
+      "race": "Everyone solves in the terminal at once. Fastest wins."
+    },
     "title": "Live game",
     "joinTitle": "Enter the game code",
     "code": "Game code",
@@ -561,6 +653,66 @@
       "why": "You cannot read thousands of lines by hand. A script does it in seconds and repeats without mistakes.",
       "life": "Security specialists use small Python scripts every day to filter logs, check files and prepare reports.",
       "projects": "Pentest tools (Impacket, Scapy), SOAR automation, malware analysis and many CTF tasks are written in Python."
+    },
+    "netbasics": {
+      "what": "A network is computers talking to each other. IP addresses, DNS and ports are its alphabet.",
+      "why": "Every online fault or attack travels over the network. Without it you cannot find the cause.",
+      "life": "When Wi-Fi fails, a site will not open or a server is unreachable, these commands find out why.",
+      "projects": "Daily work of system administrators, DevOps and security specialists."
+    },
+    "k8s": {
+      "what": "Kubernetes automatically runs containers across many servers.",
+      "why": "It restarts crashed containers and adds copies when traffic grows.",
+      "life": "The servers of large sites and mobile apps run on it.",
+      "projects": "Deploying, scaling and updating in DevOps and backend projects."
+    },
+    "npm": {
+      "what": "Node.js runs JavaScript on a server, and npm is the store of ready-made libraries.",
+      "why": "Almost every web project is built from npm packages.",
+      "life": "Websites, bots, API servers and developer tools.",
+      "projects": "The starting point of React, Express and other JavaScript projects."
+    },
+    "osint": {
+      "what": "OSINT is gathering information from sources open to everyone.",
+      "why": "Both attack and defence start with reconnaissance.",
+      "life": "Checking what a company reveals about itself online.",
+      "projects": "The first part of a pentest report."
+    },
+    "webfuzz": {
+      "what": "Fuzzing means trying thousands of guesses automatically.",
+      "why": "Forgotten pages and files are a very common hole.",
+      "life": "Finding leftover backups and admin pages.",
+      "projects": "Web pentesting and bug bounty."
+    },
+    "hydra": {
+      "what": "Password auditing checks how easily passwords can be guessed.",
+      "why": "Many attacks succeed because of weak passwords.",
+      "life": "Finding weak passwords before an attacker does.",
+      "projects": "Pentesting and system audits."
+    },
+    "burp": {
+      "what": "Burp Suite lets you see and change requests between browser and site.",
+      "why": "Many web flaws are visible only at the request level.",
+      "life": "Testing whether a site checks permissions properly.",
+      "projects": "Web pentesting and bug bounty."
+    },
+    "owasp": {
+      "what": "The OWASP Top 10 is the recognised list of web risks. You practise on a DVWA-style site.",
+      "why": "Every developer and security specialist should know it.",
+      "life": "Asked in interviews and code reviews.",
+      "projects": "Secure development and web pentesting."
+    },
+    "wazuh": {
+      "what": "Wazuh collects server logs and detects suspicious activity.",
+      "why": "A SOC analyst works with these alerts all day.",
+      "life": "Noticing a breach within minutes.",
+      "projects": "SOC work and incident response."
+    },
+    "metasploit": {
+      "what": "Metasploit is a platform for testing known vulnerabilities.",
+      "why": "A flaw rarely gets fixed until someone proves it is real.",
+      "life": "Demonstrating risk in an authorised pentest.",
+      "projects": "Pentesting and red teaming."
     }
   },
   "news": {
@@ -694,5 +846,112 @@
     "sure": "Yes, delete",
     "pick": "Pick a note on the left or create a new one.",
     "loginHint": "Sign in to save notes."
+  },
+  "search": {
+    "placeholder": "Search tracks and commands…"
+  },
+  "track": {
+    "stats": "Track statistics",
+    "tasks": "Tasks",
+    "modules": "Modules",
+    "xp": "Total XP",
+    "done": "Completed",
+    "active": "Open",
+    "locked": "Locked"
+  },
+  "presence": {
+    "title": "On the site now",
+    "online": "Online",
+    "working": "Practising",
+    "guests": "Without account",
+    "today": "Visited today",
+    "ofGuests": "without account: {{n}}",
+    "accounts": "with account: {{n}}",
+    "busy": "practising",
+    "hint": "\"Practising\": in a lesson, live game or quiz and active in the last 2 minutes. Today's count restarts when the server restarts."
+  },
+  "careers": {
+    "title": "Career paths",
+    "hint": "Who do you want to become? Take the tracks in this order.",
+    "pentest": {
+      "name": "Penetration tester",
+      "about": "Attacks systems with permission to find weak spots before criminals do."
+    },
+    "soc": {
+      "name": "SOC analyst",
+      "about": "Watches the logs, notices an attack and stops it."
+    },
+    "netadmin": {
+      "name": "Network administrator",
+      "about": "Keeps computers, servers and the network running and secure."
+    },
+    "certTitle": "Career path certificate",
+    "certReached": "has completed the whole career path",
+    "certTracks": "Tracks",
+    "certLocked": "Finish them all to earn the career certificate",
+    "certDownload": "Download certificate",
+    "certRegister": "Register to get the certificate",
+    "nav": "Careers",
+    "all": "All {{n}} careers",
+    "details": "Tools and commands",
+    "tools": "Apps and tools",
+    "commands": "Commands you need",
+    "commandsHint": "Click a command to open its lesson.",
+    "pageHint": "Pick a career to see what to learn and which apps and commands it uses.",
+    "sysadmin": {
+      "name": "System administrator",
+      "about": "Sets up and runs a company's servers and computers."
+    },
+    "bugbounty": {
+      "name": "Bug bounty hunter",
+      "about": "Finds vulnerabilities in websites and gets rewarded."
+    },
+    "forensic": {
+      "name": "Digital forensics analyst",
+      "about": "Finds traces of crimes on disks, memory and files."
+    },
+    "incident": {
+      "name": "Incident responder",
+      "about": "Rescues hacked systems and works out how it happened."
+    },
+    "devops": {
+      "name": "DevOps engineer",
+      "about": "Automates building, shipping and running software."
+    },
+    "devsecops": {
+      "name": "DevSecOps engineer",
+      "about": "Adds security to every step of software delivery."
+    },
+    "cloudsec": {
+      "name": "Cloud security engineer",
+      "about": "Protects data and services in clouds such as AWS."
+    },
+    "backend": {
+      "name": "Backend developer",
+      "about": "Writes the server side and database of sites and apps."
+    }
+  },
+  "teams": {
+    "nav": "Teams",
+    "title": "Cybersecurity teams",
+    "intro": "Each colour is a different job. What every team does, what to learn and where to start on this site.",
+    "tasks": "What they do",
+    "learn": "What to learn",
+    "jobs": "Jobs",
+    "tools": "Tools",
+    "practice": "Practise here",
+    "hats": "Hat colours",
+    "hatsNote": "Not the same as team colours: a hat colour describes intent and whether the person has permission.",
+    "sources": "Sources"
+  },
+  "teamQuiz": {
+    "title": "Which team suits you?",
+    "hint": "Answer {{n}} questions and we will suggest your team.",
+    "start": "Take the quiz",
+    "back": "Previous question",
+    "result": "Your best match:",
+    "begin": "Start",
+    "more": "Learn more",
+    "again": "Try again"
   }
 }

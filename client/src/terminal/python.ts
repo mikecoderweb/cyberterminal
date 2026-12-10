@@ -597,7 +597,9 @@ export function runPython(shell: Shell, source: string, name: string): PyResult 
         case 'read': return self.text;
         case 'readlines': return self.text.split('\n').filter((_, i, all) => i < all.length - 1 || all[i] !== '').map((l) => l + '\n');
         case 'write': self.buf += str(a[0]); return (a[0] as string).length;
-        case 'close': return null;
+        case 'close':
+          if (self.write && !writeFile(shell, self.path, self.buf, false)) fail2('PermissionError', `[Errno 13] Permission denied: '${self.path}'`, line);
+          return null;
         default: return bad();
       }
     }

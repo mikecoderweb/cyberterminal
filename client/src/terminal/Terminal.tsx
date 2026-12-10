@@ -16,13 +16,23 @@ type Props = {
 };
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
-  linux: { title: 'agent@cyber: ~', background: '#0a0f1c', foreground: '#e6edf7', cursor: '#39ff88', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
+  linux: { title: 'agent@cyber: ~', background: '#030605', foreground: '#d8f5e6', cursor: '#39ff88', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
   macos: { title: 'agent — -zsh — 80×24', background: '#1e1e1e', foreground: '#f2f2f2', cursor: '#cbd5e1', banner: 'Last login: Sat Dec  5 21:45:02 on ttys000\n' },
   windows: { title: 'Command Prompt', background: '#0c0c0c', foreground: '#cccccc', cursor: '#cccccc', banner: 'Microsoft Windows [Version 10.0.26100.1]\n(c) Microsoft Corporation. All rights reserved.\n' },
   soc: { title: 'analyst@soc: ~ (logs)', background: '#10160a', foreground: '#ecf6d9', cursor: '#84cc16', banner: 'SOC log lab (simulated): grep, awk, sort, uniq, iptables\n' },
   web: { title: 'agent@cyber: ~ (web lab)', background: '#1a0e1c', foreground: '#f8e7fb', cursor: '#e879f9', banner: 'Web security lab (simulated): curl http://shop.local\n' },
   forensics: { title: 'analyst@forensics: ~ (evidence)', background: '#0f1417', foreground: '#e4eef2', cursor: '#22d3ee', banner: 'Forensics lab (simulated): file, xxd, strings, exiftool\n' },
   python: { title: "agent@py: ~ (python)", background: '#0a1220', foreground: '#dbe7fb', cursor: '#3b82f6', banner: "Python lab (simulated): python3 -c \"...\" or python3 script.py\n" },
+  netbasics: { title: 'agent@cyber: ~ (network)', background: '#06170f', foreground: '#d9f7e8', cursor: '#34d399', banner: 'Networking lab (simulated): ip a, ping, dig, ss\n' },
+  k8s: { title: 'agent@cyber: ~ (kubernetes)', background: '#0d0f1f', foreground: '#e2e5fb', cursor: '#818cf8', banner: 'Kubernetes lab (simulated): kubectl get pods\n' },
+  npm: { title: 'agent@cyber: ~ (node)', background: '#170c0c', foreground: '#fbe3e3', cursor: '#f87171', banner: 'Node.js lab (simulated): node -v, npm init -y\n' },
+  osint: { title: 'agent@cyber: ~ (osint)', background: '#0d1016', foreground: '#e6ebf2', cursor: '#38bdf8', banner: 'OSINT lab (simulated, practice targets only)\n' },
+  webfuzz: { title: 'agent@cyber: ~ (webfuzz)', background: '#0d1016', foreground: '#e6ebf2', cursor: '#a3e635', banner: 'Web Fuzzing lab (simulated, practice targets only)\n' },
+  hydra: { title: 'agent@cyber: ~ (hydra)', background: '#0d1016', foreground: '#e6ebf2', cursor: '#fb7185', banner: 'Hydra & Passwords lab (simulated, practice targets only)\n' },
+  burp: { title: 'agent@cyber: ~ (burp)', background: '#0d1016', foreground: '#e6ebf2', cursor: '#fb923c', banner: 'Burp Suite lab (simulated, practice targets only)\n' },
+  owasp: { title: 'agent@cyber: ~ (owasp)', background: '#0d1016', foreground: '#e6ebf2', cursor: '#c084fc', banner: 'OWASP Top 10 lab (simulated, practice targets only)\n' },
+  wazuh: { title: 'agent@cyber: ~ (wazuh)', background: '#0d1016', foreground: '#e6ebf2', cursor: '#2dd4bf', banner: 'Wazuh SIEM lab (simulated, practice targets only)\n' },
+  metasploit: { title: 'msfconsole', background: '#0d1016', foreground: '#e6ebf2', cursor: '#60a5fa', banner: 'Metasploit lab (simulated, practice targets only)\n' },
   cloud: { title: "auditor@aws: ~ (cloud lab)", background: '#1a1305', foreground: '#fdf0cf', cursor: '#f59e0b', banner: "Cloud security lab (simulated AWS): aws s3, iam, ec2\n" },
   ir: { title: "responder@srv: ~ (incident response)", background: '#1a0b0b', foreground: '#fde4e4', cursor: '#ef4444', banner: "Incident response lab (simulated): ps, grep, kill, ufw, rm\n" },
   netdef: { title: "analyst@net: ~ (network defence)", background: '#06161a', foreground: '#d8f6fb', cursor: '#06b6d4', banner: "Network defence lab (simulated): tshark, ufw, iptables\n" },
@@ -54,9 +64,10 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
       cursorBlink: true,
       cursorStyle: isWindows(shell.os) ? 'underline' : 'block',
       fontFamily: '"JetBrains Mono", monospace',
-      fontSize: 14,
+      // Telefonda uzunroq qator sig'ishi uchun kichikroq shrift
+      fontSize: window.innerWidth < 640 ? 13 : 15,
       scrollback: 2000,
-      theme: { background: look.background, foreground: look.foreground, cursor: look.cursor },
+      theme: { background: look.background, foreground: look.foreground, cursor: look.cursor, brightBlack: '#9aaca4' },
     });
     const fit = new FitAddon();
     term.loadAddon(fit);
@@ -189,13 +200,13 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
   }, [shell, look]);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-white/15" style={{ background: look.background }}>
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-muted">
-        {shell.os === 'macos' && ['#ff5f57', '#febc2e', '#28c840'].map((c) => <span key={c} className="size-3 rounded-full" style={{ background: c }} />)}
-        <span className={isWindows(shell.os) ? '' : 'mx-auto'}>{look.title}</span>
+    <div className="dark-scope min-w-0 overflow-hidden rounded-lg border border-neon/30" style={{ background: look.background }}>
+      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5 font-mono text-xs text-muted">
+        {!isWindows(shell.os) && ['#ff5f57', '#febc2e', '#28c840'].map((c) => <span key={c} aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: c }} />)}
+        <span className={`truncate ${isWindows(shell.os) ? '' : 'mx-auto pr-12'}`}>{look.title}</span>
         {isWindows(shell.os) && <span aria-hidden className="ml-auto tracking-[0.6em]">—□✕</span>}
       </div>
-      <div ref={box} className={compact ? 'h-56 p-2' : 'h-[28rem] p-2 xl:h-[max(24rem,calc(100vh-15rem))]'} />
+      <div ref={box} className={compact ? 'h-56 p-3 lg:h-64' : 'h-[55dvh] min-h-64 p-3 md:h-[28rem] xl:h-[max(22rem,calc(100dvh-15rem))]'} />
     </div>
   );
 }

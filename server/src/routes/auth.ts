@@ -6,10 +6,10 @@ import { currentUser, endSession, requireUser, startSession } from '../auth';
 import { hashPassword, validPassword, validUsername } from '../credentials';
 import type { Store, User } from '../store/types';
 
-export const publicUser = ({ id, username, role, done, hints, xp, firstName, lastName, avatar, publicProfile, log, oauth }: User) => ({
+export const publicUser = ({ id, username, role, done, hints, xp, firstName, lastName, avatar, publicProfile, lang, log, oauth }: User) => ({
   provider: oauth.split(':')[0],
   ...streakOf(log),
-  id, username, role, done, hints, xp, firstName, lastName, avatar, publicProfile,
+  id, username, role, done, hints, xp, firstName, lastName, avatar, publicProfile, lang,
 });
 
 // Mavjud bo'lmagan foydalanuvchida ham bir xil vaqt ketishi uchun

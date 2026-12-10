@@ -14,6 +14,8 @@ const schema = new Schema(
     lastName: { type: String, default: '' },
     avatar: { type: String, default: '' },
     publicProfile: { type: Boolean, default: false },
+    // Tanlangan interfeys tili; bo'sh = hali tanlanmagan
+    lang: { type: String, default: '' },
     done: { type: [String], default: [] },
     hints: { type: Schema.Types.Mixed, default: {} },
     xp: { type: Number, default: 0, index: true },

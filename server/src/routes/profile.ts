@@ -49,6 +49,13 @@ export function profileRoutes(store: Store, secret: string) {
     }
   });
 
+  router.post('/lang', async (req, res) => {
+    const { lang } = (req.body ?? {}) as Record<string, unknown>;
+    if (lang !== 'uz' && lang !== 'en' && lang !== 'ru') return void res.status(400).json({ error: 'lang' });
+    const updated = await store.updateProfile((res.locals.user as User).id, { lang });
+    res.json({ user: publicUser(updated as User) });
+  });
+
   router.post('/avatar', async (req, res) => {
     const { avatar } = (req.body ?? {}) as Record<string, unknown>;
     if (!validAvatar(avatar)) return void res.status(400).json({ error: 'avatar' });

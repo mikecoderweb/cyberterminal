@@ -13,10 +13,14 @@ import { ssh } from './ssh';
 import { crypto, firewall, forensics, web } from './sec';
 import { pythonCommands } from './python';
 import { cloud } from './cloud';
+import { k8s } from './k8s';
+import * as box from './toolbox';
+import { nodeTools } from './npm';
 import { psNeedsScript, psRun, psUnfinished } from './psscript';
 import { ScriptError, callFunction, calculate, compound, hasFunction, runFile, runScript, scriptTools, setVariable, splitStatements, unfinished } from './script';
 import { isWindows } from './core';
 
+import { unixExtraCommands, windowsExtraCommands } from './extra';
 export { OS_LIST, createShell, isOS, type OS, type Shell } from './core';
 
 export type Result = { output: string; ok: boolean; clear?: boolean; code?: number; /** Buyruq tugallanmagan: terminal davom qatorini kutyapti */ more?: boolean; /** Ko'p qatorli buyruq tugagach, uning to'liq matni */ command?: string };
@@ -28,6 +32,7 @@ const shared: Record<string, Command> = {
 
 const unixShared: Record<string, Command> = {
   ...shared,
+  ...unixExtraCommands,
   echo: {
     help: 'print text (-n no newline, -e escapes)',
     run: ({ args }) => {
@@ -59,6 +64,16 @@ const unixShared: Record<string, Command> = {
     run: ({ shell, args }) => {
       const found = args.filter((a) => Object.hasOwn(tableFor(shell), a));
       return { out: found.length ? found.map((a) => `/usr/bin/${a}`).join('\n') : undefined, ok: found.length === args.length };
+    },
+  },
+  xargs: {
+    help: 'run a command with arguments taken from input: find . -name "*.tmp" | xargs rm',
+    run: (context) => {
+      const [name = 'echo', ...args] = context.args;
+      const table = tableFor(context.shell);
+      if (!Object.hasOwn(table, name) || name === 'xargs') return fail(`xargs: ${name}: No such file or directory`);
+      const input = (context.stdin ?? '').split(/\s+/).filter(Boolean);
+      return input.length ? table[name].run({ ...context, args: [...args, ...input], stdin: undefined }) : done();
     },
   },
   sudo: {
@@ -101,15 +116,25 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     sql: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...sql },
     soc: socTable(),
     web: webTable(),
-    forensics: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...forensics },
+    forensics: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...forensics, sha256sum: crypto.sha256sum, md5sum: crypto.md5sum },
     hardening: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
     netdef: netdefTable(),
     ir: { ...socTable(), sha256sum: crypto.sha256sum, md5sum: crypto.md5sum },
     cloud: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...cloud },
+    netbasics: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
+    k8s: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...k8s },
+    osint: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.osint },
+    webfuzz: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.webfuzz },
+    hydra: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.hydra },
+    burp: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.burp },
+    owasp: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.owasp },
+    wazuh: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.wazuh },
+    metasploit: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.metasploit },
+    npm: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...nodeTools },
     python: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...pythonCommands },
     crypto: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...crypto },
     nmap: withNet({ ...unix, ...textTools, ...linux, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools }),
-    windows: { ...windows, ...windowsShared },
+    windows: { ...windows, ...windowsExtraCommands, ...windowsShared },
     powershell,
   })[shell.os];
 function socTable(): Record<string, Command> {
@@ -315,6 +340,13 @@ function runPipeline(shell: Shell, stages: Stage[]): Result {
       name = name.toLowerCase();
     }
 
+    // alias: qisqa nom o'rniga to'liq buyruq qo'yiladi
+    if (!win && shell.aliases && Object.hasOwn(shell.aliases, name)) {
+      const [full = '', ...first] = shell.aliases[name].split(/\s+/).filter(Boolean);
+      name = full;
+      args = [...first, ...args];
+    }
+
     let reply: Reply;
     if (!name) reply = assignError ? fail(assignError) : done();
     else if (!win && hasFunction(shell, name)) reply = callFunction(shell, name, args);
@@ -374,6 +406,11 @@ export function execute(shell: Shell, line: string): Result {
   }
   if (!line.trim()) return { output: '', ok: true };
   shell.input.push(line.trim());
+  // Ekranni tozalash hamma terminalda ishlaydi: Windows'da "clear", Linux'da "cls" yoki "Clear" ham
+  if (/^(clear|cls)$/i.test(line.trim())) {
+    shell.history.push(line.trim());
+    return { output: '', ok: true, clear: true };
+  }
   if (!isWindows(shell.os) && unfinished(line)) return continueInput(shell, line.trim());
   if (shell.os === 'powershell' && psUnfinished(line)) return continueInput(shell, line.trim());
   shell.history.push(line.trim());

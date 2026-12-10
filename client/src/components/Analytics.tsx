@@ -8,7 +8,7 @@ import { systems } from '../systems';
 
 // Bitta qatorli grafiklar: bitta rang, to'q fonga tekshirilgan
 const BAR = '#3987e5';
-const card = 'rounded-xl border border-white/10 bg-panel p-5';
+const card = 'card p-5';
 
 function Columns({ title, data, note }: { title: string; data: { day: string; count: number }[]; note?: string }) {
   const { t } = useTranslation();
@@ -26,7 +26,7 @@ function Columns({ title, data, note }: { title: string; data: { day: string; co
         {shown ? `${label(shown.day)}: ${shown.count}` : `${t('analytics.total')}: ${total}`}
       </p>
       <p className="mt-3 text-xs text-muted">{max}</p>
-      <div className="flex h-32 items-end gap-0.5 border-t border-b border-white/10" onMouseLeave={() => setActive(null)}>
+      <div className="flex h-32 items-end gap-0.5 border-t border-b border-line" onMouseLeave={() => setActive(null)}>
         {data.map((d, i) => (
           <button
             key={d.day}

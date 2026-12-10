@@ -1,3 +1,4 @@
+import PageHeader from '../components/PageHeader';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,14 +24,13 @@ export default function Threats() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <h1 className="font-mono text-2xl text-neon">$ {t('threats.title')}</h1>
-      <p className="mt-2 text-muted">{t('threats.intro')}</p>
+    <div>
+      <PageHeader icon="shield" title={t('threats.title')}>{t('threats.intro')}</PageHeader>
 
-      <h2 className="mt-8 font-mono text-cyan">{t('threats.top')}</h2>
-      <ul className="mt-3 grid gap-3 md:grid-cols-2">
+      <h2 className="label-code mt-8">{t('threats.top')}</h2>
+      <ul className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {attackIds.map((id, i) => (
-          <motion.li key={id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.05 }} className="rounded-lg border border-white/10 bg-panel p-4">
+          <motion.li key={id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.05 }} className="card card-hover p-4">
             <h3 className="font-bold text-neon">{i + 1}. {t(`threats.list.${id}.name`)}</h3>
             <p className="mt-1 text-sm">{t(`threats.list.${id}.what`)}</p>
             <p className="mt-2 text-sm text-muted"><span className="font-mono text-xs text-cyan uppercase">{t('threats.defense')}:</span> {t(`threats.list.${id}.defense`)}</p>
@@ -39,14 +39,14 @@ export default function Threats() {
         ))}
       </ul>
 
-      <h2 className="mt-8 font-mono text-cyan">{t('threats.exploited')}</h2>
+      <h2 className="label-code mt-8">{t('threats.exploited')}</h2>
       <p className="mt-1 text-sm text-muted">{t('threats.exploitedNote')}</p>
       <p className="mt-2 text-sm">{t('threats.cveHint')} <Link to="/soc/recruit" className="font-bold text-neon underline">SOC</Link> · <Link to="/web/recruit" className="font-bold text-neon underline">Web</Link></p>
       {failed && <p role="alert" className="mt-3 text-red-400">{t('threats.failed')}</p>}
       {!list && !failed && <p className="mt-3 text-muted">{t('threats.loading')}</p>}
-      <ul className="mt-3 grid gap-2">
+      <ul className="mt-3 grid gap-2 break-words lg:grid-cols-2 2xl:grid-cols-3">
         {list?.map((v) => (
-          <li key={v.cve} className="rounded-lg border border-white/10 bg-panel p-3 text-sm">
+          <li key={v.cve} className="card p-3 text-sm">
             <a href={`https://nvd.nist.gov/vuln/detail/${encodeURIComponent(v.cve)}`} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-violet hover:text-neon">{v.cve}</a>
             <span className="ml-2 text-muted">{v.vendor} {v.product} · {day(v.added)}</span>
             {v.ransomware && <span className="ml-2 rounded bg-red-500/20 px-2 py-0.5 font-mono text-xs text-red-400">⚠ {t('threats.ransom')}</span>}

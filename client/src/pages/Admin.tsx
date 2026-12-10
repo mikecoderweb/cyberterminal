@@ -1,3 +1,4 @@
+import { tint } from '../theme';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -5,6 +6,7 @@ import { Link } from 'react-router';
 import { useAccount } from '../account';
 import Analytics from '../components/Analytics';
 import Groups from '../components/Groups';
+import OnlineNow from '../components/OnlineNow';
 import UserDetails, { type Details } from '../components/UserDetails';
 import type { Text } from '../content/recruit';
 import { countOf, keyOf, rankOf, sectionsOf } from '../game';
@@ -14,9 +16,9 @@ type Row = Details & { groupId: string; id: string; role: 'user' | 'admin'; xp: 
 type Data = { total: number; users: Row[] };
 type Sort = 'newest' | 'xp' | 'done' | 'name';
 
-const button = 'cursor-pointer rounded border border-white/20 px-3 py-1.5 text-xs hover:border-neon';
+const button = 'btn btn-secondary !px-3 !py-1.5 !text-xs';
 const danger = 'cursor-pointer rounded border border-red-400/50 px-3 py-1.5 text-xs text-red-300 hover:border-red-400';
-const field = 'rounded border border-white/15 bg-bg px-3 py-2 font-mono text-sm focus:border-neon focus:outline-none';
+const field = 'field px-3 py-2 font-mono text-sm';
 
 export default function Admin() {
   const { t, i18n } = useTranslation();
@@ -82,10 +84,10 @@ export default function Admin() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-mono text-2xl text-neon">$ {t('admin.title')}</h1>
-        <div className="flex gap-2">
+        <h1 className="text-2xl font-bold sm:text-3xl">{t('admin.title')}</h1>
+        <div className="flex flex-wrap gap-2">
           {(['users', 'groups', 'analytics', 'content'] as const).map((id) => (
-            <button key={id} onClick={() => setTab(id)} aria-pressed={tab === id} className={`${button} aria-pressed:border-neon aria-pressed:bg-neon aria-pressed:text-bg`}>
+            <button key={id} onClick={() => setTab(id)} aria-pressed={tab === id} className={`${button} aria-pressed:!bg-neon aria-pressed:!text-bg`}>
               {t(`admin.tabs.${id}`)}
             </button>
           ))}
@@ -93,9 +95,11 @@ export default function Admin() {
         </div>
       </div>
 
+      <OnlineNow />
+
       {tab !== 'analytics' && tab !== 'groups' && <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
         {stats.map(([key, value], index) => (
-          <motion.div key={key} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} className="rounded-xl border border-white/10 bg-panel p-4">
+          <motion.div key={key} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} className="card p-4">
             <dt className="text-xs text-muted uppercase">{t(`admin.${key}`)}</dt>
             <dd className="font-mono text-3xl text-cyan">{data ? value : '…'}</dd>
           </motion.div>
@@ -130,7 +134,7 @@ export default function Admin() {
                       setMessage(null);
                     }}
                     aria-current={row.id === selected}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-panel p-3 text-left hover:border-neon/50 aria-[current=true]:border-neon"
+                    className="flex w-full cursor-pointer items-center gap-3 card p-3 text-left hover:border-neon/50 aria-[current=true]:border-neon"
                   >
                     <span className="min-w-0 flex-1 truncate font-bold">
                       {row.username}
@@ -143,7 +147,7 @@ export default function Admin() {
               ))}
             </ul>
 
-            <form onSubmit={submit('/users')} className="space-y-2 rounded-xl border border-white/10 bg-panel p-4">
+            <form onSubmit={submit('/users')} className="space-y-2 card p-4">
               <h2 className="font-bold">+ {t('admin.create')}</h2>
               <div className="flex flex-wrap gap-2">
                 <input name="username" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]+" placeholder={t('auth.username')} aria-label={t('auth.username')} autoComplete="off" className={`${field} min-w-0 flex-1`} />
@@ -157,7 +161,7 @@ export default function Admin() {
             </form>
           </section>
 
-          <aside className="self-start rounded-xl border border-white/10 bg-panel p-5 lg:sticky lg:top-4">
+          <aside className="self-start card p-5 lg:sticky lg:top-4">
             {!user ? (
               <p className="text-muted">{t('admin.pick')}</p>
             ) : (
@@ -176,10 +180,10 @@ export default function Admin() {
                   return (
                     <div key={os.id}>
                       <p className="flex justify-between text-xs">
-                        <span style={{ color: os.color }}>{os.name}</span>
+                        <span style={{ color: tint(os.color) }}>{os.name}</span>
                         <span className="font-mono text-muted">{done}/{total}</span>
                       </p>
-                      <div className="mt-1 h-1.5 overflow-hidden rounded bg-white/10">
+                      <div className="mt-1 h-1.5 overflow-hidden rounded bg-white/8">
                         <div className="h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} />
                       </div>
                     </div>
@@ -210,7 +214,7 @@ export default function Admin() {
                     <button onClick={() => setPending(null)} className={button}>{t('admin.no')}</button>
                   </p>
                 ) : (
-                  <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                  <div className="flex flex-wrap gap-2 border-t border-line pt-4">
                     <button onClick={() => setPending('reset')} className={button}>{t('admin.reset')}</button>
                     {user.username !== username && <button onClick={() => setPending('delete')} className={danger}>{t('admin.delete')}</button>}
                   </div>
@@ -223,7 +227,7 @@ export default function Admin() {
         <div className="mt-6 space-y-8">
           {systems.map((os) => (
             <section key={os.id}>
-              <h2 className="font-mono text-lg" style={{ color: os.color }}>{os.name}</h2>
+              <h2 className="font-mono text-lg" style={{ color: tint(os.color) }}>{os.name}</h2>
               <p className="text-xs text-muted">{t('admin.contentHint')}</p>
               {sectionsOf(os.id).map((section) => (
                 <div key={section.id} className="mt-3">

@@ -37,7 +37,7 @@ export default function AccessGranted({ reward }: { reward: Reward | null }) {
             initial={{ scale: 0.4 }}
             animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 220, damping: 14 }}
-            className={`rounded-xl border-2 bg-panel px-10 py-8 text-center font-mono shadow-[0_0_60px] ${reward.big ? 'border-violet shadow-violet/50' : 'border-neon shadow-neon/40'}`}
+            className={`rounded-xl border-2 bg-panel px-10 py-8 text-center font-mono ${reward.big ? 'border-violet shadow-violet/50' : 'border-neon'}`}
           >
             <p className={`text-3xl font-bold ${reward.big ? 'text-violet' : 'text-neon'}`}>{reward.title}</p>
             <p className="mt-3 text-cyan">{reward.detail}</p>

@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router';
 import { useAccount } from '../account';
 import SocialLogin from './SocialLogin';
 
-const field = 'mt-1 w-full rounded border border-white/15 bg-bg px-3 py-2 font-mono focus:border-neon focus:outline-none';
+const field = 'field mt-1 w-full px-3 py-2 font-mono';
 
 export default function AuthForm() {
   const { t } = useTranslation();
@@ -29,9 +29,9 @@ export default function AuthForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       onSubmit={submit}
-      className="mx-auto max-w-sm space-y-4 rounded-xl border border-white/10 bg-panel p-6"
+      className="card mx-auto mt-4 max-w-sm space-y-4 p-6 sm:mt-12 sm:p-8"
     >
-      <h1 className="font-mono text-2xl text-neon">$ {t(`auth.${mode}`)}</h1>
+      <h1 className="text-2xl font-bold">{t(`auth.${mode}`)}</h1>
       <label className="block text-sm">
         {t('auth.username')}
         <input name="username" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]+" autoComplete="username" className={field} />
@@ -51,7 +51,7 @@ export default function AuthForm() {
       {params.get('oauth') === 'failed' && !error && <p role="alert" className="text-sm text-red-400">{t('auth.oauthFailed')}</p>}
       {mode === 'register' && <p className="text-xs text-muted">{t('auth.rules')}</p>}
       {error && <p role="alert" className="text-sm text-red-400">{t(`auth.errors.${error}`, { defaultValue: t('auth.errors.server') })}</p>}
-      <button disabled={busy} className="w-full cursor-pointer rounded bg-neon py-2 font-bold text-bg disabled:opacity-50">
+      <button disabled={busy} className="w-full btn btn-primary">
         {t(`auth.${mode}`)}
       </button>
       <SocialLogin />

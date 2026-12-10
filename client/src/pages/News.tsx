@@ -1,3 +1,4 @@
+import PageHeader from '../components/PageHeader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -37,9 +38,8 @@ export default function News() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <h1 className="font-mono text-2xl text-neon">$ {t('news.title')}</h1>
-      <p className="mt-2 text-muted">{t('news.intro')}</p>
+    <div>
+      <PageHeader icon="news" title={t('news.title')}>{t('news.intro')}</PageHeader>
       <p className="mt-1 font-mono text-xs text-cyan"><span className="mr-1 inline-block size-2 animate-pulse rounded-full bg-neon" aria-hidden />{t('news.live')}{data && ` · ${t('news.updated')}: ${new Date(data.updated).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}`}</p>
 
       {failed && !data && <p role="alert" className="mt-8 text-red-400">{t('news.failed')}</p>}
@@ -47,14 +47,14 @@ export default function News() {
 
       {data && data.videos.length > 0 && (
         <>
-          <h2 className="mt-8 font-mono text-cyan">▶ {t('news.videos')}</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          <h2 className="label-code mt-8">▶ {t('news.videos')}</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
             {data.videos.map((v) => (
               <li key={v.id}>
-                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-lg border border-white/10 bg-panel hover:border-neon">
+                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden card card-hover">
                   <div className="relative aspect-video bg-white/5">
                     <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="size-full object-cover" />
-                    <span aria-hidden className="absolute inset-0 grid place-items-center text-3xl text-white/90 opacity-80 group-hover:text-neon">▶</span>
+                    <span aria-hidden className="absolute inset-0 grid place-items-center text-3xl text-[#fff]/90 opacity-80 group-hover:text-neon">▶</span>
                   </div>
                   <div className="p-2">
                     <p className="line-clamp-2 text-sm font-bold">{v.title}</p>
@@ -69,11 +69,11 @@ export default function News() {
 
       {data && data.news.length > 0 && (
         <>
-          <h2 className="mt-8 font-mono text-cyan">{t('news.latest')}</h2>
-          <ul className="mt-3 grid gap-3 md:grid-cols-2">
+          <h2 className="label-code mt-8">{t('news.latest')}</h2>
+          <ul className="mt-3 grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
             {data.news.map((n) => (
               <li key={n.link}>
-                <a href={n.link} target="_blank" rel="noopener noreferrer" className="flex h-full overflow-hidden rounded-lg border border-white/10 bg-panel hover:border-neon">
+                <a href={n.link} target="_blank" rel="noopener noreferrer" className="flex h-full overflow-hidden card card-hover">
                   {n.image && <img src={n.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} className="w-28 shrink-0 object-cover sm:w-36" />}
                   <div className="p-3">
                     <p className="font-bold">{n.title}</p>

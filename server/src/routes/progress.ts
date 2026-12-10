@@ -6,6 +6,8 @@ import type { Store, User } from '../store/types';
 import { findTask, isOS, solves, validCommands } from '../verify';
 import { publicUser } from './auth';
 
+export const MAX_IMPORT = 50;
+
 export function progressRoutes(store: Store, secret: string) {
   const router = Router();
   router.use(rateLimit({ windowMs: 60 * 1000, limit: 90, standardHeaders: true, legacyHeaders: false, message: { error: 'tooMany' } }));
@@ -32,6 +34,28 @@ export function progressRoutes(store: Store, secret: string) {
     updated.xp = xpOf(updated);
     await store.setXp(updated.id, updated.xp);
     res.json({ user: publicUser(updated) });
+  });
+
+  /** Mehmonlikda yechilganlar: har biri oddiy yo'l kabi qayta bajarib tekshiriladi */
+  router.post('/import', rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'tooMany' } }), async (req, res) => {
+    const { tasks } = (req.body ?? {}) as Record<string, unknown>;
+    if (!Array.isArray(tasks) || tasks.length > MAX_IMPORT) return void res.status(400).json({ error: 'task' });
+    let user = res.locals.user as User;
+    // Ro'yxat yechilgan tartibda keladi, shuning uchun qulflar birma-bir ochiladi
+    for (const entry of tasks) {
+      const found = lookup(user, entry);
+      if (!found) continue;
+      const { os, id, task } = found;
+      if (user.done.includes(task.key) || (user.role !== 'admin' && !isUnlocked(os, id, user.done))) continue;
+      const { commands, hints } = entry as Record<string, unknown>;
+      if (!validCommands(commands) || !solves(os, id, commands)) continue;
+      const used = Math.min(Math.max(Math.trunc(Number(hints)) || 0, 0), task.maxHints);
+      if (used > (user.hints[task.key] ?? 0)) await store.setHint(user.id, task.key, used);
+      user = (await store.addDone(user.id, task.key))!;
+    }
+    user.xp = xpOf(user);
+    await store.setXp(user.id, user.xp);
+    res.json({ user: publicUser(user) });
   });
 
   router.post('/hint', async (req, res) => {

@@ -24,6 +24,8 @@ export type User = {
   avatar: string;
   /** Faqat yoqilganda profil boshqalarga ko'rinadi */
   publicProfile: boolean;
+  /** Tanlangan interfeys tili; bo'sh = hali tanlanmagan */
+  lang: string;
   role: Role;
   /** Parol o'zgarganda oshadi va eski sessiyalar bekor bo'ladi */
   sessionVersion: number;
@@ -41,7 +43,7 @@ export type User = {
 export type StatRow = Pick<User, 'role' | 'done' | 'hints' | 'xp' | 'createdAt' | 'lastSeen' | 'log'>;
 
 /** Baza amallari bitta interfeys orqali: testlarda xotiradagi nusxa ishlatiladi */
-export type ProfilePatch = Partial<Pick<User, 'username' | 'firstName' | 'lastName' | 'avatar' | 'publicProfile'>>;
+export type ProfilePatch = Partial<Pick<User, 'username' | 'firstName' | 'lastName' | 'avatar' | 'publicProfile' | 'lang'>>;
 
 export interface Store {
   /** Yangi yozuv (id yo'q) yoki mavjudini yangilaydi; chegaradan oshsa 'limit', topilmasa null */

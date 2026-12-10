@@ -1,3 +1,4 @@
+import { tint } from '../theme';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +31,7 @@ export default function PublicProfile() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl space-y-5">
-      <div className="rounded-xl border border-neon/40 bg-panel p-8 text-center">
+      <div className="card p-8 text-center">
         <div className="flex justify-center"><Avatar name={profile.username} src={profile.avatar} size={120} /></div>
         <h1 className="mt-4 text-3xl font-bold break-words">{[profile.firstName, profile.lastName].filter(Boolean).join(' ') || profile.username}</h1>
         <p className="font-mono text-muted">@{profile.username}</p>
@@ -42,12 +43,12 @@ export default function PublicProfile() {
         {systems.map((os) => {
           const { done, total } = countOf(progress, os.id);
           return (
-            <div key={os.id} className="rounded-xl border border-white/10 bg-panel p-4">
+            <div key={os.id} className="card p-4">
               <p className="flex justify-between text-sm">
-                <span style={{ color: os.color }}>{os.name}</span>
+                <span style={{ color: tint(os.color) }}>{os.name}</span>
                 <span className="font-mono text-muted">{done}/{total}</span>
               </p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded bg-white/10">
+              <div className="mt-2 h-1.5 overflow-hidden rounded bg-white/8">
                 <div className="h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} />
               </div>
             </div>
@@ -56,7 +57,7 @@ export default function PublicProfile() {
       </div>
 
       <Badges progress={progress} />
-      <div className="rounded-xl border border-white/10 bg-panel p-5">
+      <div className="card p-5">
         <ShareProfile username={profile.username} avatar={profile.avatar} />
       </div>
     </motion.div>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { drawQr, icons, themes, type Icon, type Theme } from '../qr';
 
-const button = 'cursor-pointer rounded border border-white/20 px-3 py-2 text-sm hover:border-neon';
+const button = 'btn btn-secondary';
 
 export default function ShareProfile({ username, avatar }: { username: string; avatar: string }) {
   const { t } = useTranslation();
@@ -35,7 +35,7 @@ export default function ShareProfile({ username, avatar }: { username: string; a
 
   return (
     <div className="space-y-3">
-      <input id="profile-link" readOnly value={url} aria-label={t('profile.link')} onFocus={(e) => e.target.select()} className="w-full rounded border border-white/15 bg-bg px-3 py-2 font-mono text-sm" />
+      <input id="profile-link" readOnly value={url} aria-label={t('profile.link')} onFocus={(e) => e.target.select()} className="w-full field px-3 py-2 font-mono text-sm" />
       <div className="flex flex-wrap gap-2">
         <button onClick={() => void copy()} className={button}>{copied ? `✔ ${t('profile.copied')}` : t('profile.copy')}</button>
         <button onClick={() => setShow(!show)} aria-expanded={show} className={button}>QR</button>

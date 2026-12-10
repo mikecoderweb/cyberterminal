@@ -13,20 +13,17 @@ export default function TryTerminal() {
   const [done, setDone] = useState<string[]>([]);
 
   return (
-    <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-      <div>
-        <h2 className="font-mono text-cyan">$ {t('try.title')}</h2>
-        <p className="mt-2 text-sm text-muted">{t('try.text')}</p>
-        <ol className="mt-3 space-y-2">
-          {steps.map((step) => (
-            <li key={step} className={`flex items-center gap-3 rounded-lg border bg-panel px-3 py-2 font-mono text-sm ${done.includes(step) ? 'border-neon text-neon' : 'border-white/10'}`}>
-              <span aria-hidden>{done.includes(step) ? '✔' : '›'}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
-        {done.length === steps.length && <p role="status" className="mt-3 text-sm text-neon">{t('try.done')}</p>}
-      </div>
+    <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="card min-w-0 p-4 sm:p-5">
+      <h2 className="font-semibold">{t('try.title')}</h2>
+      <p className="mt-1 text-sm text-muted">{t('try.text')}</p>
+      <ol className="my-3 flex flex-wrap gap-2">
+        {steps.map((step) => (
+          <li key={step} className={`flex items-center gap-2 border px-3 py-1.5 font-mono text-sm ${done.includes(step) ? 'border-neon/50 bg-neon/10 text-neon' : 'border-line bg-raised'}`}>
+            <span aria-hidden>{done.includes(step) ? '✔' : '›'}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
       <Terminal
         compact
         shell={shell}
@@ -37,6 +34,7 @@ export default function TryTerminal() {
           if (step && result.ok) setDone((old) => (old.includes(step) ? old : [...old, step]));
         }}
       />
+      {done.length === steps.length && <p role="status" className="mt-3 text-sm text-neon">{t('try.done')}</p>}
     </motion.section>
   );
 }

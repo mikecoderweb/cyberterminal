@@ -5,6 +5,7 @@ import { auditorChallenge, unixCtf, windowsCtf } from './ctf';
 import { linuxOnly, linuxPrograms, macOnly, programLessons, unixBoth } from './unix-lessons';
 import { adminLessons, commonLessons } from './module1';
 import { windowsMore } from './windows-lessons';
+import { linuxExtra, unixExtra, windowsExtra } from './extra-lessons';
 import { linuxMissions, retired } from './missions';
 import { powershellChallenges, powershellLessons } from './powershell';
 import { gitChallenges, gitLessons, gitPlayground } from './git';
@@ -18,6 +19,11 @@ import { socChallenges, socLessons, socPlayground } from './soc';
 import { webChallenges, webLessons, webPlayground } from './web';
 import { forensicsChallenges, forensicsLessons, forensicsPlayground } from './forensics';
 import { pythonChallenges, pythonLessons, pythonPlayground } from './python';
+import { netbasicsChallenges, netbasicsLessons, netbasicsPlayground } from './netbasics';
+import { k8sChallenges, k8sLessons, k8sPlayground } from './k8s';
+import { npmChallenges, npmLessons, npmPlayground } from './npm';
+import { forensicsMore, forensicsMoreChallenges, hardeningMore, hardeningMoreChallenges, irMore, irMoreChallenges, netdefMore, netdefMoreChallenges, pythonMore, pythonMoreChallenges } from './security-extra';
+import { toolboxes, type Toolbox } from './toolbox';
 import { cloudChallenges, cloudLessons, cloudPlayground } from './cloud';
 import { irChallenges, irLessons, irPlayground } from './ir';
 import { netdefChallenges, netdefLessons, netdefPlayground } from './netdef';
@@ -28,7 +34,7 @@ export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam' | 'dns' | 'ports' | 'pods' | 'deploy' | 'packages' | 'scripts' | 'evidence' | 'timeline' | 'functions' | 'automation' | 'exposure' | 'investigate' | 'accounts' | 'updates' | 'analysis' | 'reporting';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -283,7 +289,7 @@ const sandbox: Sandbox = {
   check: () => false,
 };
 
-const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden', 'recover', 'storage', 'iam'];
+const order: Group[] = ['system', 'search', 'text', 'access', 'process', 'admin', 'network', 'history', 'branches', 'variables', 'logic', 'loops', 'advanced', 'remote', 'containers', 'images', 'scanning', 'packets', 'queries', 'tables', 'patterns', 'replace', 'keys', 'servers', 'objects', 'detect', 'defend', 'injection', 'broken', 'passwords', 'ciphers', 'metadata', 'hidden', 'recover', 'storage', 'iam', 'dns', 'ports', 'pods', 'deploy', 'packages', 'scripts', 'evidence', 'timeline', 'functions', 'automation', 'exposure', 'investigate', 'accounts', 'updates', 'analysis', 'reporting'];
 const basics = (list: Lesson[]) => list.filter((l) => !l.group);
 const grouped = (list: Lesson[]) => list.filter((l) => l.group);
 const byGroup = (list: Lesson[]) => [...list].sort((a, b) => order.indexOf(a.group!) - order.indexOf(b.group!));
@@ -293,10 +299,45 @@ const unixPlan: Plan = {
   access: ['keys'], process: ['miner'], network: ['recon', 'port'],
 };
 
+/** Vosita yo'nalishi: darslar, challenge'lar va erkin mashq bir joyda tuzilgan */
+function fromToolbox({ plan, lessons, challenges, playground, tip }: Toolbox): Level {
+  return {
+    plan,
+    lessons: [...basics(lessons), ...byGroup(grouped(lessons))],
+    challenges,
+    sandbox: { ...sandbox, setup: playground, story: { uz: `Vazifa yöq: ${tip} bilan erkin tajriba qiling. help — röyxat.`, en: `No task: experiment freely with ${tip}. help lists the commands.`, ru: `Без задания: свободно пробуйте ${tip}. help — список.` } },
+  };
+}
+
 export const levels: Record<OS, Level> = {
-  linux: { plan: { ...unixPlan, admin: ['auditor'] }, lessons: [...unixLessons, ...byGroup([...linuxMissions, ...[...commonLessons, ...adminLessons, ...unixBoth, ...linuxOnly, ...programLessons, ...linuxPrograms].filter((l) => !retired.includes(l.id))])], challenges: [...unixChallenges, ...unixCtf, auditorChallenge], sandbox },
-  macos: { plan: unixPlan, lessons: [...unixLessons, openLesson, ...byGroup([...commonLessons, ...unixBoth, ...macOnly, ...programLessons])], challenges: [...unixChallenges, ...unixCtf], sandbox },
-  windows: { plan: { basics: ['base', 'hunt'], system: ['pieces'], search: ['needle'], text: ['bruteforce'], access: ['unhide'], process: ['cleanup'], network: ['port'] }, lessons: [...windowsLessons, ...basics(windowsMore), ...byGroup(grouped(windowsMore))], challenges: [...windowsChallenges, ...windowsCtf], sandbox },
+  osint: fromToolbox(toolboxes.osint),
+  webfuzz: fromToolbox(toolboxes.webfuzz),
+  hydra: fromToolbox(toolboxes.hydra),
+  burp: fromToolbox(toolboxes.burp),
+  owasp: fromToolbox(toolboxes.owasp),
+  wazuh: fromToolbox(toolboxes.wazuh),
+  metasploit: fromToolbox(toolboxes.metasploit),
+  netbasics: {
+    plan: { basics: ['online'], dns: ['resolve'], ports: ['backdoor'] },
+    lessons: [...basics(netbasicsLessons), ...byGroup(grouped(netbasicsLessons))],
+    challenges: netbasicsChallenges,
+    sandbox: { ...sandbox, setup: netbasicsPlayground, story: { uz: 'Vazifa yöq: ip a, ping, dig, ss bilan erkin tajriba qiling. help — röyxat.', en: 'No task: experiment freely with ip a, ping, dig, ss. help lists the commands.', ru: 'Без задания: свободно пробуйте ip a, ping, dig, ss. help — список.' } },
+  },
+  k8s: {
+    plan: { basics: ['crash'], pods: ['rogue'], deploy: ['traffic'] },
+    lessons: [...basics(k8sLessons), ...byGroup(grouped(k8sLessons))],
+    challenges: k8sChallenges,
+    sandbox: { ...sandbox, setup: k8sPlayground, story: { uz: 'Vazifa yöq: kubectl bilan erkin tajriba qiling. help — röyxat.', en: 'No task: experiment freely with kubectl. help lists the commands.', ru: 'Без задания: свободно пробуйте kubectl. help — список.' } },
+  },
+  npm: {
+    plan: { basics: ['bootstrap'], packages: ['evil'], scripts: ['secret'] },
+    lessons: [...basics(npmLessons), ...byGroup(grouped(npmLessons))],
+    challenges: npmChallenges,
+    sandbox: { ...sandbox, setup: npmPlayground, story: { uz: 'Vazifa yöq: npm, node bilan erkin tajriba qiling. help — röyxat.', en: 'No task: experiment freely with npm, node. help lists the commands.', ru: 'Без задания: свободно пробуйте npm, node. help — список.' } },
+  },
+  linux: { plan: { ...unixPlan, admin: ['auditor'] }, lessons: [...unixLessons, ...byGroup([...linuxMissions, ...[...commonLessons, ...adminLessons, ...unixBoth, ...linuxOnly, ...programLessons, ...linuxPrograms, ...unixExtra, ...linuxExtra].filter((l) => !retired.includes(l.id))])], challenges: [...unixChallenges, ...unixCtf, auditorChallenge], sandbox },
+  macos: { plan: unixPlan, lessons: [...unixLessons, openLesson, ...byGroup([...commonLessons, ...unixBoth, ...macOnly, ...programLessons, ...unixExtra])], challenges: [...unixChallenges, ...unixCtf], sandbox },
+  windows: { plan: { basics: ['base', 'hunt'], system: ['pieces'], search: ['needle'], text: ['bruteforce'], access: ['unhide'], process: ['cleanup'], network: ['port'] }, lessons: [...windowsLessons, ...basics(windowsMore), ...byGroup([...grouped(windowsMore), ...windowsExtra])], challenges: [...windowsChallenges, ...windowsCtf], sandbox },
   git: {
     plan: { basics: ['first'], history: ['oops', 'history'], branches: ['conflict'], advanced: ['hotfix'], remote: ['sync'] },
     lessons: [...basics(gitLessons), ...byGroup(grouped(gitLessons))],
@@ -319,13 +360,13 @@ export const levels: Record<OS, Level> = {
     plan: { basics: ['recon'], scanning: ['hidden'], packets: ['leak'] },
     lessons: [...basics(nmapLessons), ...byGroup(grouped(nmapLessons))],
     challenges: nmapChallenges,
-    sandbox: { ...sandbox, setup: nmapPlayground, story: { uz: 'Vazifa yöq: tarmoqni erkin skanerlang, capture.pcap ni o\'qing. help — röyxat.', en: 'No task: scan the network freely and read capture.pcap. help lists the commands.', ru: 'Без задания: свободно сканируйте сеть и читайте capture.pcap. help — список.' } },
+    sandbox: { ...sandbox, setup: nmapPlayground, story: { uz: 'Vazifa yöq: tarmoqni erkin skanerlang, capture.pcap ni öqing. help — röyxat.', en: 'No task: scan the network freely and read capture.pcap. help lists the commands.', ru: 'Без задания: свободно сканируйте сеть и читайте capture.pcap. help — список.' } },
   },
   sql: {
     plan: { basics: ['notes'], queries: ['topspender'], tables: ['spam'] },
     lessons: [...basics(sqlLessons), ...byGroup(grouped(sqlLessons))],
     challenges: sqlChallenges,
-    sandbox: { ...sandbox, setup: sqlPlayground, story: { uz: 'Vazifa yöq: sqlite3 shop.db bilan erkin so\'rov yozing. help — röyxat.', en: 'No task: write any query with sqlite3 shop.db. help lists the commands.', ru: 'Без задания: пишите любые запросы через sqlite3 shop.db. help — список.' } },
+    sandbox: { ...sandbox, setup: sqlPlayground, story: { uz: 'Vazifa yöq: sqlite3 shop.db bilan erkin sörov yozing. help — röyxat.', en: 'No task: write any query with sqlite3 shop.db. help lists the commands.', ru: 'Без задания: пишите любые запросы через sqlite3 shop.db. help — список.' } },
   },
   regex: {
     plan: { basics: ['tokens'], patterns: ['attacker'], replace: ['scrub'] },
@@ -346,21 +387,21 @@ export const levels: Record<OS, Level> = {
     sandbox: { ...sandbox, setup: webPlayground, story: { uz: 'Vazifa yöq: shop.local va safe.local ni curl bilan erkin tekşiring. help — röyxat.', en: 'No task: probe shop.local and safe.local with curl. help lists the commands.', ru: 'Без задания: свободно проверяйте shop.local и safe.local через curl. help — список.' } },
   },
   hardening: {
-    plan: { basics: ['ssh'], access: ['hygiene'], process: ['minimal'], network: ['firewall'] },
-    lessons: [...basics(hardeningLessons), ...byGroup(grouped(hardeningLessons))],
-    challenges: hardeningChallenges,
+    plan: { basics: ['ssh'], access: ['hygiene'], process: ['minimal'], network: ['firewall'], accounts: ['accounts'], updates: ['leftovers'] },
+    lessons: [...basics(hardeningLessons), ...byGroup(grouped([...hardeningLessons, ...hardeningMore]))],
+    challenges: [...hardeningChallenges, ...hardeningMoreChallenges],
     sandbox: { ...sandbox, setup: hardeningPlayground, story: {"uz": "Vazifa yöq: sshd_config, id_rsa, ufw va xizmatlar bilan erkin tajriba qiling. help — röyxat.", "en": "No task: experiment freely with sshd_config, id_rsa, ufw and services. help lists the commands.", "ru": "Без задания: свободно экспериментируйте с sshd_config, id_rsa, ufw и службами. help — список."} },
   },
   netdef: {
-    plan: { basics: ['scanner'], packets: ['cleartext'], detect: ['exfil'], defend: ['stop'] },
-    lessons: [...basics(netdefLessons), ...byGroup(grouped(netdefLessons))],
-    challenges: netdefChallenges,
+    plan: { basics: ['scanner'], packets: ['cleartext'], detect: ['exfil'], defend: ['stop'], exposure: ['oldversion'], investigate: ['probe'] },
+    lessons: [...basics(netdefLessons), ...byGroup(grouped([...netdefLessons, ...netdefMore]))],
+    challenges: [...netdefChallenges, ...netdefMoreChallenges],
     sandbox: { ...sandbox, setup: netdefPlayground, story: {"uz": "Vazifa yöq: capture.pcap, dns.pcap va login.pcap ni tshark bilan, firewallni ufw va iptables bilan erkin tekşiring. help — röyxat.", "en": "No task: explore capture.pcap, dns.pcap and login.pcap with tshark and the firewall with ufw and iptables. help lists the commands.", "ru": "Без задания: изучайте capture.pcap, dns.pcap и login.pcap через tshark, а файрвол — через ufw и iptables. help — список."} },
   },
   ir: {
-    plan: { basics: ['identify'], detect: ['breach'], defend: ['contain'], recover: ['cleanup'] },
-    lessons: [...basics(irLessons), ...byGroup(grouped(irLessons))],
-    challenges: irChallenges,
+    plan: { basics: ['identify'], detect: ['breach'], defend: ['contain'], recover: ['cleanup'], analysis: ['c2port'], reporting: ['closeout'] },
+    lessons: [...basics(irLessons), ...byGroup(grouped([...irLessons, ...irMore]))],
+    challenges: [...irChallenges, ...irMoreChallenges],
     sandbox: { ...sandbox, setup: irPlayground, story: {"uz": "Vazifa yöq: auth.log, history.txt va cron.d ni erkin tekşiring. help — röyxat.", "en": "No task: explore auth.log, history.txt and cron.d freely. help lists the commands.", "ru": "Без задания: свободно изучайте auth.log, history.txt и cron.d. help — список."} },
   },
   cloud: {
@@ -370,15 +411,15 @@ export const levels: Record<OS, Level> = {
     sandbox: { ...sandbox, setup: cloudPlayground, story: {"uz": "Vazifa yöq: aws s3, iam va ec2 buyruqlari bilan simulyatsiya qilingan bulutni erkin tekşiring. help — röyxat.", "en": "No task: explore the simulated cloud with aws s3, iam and ec2. help lists the commands.", "ru": "Без задания: свободно изучайте симулированное облако через aws s3, iam и ec2. help — список."} },
   },
   python: {
-    plan: { basics: ['pwlen'], loops: ['failed'], advanced: ['crackpy'] },
-    lessons: [...basics(pythonLessons), ...byGroup(grouped(pythonLessons))],
-    challenges: pythonChallenges,
+    plan: { basics: ['pwlen'], loops: ['failed'], advanced: ['crackpy'], functions: ['bigports'], automation: ['topip'] },
+    lessons: [...basics(pythonLessons), ...byGroup(grouped([...pythonLessons, ...pythonMore]))],
+    challenges: [...pythonChallenges, ...pythonMoreChallenges],
     sandbox: { ...sandbox, setup: pythonPlayground, story: {"uz": "Vazifa yöq: python3 -c \"...\" yoki python3 skript.py bilan erkin tajriba qiling. help — röyxat.", "en": "No task: experiment freely with python3 -c \"...\" or python3 script.py. help lists the commands.", "ru": "Без задания: свободно экспериментируйте с python3 -c \"...\" или python3 скрипт.py. help — список."} },
   },
   forensics: {
-    plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'] },
-    lessons: [...basics(forensicsLessons), ...byGroup(grouped(forensicsLessons))],
-    challenges: forensicsChallenges,
+    plan: { basics: ['disguised'], metadata: ['author'], hidden: ['payload'], evidence: ['tampered'], timeline: ['firstlogin'] },
+    lessons: [...basics(forensicsLessons), ...byGroup(grouped([...forensicsLessons, ...forensicsMore]))],
+    challenges: [...forensicsChallenges, ...forensicsMoreChallenges],
     sandbox: { ...sandbox, setup: forensicsPlayground, story: { uz: 'Vazifa yöq: file, xxd, strings va exiftool bilan dalillarni erkin tekşiring. help — röyxat.', en: 'No task: examine the evidence freely with file, xxd, strings and exiftool. help lists the commands.', ru: 'Без задания: свободно изучайте улики через file, xxd, strings и exiftool. help — список.' } },
   },
   crypto: {

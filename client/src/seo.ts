@@ -51,6 +51,54 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Python for Security — xavfsizlik uchun Python | CyberTerminal",
       "description": "Python skriptlari bilan log tahlili, xeshlar va parol tekshiruvini brauzerda mashq qilib örganing."
     },
+    "/netbasics": {
+      "title": "Tarmoq asoslari — IP, DNS va portlar | CyberTerminal",
+      "description": "ip, ping, dig va ss buyruqlari bilan tarmoq asoslarini brauzerda mashq qilib örganing."
+    },
+    "/k8s": {
+      "title": "Kubernetes — kubectl mashqlari | CyberTerminal",
+      "description": "kubectl bilan pod, deployment va servislarni brauzerdagi simulyatorda boşqarişni örganing."
+    },
+    "/npm": {
+      "title": "npm va Node.js mashqlari | CyberTerminal",
+      "description": "npm init, install, run va audit buyruqlarini brauzerda mashq qilib örganing."
+    },
+    "/careers": {
+      "title": "IT va kiberxavfsizlik kasblari | CyberTerminal",
+      "description": "Pentester, SOC analitik, DevOps va boşqa kasblar: nimani örganiş, qaysi toollar va buyruqlar kerak."
+    },
+    "/teams": {
+      "title": "Kiberxavfsizlik jamoalari: Red, Blue, Purple | CyberTerminal",
+      "description": "Red, Blue, Purple, Yellow, Orange, Green, White, Black va Gray jamoalari nima qiladi va nimani örganiş kerak."
+    },
+    "/osint": {
+      "title": "OSINT | CyberTerminal",
+      "description": "OSINT: oçiq manbalardan razvedka. OSINT — hammaga oçiq manbalardan malumot yiğiş."
+    },
+    "/webfuzz": {
+      "title": "Web Fuzzing | CyberTerminal",
+      "description": "Gobuster, ffuf, dirb: yaşirin sahifalarni topiş. Fuzzing — minglab variantni avtomatik sinab, yaşirin narsani topiş."
+    },
+    "/hydra": {
+      "title": "Hydra & Passwords | CyberTerminal",
+      "description": "Hydra, John, Hashcat: parol kuçini tekşiriş. Parol auditi — parollar qançalik oson topilishini tekşiriş."
+    },
+    "/burp": {
+      "title": "Burp Suite | CyberTerminal",
+      "description": "Burp Suite: veb sörovlarni uşlab tekşiriş. Burp Suite — brauzer va sayt örtasidagi sörovlarni körib, özgartiradigan dastur."
+    },
+    "/owasp": {
+      "title": "OWASP Top 10 | CyberTerminal",
+      "description": "OWASP Top 10: veb-saytlardagi eng xavfli xatolar. OWASP Top 10 — veb xavflarining dunyo tan olgan röyxati. DVWA uslubidagi saytda maşq qilasiz."
+    },
+    "/wazuh": {
+      "title": "Wazuh SIEM | CyberTerminal",
+      "description": "Wazuh: hujumni sezadigan bepul SIEM. Wazuh serverlardan loglarni yiğib, şubhali harakatni sezadi."
+    },
+    "/metasploit": {
+      "title": "Metasploit | CyberTerminal",
+      "description": "Metasploit: zaiflikni amalda isbotlaş. Metasploit — malum zaifliklarni sinaydigan platforma."
+    },
     "/cloud": {
       "title": "Cloud Security — AWS xavfsizligini örganing | CyberTerminal",
       "description": "S3, IAM va security group xatolarini simulyatsiya qilingan AWS da topib tuzatishni brauzerda mashq qiling."
@@ -141,6 +189,54 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Python for Security — scripting for defenders | CyberTerminal",
       "description": "Practise log analysis, hashing and password checks with Python scripts right in the browser."
     },
+    "/netbasics": {
+      "title": "Networking basics — IP, DNS and ports | CyberTerminal",
+      "description": "Practise ip, ping, dig and ss in your browser and learn how networks work."
+    },
+    "/k8s": {
+      "title": "Learn Kubernetes with kubectl | CyberTerminal",
+      "description": "Manage pods, deployments and services with kubectl in a browser simulator."
+    },
+    "/npm": {
+      "title": "Learn npm and Node.js | CyberTerminal",
+      "description": "Practise npm init, install, run and audit right in your browser."
+    },
+    "/careers": {
+      "title": "IT and cybersecurity careers | CyberTerminal",
+      "description": "Pentester, SOC analyst, DevOps and more: what to learn and which tools and commands you need."
+    },
+    "/teams": {
+      "title": "Cybersecurity teams: Red, Blue, Purple | CyberTerminal",
+      "description": "What the Red, Blue, Purple, Yellow, Orange, Green, White, Black and Gray teams do and what to learn."
+    },
+    "/osint": {
+      "title": "OSINT | CyberTerminal",
+      "description": "OSINT: reconnaissance from public sources. OSINT is gathering information from sources open to everyone."
+    },
+    "/webfuzz": {
+      "title": "Web Fuzzing | CyberTerminal",
+      "description": "Gobuster, ffuf, dirb: find hidden pages. Fuzzing means trying thousands of guesses automatically."
+    },
+    "/hydra": {
+      "title": "Hydra & Passwords | CyberTerminal",
+      "description": "Hydra, John, Hashcat: test password strength. Password auditing checks how easily passwords can be guessed."
+    },
+    "/burp": {
+      "title": "Burp Suite | CyberTerminal",
+      "description": "Burp Suite: intercept and test web requests. Burp Suite lets you see and change requests between browser and site."
+    },
+    "/owasp": {
+      "title": "OWASP Top 10 | CyberTerminal",
+      "description": "OWASP Top 10: the most serious web risks. The OWASP Top 10 is the recognised list of web risks. You practise on a DVWA-style site."
+    },
+    "/wazuh": {
+      "title": "Wazuh SIEM | CyberTerminal",
+      "description": "Wazuh: a free SIEM that spots attacks. Wazuh collects server logs and detects suspicious activity."
+    },
+    "/metasploit": {
+      "title": "Metasploit | CyberTerminal",
+      "description": "Metasploit: prove a vulnerability. Metasploit is a platform for testing known vulnerabilities."
+    },
     "/cloud": {
       "title": "Cloud Security — learn AWS security | CyberTerminal",
       "description": "Practise finding and fixing S3, IAM and security group mistakes in a simulated AWS right in the browser."
@@ -230,6 +326,54 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/python": {
       "title": "Python for Security — Python для безопасности | CyberTerminal",
       "description": "Тренируйте анализ логов, хеширование и проверку паролей на Python прямо в браузере."
+    },
+    "/netbasics": {
+      "title": "Основы сетей — IP, DNS и порты | CyberTerminal",
+      "description": "Практикуйте ip, ping, dig и ss прямо в браузере."
+    },
+    "/k8s": {
+      "title": "Kubernetes и kubectl на практике | CyberTerminal",
+      "description": "Управляйте подами, деплойментами и сервисами в симуляторе."
+    },
+    "/npm": {
+      "title": "npm и Node.js на практике | CyberTerminal",
+      "description": "Практикуйте npm init, install, run и audit в браузере."
+    },
+    "/careers": {
+      "title": "Профессии в IT и кибербезопасности | CyberTerminal",
+      "description": "Пентестер, SOC-аналитик, DevOps и другие: что учить, какие инструменты и команды нужны."
+    },
+    "/teams": {
+      "title": "Команды кибербезопасности: Red, Blue, Purple | CyberTerminal",
+      "description": "Чем занимаются Red, Blue, Purple, Yellow, Orange, Green, White, Black и Gray команды и что изучать."
+    },
+    "/osint": {
+      "title": "OSINT | CyberTerminal",
+      "description": "OSINT: разведка по открытым источникам. OSINT — сбор информации из общедоступных источников."
+    },
+    "/webfuzz": {
+      "title": "Web Fuzzing | CyberTerminal",
+      "description": "Gobuster, ffuf, dirb: поиск скрытых страниц. Фаззинг — автоматический перебор тысяч вариантов."
+    },
+    "/hydra": {
+      "title": "Hydra & Passwords | CyberTerminal",
+      "description": "Hydra, John, Hashcat: проверка паролей. Аудит паролей показывает, насколько легко их подобрать."
+    },
+    "/burp": {
+      "title": "Burp Suite | CyberTerminal",
+      "description": "Burp Suite: перехват и проверка веб-запросов. Burp Suite позволяет видеть и менять запросы браузера."
+    },
+    "/owasp": {
+      "title": "OWASP Top 10 | CyberTerminal",
+      "description": "OWASP Top 10: главные риски веба. OWASP Top 10 — признанный список рисков веба. Практика на сайте в стиле DVWA."
+    },
+    "/wazuh": {
+      "title": "Wazuh SIEM | CyberTerminal",
+      "description": "Wazuh: бесплатный SIEM, замечающий атаки. Wazuh собирает логи серверов и замечает подозрительное."
+    },
+    "/metasploit": {
+      "title": "Metasploit | CyberTerminal",
+      "description": "Metasploit: доказательство уязвимости. Metasploit — платформа проверки известных уязвимостей."
     },
     "/cloud": {
       "title": "Cloud Security — безопасность AWS | CyberTerminal",

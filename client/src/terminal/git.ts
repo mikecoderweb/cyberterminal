@@ -918,6 +918,26 @@ const subcommands: Record<string, (run: Run) => Reply> = {
   push: pushCmd,
   fetch: fetchCmd,
   pull: pullCmd,
+  blame: ({ shell, root, repo, args }) => {
+    const target = args.find((a) => !a.startsWith('-'));
+    const path = target && relative(shell, root, target);
+    const current = path ? headFiles(repo)[path] : undefined;
+    if (current === undefined) return fail(`fatal: no such path '${target ?? ''}' in HEAD`);
+    // HEAD'dan orqaga birinchi ota bo'ylab: eng eskisi oldinda
+    const chain: Commit[] = [];
+    for (let id: string | undefined = repo.refs[repo.head]; id && repo.commits[id]; id = repo.commits[id].parents[0]) chain.unshift(repo.commits[id]);
+    return done(
+      current
+        .replace(/\n$/, '')
+        .split('\n')
+        .map((line, index) => {
+          let origin = chain.length - 1;
+          while (origin > 0 && chain[origin - 1].files[path!]?.split('\n').includes(line)) origin--;
+          return `${chain[origin].id} (Agent 2026-12-07 ${index + 1}) ${line}`;
+        })
+        .join('\n'),
+    );
+  },
   show: ({ repo, args }) => {
     const id = resolveRev(repo, args.find((a) => !a.startsWith('-')) ?? 'HEAD');
     if (!id) return fail(`fatal: ambiguous argument '${args[0] ?? 'HEAD'}': unknown revision or path not in the working tree.`);
@@ -974,7 +994,7 @@ export const git: Record<string, Command> = {
     run: ({ shell, args }) => {
       const [sub, ...rest] = args;
       if (!sub || sub === '--help' || sub === 'help')
-        return done('usage: git <command> [<args>]\n\n  init      create an empty repository\n  add       stage changes\n  commit    record staged changes\n  status    show the working tree state\n  log       show history\n  diff      show changes\n  branch    list or create branches\n  switch    change branch\n  merge     join two histories\n  restore   undo changes\n  reset     move HEAD / unstage\n  stash     shelve changes\n  tag       name a commit\n  revert    undo a commit with a new commit\n  cherry-pick  copy one commit\n  rebase    replay commits on top of another branch\n  remote    manage the server\n  push      send commits to the server\n  pull      fetch and merge from the server\n  clone     copy a repository');
+        return done('usage: git <command> [<args>]\n\n  init      create an empty repository\n  add       stage changes\n  commit    record staged changes\n  status    show the working tree state\n  log       show history\n  diff      show changes\n  branch    list or create branches\n  switch    change branch\n  merge     join two histories\n  restore   undo changes\n  reset     move HEAD / unstage\n  stash     shelve changes\n  tag       name a commit\n  revert    undo a commit with a new commit\n  cherry-pick  copy one commit\n  rebase    replay commits on top of another branch\n  remote    manage the server\n  push      send commits to the server\n  pull      fetch and merge from the server\n  clone     copy a repository\n  fetch     download without merging\n  show      look at one commit\n  blame     who wrote each line');
       if (sub === '--version' || sub === 'version') return done('git version 2.45.0 (simulated)');
       if (sub === 'config') return done();
       if (sub === 'init') {

@@ -16,7 +16,7 @@ import { liveSend, tokenKey, useLive, type LiveView } from '../live';
 import { createShell, type OS } from '../terminal/shell';
 import Terminal from '../terminal/Terminal';
 
-const primary = 'cursor-pointer rounded bg-neon px-6 py-2 font-bold text-bg disabled:cursor-not-allowed disabled:opacity-40';
+const primary = 'btn btn-primary';
 const findEntry = (os: OS, id: string): Lesson | Challenge | undefined => (levels[os] ? sectionsOf(os).flatMap((s) => s.entries).find((e) => e.id === id) : undefined);
 
 export default function LiveRoom() {
@@ -95,7 +95,7 @@ function JoinForm({ code, over, onJoin }: { code: string; over: boolean; onJoin:
 
   if (over) return <p className="text-center text-muted">{t('live.errors.over')}</p>;
   return (
-    <form onSubmit={submit} className="mx-auto max-w-sm space-y-3 rounded-xl border border-neon/40 bg-panel p-6 text-center">
+    <form onSubmit={submit} className="mx-auto max-w-sm space-y-3 card p-6 text-center">
       <p className="font-mono text-3xl tracking-[0.3em] text-neon">{code}</p>
       {!user && <p className="text-xs text-muted">{t('live.loginToSave')}</p>}
       <motion.div key={`${look.icon}-${look.color}`} initial={{ scale: 0.6 }} animate={{ scale: 1 }}>
@@ -105,7 +105,7 @@ function JoinForm({ code, over, onJoin }: { code: string; over: boolean; onJoin:
         <legend className="mx-auto mb-2 text-sm text-muted">{t('live.character')}</legend>
         <div className="grid grid-cols-8 gap-1">
           {icons.map((icon, index) => (
-            <button key={icon} type="button" onClick={() => setLook({ ...look, icon: index })} aria-pressed={look.icon === index} className="cursor-pointer rounded border border-transparent py-1 text-xl hover:bg-white/10 aria-pressed:border-neon aria-pressed:bg-neon/15">
+            <button key={icon} type="button" onClick={() => setLook({ ...look, icon: index })} aria-pressed={look.icon === index} className="cursor-pointer rounded border border-transparent py-1 text-xl hover:bg-white/8 aria-pressed:border-neon aria-pressed:bg-neon/15">
               {icon}
             </button>
           ))}
@@ -119,7 +119,7 @@ function JoinForm({ code, over, onJoin }: { code: string; over: boolean; onJoin:
           ))}
         </div>
       </fieldset>
-      <input name="name" required minLength={2} maxLength={20} defaultValue={user ? (user.firstName || user.username).slice(0, 20) : ''} placeholder={t('live.nickname')} aria-label={t('live.nickname')} autoComplete="off" className="w-full rounded border border-white/15 bg-bg px-3 py-2 text-center text-lg focus:border-neon focus:outline-none" />
+      <input name="name" required minLength={2} maxLength={20} defaultValue={user ? (user.firstName || user.username).slice(0, 20) : ''} placeholder={t('live.nickname')} aria-label={t('live.nickname')} autoComplete="off" className="w-full field px-3 py-2 text-center text-lg focus:border-neon focus:outline-none" />
       <button className={primary}>{t('group.join')}</button>
       {error && <p role="alert" className="text-sm text-red-400">{t(`live.errors.${error}`, { defaultValue: t('auth.errors.server') })}</p>}
     </form>
@@ -145,7 +145,7 @@ function Question({ view, answer }: { view: LiveView; answer: boolean }) {
   const entry = findEntry(view.os, view.task ?? '');
   if (!entry) return null;
   return (
-    <div className="rounded-xl border border-violet/40 bg-panel p-5">
+    <div className="card p-5">
       {'story' in entry && <p className="mb-2 text-sm text-muted">{entry.story[lang]}</p>}
       <p className="text-lg"><strong>{t('task.task')}:</strong> {entry.task[lang]}</p>
       {/* Javob savol yopilgach ko'rsatiladi */}
@@ -159,7 +159,7 @@ function Podium({ view, onClose }: { view: LiveView; onClose?: () => void }) {
   const [closing, setClosing] = useState(false);
   return (
     <div className="space-y-5 text-center">
-      <motion.h1 initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glitch font-mono text-3xl font-bold text-neon">
+      <motion.h1 initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-mono text-3xl font-bold text-neon">
         🏆 {t('live.finished')}
       </motion.h1>
       {view.name && <p className="text-lg font-bold text-violet">{view.name}</p>}
@@ -209,25 +209,31 @@ function Host({ code, view, refresh }: { code: string; view: LiveView; refresh: 
 
   if (view.status === 'lobby')
     return (
-      <div className="space-y-5 text-center">
-        {view.name && <h1 className="text-2xl font-bold text-violet">{view.name}</h1>}
-        <p className="text-muted">{t('live.scan')}</p>
-        {qr && <img src={qr} alt={t('live.qrAlt')} width={260} height={260} className="mx-auto rounded-lg" />}
-        <p className="font-mono text-6xl font-bold tracking-[0.3em] text-neon">{code}</p>
-        <p className="font-mono text-sm break-all text-cyan">{link}</p>
-        {['localhost', '127.0.0.1'].includes(window.location.hostname) && <p className="text-sm text-yellow-300">{t('profile.localWarning')}</p>}
-        <p className="font-bold">{t('live.players', { n: present.length })}</p>
-        <ul className="flex flex-wrap justify-center gap-2">
+      <div className="mx-auto max-w-4xl space-y-5">
+        <h1 className="border-b border-line pb-4 text-2xl font-bold">{view.name || t('live.title')}</h1>
+        <section className="card flex flex-col-reverse items-center gap-6 p-6 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div className="min-w-0">
+            <p className="text-sm text-muted">{t('live.scan')}</p>
+            <p className="mt-2 font-mono text-5xl font-bold tracking-widest sm:text-6xl">
+              {code.slice(0, 3)} {code.slice(3)}
+            </p>
+            <p className="mt-3 font-mono text-sm break-all text-cyan">{link}</p>
+            {['localhost', '127.0.0.1'].includes(window.location.hostname) && <p className="mt-2 text-sm text-yellow-300">{t('profile.localWarning')}</p>}
+          </div>
+          {qr && <img src={qr} alt={t('live.qrAlt')} width={180} height={180} className="shrink-0 rounded-lg" />}
+        </section>
+        <p className="font-semibold">{t('live.players', { n: present.length })}</p>
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {present.map((player) => (
-            <motion.li key={player.name} initial={{ scale: 0 }} animate={{ scale: 1 }}>
-              <button onClick={() => void post('/kick', { id: player.id })} title={t('group.remove')} className="flex cursor-pointer items-center gap-2 rounded-full border border-violet/50 bg-panel py-1 pr-4 pl-1 font-bold hover:border-red-400 hover:line-through">
+            <motion.li key={player.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+              <button onClick={() => void post('/kick', { id: player.id })} title={t('group.remove')} className="card flex w-full cursor-pointer items-center gap-3 p-3 text-left font-semibold hover:!border-red-400 hover:line-through">
                 <PlayerLook look={player.look} size={36} />
-                {player.name}
+                <span className="truncate">{player.name}</span>
               </button>
             </motion.li>
           ))}
         </ul>
-        <button onClick={next} disabled={!present.length} className={primary}>▶ {t('live.start')}</button>
+        <button onClick={next} disabled={!present.length} className={`${primary} w-full !py-3 sm:w-auto sm:!px-10`}>▶ {t('live.start')}</button>
       </div>
     );
 

@@ -33,12 +33,12 @@ export default function GroupCard() {
   if (!name && !invited) return null;
 
   return (
-    <section className="space-y-3 rounded-xl border border-white/10 bg-panel p-6">
-      <h2 className="font-mono text-cyan">$ {t('group.title')}</h2>
+    <section className="space-y-3 card p-6">
+      <h2 className="text-lg font-semibold">{t('group.title')}</h2>
       {invited ? (
         <>
           <p className="text-sm text-muted">{t('group.joinHint')}</p>
-          <button onClick={() => void send('/join', { code })} className="cursor-pointer rounded bg-neon px-4 py-2 font-bold text-bg">
+          <button onClick={() => void send('/join', { code })} className="btn btn-primary">
             {t('group.join')} · <span className="font-mono">{code.toUpperCase()}</span>
           </button>
         </>

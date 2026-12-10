@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import './i18n';
 import './index.css';
+import './theme';
 import { AccountProvider } from './account';
 import App from './App';
 import Account from './pages/Account';
@@ -13,9 +14,12 @@ import Admin from './pages/Admin';
 import Home from './pages/Home';
 import Leaderboard from './pages/Leaderboard';
 import News from './pages/News';
+import NotFound from './pages/NotFound';
 import Notes from './pages/Notes';
 import Quiz from './pages/Quiz';
 import Threats from './pages/Threats';
+import Teams from './pages/Teams';
+import Careers from './pages/Careers';
 import GroupsPage from './pages/GroupsPage';
 import Live from './pages/Live';
 import LiveRoom from './pages/LiveRoom';
@@ -44,8 +48,11 @@ createRoot(document.getElementById('root')!).render(
             <Route path="notes" element={<Notes />} />
             <Route path="quiz" element={<Quiz />} />
             <Route path="attacks" element={<Threats />} />
+            <Route path="teams" element={<Teams />} />
+            <Route path="careers" element={<Careers />} />
             <Route path=":os" element={<Mission />} />
             <Route path=":os/recruit" element={<Recruit />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

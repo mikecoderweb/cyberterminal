@@ -8,7 +8,7 @@ import { systems } from '../systems';
 export type GroupMember = { id: string; username: string; firstName: string; lastName: string; role?: string; groupId?: string; done: string[]; xp: number; lastSeen?: string | null };
 type Group = { id: string; name: string; code: string; members?: GroupMember[] };
 
-const button = 'cursor-pointer rounded border border-white/20 px-3 py-1.5 text-xs hover:border-neon';
+const button = 'btn btn-secondary !px-3 !py-1.5 !text-xs';
 
 /**
  * Guruh egasining ko'rinishi: har guruhda kim qayerda turgani.
@@ -68,8 +68,8 @@ export default function Groups({ users, reload }: { users?: GroupMember[]; reloa
   return (
     <div className="mt-6 space-y-5">
       <form onSubmit={create} className="flex flex-wrap gap-2">
-        <input name="name" required maxLength={40} placeholder={t('group.name')} aria-label={t('group.name')} autoComplete="off" className="min-w-0 flex-1 rounded border border-white/15 bg-bg px-3 py-2 font-mono text-sm focus:border-neon focus:outline-none" />
-        <button className="cursor-pointer rounded bg-neon px-4 py-2 text-sm font-bold text-bg">+ {t('group.create')}</button>
+        <input name="name" required maxLength={40} placeholder={t('group.name')} aria-label={t('group.name')} autoComplete="off" className="min-w-0 flex-1 field px-3 py-2 font-mono text-sm focus:border-neon focus:outline-none" />
+        <button className="btn btn-primary">+ {t('group.create')}</button>
       </form>
       {failed && <p role="alert" className="text-sm text-red-400">{t(`auth.errors.${failed}`, { defaultValue: t('auth.errors.server') })}</p>}
       {groups?.length === 0 && <p className="text-muted">{t('group.none')}</p>}
@@ -77,7 +77,7 @@ export default function Groups({ users, reload }: { users?: GroupMember[]; reloa
       {groups?.map((group) => {
         const members = users ? users.filter((u) => u.groupId === group.id && u.role !== 'admin').sort((a, b) => b.xp - a.xp) : (group.members ?? []);
         return (
-          <section key={group.id} className="rounded-xl border border-white/10 bg-panel p-5">
+          <section key={group.id} className="card p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-lg font-bold">{group.name} <span className="text-sm font-normal text-muted">{t('group.count', { n: members.length })}</span></h2>
               <div className="flex flex-wrap items-center gap-2">

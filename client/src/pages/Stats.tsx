@@ -1,3 +1,5 @@
+import { tint } from '../theme';
+import PageHeader from '../components/PageHeader';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +12,7 @@ import { systems } from '../systems';
 
 type Result = { id: string; name: string; host: string; os: string; place: number; players: number; score: number; correct: number; total: number; at: string };
 
-const card = 'rounded-xl border border-white/10 bg-panel p-4';
+const card = 'card p-4';
 
 export default function Stats() {
   const { t, i18n } = useTranslation();
@@ -28,9 +30,10 @@ export default function Stats() {
 
   if (!username)
     return (
-      <p className="text-center text-muted">
-        {t('stats.guest')} <Link to="/account?mode=register" className="font-bold text-neon underline">{t('auth.register')}</Link>
-      </p>
+      <>
+        <PageHeader icon="chart" title={t('stats.title')}>{t('stats.guest')}</PageHeader>
+        <Link to="/account?mode=register" className="btn btn-primary">{t('auth.register')}</Link>
+      </>
     );
 
   const remove = async (id: string) => {
@@ -51,11 +54,11 @@ export default function Stats() {
   ] as const;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <h1 className="font-mono text-2xl text-neon">$ {t('stats.title')}</h1>
+    <div className="mx-auto max-w-6xl space-y-8">
+      <PageHeader icon="chart" title={t('stats.title')} />
 
       <section className="space-y-3">
-        <h2 className="font-mono text-cyan">$ {t('stats.learning')}</h2>
+        <h2 className="label-code">{t('stats.learning')}</h2>
         <RankBar progress={progress} />
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className={card}><dt className="text-xs text-muted uppercase">XP</dt><dd className="font-mono text-2xl text-cyan">{xpOf(progress)}</dd></div>
@@ -64,9 +67,9 @@ export default function Stats() {
             const { done, total } = countOf(progress, os.id);
             return (
               <div key={os.id} className={card}>
-                <dt className="text-xs uppercase" style={{ color: os.color }}>{os.name}</dt>
+                <dt className="text-xs uppercase" style={{ color: tint(os.color) }}>{os.name}</dt>
                 <dd className="font-mono text-2xl">{done}<span className="text-sm text-muted">/{total}</span></dd>
-                <div className="mt-1 h-1.5 overflow-hidden rounded bg-white/10"><div className="h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} /></div>
+                <div className="mt-1 h-1.5 overflow-hidden rounded bg-white/8"><div className="h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} /></div>
               </div>
             );
           })}
@@ -76,7 +79,7 @@ export default function Stats() {
       <GroupCard />
 
       <section className="space-y-3">
-        <h2 className="font-mono text-cyan">$ {t('stats.history')}</h2>
+        <h2 className="label-code">{t('stats.history')}</h2>
         {failed && <p role="alert" className="text-sm text-red-400">{t('auth.errors.server')}</p>}
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {totals.map(([key, value]) => (

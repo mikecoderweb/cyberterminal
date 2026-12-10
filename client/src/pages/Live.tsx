@@ -1,3 +1,4 @@
+import PageHeader from '../components/PageHeader';
 import { motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,7 @@ import { liveSend } from '../live';
 import { systems } from '../systems';
 import type { OS } from '../terminal/shell';
 
-const field = 'rounded border border-white/15 bg-bg px-3 py-2 font-mono focus:border-neon focus:outline-none';
+const field = 'field px-3 py-2 font-mono';
 const MAX = 30;
 const shuffle = <T,>(list: T[]) => [...list].map((item) => [Math.random(), item] as const).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 
@@ -54,19 +55,28 @@ export default function Live() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <h1 className="font-mono text-2xl text-neon">$ {t('live.title')}</h1>
+    <div className="mx-auto max-w-5xl space-y-8">
+      <PageHeader icon="live" title={t('live.title')} />
 
-      <motion.form initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onSubmit={join} className="rounded-xl border border-neon/40 bg-panel p-6 text-center">
+      <ol className="!mt-0 grid gap-3 sm:grid-cols-3">
+        {(['create', 'share', 'race'] as const).map((step, i) => (
+          <li key={step} className="card p-4">
+            <span className="font-mono text-2xl font-bold text-neon">0{i + 1}</span>
+            <p className="mt-1 text-sm text-muted">{t(`live.how.${step}`)}</p>
+          </li>
+        ))}
+      </ol>
+
+      <motion.form initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onSubmit={join} className="card p-6 text-center">
         <p className="mb-3 font-bold">{t('live.joinTitle')}</p>
         <div className="flex flex-wrap justify-center gap-2">
           <input name="code" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} aria-label={t('live.code')} placeholder="000000" autoComplete="off" className={`${field} w-48 text-center text-2xl tracking-[0.3em]`} />
-          <button className="cursor-pointer rounded bg-neon px-6 py-2 font-bold text-bg">{t('group.join')}</button>
+          <button className="btn btn-primary">{t('group.join')}</button>
         </div>
       </motion.form>
 
-      <section className="rounded-xl border border-white/10 bg-panel p-6">
-        <h2 className="font-mono text-cyan">$ {t('live.hostTitle')}</h2>
+      <section className="card p-6">
+        <h2 className="text-lg font-semibold">{t('live.hostTitle')}</h2>
         {!username ? (
           <p className="mt-3 text-muted">
             {t('live.needAccount')} <Link to="/account?mode=register" className="font-bold text-neon underline">{t('auth.register')}</Link>
@@ -83,7 +93,7 @@ export default function Live() {
                     setChosen([]);
                   }}
                   aria-pressed={os === system.id}
-                  className="cursor-pointer rounded border border-white/20 px-3 py-1.5 text-sm aria-pressed:border-neon aria-pressed:bg-neon aria-pressed:text-bg"
+                  className="cursor-pointer rounded-lg border border-line bg-raised px-3 py-1.5 font-mono text-sm hover:border-neon aria-pressed:border-neon aria-pressed:bg-neon aria-pressed:text-bg"
                 >
                   {system.name}
                 </button>
@@ -117,7 +127,7 @@ export default function Live() {
             <details className="mt-4">
               <summary className="cursor-pointer text-sm text-cyan">{t('live.pick')}</summary>
               {chosen.length >= MAX && <p role="status" className="mt-2 text-sm text-yellow-300">{t('live.limit', { n: MAX })}</p>}
-            <div className="mt-2 max-h-80 space-y-1 overflow-y-auto rounded border border-white/10 p-3">
+            <div className="mt-2 max-h-80 space-y-1 overflow-y-auto rounded border border-line p-3">
               {sections.map((section) => {
                 const ids = section.entries.map((entry) => entry.id);
                 const picked = ids.filter((id) => chosen.includes(id)).length;
@@ -161,7 +171,7 @@ export default function Live() {
               )}
             </details>
 
-            <button onClick={() => void create()} className="mt-4 cursor-pointer rounded bg-neon px-5 py-2 font-bold text-bg">
+            <button onClick={() => void create()} className="mt-4 btn btn-primary">
               ▶ {t('live.create')}
             </button>
             {error && <p role="alert" className="mt-3 text-sm text-red-400">{t(`live.errors.${error}`, { defaultValue: t('auth.errors.server') })}</p>}

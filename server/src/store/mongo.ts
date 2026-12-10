@@ -19,6 +19,7 @@ type Row = {
   lastName?: string;
   avatar?: string;
   publicProfile?: boolean;
+  lang?: string;
   done: string[];
   hints?: Record<string, number>;
   xp: number;
@@ -40,6 +41,7 @@ const toUser = (row: Row | null): User | null =>
     lastName: row.lastName ?? '',
     avatar: row.avatar ?? '',
     publicProfile: row.publicProfile ?? false,
+    lang: row.lang ?? '',
     done: [...row.done],
     hints: { ...(row.hints ?? {}) },
     xp: row.xp,

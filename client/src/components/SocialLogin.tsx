@@ -26,7 +26,7 @@ export default function SocialLogin() {
     <div className="space-y-2">
       <p className="text-center text-xs text-muted">{t('auth.or')}</p>
       {data.providers.map((id) => (
-        <a key={id} href={`/api/auth/oauth/${id}/start`} className="flex items-center justify-center gap-2 rounded border border-white/20 py-2 font-bold hover:border-neon">
+        <a key={id} href={`/api/auth/oauth/${id}/start`} className="flex items-center justify-center gap-2 rounded border border-line py-2 font-bold hover:border-neon">
           {marks[id]} {t('auth.with', { name: names[id] })}
         </a>
       ))}

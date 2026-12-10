@@ -9,10 +9,10 @@ export default function RankBar({ progress }: { progress: Progress }) {
   const rank = rankOf(xp);
 
   return (
-    <div className="w-full max-w-xs font-mono text-xs">
+    <div className="w-full max-w-xs text-xs">
       <p className="flex justify-between gap-3">
-        <span className="text-neon">▲ {t(`levels.${rank.id}.name`)}</span>
-        <span className="text-cyan">{rank.next ? `${xp} / ${rank.next.from} XP` : `${xp} XP`}</span>
+        <span className="font-semibold">{t(`levels.${rank.id}.name`)}</span>
+        <span className="text-muted tabular-nums">{rank.next ? `${xp} / ${rank.next.from} XP` : `${xp} XP`}</span>
       </p>
       <div
         role="progressbar"
@@ -20,9 +20,9 @@ export default function RankBar({ progress }: { progress: Progress }) {
         aria-valuenow={Math.round(rank.percent)}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="mt-1 h-2 overflow-hidden rounded bg-white/10"
+        className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/8"
       >
-        <motion.div className="h-full bg-gradient-to-r from-neon to-cyan" initial={false} animate={{ width: `${rank.percent}%` }} />
+        <motion.div className="h-full bg-neon" initial={false} animate={{ width: `${rank.percent}%` }} />
       </div>
     </div>
   );

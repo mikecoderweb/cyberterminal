@@ -1,3 +1,4 @@
+import PageHeader from '../components/PageHeader';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -53,25 +54,23 @@ export default function Notes() {
   if (!username) {
     return (
       <div className="mx-auto max-w-xl">
-        <h1 className="font-mono text-2xl text-neon">✎ {t('notes.title')}</h1>
+        <h1 className="text-2xl font-bold">{t('notes.title')}</h1>
         <p className="mt-4 text-muted">{t('notes.loginHint')} <Link to="/account?mode=register" className="font-bold text-neon underline">{t('auth.register')}</Link></p>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-mono text-2xl text-neon">✎ {t('notes.title')}</h1>
-        <button type="button" onClick={create} className="cursor-pointer rounded bg-neon px-4 py-2 font-bold text-bg">＋ {t('notes.new')}</button>
-      </div>
-      <p className="mt-1 text-sm text-muted">{t('notes.intro')}</p>
+    <div>
+      <PageHeader icon="note" title={t('notes.title')} actions={<button type="button" onClick={create} className="btn btn-primary">＋ {t('notes.new')}</button>}>
+        {t('notes.intro')}
+      </PageHeader>
       {failed && <p role="alert" className="mt-3 text-red-400">{t('auth.errors.server')}</p>}
 
       <div className="mt-5 grid gap-5 md:grid-cols-[18rem_minmax(0,1fr)]">
         <div>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('notes.search')} aria-label={t('notes.search')} className="w-full rounded border border-white/15 bg-bg px-3 py-2 text-sm focus:border-neon focus:outline-none" />
-          <select value={track} onChange={(e) => setTrack(e.target.value)} aria-label={t('notes.allTracks')} className="mt-2 w-full rounded border border-white/15 bg-bg px-3 py-2 text-sm">
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('notes.search')} aria-label={t('notes.search')} className="w-full field px-3 py-2 text-sm focus:border-neon focus:outline-none" />
+          <select value={track} onChange={(e) => setTrack(e.target.value)} aria-label={t('notes.allTracks')} className="mt-2 w-full field px-3 py-2 text-sm">
             <option value="">{t('notes.allTracks')}</option>
             {systems.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
@@ -80,22 +79,22 @@ export default function Notes() {
           <ul className="mt-3 grid max-h-[70vh] gap-2 overflow-y-auto">
             {shown.map((n) => (
               <li key={n.id}>
-                <button type="button" onClick={() => void open(n.id)} aria-current={active?.draft.id === n.id} className="w-full cursor-pointer rounded-lg border border-white/10 bg-panel p-3 text-left hover:border-neon aria-[current=true]:border-neon aria-[current=true]:bg-neon/10">
+                <button type="button" onClick={() => void open(n.id)} aria-current={active?.draft.id === n.id} className="w-full cursor-pointer card p-3 text-left hover:border-neon aria-[current=true]:border-neon aria-[current=true]:bg-neon/10">
                   <p className="truncate font-bold">{n.title || n.body.slice(0, 40) || t('notes.untitled')}</p>
                   <p className="mt-1 line-clamp-2 text-xs text-muted">{n.body}</p>
-                  <p className="mt-1 font-mono text-[11px] text-cyan">{systems.find((s) => s.id === n.track)?.name ?? ''}{n.lesson ? ` · ${n.lesson}` : ''}{n.images ? ` · 🖼${n.images}` : ''} · {day(n.updatedAt)}</p>
+                  <p className="mt-1 font-mono text-xs text-cyan">{systems.find((s) => s.id === n.track)?.name ?? ''}{n.lesson ? ` · ${n.lesson}` : ''}{n.images ? ` · 🖼${n.images}` : ''} · {day(n.updatedAt)}</p>
                 </button>
               </li>
             ))}
           </ul>
         </div>
-        <section className="rounded-lg border border-white/10 bg-panel p-4">
+        <section className="card p-4">
           {active ? (
             <>
               <NoteEditor key={active.key} initial={active.draft} onSaved={(note) => (refresh(), setActive((a) => (a && !a.draft.id ? { ...a, draft: { ...a.draft, id: note.id } } : a)))} />
               <div className="mt-4 text-right">
                 {confirm ? (
-                  <button type="button" onClick={() => void remove()} className="cursor-pointer rounded bg-red-500 px-3 py-1.5 text-sm font-bold text-white">{t('notes.sure')}</button>
+                  <button type="button" onClick={() => void remove()} className="cursor-pointer rounded bg-red-500 px-3 py-1.5 text-sm font-bold text-[#fff]">{t('notes.sure')}</button>
                 ) : (
                   <button type="button" onClick={() => setConfirm(true)} className="cursor-pointer text-sm text-muted hover:text-red-400">🗑 {t('notes.delete')}</button>
                 )}

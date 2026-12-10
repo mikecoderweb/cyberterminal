@@ -4,6 +4,7 @@ import { analytics } from '../analytics';
 import { createGroup, groupName } from '../groups';
 import { requireUser } from '../auth';
 import { hashPassword, validPassword, validUsername } from '../credentials';
+import type { Presence } from '../presence';
 import type { Store, User } from '../store/types';
 
 // Parol xeshi admin'ga ham ko'rsatilmaydi
@@ -11,7 +12,7 @@ import type { Store, User } from '../store/types';
 const row = ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile, groupId }: User) =>
   ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile, groupId });
 
-export function adminRoutes(store: Store, secret: string) {
+export function adminRoutes(store: Store, secret: string, presence: Presence) {
   const router = Router();
   router.use(rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false, message: { error: 'tooMany' } }));
   router.use(requireUser(store, secret));
@@ -19,6 +20,10 @@ export function adminRoutes(store: Store, secret: string) {
   router.use((_req, res, next) => {
     if ((res.locals.user as User).role !== 'admin') return void res.status(403).json({ error: 'forbidden' });
     next();
+  });
+
+  router.get('/presence', (_req, res) => {
+    res.json(presence.summary());
   });
 
   router.get('/analytics', async (_req, res) => {

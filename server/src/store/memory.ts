@@ -111,7 +111,7 @@ export function memoryStore(): Store {
     findByProvider: async (oauth) => copy([...users.values()].find((u) => oauth && u.oauth === oauth)),
     create: async (username, passwordHash, oauth = '') => {
       if (byName(username) || (oauth && [...users.values()].some((u) => u.oauth === oauth))) return null;
-      const user: User = { id: String(++lastId), username, passwordHash, oauth, role: 'user', sessionVersion: 0, firstName: '', lastName: '', avatar: '', publicProfile: false, done: [], hints: {}, xp: 0, groupId: '', createdAt: new Date(), lastSeen: null, log: [] };
+      const user: User = { id: String(++lastId), username, passwordHash, oauth, role: 'user', sessionVersion: 0, firstName: '', lastName: '', avatar: '', publicProfile: false, lang: '', done: [], hints: {}, xp: 0, groupId: '', createdAt: new Date(), lastSeen: null, log: [] };
       users.set(user.id, user);
       return copy(user);
     },
