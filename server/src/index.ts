@@ -29,5 +29,7 @@ const options = {
   staticDir: production ? fileURLToPath(new URL('../../client/dist', import.meta.url)) : undefined,
   trustProxy: Number.isInteger(hops) && hops > 0 ? hops : undefined,
 };
-createApp(mongoStore, secret, oauth, options).listen(port, host, () => console.log(`API: http://${host}:${port}`));
-void connectDB(process.env.MONGODB_URI);
+// Avval baza, keyin port: deploy paytida Render trafikni bazasiz serverga ötkazib yubormasin
+void connectDB(process.env.MONGODB_URI).then(() => {
+  createApp(mongoStore, secret, oauth, options).listen(port, host, () => console.log(`API: http://${host}:${port}`));
+});

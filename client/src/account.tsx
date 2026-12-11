@@ -67,10 +67,28 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    api('/auth/me')
-      .then(async (data) => apply(await withGuest(data.user)))
-      .catch(() => apply(null))
-      .finally(() => setReady(true));
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    // Xato "mehmon" degani emas (mehmonga server user = null qaytaradi): server qayta işga
+    // tuşayotgan bölişi mumkin. Javob kelguncha qayta sörayveramiz, aks holda progress 0 körinadi
+    const load = async (attempt: number) => {
+      try {
+        const user = await withGuest((await api('/auth/me')).user);
+        if (stopped) return;
+        apply(user);
+        setReady(true);
+      } catch {
+        if (stopped) return;
+        // Server uzoq javob bermasa sahifa baribir oçiladi, urinişlar davom etadi
+        if (attempt >= 5) setReady(true);
+        timer = setTimeout(() => void load(attempt + 1), Math.min(attempt, 5) * 1000);
+      }
+    };
+    void load(1);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
   }, []);
 
   // Til tanlovi akkauntga yoziladi (yangi akkauntda joriy til)
