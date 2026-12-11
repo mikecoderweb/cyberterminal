@@ -24,6 +24,7 @@ function useItems(owns: boolean) {
     { to: '/leaderboard', label: t('board.title'), icon: 'trophy' },
   ];
   const extra: Item[] = [
+    { to: '/roadmap', label: t('roadmap.nav'), icon: 'flag' },
     { to: '/careers', label: t('careers.nav'), icon: 'chart' },
     { to: '/teams', label: t('teams.nav'), icon: 'target' },
     { to: '/attacks', label: t('threats.nav'), icon: 'bug' },

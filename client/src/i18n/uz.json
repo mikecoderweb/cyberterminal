@@ -1,4 +1,25 @@
 {
+  "roadmap": {
+    "resources": "Bepul örganiş manbalari",
+    "certsTitle": "Qaysi sertifikatlarni olsa böladi",
+    "certsHint": "Pastdagi tartib: oson sertifikatdan qiyiniga. Sertifikat işni kafolatlamaydi, amaliy maşq ham kerak.",
+    "can": "U bilan nima qila olasiz",
+    "official": "Rasmiy sayt",
+    "junior": "Boşlovçi",
+    "middle": "Örta",
+    "senior": "Yuqori",
+    "nav": "Roadmap",
+    "title": "Kiberxavfsizlik roadmapi",
+    "intro": "Sohani tanlang va yöl xaritasi böyiça yuqoridan pastga yuring: nimani qaysi tartibda örganiş va qayerda maşq qiliş kerak.",
+    "stages": "{{n}} bosqiç",
+    "stage": "{{n}}-bosqiç",
+    "practice": "Maşq qiliş",
+    "certs": "Sertifikatlar",
+    "jobs": "Kasblar",
+    "back": "Hamma sohalar",
+    "start": "Şu yerdan boşlang",
+    "finish": "Marra"
+  },
   "start": {
     "title": "Yangi boşlayapsizmi?",
     "hint": "Şu uç qadamni tartib bilan bajaring. Oldindan heç narsa biliş şart emas.",

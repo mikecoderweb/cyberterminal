@@ -1,4 +1,25 @@
 {
+  "roadmap": {
+    "resources": "Free learning resources",
+    "certsTitle": "Certifications you can get",
+    "certsHint": "Listed from easier to harder. A certificate does not guarantee a job: you need hands-on practice too.",
+    "can": "What you can do with it",
+    "official": "Official site",
+    "junior": "Beginner",
+    "middle": "Intermediate",
+    "senior": "Advanced",
+    "nav": "Roadmap",
+    "title": "Cybersecurity roadmap",
+    "intro": "Pick a field and follow its map from top to bottom: what to learn, in which order, and where to practise.",
+    "stages": "{{n}} stages",
+    "stage": "Stage {{n}}",
+    "practice": "Practise",
+    "certs": "Certifications",
+    "jobs": "Jobs",
+    "back": "All fields",
+    "start": "Start here",
+    "finish": "Finish"
+  },
   "start": {
     "title": "New here?",
     "hint": "Follow these three steps in order. No experience needed.",

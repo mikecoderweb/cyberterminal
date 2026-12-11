@@ -22,6 +22,7 @@ const Quiz = lazy(() => import('./pages/Quiz'));
 const Threats = lazy(() => import('./pages/Threats'));
 const Teams = lazy(() => import('./pages/Teams'));
 const Careers = lazy(() => import('./pages/Careers'));
+const Roadmap = lazy(() => import('./pages/Roadmap'));
 const GroupsPage = lazy(() => import('./pages/GroupsPage'));
 const Live = lazy(() => import('./pages/Live'));
 const LiveRoom = lazy(() => import('./pages/LiveRoom'));
@@ -60,6 +61,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="attacks" element={<Threats />} />
             <Route path="teams" element={<Teams />} />
             <Route path="careers" element={<Careers />} />
+            <Route path="roadmap" element={<Roadmap />} />
             <Route path=":os" element={<Mission />} />
             <Route path=":os/recruit" element={<Recruit />} />
             <Route path="*" element={<NotFound />} />

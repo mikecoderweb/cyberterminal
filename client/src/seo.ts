@@ -63,6 +63,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "npm va Node.js mashqlari | CyberTerminal",
       "description": "npm init, install, run va audit buyruqlarini brauzerda mashq qilib örganing."
     },
+    "/roadmap": {
+      "title": "Kiberxavfsizlik roadmapi: hamma sohalar | CyberTerminal",
+      "description": "Pentest, SOC, veb xavfsizlik, forensika, bulut va boşqa sohalar uçun bosqiçma-bosqiç yöl xaritasi."
+    },
     "/careers": {
       "title": "IT va kiberxavfsizlik kasblari | CyberTerminal",
       "description": "Pentester, SOC analitik, DevOps va boşqa kasblar: nimani örganiş, qaysi toollar va buyruqlar kerak."
@@ -201,6 +205,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Learn npm and Node.js | CyberTerminal",
       "description": "Practise npm init, install, run and audit right in your browser."
     },
+    "/roadmap": {
+      "title": "Cybersecurity roadmap for every field | CyberTerminal",
+      "description": "Step-by-step roadmaps for pentesting, SOC, web security, forensics, cloud security and more."
+    },
     "/careers": {
       "title": "IT and cybersecurity careers | CyberTerminal",
       "description": "Pentester, SOC analyst, DevOps and more: what to learn and which tools and commands you need."
@@ -338,6 +346,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/npm": {
       "title": "npm и Node.js на практике | CyberTerminal",
       "description": "Практикуйте npm init, install, run и audit в браузере."
+    },
+    "/roadmap": {
+      "title": "Roadmap по кибербезопасности: все направления | CyberTerminal",
+      "description": "Пошаговые карты обучения: пентест, SOC, веб-безопасность, форензика, облака и другое."
     },
     "/careers": {
       "title": "Профессии в IT и кибербезопасности | CyberTerminal",
