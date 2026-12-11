@@ -1,5 +1,5 @@
 import { tint } from '../theme';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import Badges from '../components/Badges';
@@ -9,13 +9,14 @@ import DailyTasks from '../components/DailyTasks';
 import Icon from '../components/Icon';
 import OsLogo from '../components/OsLogo';
 import StartGuide from '../components/StartGuide';
-import TryTerminal from '../components/TryTerminal';
 import { countOf, keyOf, rankOf, sectionsOf, xpOf } from '../game';
 import { useAccount } from '../account';
 import type { Text } from '../content/recruit';
 import type { Progress } from '../progress';
 import { categoryOf, systems, type Category } from '../systems';
 import { isOS, type OS } from '../terminal/shell';
+
+const TryTerminal = lazy(() => import('../components/TryTerminal'));
 
 const categories: Category[] = ['systems', 'dev', 'security'];
 const filters = ['all', ...categories] as const;
@@ -128,7 +129,9 @@ function Welcome() {
           ))}
         </dl>
       </div>
-      <TryTerminal />
+      <Suspense fallback={<div className="min-h-80" />}>
+        <TryTerminal />
+      </Suspense>
     </section>
   );
 }

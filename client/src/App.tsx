@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAccount } from './account';
@@ -59,7 +59,11 @@ export default function App() {
       <main className={`page pt-5 pb-24 lg:pb-8 ${lesson ? 'lg:pt-4' : 'lg:pt-8'}`}>
         {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/50 p-3 text-sm text-red-300">{t('auth.notSaved')}</p>}
         {/* Progress kimniki ekani aniq bo'lgach sahifa chiziladi; akkaunt almashsa qaytadan boshlanadi */}
-        {ready && <Outlet key={user?.id ?? 'guest'} />}
+        {ready && (
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Outlet key={user?.id ?? 'guest'} />
+          </Suspense>
+        )}
         {ready && !username && !pathname.startsWith('/live') && pathname !== '/account' && (
           <p className="mt-8 text-center text-xs text-muted">
             {t('auth.guest')}{' '}

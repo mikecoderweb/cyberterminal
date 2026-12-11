@@ -1,7 +1,7 @@
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import { MotionConfig } from 'motion/react';
-import { StrictMode } from 'react';
+import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import './i18n';
@@ -9,24 +9,34 @@ import './index.css';
 import './theme';
 import { AccountProvider } from './account';
 import App from './App';
-import Account from './pages/Account';
-import Admin from './pages/Admin';
 import Home from './pages/Home';
-import Leaderboard from './pages/Leaderboard';
-import News from './pages/News';
-import NotFound from './pages/NotFound';
-import Notes from './pages/Notes';
-import Quiz from './pages/Quiz';
-import Threats from './pages/Threats';
-import Teams from './pages/Teams';
-import Careers from './pages/Careers';
-import GroupsPage from './pages/GroupsPage';
-import Live from './pages/Live';
-import LiveRoom from './pages/LiveRoom';
-import Mission from './pages/Mission';
-import Stats from './pages/Stats';
-import PublicProfile from './pages/PublicProfile';
-import Recruit from './pages/Recruit';
+
+// Sahifalar kerakli paytda yuklanadi: birinçi oçiliş yengil bölsin
+const Account = lazy(() => import('./pages/Account'));
+const Admin = lazy(() => import('./pages/Admin'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+const News = lazy(() => import('./pages/News'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const Notes = lazy(() => import('./pages/Notes'));
+const Quiz = lazy(() => import('./pages/Quiz'));
+const Threats = lazy(() => import('./pages/Threats'));
+const Teams = lazy(() => import('./pages/Teams'));
+const Careers = lazy(() => import('./pages/Careers'));
+const GroupsPage = lazy(() => import('./pages/GroupsPage'));
+const Live = lazy(() => import('./pages/Live'));
+const LiveRoom = lazy(() => import('./pages/LiveRoom'));
+const Mission = lazy(() => import('./pages/Mission'));
+const Stats = lazy(() => import('./pages/Stats'));
+const PublicProfile = lazy(() => import('./pages/PublicProfile'));
+const Recruit = lazy(() => import('./pages/Recruit'));
+
+// Deploy'dan keyin eski sahifadagi fayl nomlari yöqoladi: bir marta qayta yuklaymiz
+window.addEventListener('vite:preloadError', (event) => {
+  if (Date.now() - Number(sessionStorage.getItem('reloaded')) < 10_000) return;
+  sessionStorage.setItem('reloaded', String(Date.now()));
+  event.preventDefault();
+  window.location.reload();
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
