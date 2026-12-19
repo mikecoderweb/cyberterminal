@@ -2,7 +2,7 @@
 
 Kiberxavfsizlik va terminalni **brauzerda, o'yin orqali** o'rganish platformasi. Hamma narsa simulyatsiya: haqiqiy tizimga zarar yetmaydi.
 
-**Jonli sayt:** https://cyberterminal.onrender.com
+**Jonli sayt:** https://cyberterminal.uz
 
 ## Nima qila olasiz
 

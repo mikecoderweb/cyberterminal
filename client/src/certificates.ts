@@ -55,7 +55,7 @@ export function certificateText(t: TFunction, lang: string, index: number, owner
     dateLabel: t('profile.certDate'),
     date: new Date().toLocaleDateString(lang),
     siteLabel: t('profile.certPlatform'),
-    site: 'cyberterminal.onrender.com',
+    site: 'cyberterminal.uz',
     sample: sample ? t('profile.certSample') : undefined,
   };
 }
@@ -122,7 +122,7 @@ export function trackCertificateText(t: TFunction, lang: string, owner: TrackOwn
     dateLabel: t('profile.certDate'),
     date: new Date().toLocaleDateString(lang),
     siteLabel: t('profile.certPlatform'),
-    site: 'cyberterminal.onrender.com',
+    site: 'cyberterminal.uz',
     sample: sample ? t('profile.certSample') : undefined,
   };
 }
@@ -169,7 +169,7 @@ export function careerCertificateText(t: TFunction, lang: string, owner: CareerO
     dateLabel: t('profile.certDate'),
     date: new Date().toLocaleDateString(lang),
     siteLabel: t('profile.certPlatform'),
-    site: 'cyberterminal.onrender.com',
+    site: 'cyberterminal.uz',
     sample: sample ? t('profile.certSample') : undefined,
   };
 }

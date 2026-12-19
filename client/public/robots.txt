@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://cyberterminal.onrender.com/sitemap.xml
+Sitemap: https://cyberterminal.uz/sitemap.xml

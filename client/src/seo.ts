@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const SITE = 'https://cyberterminal.onrender.com';
+export const SITE = 'https://cyberterminal.uz';
 
 type Meta = { title: string; description: string };
 
