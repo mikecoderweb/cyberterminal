@@ -9,6 +9,7 @@ import Icon from '../components/Icon';
 import LessonHelp from '../components/LessonHelp';
 import OsLogo from '../components/OsLogo';
 import RankBar from '../components/RankBar';
+import ShareAchievement from '../components/ShareAchievement';
 import { systems } from '../systems';
 import { LESSON_XP, countOf, keyOf as keyFor, rankOf, sectionsOf, xpOf, isUnlocked } from '../game';
 import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '../content/recruit';
@@ -140,7 +141,7 @@ function Level({ os }: { os: OS }) {
           setMenu(false);
         }}
         aria-current={entry.id === item.id}
-        className="flex w-full cursor-pointer justify-between gap-2 rounded px-3 py-1.5 text-left text-sm hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-[current=true]:bg-neon/10 aria-[current=true]:text-neon"
+        className="flex w-full cursor-pointer justify-between gap-2 rounded px-3 py-1.5 text-left text-sm hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent aria-[current=true]:bg-neon/10 aria-[current=true]:text-neon"
       >
         <span className="flex min-w-0 items-center gap-2">{label}</span>
         {isDone(entry.id) ? <Icon name="check" className="size-4 text-neon" /> : !isOpen(entry.id) && <Icon name="lock" className="size-3.5" />}
@@ -351,10 +352,13 @@ function Level({ os }: { os: OS }) {
       </div>
       <AccessGranted reward={reward} />
       {certNotice && (
-        <div role="status" className="fixed right-4 bottom-20 left-4 z-20 flex sm:left-auto lg:bottom-4 items-center gap-3 rounded-lg border border-neon bg-panel px-4 py-3 shadow-lg">
-          <span aria-hidden className="text-xl">🎓</span>
-          <Link to="/account" className="font-bold text-neon underline">{username ? t(certNotice === 'track' ? 'certs.trackReady' : 'certs.ready') : t('certs.signInShort')} →</Link>
-          <button type="button" onClick={() => setCertNotice(false)} aria-label={t('certs.close')} className="cursor-pointer text-muted hover:text-neon">✕</button>
+        <div role="status" className="fixed right-4 bottom-20 left-4 z-20 flex flex-col gap-3 rounded-lg border border-neon bg-panel px-4 py-3 shadow-lg sm:left-auto sm:max-w-md lg:bottom-4">
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="text-xl">🎓</span>
+            <Link to="/account" className="font-bold text-neon underline">{username ? t(certNotice === 'track' ? 'certs.trackReady' : 'certs.ready') : t('certs.signInShort')} →</Link>
+            <button type="button" onClick={() => setCertNotice(false)} aria-label={t('certs.close')} className="ml-auto cursor-pointer text-muted hover:text-neon">✕</button>
+          </div>
+          <ShareAchievement text={t('share.text', { xp: xpOf(progress), n: progress.done.length })} />
         </div>
       )}
     </>

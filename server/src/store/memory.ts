@@ -6,6 +6,7 @@ export function memoryStore(): Store {
   const groups = new Map<string, Group>();
   const history = new Map<string, GameResult[]>();
   const quiz = new Map<string, QuizResult[]>();
+  const funnel: Record<string, Record<string, number>> = {};
   const notes = new Map<string, Note[]>();
   const copy = (user?: User) => (user ? structuredClone(user) : null);
   const byName = (name: string) => [...users.values()].find((u) => u.username.toLowerCase() === name.toLowerCase());
@@ -33,6 +34,11 @@ export function memoryStore(): Store {
       notes.set(userId, list.filter((n) => n.id !== id));
       return list.some((n) => n.id === id);
     },
+    hitFunnel: async (day, step) => {
+      const row = (funnel[day] ??= {});
+      row[step] = (row[step] ?? 0) + 1;
+    },
+    funnelDays: async (days) => Object.fromEntries(days.filter((day) => funnel[day]).map((day) => [day, { ...funnel[day] }])),
     addQuiz: async (userId, score, total) => {
       if (users.has(userId)) quiz.set(userId, [{ score, total, at: new Date() }, ...(quiz.get(userId) ?? [])].slice(0, MAX_QUIZ));
     },

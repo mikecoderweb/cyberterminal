@@ -82,7 +82,10 @@ export default function Mission() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={`block truncate font-semibold ${open ? '' : 'text-muted'}`}>{index + 1}. {t(`groups.${id}`)}</span>
-                      <span className="block text-sm text-muted">{t(finished ? 'track.done' : open ? 'track.active' : 'track.locked')} · {solved}/{tasks.length}</span>
+                      <span className="block text-sm text-muted">
+                        {/* Qulflangan bo'lim sababini aytadi: foydalanuvchi nima qilishni biladi */}
+                        {!open && index > 0 ? t('track.lockedBy', { name: t(`groups.${sections[index - 1].id}`) }) : `${t(finished ? 'track.done' : open ? 'track.active' : 'track.locked')} · ${solved}/${tasks.length}`}
+                      </span>
                     </span>
                     <Icon name="chevron" className={`size-4 text-muted transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </button>

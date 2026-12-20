@@ -3,6 +3,7 @@ import rateLimit from 'express-rate-limit';
 import { analytics } from '../analytics';
 import { createGroup, groupName } from '../groups';
 import { requireUser } from '../auth';
+import { lastDays } from '../funnel';
 import { hashPassword, validPassword, validUsername } from '../credentials';
 import type { Presence } from '../presence';
 import type { Store, User } from '../store/types';
@@ -28,6 +29,16 @@ export function adminRoutes(store: Store, secret: string, presence: Presence) {
 
   router.get('/analytics', async (_req, res) => {
     res.json(analytics(await store.statRows()));
+  });
+
+  /** Anonim tashrifchilar voronkasi (oxirgi 30 kun) + shu kunlardagi ro'yxatdan o'tganlar */
+  router.get('/funnel', async (_req, res) => {
+    const days = lastDays(30);
+    const counts = await store.funnelDays(days);
+    const signups = new Map(analytics(await store.statRows()).signups.map((d) => [d.day, d.count]));
+    res.json({
+      days: days.map((day) => ({ day, visit: counts[day]?.visit ?? 0, command: counts[day]?.command ?? 0, task: counts[day]?.task ?? 0, signup: signups.get(day) ?? 0 })),
+    });
   });
 
   router.get('/groups', async (_req, res) => {

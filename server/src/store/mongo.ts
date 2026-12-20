@@ -1,6 +1,7 @@
 import mongoose, { isValidObjectId } from 'mongoose';
 import { GroupModel } from '../models/group';
 import { NoteModel } from '../models/note';
+import { FunnelModel } from '../models/funnel';
 import { QuizModel } from '../models/quiz';
 import { UserModel } from '../models/user';
 import { MAX_HISTORY, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type GameResult, type Note, type Group, type Store, type User } from './types';
@@ -77,6 +78,15 @@ export const mongoStore: Store = {
     return row ? toNote(row) : null;
   },
   removeNote: async (userId, id) => isValidObjectId(id) && (await NoteModel.deleteOne({ _id: id, userId })).deletedCount > 0,
+  hitFunnel: async (day, step) => {
+    await FunnelModel.updateOne({ day, step }, { $inc: { count: 1 } }, { upsert: true });
+  },
+  funnelDays: async (days) => {
+    const rows = await FunnelModel.find({ day: { $in: days } }).lean<{ day: string; step: string; count: number }[]>();
+    const out: Record<string, Record<string, number>> = {};
+    for (const { day, step, count } of rows) (out[day] ??= {})[step] = count;
+    return out;
+  },
   addQuiz: async (userId, score, total) => {
     if (!isValidObjectId(userId)) return;
     await QuizModel.create({ userId, score, total });

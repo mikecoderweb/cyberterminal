@@ -5,7 +5,9 @@ import { useAccount } from './account';
 import BootScreen from './components/BootScreen';
 import { MobileNav, Sidebar } from './components/Nav';
 import NotesPanel from './components/NotesPanel';
+import SaveProgress from './components/SaveProgress';
 import TopBar from './components/TopBar';
+import { track } from './funnel';
 import { useSeo } from './seo';
 import { usePresence } from './presence';
 
@@ -25,6 +27,7 @@ export default function App() {
   const { ready, username, user, error } = useAccount();
   const { pathname } = useLocation();
   useSeo(pathname, i18n.language);
+  useEffect(() => track('visit'), []);
   usePresence(pathname, username ?? '');
   // Sahifa almashganda tepadan boshlanadi
   // Qavslar shart: yangi brauzerlarda scrollTo Promise qaytaradi, React esa uni tozalash funksiyasi deb chaqirib yiqiladi
@@ -86,6 +89,7 @@ export default function App() {
         )}
       </main>
       {ready && username && <NotesPanel />}
+      <SaveProgress />
     </div>
   );
 }

@@ -8,9 +8,8 @@ import Icon, { type IconName } from './Icon';
 import { rankOf, xpOf } from '../game';
 import LanguageSwitcher from './LanguageSwitcher';
 import LogoutButton from './LogoutButton';
-import ThemeToggle from './ThemeToggle';
 
-type Item = { to: string; label: string; icon: IconName };
+type Item = { to: string; label: string; icon: IconName; hint?: string };
 
 const lessonPaths = new RegExp(`^/(${systems.map((s) => s.id).join('|')})(/|$)`);
 
@@ -24,11 +23,11 @@ function useItems(owns: boolean) {
     { to: '/leaderboard', label: t('board.title'), icon: 'trophy' },
   ];
   const extra: Item[] = [
-    { to: '/roadmap', label: t('roadmap.nav'), icon: 'flag' },
-    { to: '/careers', label: t('careers.nav'), icon: 'chart' },
-    { to: '/teams', label: t('teams.nav'), icon: 'target' },
-    { to: '/attacks', label: t('threats.nav'), icon: 'bug' },
-    { to: '/news', label: t('news.nav'), icon: 'news' },
+    { to: '/roadmap', hint: t('nav.hint.roadmap'), label: t('roadmap.nav'), icon: 'flag' },
+    { to: '/careers', hint: t('nav.hint.careers'), label: t('careers.nav'), icon: 'chart' },
+    { to: '/teams', hint: t('nav.hint.teams'), label: t('teams.nav'), icon: 'target' },
+    { to: '/attacks', hint: t('nav.hint.attacks'), label: t('threats.nav'), icon: 'bug' },
+    { to: '/news', hint: t('nav.hint.news'), label: t('news.nav'), icon: 'news' },
     ...(user ? ([{ to: '/stats', label: t('stats.title'), icon: 'chart' }, { to: '/notes', label: t('notes.nav'), icon: 'note' }] as Item[]) : []),
     ...(owns ? ([{ to: '/groups', label: t('admin.tabs.groups'), icon: 'users' }] as Item[]) : []),
     ...(role === 'admin' ? ([{ to: '/admin', label: t('admin.title'), icon: 'settings' }] as Item[]) : []),
@@ -47,7 +46,7 @@ function Logo({ small }: { small?: boolean }) {
       <span className="grid size-8 place-items-center rounded-lg bg-neon text-bg">
         <Icon name="learn" className="size-4.5" />
       </span>
-      {!small && <span className="font-mono text-[15px] font-bold tracking-tight">Cyber<span className="text-neon">Terminal</span></span>}
+      {!small && <span className="font-mono text-[15px] font-bold tracking-tight">Cyber<span className="text-neon">Terminal</span><span aria-hidden className="cursor-blink text-neon">_</span></span>}
     </Link>
   );
 }
@@ -57,13 +56,19 @@ function Row({ item, rail }: { item: Item; rail?: boolean }) {
   return (
     <Link
       to={item.to}
-      title={rail ? item.label : undefined}
+      title={rail ? item.label : item.hint}
       aria-label={rail ? item.label : undefined}
       aria-current={active ? 'page' : undefined}
       className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${rail ? 'justify-center' : ''} ${active ? 'bg-raised text-ink shadow-[inset_3px_0_0_var(--color-neon)]' : 'text-muted hover:bg-raised/60 hover:text-ink'}`}
     >
       <Icon name={item.icon} />
-      {!rail && <span className="truncate">{item.label}</span>}
+      {!rail && (
+        <span className="min-w-0">
+          <span className="block truncate">{item.label}</span>
+          {/* Nom tushunarsiz bo'lsa, ostidagi qisqa izoh nima ekanini aytadi */}
+          {item.hint && <span className="line-clamp-2 text-xs leading-snug font-normal opacity-70">{item.hint}</span>}
+        </span>
+      )}
     </Link>
   );
 }
@@ -94,7 +99,7 @@ export function Sidebar({ owns, rail }: { owns: boolean; rail: boolean }) {
       </div>
       <nav aria-label={t('nav.menu')} className="flex-1 space-y-0.5 overflow-y-auto px-3">
         {main.map((item) => <Row key={item.to} item={item} rail={rail} />)}
-        <div className="mx-3 !my-3 border-t border-line" />
+        {rail ? <div className="mx-3 !my-3 border-t border-line" /> : <p className="px-3 !pt-4 !pb-1 font-mono text-[11px] tracking-wider text-muted uppercase">{t('nav.explore')}</p>}
         {extra.map((item) => <Row key={item.to} item={item} rail={rail} />)}
       </nav>
       <div className="space-y-3 p-3">
@@ -106,7 +111,6 @@ export function Sidebar({ owns, rail }: { owns: boolean; rail: boolean }) {
         )}
         <div className="flex items-center justify-center gap-2">
           {!rail && <LanguageSwitcher />}
-          <ThemeToggle />
         </div>
       </div>
       {user ? (
@@ -152,7 +156,6 @@ export function MobileNav({ owns }: { owns: boolean }) {
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur-md lg:hidden">
         <div className="mr-auto"><Logo /></div>
         <Streak />
-        <ThemeToggle />
         {user ? (
           <Link to="/account" aria-label={t('profile.settings')}><Avatar name={user.username} src={user.avatar} size={32} /></Link>
         ) : (

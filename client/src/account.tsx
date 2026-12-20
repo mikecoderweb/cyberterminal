@@ -1,3 +1,4 @@
+import { track } from './funnel';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { keyOf } from './game';
 import { guestComplete, guestHint, guestProgress, uploadGuest } from './guest';
@@ -152,6 +153,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       apply(null);
     },
     complete: (os, id, commands) => {
+      track('task');
       const key = keyOf(os, id);
       setProgress((p) => (p.done.includes(key) ? p : { ...p, done: [...p.done, key] }));
       if (username) send('/progress/complete', { os, id, commands });

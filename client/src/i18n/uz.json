@@ -27,10 +27,6 @@
     "bash": "Takrorlanadigan işlarni bitta skript bilan bajarasiz.",
     "nmap": "Tarmoq qanday işlaşini va uni qanday tekşirişni bilib olasiz."
   },
-  "theme": {
-    "light": "Yoruğ rejim",
-    "dark": "Qoronği rejim"
-  },
   "notFound": {
     "text": "Bunday sahifa yöq. Manzilni tekşiring yoki boş sahifaga qayting.",
     "home": "Boş sahifa"
@@ -47,7 +43,15 @@
   "nav": {
     "lessons": "Darslar",
     "more": "Yana",
-    "menu": "Menyu"
+    "menu": "Menyu",
+    "hint": {
+      "roadmap": "Qaysi sohani qanday örganiş",
+      "careers": "IT kasblari va kerakli könikmalar",
+      "teams": "Red, Blue va boşqa jamoalar",
+      "attacks": "Hujum turlari va himoya",
+      "news": "Kiberxavfsizlik yangiliklari"
+    },
+    "explore": "Köproq"
   },
   "home": {
     "resume": "Töxtagan joyingizdan",
@@ -59,15 +63,15 @@
     "systems": "Tizimlar",
     "dev": "Dasturlaş vositalari",
     "security": "Kiberxavfsizlik",
-    "startNow": "Boşlaş",
+    "startNow": "Birinçi darsni boşlaş",
     "browse": "Yönalişlarni köriş",
     "statTracks": "yönaliş",
     "statTasks": "vazifa",
     "statFree": "bepul",
     "tracks": "Yönalişlar",
     "tracksHint": "Özingizga kerakli yönalişni tanlang va birinçi darsdan boşlang.",
-    "title": "Terminalni egallang.\nTizimni himoya qiling.",
-    "subtitle": "Buyruqlarni örganing, missiyalarni bajaring va kiberxavfsizlik könikmalarini oşiring.",
+    "title": "Linux va kiberxavfsizlikni brauzerda örganing.",
+    "subtitle": "Hech narsa örnatmang. Bepul. Özbek tilida. Buyruqlarni yozing, missiyalarni bajaring, sertifikat oling.",
     "choose": "Operatsion tizimlar",
     "chooseHint": "Qaysi tizimda işlaşni xohlaysiz? Buyruqlari tizimga qarab farq qiladi.",
     "tools": "Qobiqlar va vositalar",
@@ -75,7 +79,11 @@
     "start": "Boşlaş",
     "continue": "Davom etiş",
     "completed": "Tugatildi",
-    "size": "{{m}} bölim · {{n}} vazifa"
+    "size": "{{m}} bölim · {{n}} vazifa",
+    "goalDone": "Bugungi maqsad bajarildi. Seriya: {{n}} kun",
+    "goalKeep": "Bugun 1 ta vazifa bajaring va {{n}} kunlik seriyani saqlang",
+    "goalStart": "Bugun 1 ta vazifa bajarib, seriyani boşlang",
+    "beginner": "Boşlovçi uçun"
   },
   "os": {
     "linux": "Serverlar va xavfsizlik mutaxassislarining asosiy tizimi.",
@@ -417,7 +425,7 @@
     }
   },
   "analytics": {
-    "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar kuzatilmaydi.",
+    "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar uçun faqat umumiy sonlar yiğiladi, kim ekani saqlanmaydi.",
     "users": "Öquvçilar",
     "activeDay": "24 soatda faol",
     "activeWeek": "7 kunda faol",
@@ -439,13 +447,23 @@
     "popular": "Eng köp bajarilgan vazifalar",
     "hints": "Eng köp yordam söralgan",
     "hintsNote": "Raqam: neçta öquvçi yordam oçgan.",
-    "empty": "Hozirça ma'lumot yöq."
+    "empty": "Hozirça ma'lumot yöq.",
+    "visitorFunnel": "Tashrifçilar voronkasi (30 kun)",
+    "visitorNote": "Har kişi har qadamda bir marta sanaladi (bir brauzer = bir kişi).",
+    "visitorSteps": {
+      "visit": "Saytga kirdi",
+      "command": "Birinçi buyruqni yozdi",
+      "task": "Birinçi vazifani yeçdi",
+      "signup": "Röyxatdan ötdi"
+    }
   },
   "try": {
     "title": "Hozir sinab köring",
-    "text": "Röyxatdan ötiş şart emas. Terminalga bosing va uçta buyruqni yozing.",
+    "text": "Buyruqni bosing, terminalga yoziladi. Keyin Enter bosing.",
     "welcome": "ls -a deb yozib Enter bosing",
-    "done": "Zör! Endi pastdan tizim tanlab, davom eting."
+    "done": "Zör! Birinçi darsni boşlaymiz.",
+    "insert": "Buyruqni terminalga yozish",
+    "cta": "Linux darsini boşlaş →"
   },
   "streak": {
     "label": "Ketma-ket kunlar",
@@ -879,7 +897,8 @@
     "xp": "Jami XP",
     "done": "Tugallangan",
     "active": "Oçiq",
-    "locked": "Qulflangan"
+    "locked": "Qulflangan",
+    "lockedBy": "Qulflangan: avval «{{name}}» bölimini tugating"
   },
   "presence": {
     "title": "Hozir saytda",
@@ -975,5 +994,15 @@
     "begin": "Boşlaş",
     "more": "Batafsil",
     "again": "Qaytadan"
+  },
+  "save": {
+    "title": "Progressingizni saqlang",
+    "text": "Siz allaqaçon {{n}} ta vazifani bajardingiz. Röyxatdan ötsangiz, ular yöqolmaydi va sertifikat olasiz. 1 daqiqa, bepul.",
+    "cta": "Röyxatdan ötiş",
+    "close": "Keyinroq"
+  },
+  "share": {
+    "label": "Ulaşing",
+    "text": "Men CyberTerminal'da {{n}} ta vazifani bajarib, {{xp}} XP töpladim. Brauzerda Linux va kiberxavfsizlikni örganing, bepul:"
   }
 }

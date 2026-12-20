@@ -6,7 +6,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import './i18n';
 import './index.css';
-import './theme';
 import { AccountProvider } from './account';
 import App from './App';
 import Home from './pages/Home';

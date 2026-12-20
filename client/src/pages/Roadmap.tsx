@@ -12,7 +12,7 @@ import { tint } from '../theme';
 type Lang = 'uz' | 'en' | 'ru';
 
 // Har sohaning öz rangi: röyxatdagi tartib böyiça aylanadi
-const colors = ['#4ade80', '#f43f5e', '#e879f9', '#facc15', '#ef4444', '#3b82f6', '#fb923c', '#22d3ee', '#a78bfa', '#2dd4bf'];
+const colors = ['#4ade80', '#f7607a', '#e879f9', '#facc15', '#f56565', '#5b94f8', '#fb923c', '#22d3ee', '#a78bfa', '#2dd4bf'];
 const colorOf = (map: Map) => colors[roadmaps.indexOf(map) % colors.length];
 const soft = (color: string, percent: number) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
 const order: Level[] = ['junior', 'middle', 'senior'];

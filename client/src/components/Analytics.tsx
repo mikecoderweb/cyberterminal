@@ -72,16 +72,24 @@ function Bars({ title, rows, max, note }: { title: string; rows: { label: string
   );
 }
 
+type Funnel = { days: { day: string; visit: number; command: number; task: number; signup: number }[] };
+
 export default function Analytics() {
   const { t, i18n } = useTranslation();
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
+  const [visitors, setVisitors] = useState<Funnel | null>(null);
 
   useEffect(() => {
     fetch('/api/admin/analytics')
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((body: Data) => setData(body))
       .catch(() => setFailed(true));
+    // Mehmonlar voronkasi alohida: yuklanmasa qolgan analitika baribir ko'rinadi
+    fetch('/api/admin/funnel')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((body: Funnel) => setVisitors(body))
+      .catch(() => undefined);
   }, []);
 
   if (failed) return <p role="alert" className="mt-6 text-red-400">{t('auth.errors.server')}</p>;
@@ -116,6 +124,13 @@ export default function Analytics() {
       <div className="grid gap-5 lg:grid-cols-2">
         <Columns title={t('analytics.signups')} data={data.signups} />
         <Columns title={t('analytics.completions')} data={data.completions} note={t('analytics.fromNow')} />
+        {visitors && (
+          <Bars
+            title={t('analytics.visitorFunnel')}
+            note={t('analytics.visitorNote')}
+            rows={(['visit', 'command', 'task', 'signup'] as const).map((key) => ({ label: t(`analytics.visitorSteps.${key}`), value: visitors.days.reduce((sum, d) => sum + d[key], 0) }))}
+          />
+        )}
         <Bars
           title={t('analytics.funnel')}
           max={funnel.registered}

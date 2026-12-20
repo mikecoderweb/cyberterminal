@@ -27,10 +27,6 @@
     "bash": "Automate repetitive work with a single script.",
     "nmap": "See how networks work and how to check them."
   },
-  "theme": {
-    "light": "Light mode",
-    "dark": "Dark mode"
-  },
   "notFound": {
     "text": "This page does not exist. Check the address or go back home.",
     "home": "Home"
@@ -47,7 +43,15 @@
   "nav": {
     "lessons": "Lessons",
     "more": "More",
-    "menu": "Menu"
+    "menu": "Menu",
+    "hint": {
+      "roadmap": "How to learn each field",
+      "careers": "IT jobs and the skills they need",
+      "teams": "Red, Blue and other teams",
+      "attacks": "Attack types and defence",
+      "news": "Cybersecurity news"
+    },
+    "explore": "Explore"
   },
   "home": {
     "resume": "Pick up where you left off",
@@ -59,15 +63,15 @@
     "systems": "Systems",
     "dev": "Developer tools",
     "security": "Cybersecurity",
-    "startNow": "Start learning",
+    "startNow": "Start the first lesson",
     "browse": "Browse tracks",
     "statTracks": "tracks",
     "statTasks": "tasks",
     "statFree": "free",
     "tracks": "Tracks",
     "tracksHint": "Pick a track and start with the first lesson.",
-    "title": "Master the terminal.\nDefend the system.",
-    "subtitle": "Learn commands, complete missions and build your cybersecurity skills.",
+    "title": "Learn Linux and cybersecurity in your browser.",
+    "subtitle": "Install nothing. Free. Type commands, finish missions, earn certificates.",
     "choose": "Operating systems",
     "chooseHint": "Pick the system you work on. Commands differ from one to another.",
     "tools": "Shells and tools",
@@ -75,7 +79,11 @@
     "start": "Start",
     "continue": "Continue",
     "completed": "Completed",
-    "size": "{{m}} modules · {{n}} tasks"
+    "size": "{{m}} modules · {{n}} tasks",
+    "goalDone": "Today's goal done. Streak: {{n}} days",
+    "goalKeep": "Solve 1 task today to keep your {{n}}-day streak",
+    "goalStart": "Solve 1 task today to start a streak",
+    "beginner": "For beginners"
   },
   "os": {
     "linux": "The main system for servers and security specialists.",
@@ -417,7 +425,7 @@
     }
   },
   "analytics": {
-    "scope": "Admins are not counted. Guests are not tracked.",
+    "scope": "Admins are not counted. For guests only totals are collected, never who they are.",
     "users": "Learners",
     "activeDay": "Active in 24h",
     "activeWeek": "Active in 7 days",
@@ -439,13 +447,23 @@
     "popular": "Most completed tasks",
     "hints": "Most hinted challenges",
     "hintsNote": "Number of learners who opened a hint.",
-    "empty": "No data yet."
+    "empty": "No data yet.",
+    "visitorFunnel": "Visitor funnel (30 days)",
+    "visitorNote": "Each person is counted once per step (one browser = one person).",
+    "visitorSteps": {
+      "visit": "Visited the site",
+      "command": "Typed a first command",
+      "task": "Solved a first task",
+      "signup": "Signed up"
+    }
   },
   "try": {
     "title": "Try it now",
-    "text": "No sign-up needed. Click the terminal and type three commands.",
+    "text": "Click a command to type it, then press Enter.",
     "welcome": "type ls -a and press Enter",
-    "done": "Great! Now pick a system below and continue."
+    "done": "Nice! Let's start the first lesson.",
+    "insert": "Type this command in the terminal",
+    "cta": "Start the Linux course →"
   },
   "streak": {
     "label": "Day streak",
@@ -879,7 +897,8 @@
     "xp": "Total XP",
     "done": "Completed",
     "active": "Open",
-    "locked": "Locked"
+    "locked": "Locked",
+    "lockedBy": "Locked: finish “{{name}}” first"
   },
   "presence": {
     "title": "On the site now",
@@ -975,5 +994,15 @@
     "begin": "Start",
     "more": "Learn more",
     "again": "Try again"
+  },
+  "save": {
+    "title": "Save your progress",
+    "text": "You have already solved {{n}} tasks. Sign up so they are never lost and you can earn certificates. 1 minute, free.",
+    "cta": "Sign up",
+    "close": "Later"
+  },
+  "share": {
+    "label": "Share",
+    "text": "I solved {{n}} tasks and earned {{xp}} XP on CyberTerminal. Learn Linux and cybersecurity in your browser, free:"
   }
 }

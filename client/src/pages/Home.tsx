@@ -8,6 +8,7 @@ import CertificateShowcase from '../components/CertificateShowcase';
 import DailyTasks from '../components/DailyTasks';
 import Icon from '../components/Icon';
 import OsLogo from '../components/OsLogo';
+import SkyMap from '../components/SkyMap';
 import StartGuide from '../components/StartGuide';
 import { countOf, keyOf, rankOf, sectionsOf, xpOf } from '../game';
 import { useAccount } from '../account';
@@ -21,6 +22,8 @@ const TryTerminal = lazy(() => import('../components/TryTerminal'));
 const categories: Category[] = ['systems', 'dev', 'security'];
 const filters = ['all', ...categories] as const;
 const find = (id: OS) => systems.find((s) => s.id === id)!;
+/** Noldan boshlovchi uchun mos yo'nalishlar: yangi odam qayerdan boshlashni darrov ko'radi */
+const BEGINNER: OS[] = ['linux', 'netbasics', 'git', 'python'];
 
 /** Oxirgi yechilgan vazifaning yo'nalishi; u tugagan bo'lsa boshlab qo'yilgan boshqasi */
 function resumeOf(progress: Progress): OS | undefined {
@@ -39,6 +42,7 @@ function Bar({ value, color }: { value: number; color?: string }) {
 /** Qaytgan o'quvchi uchun: bitta bosishda to'xtagan joyidan davom etadi */
 function Resume({ os, progress }: { os: OS; progress: Progress }) {
   const { t, i18n } = useTranslation();
+  const { user } = useAccount();
   const lang = i18n.language as keyof Text;
   const system = find(os);
   const { done, total } = countOf(progress, os);
@@ -58,6 +62,13 @@ function Resume({ os, progress }: { os: OS; progress: Progress }) {
           </p>
         </div>
       </div>
+      {/* Kunlik maqsad: bugun kamida bitta vazifa. Seriya shu bilan saqlanadi */}
+      {user && (
+        <p className={`mt-4 flex items-center gap-2 text-sm font-semibold ${user.doneToday ? 'text-orange-400' : 'text-muted'}`}>
+          <span aria-hidden>🔥</span>
+          {user.doneToday ? t('home.goalDone', { n: user.streak }) : user.streak > 0 ? t('home.goalKeep', { n: user.streak }) : t('home.goalStart')}
+        </p>
+      )}
       <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
         <div className="flex min-w-40 flex-1 items-center gap-3">
           <Bar value={(done / total) * 100} />
@@ -112,12 +123,13 @@ function Welcome() {
     ['100%', t('home.statFree')],
   ] as const;
   return (
-    <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-2 xl:grid-cols-2 xl:gap-12 xl:py-6">
+    <section className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-2 xl:grid-cols-2 xl:gap-12 xl:py-6">
+      <SkyMap />
       <div>
         <h1 className="text-4xl leading-[1.1] font-bold whitespace-pre-line sm:text-5xl">{t('home.title')}</h1>
         <p className="mt-5 max-w-lg text-muted sm:text-lg">{t('home.subtitle')}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link to="/linux" className="btn btn-primary !px-5 !py-3">{t('home.startNow')}</Link>
+          <Link to="/linux/recruit?task=pwd" className="btn btn-primary !px-5 !py-3">{t('home.startNow')}</Link>
           <a href="#tracks" className="btn btn-secondary !px-5 !py-3">{t('home.browse')}</a>
         </div>
         <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-3">
@@ -153,11 +165,16 @@ function Track({ id, progress }: { id: OS; progress: Progress }) {
           <span className="block truncate text-sm text-muted">{t('home.size', { m: sectionsOf(id).length, n: total })}</span>
         </span>
       </span>
-      <span className="mt-auto flex items-center gap-3">
-        <Bar value={percent} />
-        <span className="text-sm text-muted tabular-nums">{percent}%</span>
-        {done > 0 && done < total && <span className="text-sm font-semibold text-neon">{t('home.continue')}</span>}
-      </span>
+      {/* Boshlanmagan yo'nalishda "0%" chizig'i keraksiz shovqin: faqat o'tilayotganda ko'rsatiladi */}
+      {done > 0 ? (
+        <span className="mt-auto flex items-center gap-3">
+          <Bar value={percent} />
+          <span className="text-sm text-muted tabular-nums">{percent}%</span>
+          {done < total && <span className="text-sm font-semibold text-neon">{t('home.continue')}</span>}
+        </span>
+      ) : (
+        BEGINNER.includes(id) && <span className="mt-auto w-fit rounded-full border border-neon/40 bg-neon/10 px-2.5 py-0.5 text-xs font-semibold text-neon">{t('home.beginner')}</span>
+      )}
     </Link>
   );
 }
@@ -186,8 +203,6 @@ export default function Home() {
           <StartGuide />
         </>
       )}
-
-      <CareerPaths />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 2xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:gap-8">
         <section id="tracks" className="scroll-mt-20" aria-labelledby="tracks-title">
@@ -239,6 +254,9 @@ export default function Home() {
           )}
         </aside>
       </div>
+
+      {/* Kasb yo'llari yo'nalishlar ro'yxatidan keyin: avval nimadan boshlashni tanlash, keyin uzoq reja */}
+      <CareerPaths />
 
       <CertificateShowcase />
     </div>

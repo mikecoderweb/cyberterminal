@@ -10,6 +10,7 @@ import { liveRoutes } from './routes/live';
 import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
 import { profileRoutes, publicProfileRoutes } from './routes/profile';
+import { funnelRoutes } from './routes/funnel';
 import { presenceRoutes } from './routes/presence';
 import { createPresence } from './presence';
 import { noteRoutes } from './routes/notes';
@@ -50,6 +51,7 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   });
   const presence = createPresence();
   app.use('/api/presence', presenceRoutes(store, secret, presence));
+  app.use('/api/funnel', funnelRoutes(store));
   app.use('/api/auth/oauth', oauthRoutes(store, secret, oauth));
   app.use('/api/auth', authRoutes(store, secret));
   app.use('/api/progress', progressRoutes(store, secret));

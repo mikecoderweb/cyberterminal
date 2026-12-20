@@ -10,7 +10,7 @@ export type Team = { id: string; name: string; color: string; role: Text; what: 
 
 export const teams: Team[] = [
   {
-    id: 'red', name: 'Red Team', color: '#ef4444',
+    id: 'red', name: 'Red Team', color: '#f56565',
     role: t('Hujumçilar', 'Attackers', 'Атакующие'),
     what: t('Yozma ruxsat bilan haqiqiy xakerdek hujum qiladi va himoyadagi teşiklarni jinoyatçidan oldin topadi.', 'With written permission, attacks like a real hacker to find the holes before criminals do.', 'С письменного разрешения атакует как настоящий хакер и находит дыры раньше преступников.'),
     tasks: l(
@@ -25,7 +25,7 @@ export const teams: Team[] = [
     tracks: ['linux', 'nmap', 'osint', 'webfuzz', 'hydra', 'burp', 'metasploit', 'owasp'],
   },
   {
-    id: 'blue', name: 'Blue Team', color: '#3b82f6',
+    id: 'blue', name: 'Blue Team', color: '#5b94f8',
     role: t('Himoyaçilar', 'Defenders', 'Защитники'),
     what: t('Tizimni kunu tun himoya qiladi: hujumni payqaydi, töxtatadi va oqibatini tuzatadi.', 'Protects systems around the clock: spots attacks, stops them and repairs the damage.', 'Круглосуточно защищает системы: замечает атаки, останавливает и устраняет последствия.'),
     tasks: l(

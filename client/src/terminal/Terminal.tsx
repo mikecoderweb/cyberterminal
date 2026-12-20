@@ -2,6 +2,7 @@ import { FitAddon } from '@xterm/addon-fit';
 import { Terminal as XTerm } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
 import { useEffect, useRef } from 'react';
+import { track } from '../funnel';
 import { isWindows } from './core';
 import { complete, execute, promptText, type OS, type Result, type Shell } from './shell';
 
@@ -13,12 +14,12 @@ type Props = {
   onEmptyEnter: () => boolean;
   /** Bosh sahifadagi kichik terminal: sahifani o'ziga tortmaydi va pastroq */
   compact?: boolean;
-  /** Tashqaridan terminalga matn yozish uchun (masalan, "buyruqni qo'yish" tugmasi) */
+  /** Tashqaridan terminalga matn yoki tugma yuborish uchun (masalan, "buyruqni qo'yish" tugmasi) */
   inject?: { current: ((text: string) => void) | null };
 };
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
-  linux: { title: 'agent@cyber: ~', background: '#030605', foreground: '#d8f5e6', cursor: '#39ff88', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
+  linux: { title: 'agent@cyber: ~', background: '#030605', foreground: '#d8f5e6', cursor: '#9fef00', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
   macos: { title: 'agent — -zsh — 80×24', background: '#1e1e1e', foreground: '#f2f2f2', cursor: '#cbd5e1', banner: 'Last login: Sat Dec  5 21:45:02 on ttys000\n' },
   windows: { title: 'Command Prompt', background: '#0c0c0c', foreground: '#cccccc', cursor: '#cccccc', banner: 'Microsoft Windows [Version 10.0.26100.1]\n(c) Microsoft Corporation. All rights reserved.\n' },
   soc: { title: 'analyst@soc: ~ (logs)', background: '#10160a', foreground: '#ecf6d9', cursor: '#84cc16', banner: 'SOC log lab (simulated): grep, awk, sort, uniq, iptables\n' },
@@ -49,6 +50,12 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
   git: { title: 'agent@cyber: ~/project (git)', background: '#14110f', foreground: '#f1e9e2', cursor: '#fb923c', banner: 'Git practice sandbox (simulated)\n' },
   powershell: { title: 'Windows PowerShell', background: '#012456', foreground: '#eeedf0', cursor: '#fedb4c', banner: 'Windows PowerShell (simulated)\nCopyright (C) Microsoft Corporation. All rights reserved.\n' },
 };
+
+/** [yozuv, terminalga yuboriladigan belgi/ketma-ketlik] */
+const QUICK: [string, string][] = [
+  ['Tab', '\t'], ['Ctrl+C', '\x03'], ['↑', '\x1b[A'], ['↓', '\x1b[B'], ['←', '\x1b[D'], ['→', '\x1b[C'],
+  ['|', '|'], ['/', '/'], ['-', '-'], ['~', '~'], ['.', '.'], ['*', '*'], ['>', '>'], ['"', '"'], ['Enter', '\r'],
+];
 
 export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, compact, inject }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -115,6 +122,7 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
       if (!typed.trim() && !shell.session && emptyEnter.current()) return;
       set(typed);
       term.write('\r\n');
+      if (typed.trim()) track('command');
       const result = execute(shell, typed);
       cursor = shell.history.length;
       if (result.clear) clear();
@@ -181,7 +189,8 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
     write(`\x1b[90m${greeting.current}\x1b[0m`);
     fresh();
 
-    const input = term.onData((data) => {
+    // Klaviatura ham, ekrandagi tez tugmalar ham shu yagona yo'ldan o'tadi
+    const feed = (data: string) => {
       if (Object.hasOwn(keys, data)) keys[data]();
       else if (!data.startsWith('\x1b')) {
         // Joylashtirilgan bir necha qator ketma-ket bajariladi; boshqa boshqaruv belgilari tashlanadi
@@ -191,9 +200,10 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
           if (text) insert(text);
         });
       }
-    });
-    if (inject) inject.current = (text) => {
-      insert(text);
+    };
+    const input = term.onData(feed);
+    if (inject) inject.current = (data) => {
+      feed(data);
       term.focus();
     };
     if (!compact) term.focus();
@@ -214,6 +224,23 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
         {isWindows(shell.os) && <span aria-hidden className="ml-auto tracking-[0.6em]">—□✕</span>}
       </div>
       <div ref={box} className={compact ? 'h-56 p-3 lg:h-64' : 'h-[55dvh] min-h-64 p-3 md:h-[28rem] xl:h-[max(22rem,calc(100dvh-15rem))]'} />
+      {/* Telefon klaviaturasida bu belgilar yo'q yoki yashirin: tez tugmalar (kompyuterda ko'rinmaydi) */}
+      {inject && !compact && (
+        <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 bg-white/[0.03] p-2 lg:hidden" role="toolbar" aria-label="Terminal keys">
+          {QUICK.map(([label, data]) => (
+            <button
+              key={label}
+              type="button"
+              // Tugma fokusni olmasin: telefon klaviaturasi yopilib ketmaydi
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => inject.current?.(data)}
+              className="min-w-10 shrink-0 cursor-pointer rounded-md border border-white/15 bg-white/[0.06] px-3 py-1.5 font-mono text-sm text-white active:bg-white/20"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

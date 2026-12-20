@@ -76,6 +76,10 @@ export interface Store {
   statRows(): Promise<StatRow[]>;
   /** Yangi nom band bo'lsa 'taken' */
   updateProfile(id: string, patch: ProfilePatch): Promise<User | 'taken' | null>;
+  /** Anonim voronka: shu kun va qadam sanog'ini bittaga oshiradi */
+  hitFunnel(day: string, step: string): Promise<void>;
+  /** day -> qadam -> son (faqat berilgan kunlar) */
+  funnelDays(days: string[]): Promise<Record<string, Record<string, number>>>;
   ready(): boolean;
   findByName(username: string): Promise<User | null>;
   findById(id: string): Promise<User | null>;
