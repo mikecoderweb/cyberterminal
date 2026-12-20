@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { createApp } from './app';
 import { memoryStore } from './store/memory';
+import { PAGES, TRACKS } from './web';
 
 const dir = mkdtempSync(join(tmpdir(), 'ct-web-'));
 mkdirSync(join(dir, 'assets'));
@@ -34,6 +35,23 @@ test('production: serves the site, keeps API errors as JSON, nothing outside the
   assert.ok(!(await missing.text()).includes('CyberTerminal'));
   for (const path of ['/..%2fct-outside.txt', '/assets/..%2f..%2fct-outside.txt']) assert.ok(!(await (await fetch(base + path)).text()).includes('outside'), path);
   assert.equal((await fetch(`${base}/api/admin/ip`)).status, 401);
+});
+
+test('unknown pages get a real 404 (still the app shell), known pages 200', async () => {
+  for (const path of ['/nopage', '/linux/nope', '/a/b/c', '/profile']) {
+    const res = await fetch(base + path);
+    assert.equal(res.status, 404, path);
+    assert.match(await res.text(), /CyberTerminal/);
+  }
+  for (const path of ['/', '/linux', '/linux/recruit', '/live/123456', '/u/someone', '/admin', '/quiz']) assert.equal((await fetch(base + path)).status, 200, path);
+});
+
+test('server page list matches the client routes and tracks', () => {
+  const systems = readFileSync(new URL('../../client/src/systems.ts', import.meta.url), 'utf8');
+  assert.deepEqual([...systems.matchAll(/\bid: '([a-z0-9]+)'/g)].map((m) => m[1]).sort(), [...TRACKS].sort());
+  const main = readFileSync(new URL('../../client/src/main.tsx', import.meta.url), 'utf8');
+  const paths = [...main.matchAll(/<Route path="([a-z]+)"/g)].map((m) => m[1]).filter((p) => p !== 'u');
+  for (const p of paths) assert.ok(PAGES.includes(p), p);
 });
 
 test('behind three proxies the limiter key is the real client, whatever the client forges', async () => {
