@@ -147,6 +147,7 @@
     "task": "Vazifa",
     "done": "Bajarildi!",
     "next": "Keyingisi",
+    "insertCmd": "Buyruqni yozib qö'yiş",
     "reset": "Qaytadan",
     "hint": "Yordam",
     "wrongFlag": "Flag notöğri.",

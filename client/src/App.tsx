@@ -9,8 +9,17 @@ import TopBar from './components/TopBar';
 import { useSeo } from './seo';
 import { usePresence } from './presence';
 
+// Yuklanish animatsiyasi faqat eng birinchi kirishda; keyin sayt darrov ochiladi
+function seenBoot() {
+  try {
+    return localStorage.getItem('booted') === '1' || sessionStorage.getItem('booted') === '1';
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
-  const [booted, setBooted] = useState(() => sessionStorage.getItem('booted') === '1');
+  const [booted, setBooted] = useState(() => seenBoot());
 
   const { t, i18n } = useTranslation();
   const { ready, username, user, error } = useAccount();
@@ -40,7 +49,12 @@ export default function App() {
     return (
       <BootScreen
         onDone={() => {
-          sessionStorage.setItem('booted', '1');
+          try {
+            localStorage.setItem('booted', '1');
+            sessionStorage.setItem('booted', '1');
+          } catch {
+            // Saqlash yopiq bo'lsa ham sayt ochiladi
+          }
           setBooted(true);
         }}
       />

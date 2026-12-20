@@ -147,6 +147,7 @@
     "task": "Task",
     "done": "Completed!",
     "next": "Next",
+    "insertCmd": "Type the command for me",
     "reset": "Restart",
     "hint": "Hint",
     "wrongFlag": "Wrong flag.",

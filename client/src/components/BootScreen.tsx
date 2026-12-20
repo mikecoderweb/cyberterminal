@@ -10,7 +10,7 @@ export default function BootScreen({ onDone }: { onDone: () => void }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = setTimeout(
       () => (count < lines.length ? setCount(count + 1) : onDone()),
-      reduced ? 0 : 450,
+      reduced ? 0 : 200,
     );
     return () => clearTimeout(timer);
   }, [count, lines.length, onDone]);

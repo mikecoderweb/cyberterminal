@@ -13,6 +13,8 @@ type Props = {
   onEmptyEnter: () => boolean;
   /** Bosh sahifadagi kichik terminal: sahifani o'ziga tortmaydi va pastroq */
   compact?: boolean;
+  /** Tashqaridan terminalga matn yozish uchun (masalan, "buyruqni qo'yish" tugmasi) */
+  inject?: { current: ((text: string) => void) | null };
 };
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
@@ -48,7 +50,7 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
   powershell: { title: 'Windows PowerShell', background: '#012456', foreground: '#eeedf0', cursor: '#fedb4c', banner: 'Windows PowerShell (simulated)\nCopyright (C) Microsoft Corporation. All rights reserved.\n' },
 };
 
-export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, compact }: Props) {
+export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, compact, inject }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const handler = useRef(onCommand);
   handler.current = onCommand;
@@ -190,9 +192,14 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
         });
       }
     });
+    if (inject) inject.current = (text) => {
+      insert(text);
+      term.focus();
+    };
     if (!compact) term.focus();
 
     return () => {
+      if (inject) inject.current = null;
       input.dispose();
       observer.disconnect();
       term.dispose();

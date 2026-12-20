@@ -1,6 +1,6 @@
 import { tint } from '../theme';
 import { motion } from 'motion/react';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 import { useAccount } from '../account';
@@ -64,6 +64,9 @@ function Level({ os }: { os: OS }) {
   const solved = isDone(item.id);
   const hintsUsed = progress.hints[key] ?? 0;
   const doneCount = countOf(progress, os).done;
+  // Yo'nalishda hali hech narsa bajarilmagan bo'lsa, birinchi qadamda buyruqni bir bosishda yozib beramiz
+  const firstLesson = doneCount === 0;
+  const typeIn = useRef<((text: string) => void) | null>(null);
   // Yozuvlar paneli hozirgi dars bilan bog'lanadi
   const noteLesson = 'command' in item ? item.command : item.title[lang];
   useEffect(() => {
@@ -318,7 +321,12 @@ function Level({ os }: { os: OS }) {
           </div>
 
           <div className="min-w-0 space-y-3">
-          <Terminal key={`${item.id}-${attempt}`} shell={shell} welcome={t('task.welcome')} onCommand={onCommand} onEmptyEnter={goNext} />
+          {firstLesson && !solved && 'command' in item && (
+            <button type="button" onClick={() => typeIn.current?.(item.command)} className="btn btn-secondary w-full sm:w-auto">
+              ⌨ {t('task.insertCmd')}: <span className="font-mono">{item.command}</span>
+            </button>
+          )}
+          <Terminal key={`${item.id}-${attempt}`} inject={typeIn} shell={shell} welcome={t('task.welcome')} onCommand={onCommand} onEmptyEnter={goNext} />
 
           {/* Yechilgach natija va keyingi qadam terminal ostida turadi */}
           {(solved || hasNext) && (
