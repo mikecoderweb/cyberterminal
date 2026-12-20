@@ -10,7 +10,7 @@ import { PAGES, TRACKS } from './web';
 
 const dir = mkdtempSync(join(tmpdir(), 'ct-web-'));
 mkdirSync(join(dir, 'assets'));
-writeFileSync(join(dir, 'index.html'), '<!doctype html><title>CyberTerminal</title>');
+writeFileSync(join(dir, 'index.html'), '<!doctype html><html><head><title>CyberTerminal</title><meta name="description" content="x" /><meta property="og:title" content="x" /><link rel="canonical" href="https://cyberterminal.uz/" /></head><body></body></html>');
 writeFileSync(join(dir, 'assets', 'app.js'), 'export {}');
 writeFileSync(join(dir, '..', 'ct-outside.txt'), 'outside');
 
@@ -44,6 +44,23 @@ test('unknown pages get a real 404 (still the app shell), known pages 200', asyn
     assert.match(await res.text(), /CyberTerminal/);
   }
   for (const path of ['/', '/linux', '/linux/recruit', '/live/123456', '/u/someone', '/admin', '/quiz']) assert.equal((await fetch(base + path)).status, 200, path);
+});
+
+test('every page gets its own title, description and canonical in the raw HTML', async () => {
+  const linux = await (await fetch(`${base}/linux`)).text();
+  assert.match(linux, /<title>Linux terminal buyruqlari[^<]*<\/title>/);
+  assert.match(linux, /<link rel="canonical" href="https:\/\/cyberterminal\.uz\/linux" \/>/);
+  assert.match(linux, /"@type":"Course"/);
+  assert.match(linux, /BreadcrumbList/);
+  assert.ok(!linux.includes('noindex'));
+  const home = await (await fetch(`${base}/`)).text();
+  assert.match(home, /href="https:\/\/cyberterminal\.uz\/" \/>/);
+  assert.ok(!home.includes('Course'));
+  for (const path of ['/nopage', '/admin', '/live/123456', '/u/someone']) {
+    const body = await (await fetch(base + path)).text();
+    assert.match(body, /noindex/, path);
+    assert.ok(!body.includes('canonical'), path);
+  }
 });
 
 test('server page list matches the client routes and tracks', () => {
