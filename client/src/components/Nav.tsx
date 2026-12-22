@@ -20,7 +20,6 @@ function useItems() {
   const main: Item[] = [
     { to: '/', label: t('nav.lessons'), icon: 'book' },
     { to: '/quiz', label: t('quiz.nav'), icon: 'circle' },
-    { to: '/leaderboard', label: t('board.title'), icon: 'trophy' },
   ];
   const extra: Item[] = [
     { to: '/commands', hint: t('nav.hint.commands'), label: t('cmd.nav'), icon: 'search' },

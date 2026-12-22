@@ -119,7 +119,6 @@ export const mongoStore: Store = {
     isValidObjectId(id) ? toUser(await UserModel.findByIdAndUpdate(id, { passwordHash, $inc: { sessionVersion: 1 } }, { new: true }).lean<Row>()) : null,
   list: async (limit) => (await UserModel.find().sort({ createdAt: -1 }).limit(limit).lean<Row[]>()).map((row) => toUser(row)!),
   count: () => UserModel.countDocuments(),
-  countAbove: (xp) => UserModel.countDocuments({ xp: { $gt: xp } }),
   resetProgress: async (id) => isValidObjectId(id) && (await UserModel.updateOne({ _id: id }, { done: [], hints: {}, xp: 0, log: [] })).matchedCount > 0,
   remove: async (id) => isValidObjectId(id) && (await UserModel.deleteOne({ _id: id })).deletedCount > 0,
   setRole: async (username, role) => (await UserModel.updateOne({ nameKey: username.toLowerCase() }, { role })).matchedCount > 0,
@@ -152,13 +151,5 @@ export const mongoStore: Store = {
   topDaily: async (day, limit) => {
     const rows = await UserModel.find({ 'daily.day': day, publicProfile: true, role: { $ne: 'admin' } }, { username: 1, daily: 1, _id: 0 }).sort({ 'daily.at': 1 }).limit(limit).lean<{ username: string; daily: { at: Date } }[]>();
     return rows.map(({ username, daily }) => ({ username, at: daily.at }));
-  },
-  topPublic: async (limit) => {
-    const rows = await UserModel.find({ publicProfile: true, role: { $ne: 'admin' } }, { username: 1, xp: 1, _id: 0 }).sort({ xp: -1, createdAt: 1 }).limit(limit).lean<{ username: string; xp: number }[]>();
-    return rows.map(({ username, xp }) => ({ username, xp }));
-  },
-  top: async (limit) => {
-    const rows = await UserModel.find({}, { username: 1, xp: 1, _id: 0 }).sort({ xp: -1, createdAt: 1 }).limit(limit).lean<{ username: string; xp: number }[]>();
-    return rows.map(({ username, xp }) => ({ username, xp }));
   },
 };

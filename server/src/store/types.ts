@@ -71,15 +71,11 @@ export interface Store {
   addDone(id: string, key: string): Promise<User | null>;
   setHint(id: string, key: string, count: number): Promise<User | null>;
   setXp(id: string, xp: number): Promise<void>;
-  top(limit: number): Promise<{ username: string; xp: number }[]>;
-  /** Faqat profilini ochiq qilganlar (adminlarsiz): hammaga ko'rsatiladi */
   setDaily(id: string, day: number, at: Date): Promise<void>;
   topDaily(day: number, limit: number): Promise<{ username: string; at: Date }[]>;
-  topPublic(limit: number): Promise<{ username: string; xp: number }[]>;
   /** Yangi ro'yxatdan o'tganlar birinchi */
   list(limit: number): Promise<User[]>;
   count(): Promise<number>;
-  countAbove(xp: number): Promise<number>;
   resetProgress(id: string): Promise<boolean>;
   remove(id: string): Promise<boolean>;
   setRole(username: string, role: Role): Promise<boolean>;

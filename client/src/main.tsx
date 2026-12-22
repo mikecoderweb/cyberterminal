@@ -20,7 +20,6 @@ import Home from './pages/Home';
 const Account = lazy(() => import('./pages/Account'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Commands = lazy(() => import('./pages/Commands'));
-const Leaderboard = lazy(() => import('./pages/Leaderboard'));
 const News = lazy(() => import('./pages/News'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Notes = lazy(() => import('./pages/Notes'));
@@ -54,7 +53,6 @@ createRoot(document.getElementById('root')!).render(
             <Route path="u/:username" element={<PublicProfile />} />
             <Route path="stats" element={<Stats />} />
             <Route path="account" element={<Account />} />
-            <Route path="leaderboard" element={<Leaderboard />} />
             <Route path="commands" element={<Commands />} />
             <Route path="news" element={<News />} />
             <Route path="notes" element={<Notes />} />

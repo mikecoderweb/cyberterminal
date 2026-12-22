@@ -308,11 +308,7 @@
     "socialOnly": "Google/GitHub orqali kiriş faqat {{url}} manzilida işlaydi."
   },
   "board": {
-    "top": "Top 10",
-    "ladder": "Darajalar",
-    "title": "Reyting",
-    "yourPlace": "Sizning örningiz",
-    "guest": "Örningizni köriş uçun röyxatdan öting."
+    "ladder": "Darajalar"
   },
   "admin": {
     "export": "CSV yuklaş",

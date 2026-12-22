@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { after, before, test } from 'node:test';
-import { levels } from '../../client/src/content/recruit';
 import { createApp } from './app';
 import { memoryStore } from './store/memory';
 
@@ -24,11 +23,6 @@ async function call(path: string, body?: unknown, cookie = '', method?: string, 
 
 const password = 'test-only-password';
 
-/** Birinchi challenge ochilishi uchun undan oldingi barcha darslarni bajarilgan qiladi */
-async function finishLessons(username: string) {
-  const { id } = (await store.findByName(username))!;
-  for (const lesson of levels.linux.lessons) await store.addDone(id, lesson.id);
-}
 let cookie = '';
 
 test('register validates input and sets a safe cookie', async () => {
@@ -141,35 +135,6 @@ test('admin manages accounts, and password changes end old sessions', async () =
   assert.equal((await call('/auth/me', undefined, changed.cookie)).body.user.username, 'pupil');
 });
 
-test('leaderboard: users see only their place, admins see everyone', async () => {
-  assert.equal((await call('/leaderboard')).status, 401);
-  const low = (await call('/auth/register', { username: 'lowly', password })).cookie;
-  const high = (await call('/auth/register', { username: 'higher', password })).cookie;
-  await finishLessons('higher');
-  await call('/progress/complete', { os: 'linux', id: 'base', commands: ['mkdir projects', 'touch projects/readme.txt'] }, high);
-
-  const mine = (await call('/leaderboard', undefined, low)).body;
-  assert.deepEqual(Object.keys(mine), ['me']);
-  assert.equal(mine.me.xp, 0);
-  assert.ok(mine.me.place > 1);
-  assert.equal((await call('/leaderboard', undefined, high)).body.me.place, 1);
-
-  await store.setRole('higher', 'admin');
-  const all = (await call('/leaderboard', undefined, high)).body;
-  assert.equal(all.players[0].username, 'higher');
-  assert.ok(all.players.length > 2);
-});
-
-test('public leaderboard: guests see only opted-in players, never admins', async () => {
-  const cookie = (await call('/auth/register', { username: 'openone', password }, '', undefined, '10.9.9.77')).cookie;
-  assert.ok(!(await call('/leaderboard/public')).body.players.some((p: { username: string }) => p.username === 'openone'));
-  await call('/profile', { firstName: '', lastName: '', username: 'openone', publicProfile: true }, cookie);
-  const names = async () => (await call('/leaderboard/public')).body.players.map((p: { username: string }) => p.username);
-  assert.deepEqual(await names(), ['openone']);
-  await store.setRole('openone', 'admin');
-  assert.deepEqual(await names(), []);
-});
-
 test('daily challenge: solving it lands on the board, even if the lock is still closed', async () => {
   const { dailyChallenge } = await import('../../client/src/daily');
   const { solutions } = await import('../../client/src/content/solutions');
@@ -185,10 +150,11 @@ test('daily challenge: solving it lands on the board, even if the lock is still 
 
 test('login: guessing one account from many addresses is stopped, other accounts are not', async () => {
   await call('/auth/register', { username: 'target', password }, '', undefined, '10.8.0.1');
+  await call('/auth/register', { username: 'bystander', password }, '', undefined, '10.8.0.2');
   const attempt = (name: string, pass: string, n: number) => call('/auth/login', { username: name, password: pass }, '', undefined, `10.8.1.${n}`);
   for (let i = 0; i < 10; i++) assert.equal((await attempt('target', 'wrong-password', i)).status, 401);
   assert.equal((await attempt('TARGET', password, 50)).status, 429);
-  assert.equal((await attempt('openone', password, 51)).status, 200);
+  assert.equal((await attempt('bystander', password, 51)).status, 200);
 });
 
 test('admin: granting admin rights needs the admin password again', async () => {
@@ -207,7 +173,7 @@ test('profile: names, username, avatar and opt-in sharing', async () => {
   const me = (await call('/auth/register', { username: 'sharer', password })).cookie;
   const save = (body: object) => call('/profile', { firstName: 'Test', lastName: 'User', username: 'sharer', ...body }, me);
   assert.equal((await call('/profile', {})).status, 401);
-  assert.equal((await save({ username: 'LOWLY' })).status, 409);
+  assert.equal((await save({ username: 'TESTER' })).status, 409);
   assert.equal((await save({ firstName: 'x'.repeat(41) })).status, 400);
   assert.equal((await save({ firstName: { $gt: '' } })).status, 400);
 

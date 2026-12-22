@@ -62,7 +62,6 @@ export function memoryStore(): Store {
     },
     list: async (limit) => [...users.values()].reverse().slice(0, limit).map((u) => structuredClone(u)),
     count: async () => users.size,
-    countAbove: async (xp) => [...users.values()].filter((u) => u.xp > xp).length,
     resetProgress: async (id) => {
       const user = users.get(id);
       if (user) Object.assign(user, { done: [], hints: {}, xp: 0, log: [] });
@@ -78,12 +77,6 @@ export function memoryStore(): Store {
         .sort((a, b) => a.daily!.at.getTime() - b.daily!.at.getTime())
         .slice(0, limit)
         .map((u) => ({ username: u.username, at: u.daily!.at })),
-    topPublic: async (limit) =>
-      [...users.values()]
-        .filter((u) => u.publicProfile && u.role !== 'admin')
-        .sort((a, b) => b.xp - a.xp)
-        .slice(0, limit)
-        .map(({ username, xp }) => ({ username, xp })),
     remove: async (id) => users.delete(id),
     setRole: async (name, role) => {
       const user = byName(name);
@@ -117,7 +110,5 @@ export function memoryStore(): Store {
       const user = users.get(id);
       if (user) user.xp = xp;
     },
-    top: async (limit) =>
-      [...users.values()].sort((a, b) => b.xp - a.xp).slice(0, limit).map(({ username, xp }) => ({ username, xp })),
   };
 }

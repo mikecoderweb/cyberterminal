@@ -76,18 +76,8 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/notes', noteRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));
   app.use('/api/users', publicProfileRoutes(store, secret));
-  // Mehmonlar ham ko'radi, shuning uchun faqat profilini o'zi ochiq qilganlar
-  app.get('/api/leaderboard/public', rateLimit({ windowMs: 60 * 1000, limit: 60 }), async (_req, res) => {
-    res.json({ players: await store.topPublic(10) });
-  });
   app.get('/api/daily', rateLimit({ windowMs: 60 * 1000, limit: 60 }), async (_req, res) => {
     res.json({ players: await store.topDaily(dayNumber(), 5) });
-  });
-  // Oddiy foydalanuvchi faqat o'z o'rnini oladi; to'liq ro'yxat faqat adminga
-  app.get('/api/leaderboard', rateLimit({ windowMs: 60 * 1000, limit: 60 }), requireUser(store, secret), async (_req, res) => {
-    const user = res.locals.user as User;
-    const me = { place: (await store.countAbove(user.xp)) + 1, xp: user.xp };
-    res.json(user.role === 'admin' ? { me, players: await store.top(500) } : { me });
   });
 
   // Joylagandan keyin TRUST_PROXY to'g'riligini tekshirish uchun: ip sizning haqiqiy IP'ingiz bo'lishi kerak

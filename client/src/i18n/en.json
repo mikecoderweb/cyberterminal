@@ -308,11 +308,7 @@
     "socialOnly": "Google/GitHub sign-in works only at {{url}}."
   },
   "board": {
-    "top": "Top 10",
-    "ladder": "Rank ladder",
-    "title": "Leaderboard",
-    "yourPlace": "Your place",
-    "guest": "Sign up to see your place."
+    "ladder": "Rank ladder"
   },
   "admin": {
     "export": "Export CSV",
