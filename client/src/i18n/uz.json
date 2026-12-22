@@ -357,6 +357,9 @@
     "removeAdmin": "Adminlikni oliş",
     "setPassword": "Parol qöyiş",
     "contentHint": "Raqam: neçta foydalanuvçi bajargan. Bosib vazifani oçasiz.",
+    "contentSearch": "Yönaliş yoki buyruq böyiça qidiriş",
+    "startedTracks": "Boşlangan yönalişlar",
+    "zeroTracks": "+{{n}} boşqa yönaliş hali boşlanmagan",
     "public": "Profil oçiq",
     "private": "Profil yopiq",
     "lastSeen": "Oxirgi faollik",
@@ -483,6 +486,7 @@
       "challenge": "Challenge yeçgan"
     },
     "systems": "Tizimni boşlaganlar",
+    "systemsZero": "+{{n}} yönaliş hali hiç kim tomonidan boşlanmagan",
     "ranks": "Darajalar böyiça",
     "popular": "Eng köp bajarilgan vazifalar",
     "hints": "Eng köp yordam söralgan",

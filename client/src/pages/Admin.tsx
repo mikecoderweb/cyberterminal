@@ -30,6 +30,7 @@ export default function Admin() {
   const [pending, setPending] = useState<'reset' | 'delete' | null>(null);
   const [newRole, setNewRole] = useState('user');
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
+  const [contentFilter, setContentFilter] = useState('');
 
   const load = useCallback(async () => {
     const response = await fetch('/api/admin/users').catch(() => null);
@@ -92,14 +93,18 @@ export default function Admin() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold sm:text-3xl">{t('admin.title')}</h1>
-        <div className="flex flex-wrap gap-2">
-          {(['users', 'groups', 'analytics', 'content'] as const).map((id) => (
-            <button key={id} onClick={() => setTab(id)} aria-pressed={tab === id} className={`${button} aria-pressed:!bg-neon aria-pressed:!text-bg`}>
-              {t(`admin.tabs.${id}`)}
-            </button>
-          ))}
-          <button onClick={() => void load()} className={button}>↻ {t('admin.refresh')}</button>
-          <button onClick={download} disabled={!data} className={button}>{t('admin.export')}</button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-2" role="tablist">
+            {(['users', 'groups', 'analytics', 'content'] as const).map((id) => (
+              <button key={id} role="tab" onClick={() => setTab(id)} aria-pressed={tab === id} className={`${button} aria-pressed:!bg-neon aria-pressed:!text-bg`}>
+                {t(`admin.tabs.${id}`)}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2 border-l border-line pl-2">
+            <button onClick={() => void load()} className={button}>↻ {t('admin.refresh')}</button>
+            <button onClick={download} disabled={!data} className={button}>{t('admin.export')}</button>
+          </div>
         </div>
       </div>
 
@@ -187,20 +192,31 @@ export default function Admin() {
 
                 <UserDetails user={user} />
 
-                {systems.map((os) => {
-                  const { done, total } = countOf({ done: user.done, hints: {} }, os.id);
+                {(() => {
+                  const started = systems
+                    .map((os) => ({ os, ...countOf({ done: user.done, hints: {} }, os.id) }))
+                    .filter((row) => row.done > 0)
+                    .sort((a, b) => b.done / b.total - a.done / a.total);
+                  if (!started.length) return null;
+                  const zero = systems.length - started.length;
                   return (
-                    <div key={os.id}>
-                      <p className="flex justify-between text-xs">
-                        <span style={{ color: tint(os.color) }}>{os.name}</span>
-                        <span className="font-mono text-muted">{done}/{total}</span>
-                      </p>
-                      <div className="mt-1 h-1.5 overflow-hidden rounded bg-white/8">
-                        <div className="h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} />
-                      </div>
+                    <div className="space-y-3 border-t border-line pt-4">
+                      <h3 className="label-code">{t('admin.startedTracks')}</h3>
+                      {started.map(({ os, done, total }) => (
+                        <div key={os.id}>
+                          <p className="flex justify-between text-xs">
+                            <span style={{ color: tint(os.color) }}>{os.name}</span>
+                            <span className="font-mono text-muted">{done}/{total}</span>
+                          </p>
+                          <div className="mt-1 h-1.5 overflow-hidden rounded bg-white/8">
+                            <div className="h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                      {zero > 0 && <p className="text-xs text-muted">{t('admin.zeroTracks', { n: zero })}</p>}
                     </div>
                   );
-                })}
+                })()}
 
                 {user.username !== username && (
                   <>
@@ -248,28 +264,56 @@ export default function Admin() {
           </aside>
         </div>
       ) : (
-        <div className="mt-6 space-y-8">
-          {systems.map((os) => (
-            <section key={os.id}>
-              <h2 className="font-mono text-lg" style={{ color: tint(os.color) }}>{os.name}</h2>
-              <p className="text-xs text-muted">{t('admin.contentHint')}</p>
-              {sectionsOf(os.id).map((section) => (
-                <div key={section.id} className="mt-3">
-                  <h3 className="text-xs text-cyan uppercase">{t(`groups.${section.id}`)}</h3>
-                  <ul className="mt-1 flex flex-wrap gap-2">
-                    {section.entries.map((entry) => (
-                      <li key={entry.id}>
-                        <Link to={`/${os.id}/recruit?task=${entry.id}`} className={`${button} inline-block font-mono`}>
-                          {'command' in entry ? entry.command : entry.title[i18n.language as keyof Text]}
-                          <span className="ml-2 text-muted">{users.filter((u) => u.done.includes(keyOf(os.id, entry.id))).length}</span>
-                        </Link>
-                      </li>
+        <div className="mt-6 space-y-4">
+          <input
+            value={contentFilter}
+            onChange={(e) => setContentFilter(e.target.value)}
+            placeholder={t('admin.contentSearch')}
+            aria-label={t('admin.contentSearch')}
+            className={`${field} w-full sm:max-w-sm`}
+          />
+          <p className="text-xs text-muted">{t('admin.contentHint')}</p>
+          <div className="space-y-3">
+            {systems.map((os) => {
+              const query = contentFilter.trim().toLowerCase();
+              const matchesTrack = !query || os.name.toLowerCase().includes(query);
+              const sections = sectionsOf(os.id)
+                .map((section) => ({
+                  section,
+                  entries: section.entries.filter((entry) => {
+                    if (matchesTrack) return true;
+                    const label = 'command' in entry ? entry.command : entry.title[i18n.language as keyof Text];
+                    return label.toLowerCase().includes(query);
+                  }),
+                }))
+                .filter((s) => s.entries.length > 0);
+              if (query && sections.length === 0) return null;
+              return (
+                <details key={os.id} open={!!query} className="card p-4">
+                  <summary className="cursor-pointer select-none font-mono text-lg" style={{ color: tint(os.color) }}>
+                    {os.name}
+                  </summary>
+                  <div className="mt-3 space-y-3">
+                    {sections.map(({ section, entries }) => (
+                      <div key={section.id}>
+                        <h3 className="text-xs text-cyan uppercase">{t(`groups.${section.id}`)}</h3>
+                        <ul className="mt-1 flex flex-wrap gap-2">
+                          {entries.map((entry) => (
+                            <li key={entry.id}>
+                              <Link to={`/${os.id}/recruit?task=${entry.id}`} className={`${button} inline-block font-mono`}>
+                                {'command' in entry ? entry.command : entry.title[i18n.language as keyof Text]}
+                                <span className="ml-2 text-muted">{users.filter((u) => u.done.includes(keyOf(os.id, entry.id))).length}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
-          ))}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
         </div>
       )}
     </>

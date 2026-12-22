@@ -109,6 +109,9 @@ export default function Analytics() {
       .slice(0, 8)
       .map(([key, value]) => ({ label: names.get(key)!, value }));
   const { totals, funnel } = data;
+  const systemRows = systems.map((os) => ({ label: os.name, value: data.systems[os.id] ?? 0 })).sort((a, b) => b.value - a.value);
+  const startedSystems = systemRows.filter((r) => r.value > 0);
+  const zeroSystems = systemRows.length - startedSystems.length;
 
   return (
     <div className="mt-6 space-y-5">
@@ -136,7 +139,12 @@ export default function Analytics() {
           max={funnel.registered}
           rows={(['registered', 'first', 'ten', 'challenge'] as const).map((key) => ({ label: t(`analytics.steps.${key}`), value: funnel[key] }))}
         />
-        <Bars title={t('analytics.systems')} max={totals.users} rows={systems.map((os) => ({ label: os.name, value: data.systems[os.id] }))} />
+        <Bars
+          title={t('analytics.systems')}
+          max={totals.users}
+          rows={startedSystems}
+          note={zeroSystems > 0 ? t('analytics.systemsZero', { n: zeroSystems }) : undefined}
+        />
         <Bars title={t('analytics.ranks')} max={totals.users} rows={Object.entries(data.ranks).map(([id, value]) => ({ label: t(`levels.${id}.name`), value }))} />
         <Bars title={t('analytics.popular')} rows={ranked(data.tasks)} />
         <Bars title={t('analytics.hints')} rows={ranked(data.hints)} note={t('analytics.hintsNote')} />

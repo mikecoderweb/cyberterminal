@@ -357,6 +357,9 @@
     "removeAdmin": "Remove admin",
     "setPassword": "Set password",
     "contentHint": "The number is how many users finished it. Click to open the task.",
+    "contentSearch": "Search by track or command",
+    "startedTracks": "Started tracks",
+    "zeroTracks": "+{{n}} more tracks not started yet",
     "public": "Public profile",
     "private": "Private profile",
     "lastSeen": "Last active",
@@ -483,6 +486,7 @@
       "challenge": "Solved a challenge"
     },
     "systems": "Started each system",
+    "systemsZero": "+{{n}} tracks not started by anyone yet",
     "ranks": "By rank",
     "popular": "Most completed tasks",
     "hints": "Most hinted challenges",
