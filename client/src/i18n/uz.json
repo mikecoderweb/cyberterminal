@@ -257,9 +257,16 @@
     "badges": {
       "first": "Birinçi qadam",
       "ten": "10 ta vazifa",
+      "fifty": "50 ta vazifa",
+      "hundred": "100 ta vazifa",
       "section": "Bölim ustasi",
       "challenge": "Missiya bajarildi",
       "flag": "Flag ovçisi",
+      "track": "Yönaliş tugatildi",
+      "fiveTracks": "5 ta yönaliş",
+      "career": "Kasb yöli tugatildi",
+      "xp500": "500 XP",
+      "xp2000": "2000 XP",
       "all": "Hamma tizim"
     }
   },

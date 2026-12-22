@@ -1,5 +1,6 @@
 import { levels, type Challenge, type Group, type Lesson } from './content/recruit';
 import { retired } from './content/missions';
+import { careers } from './content/careers';
 import { score, type Progress } from './progress';
 import { OS_LIST, type OS } from './terminal/shell';
 
@@ -71,12 +72,22 @@ export function badgesOf(progress: Progress) {
   const shells = systems.filter((os) => os !== 'git' && os !== 'bash' && os !== 'docker' && os !== 'nmap' && os !== 'sql' && os !== 'regex' && os !== 'ssh' && os !== 'soc' && os !== 'web' && os !== 'crypto' && os !== 'forensics' && os !== 'hardening' && os !== 'netdef' && os !== 'ir' && os !== 'cloud' && os !== 'python' && os !== 'netbasics' && os !== 'k8s' && os !== 'npm' && os !== 'osint' && os !== 'webfuzz' && os !== 'hydra' && os !== 'burp' && os !== 'owasp' && os !== 'wazuh' && os !== 'metasploit' && os !== 'appsec' && os !== 'machine' && os !== 'wifi' && os !== 'arsenal');
   const total = counts.reduce((a, b) => a + b, 0);
   const has = (id: string) => systems.some((os) => progress.done.includes(keyOf(os, id)));
+  const trackFull = (os: OS) => { const c = countOf(progress, os); return c.total > 0 && c.done === c.total; };
+  const fullTracks = systems.filter(trackFull).length;
+  const xp = xpOf(progress);
   return [
     { id: 'first', icon: '🚀', earned: total >= 1 },
     { id: 'ten', icon: '⚡', earned: total >= 10 },
+    { id: 'fifty', icon: '🔥', earned: total >= 50 },
+    { id: 'hundred', icon: '💯', earned: total >= 100 },
     { id: 'section', icon: '🧩', earned: systems.some((os) => sectionsOf(os).some((s) => s.entries.every((e) => progress.done.includes(keyOf(os, e.id))))) },
     { id: 'challenge', icon: '🛡️', earned: ['base', 'cleanup', 'hunt'].some(has) },
     { id: 'flag', icon: '🚩', earned: has('hunt') },
+    { id: 'track', icon: '🎯', earned: fullTracks >= 1 },
+    { id: 'fiveTracks', icon: '🏅', earned: fullTracks >= 5 },
+    { id: 'career', icon: '👔', earned: careers.some((c) => c.tracks.every(trackFull)) },
+    { id: 'xp500', icon: '⭐', earned: xp >= 500 },
+    { id: 'xp2000', icon: '🌟', earned: xp >= 2000 },
     { id: 'all', icon: '🌐', earned: shells.every((os) => countOf(progress, os).done > 0) },
   ];
 }

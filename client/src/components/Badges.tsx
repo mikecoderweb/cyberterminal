@@ -7,7 +7,7 @@ export default function Badges({ progress }: { progress: Progress }) {
   const { t } = useTranslation();
 
   return (
-    <ul className="grid grid-cols-3 gap-2">
+    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
       {badgesOf(progress).map((badge) => (
         <motion.li
           key={badge.id}

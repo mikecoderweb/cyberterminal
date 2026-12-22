@@ -29,6 +29,17 @@ test('badges and section counts', () => {
   assert.equal(countOf({ done: ['pwd'], hints: {} }, 'macos').done, 0);
 });
 
+test('track, career and xp badges', async () => {
+  const { keyOf } = await import('./game');
+  const wifiIds = sectionsOf('wifi').flatMap((s) => s.entries.map((e) => e.id));
+  const wifiDone = wifiIds.map((id) => keyOf('wifi', id));
+  assert.ok(!earned(wifiDone.slice(0, -1)).includes('track'));
+  assert.ok(earned(wifiDone).includes('track'));
+  assert.ok(!earned(wifiDone).includes('fiveTracks'));
+  assert.ok(!earned(wifiDone).includes('career'));
+  assert.ok(!earned([]).includes('xp500'));
+});
+
 test('tasks unlock one after another', async () => {
   const { isUnlocked, sectionsOf } = await import('./game');
   const [first, second, third] = sectionsOf('windows').flatMap((s) => s.entries.map((e) => e.id));

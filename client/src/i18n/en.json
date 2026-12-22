@@ -257,9 +257,16 @@
     "badges": {
       "first": "First step",
       "ten": "10 tasks",
+      "fifty": "50 tasks",
+      "hundred": "100 tasks",
       "section": "Section master",
       "challenge": "Mission complete",
       "flag": "Flag hunter",
+      "track": "Track completed",
+      "fiveTracks": "5 tracks",
+      "career": "Career path completed",
+      "xp500": "500 XP",
+      "xp2000": "2000 XP",
       "all": "All systems"
     }
   },
