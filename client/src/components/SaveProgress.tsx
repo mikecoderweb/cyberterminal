@@ -20,7 +20,7 @@ export default function SaveProgress() {
     }
   });
   const count = progress.done.length;
-  if (!ready || username || closed || count < SAVE_AFTER || pathname === '/account' || pathname.startsWith('/live')) return null;
+  if (!ready || username || closed || count < SAVE_AFTER || pathname === '/account') return null;
 
   const close = () => {
     setClosed(true);

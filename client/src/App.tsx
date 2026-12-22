@@ -57,7 +57,7 @@ export default function App() {
             </motion.div>
           </Suspense>
         )}
-        {ready && !username && !pathname.startsWith('/live') && pathname !== '/account' && (
+        {ready && !username && pathname !== '/account' && (
           <p className="mt-8 text-center text-xs text-muted">
             {t('auth.guest')}{' '}
             <Link to="/account?mode=register" className="font-semibold text-neon hover:underline">{t('auth.register')}</Link>

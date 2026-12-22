@@ -4,7 +4,7 @@ import { NoteModel } from '../models/note';
 import { FunnelModel } from '../models/funnel';
 import { QuizModel } from '../models/quiz';
 import { UserModel } from '../models/user';
-import { MAX_HISTORY, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type GameResult, type Note, type Group, type Store, type User } from './types';
+import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type Group, type Store, type User } from './types';
 
 type GroupRow = { _id: unknown; name: string; code: string; ownerId?: string; createdAt: Date };
 const toGroup = (row: GroupRow | null): Group | null => row && { id: String(row._id), name: row.name, code: row.code, ownerId: row.ownerId ?? '', createdAt: row.createdAt };
@@ -98,16 +98,6 @@ export const mongoStore: Store = {
     const rows = await QuizModel.find({ userId }).sort({ at: -1 }).limit(MAX_QUIZ).lean<{ score: number; total: number; at: Date }[]>();
     return summarizeQuiz(rows.map(({ score, total, at }) => ({ score, total, at })));
   },
-  addGame: async (userId, result) => {
-    if (!isValidObjectId(userId)) return;
-    await UserModel.updateOne({ _id: userId, 'games.id': { $ne: result.id } }, { $push: { games: { $each: [result], $position: 0, $slice: MAX_HISTORY } } });
-  },
-  listGames: async (userId) => {
-    if (!isValidObjectId(userId)) return [];
-    const row = await UserModel.findById(userId).select('games').lean<{ games?: GameResult[] }>();
-    return row?.games ?? [];
-  },
-  removeGame: async (userId, gameId) => isValidObjectId(userId) && (await UserModel.updateOne({ _id: userId }, { $pull: { games: { id: gameId } } })).modifiedCount > 0,
   createGroup: async (name, code, ownerId) => {
     try {
       return toGroup((await GroupModel.create({ name, code, ownerId })).toObject() as unknown as GroupRow);

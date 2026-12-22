@@ -24,7 +24,7 @@ after(() => {
 });
 
 test('production: serves the site, keeps API errors as JSON, nothing outside the folder', async () => {
-  const page = await fetch(`${base}/live/123456`);
+  const page = await fetch(`${base}/u/someone`);
   assert.match(await page.text(), /CyberTerminal/);
   assert.match(page.headers.get('content-security-policy')!, /connect-src 'self' data:/);
   assert.equal((await fetch(`${base}/assets/app.js`)).status, 200);
@@ -43,7 +43,7 @@ test('unknown pages get a real 404 (still the app shell), known pages 200', asyn
     assert.equal(res.status, 404, path);
     assert.match(await res.text(), /CyberTerminal/);
   }
-  for (const path of ['/', '/linux', '/linux/recruit', '/live/123456', '/u/someone', '/admin', '/quiz']) assert.equal((await fetch(base + path)).status, 200, path);
+  for (const path of ['/', '/linux', '/linux/recruit', '/u/someone', '/admin', '/quiz']) assert.equal((await fetch(base + path)).status, 200, path);
 });
 
 test('every page gets its own title, description and canonical in the raw HTML', async () => {
@@ -56,7 +56,7 @@ test('every page gets its own title, description and canonical in the raw HTML',
   const home = await (await fetch(`${base}/`)).text();
   assert.match(home, /href="https:\/\/cyberterminal\.uz\/" \/>/);
   assert.ok(!home.includes('Course'));
-  for (const path of ['/nopage', '/admin', '/live/123456', '/u/someone']) {
+  for (const path of ['/nopage', '/admin', '/u/someone']) {
     const body = await (await fetch(base + path)).text();
     assert.match(body, /noindex/, path);
     assert.ok(!body.includes('canonical'), path);

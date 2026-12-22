@@ -45,7 +45,7 @@ export default function GroupCard() {
       ) : (
         <>
           <p className="flex flex-wrap justify-between gap-2 font-bold">
-            {name} <span className="font-mono text-neon">{t('live.place', { n: place })}</span>
+            {name} <span className="font-mono text-neon">{t('group.place', { n: place })}</span>
           </p>
           <p className="text-sm text-muted">{t('group.memberHint')}</p>
           {leaving ? (

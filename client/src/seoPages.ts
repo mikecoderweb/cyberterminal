@@ -8,7 +8,7 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
   "uz": {
     "/": {
       "title": "CyberTerminal — Linux, macOS, CMD va PowerShell buyruqlarini öyin orqali örganing",
-      "description": "CyberTerminal (Cyber Terminal): terminal buyruqlari va kiberxavfsizlikni brauzerda öynab örganing. Linux, macOS, Windows CMD, PowerShell darslari, CTF challenge'lar va jonli öyin. Bepul, örnatiş şart emas."
+      "description": "CyberTerminal (Cyber Terminal): terminal buyruqlari va kiberxavfsizlikni brauzerda öynab örganing. Linux, macOS, Windows CMD, PowerShell darslari va CTF challenge'lar. Bepul, örnatiş şart emas."
     },
     "/linux": {
       "title": "Linux terminal buyruqlari — darslar va challenge'lar | CyberTerminal",
@@ -161,16 +161,12 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/powershell": {
       "title": "PowerShell buyruqlari — öyin orqali darslar | CyberTerminal",
       "description": "PowerShell cmdlet'larini brauzerda maşq qilib örganing."
-    },
-    "/live": {
-      "title": "Jonli terminal öyini — kod bilan qöşiling | CyberTerminal",
-      "description": "Kod yozib qöşiling va terminal vazifalarini boşqalar bilan tezlikda bajaring."
     }
   },
   "en": {
     "/": {
       "title": "CyberTerminal — learn Linux, macOS, CMD and PowerShell by playing",
-      "description": "Learn terminal commands and cybersecurity in your browser: lessons, CTF challenges and live games for Linux, macOS, CMD and PowerShell."
+      "description": "Learn terminal commands and cybersecurity in your browser: lessons and CTF challenges for Linux, macOS, CMD and PowerShell."
     },
     "/linux": {
       "title": "Linux terminal commands — lessons and challenges | CyberTerminal",
@@ -323,16 +319,12 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/powershell": {
       "title": "PowerShell commands — learn by playing | CyberTerminal",
       "description": "Practise PowerShell cmdlets in your browser."
-    },
-    "/live": {
-      "title": "Live terminal game — join with a code | CyberTerminal",
-      "description": "Enter a code and race others through terminal tasks."
     }
   },
   "ru": {
     "/": {
       "title": "CyberTerminal — изучайте Linux, macOS, CMD и PowerShell в игре",
-      "description": "Команды терминала и кибербезопасность прямо в браузере: уроки, CTF-задания и живые игры."
+      "description": "Команды терминала и кибербезопасность прямо в браузере: уроки и CTF-задания."
     },
     "/linux": {
       "title": "Команды терминала Linux — уроки и задания | CyberTerminal",
@@ -485,10 +477,6 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/powershell": {
       "title": "Команды PowerShell — обучение в игре | CyberTerminal",
       "description": "Тренируйте командлеты PowerShell в браузере."
-    },
-    "/live": {
-      "title": "Живая игра в терминале — вход по коду | CyberTerminal",
-      "description": "Введите код и решайте задания в терминале наперегонки."
     }
   }
 };

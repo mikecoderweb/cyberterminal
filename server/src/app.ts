@@ -6,8 +6,6 @@ import { requireUser } from './auth';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { groupRoutes } from './routes/group';
-import { historyRoutes } from './routes/history';
-import { liveRoutes } from './routes/live';
 import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
 import { profileRoutes, publicProfileRoutes } from './routes/profile';
@@ -76,10 +74,8 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/progress', progressRoutes(store, secret));
   app.use('/api/admin', adminRoutes(store, secret, presence));
   app.use('/api/group', groupRoutes(store, secret));
-  app.use('/api/history', historyRoutes(store, secret));
   app.use('/api/quiz', quizRoutes(store, secret));
   app.use('/api/notes', noteRoutes(store, secret));
-  app.use('/api/live', liveRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));
   app.use('/api/users', publicProfileRoutes(store, secret));
   // Mehmonlar ham ko'radi, shuning uchun faqat profilini o'zi ochiq qilganlar

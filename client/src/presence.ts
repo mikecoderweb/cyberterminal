@@ -4,8 +4,8 @@ import { systems } from './systems';
 const KEY = 'ct-visitor';
 const EVERY = 30_000;
 const IDLE = 2 * 60_000;
-// Mashq qilinadigan sahifalar: dars, jonli o'yin xonasi va viktorina
-const practice = new RegExp(`^/((${systems.map((s) => s.id).join('|')})/recruit|live/\\d+|quiz)$`);
+// Mashq qilinadigan sahifalar: dars va viktorina
+const practice = new RegExp(`^/((${systems.map((s) => s.id).join('|')})/recruit|quiz)$`);
 
 function visitorId() {
   const fresh = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);

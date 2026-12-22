@@ -1,10 +1,9 @@
-import { MAX_HISTORY, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type GameResult, type Group, type Note, type QuizResult, type Store, type User } from './types';
+import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Group, type Note, type QuizResult, type Store, type User } from './types';
 
 export function memoryStore(): Store {
   const users = new Map<string, User>();
   let lastId = 0;
   const groups = new Map<string, Group>();
-  const history = new Map<string, GameResult[]>();
   const quiz = new Map<string, QuizResult[]>();
   const funnel: Record<string, Record<string, number>> = {};
   const notes = new Map<string, Note[]>();
@@ -43,16 +42,6 @@ export function memoryStore(): Store {
       if (users.has(userId)) quiz.set(userId, [{ score, total, at: new Date() }, ...(quiz.get(userId) ?? [])].slice(0, MAX_QUIZ));
     },
     quizSummary: async (userId) => summarizeQuiz(quiz.get(userId) ?? []),
-    addGame: async (userId, result) => {
-      const list = history.get(userId) ?? [];
-      if (users.has(userId) && !list.some((g) => g.id === result.id)) history.set(userId, [result, ...list].slice(0, MAX_HISTORY));
-    },
-    listGames: async (userId) => structuredClone(history.get(userId) ?? []),
-    removeGame: async (userId, gameId) => {
-      const list = history.get(userId) ?? [];
-      history.set(userId, list.filter((g) => g.id !== gameId));
-      return list.some((g) => g.id === gameId);
-    },
     createGroup: async (name, code, ownerId) => {
       if ([...groups.values()].some((g) => g.code === code)) return null;
       const group = { id: `g${++lastId}`, name, code, ownerId, createdAt: new Date() };

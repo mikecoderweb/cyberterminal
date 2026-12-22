@@ -19,7 +19,6 @@ function useItems(owns: boolean) {
   const { user, role } = useAccount();
   const main: Item[] = [
     { to: '/', label: t('nav.lessons'), icon: 'book' },
-    { to: '/live', label: t('live.title'), icon: 'live' },
     { to: '/quiz', label: t('quiz.nav'), icon: 'circle' },
     { to: '/leaderboard', label: t('board.title'), icon: 'trophy' },
   ];
