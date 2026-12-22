@@ -2,7 +2,6 @@ import bcrypt from 'bcryptjs';
 import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { analytics } from '../analytics';
-import { createGroup, groupName } from '../groups';
 import { requireUser } from '../auth';
 import { lastDays } from '../funnel';
 import { hashPassword, validPassword, validUsername } from '../credentials';
@@ -11,8 +10,8 @@ import type { Store, User } from '../store/types';
 
 // Parol xeshi admin'ga ham ko'rsatilmaydi
 // Rasm ro'yxatga qo'shilmaydi (og'ir): admin uni profil manzilidan oladi
-const row = ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile, groupId }: User) =>
-  ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile, groupId });
+const row = ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile }: User) =>
+  ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile });
 
 export function adminRoutes(store: Store, secret: string, presence: Presence) {
   const router = Router();
@@ -40,29 +39,6 @@ export function adminRoutes(store: Store, secret: string, presence: Presence) {
     res.json({
       days: days.map((day) => ({ day, visit: counts[day]?.visit ?? 0, command: counts[day]?.command ?? 0, task: counts[day]?.task ?? 0, signup: signups.get(day) ?? 0 })),
     });
-  });
-
-  router.get('/groups', async (_req, res) => {
-    res.json({ groups: await store.listGroups() });
-  });
-
-  router.post('/groups', async (req, res) => {
-    const name = groupName((req.body ?? {}).name);
-    if (!name) return void res.status(400).json({ error: 'groupName' });
-    const group = await createGroup(store, name, (res.locals.user as User).id);
-    if (!group) return void res.status(500).json({ error: 'server' });
-    res.status(201).json({ group });
-  });
-
-  router.delete('/groups/:id', async (req, res) => {
-    const ok = await store.removeGroup(req.params.id);
-    res.status(ok ? 200 : 404).json(ok ? { ok } : { error: 'notFound' });
-  });
-
-  // Guruhdan chiqarish (o'quvchini faqat o'zi kod bilan qo'shadi)
-  router.delete('/users/:id/group', async (req, res) => {
-    const ok = await store.setGroup(req.params.id, '');
-    res.status(ok ? 200 : 404).json(ok ? { ok } : { error: 'notFound' });
   });
 
   router.get('/users', async (_req, res) => {
@@ -122,8 +98,6 @@ export function adminRoutes(store: Store, secret: string, presence: Presence) {
   router.delete('/users/:id', async (req, res) => {
     const user = await other(req, res);
     if (!user) return;
-    // Egasi o'chsa, guruhlari ham yopiladi (a'zolar akkaunti qoladi)
-    for (const group of await store.listGroups(user.id)) await store.removeGroup(group.id);
     await store.remove(user.id);
     res.json({ ok: true });
   });

@@ -29,7 +29,6 @@ const Threats = lazy(() => import('./pages/Threats'));
 const Teams = lazy(() => import('./pages/Teams'));
 const Careers = lazy(() => import('./pages/Careers'));
 const Roadmap = lazy(() => import('./pages/Roadmap'));
-const GroupsPage = lazy(() => import('./pages/GroupsPage'));
 const Mission = lazy(() => import('./pages/Mission'));
 const Stats = lazy(() => import('./pages/Stats'));
 const PublicProfile = lazy(() => import('./pages/PublicProfile'));
@@ -54,7 +53,6 @@ createRoot(document.getElementById('root')!).render(
             <Route path="admin" element={<Admin />} />
             <Route path="u/:username" element={<PublicProfile />} />
             <Route path="stats" element={<Stats />} />
-            <Route path="groups" element={<GroupsPage />} />
             <Route path="account" element={<Account />} />
             <Route path="leaderboard" element={<Leaderboard />} />
             <Route path="commands" element={<Commands />} />

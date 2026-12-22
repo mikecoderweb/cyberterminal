@@ -14,7 +14,7 @@ type Item = { to: string; label: string; icon: IconName; hint?: string };
 
 const lessonPaths = new RegExp(`^/(${systems.map((s) => s.id).join('|')})(/|$)`);
 
-function useItems(owns: boolean) {
+function useItems() {
   const { t } = useTranslation();
   const { user, role } = useAccount();
   const main: Item[] = [
@@ -30,7 +30,6 @@ function useItems(owns: boolean) {
     { to: '/attacks', hint: t('nav.hint.attacks'), label: t('threats.nav'), icon: 'bug' },
     { to: '/news', hint: t('nav.hint.news'), label: t('news.nav'), icon: 'news' },
     ...(user ? ([{ to: '/stats', label: t('stats.title'), icon: 'chart' }, { to: '/notes', label: t('notes.nav'), icon: 'note' }] as Item[]) : []),
-    ...(owns ? ([{ to: '/groups', label: t('admin.tabs.groups'), icon: 'users' }] as Item[]) : []),
     ...(role === 'admin' ? ([{ to: '/admin', label: t('admin.title'), icon: 'settings' }] as Item[]) : []),
   ];
   return { main, extra };
@@ -87,10 +86,10 @@ function Streak() {
 }
 
 /** Kompyuterda chap panel. Dars sahifasida terminalga joy qolishi uchun faqat ikonkalar (rail) */
-export function Sidebar({ owns, rail }: { owns: boolean; rail: boolean }) {
+export function Sidebar({ rail }: { rail: boolean }) {
   const { t } = useTranslation();
   const { user, username, progress } = useAccount();
-  const { main, extra } = useItems(owns);
+  const { main, extra } = useItems();
   const rank = rankOf(xpOf(progress));
 
   return (
@@ -142,10 +141,10 @@ export function Sidebar({ owns, rail }: { owns: boolean; rail: boolean }) {
 }
 
 /** Telefonda: tepada logotip va profil, pastda barmoq yetadigan tab menyu */
-export function MobileNav({ owns }: { owns: boolean }) {
+export function MobileNav() {
   const { t } = useTranslation();
   const { user, username } = useAccount();
-  const { main, extra } = useItems(owns);
+  const { main, extra } = useItems();
   const active = useActive();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);

@@ -5,7 +5,6 @@ import { Link } from 'react-router';
 import { useAccount } from '../account';
 import AuthForm from '../components/AuthForm';
 import LogoutButton from '../components/LogoutButton';
-import GroupCard from '../components/GroupCard';
 import Avatar from '../components/Avatar';
 import RankBar from '../components/RankBar';
 import ShareProfile from '../components/ShareProfile';
@@ -128,8 +127,6 @@ export default function Account() {
           </div>
         ))}
       </dl>
-
-      <GroupCard />
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="space-y-5">

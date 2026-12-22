@@ -5,7 +5,6 @@ import helmet from 'helmet';
 import { requireUser } from './auth';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
-import { groupRoutes } from './routes/group';
 import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
 import { profileRoutes, publicProfileRoutes } from './routes/profile';
@@ -73,7 +72,6 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/auth', authRoutes(store, secret));
   app.use('/api/progress', progressRoutes(store, secret));
   app.use('/api/admin', adminRoutes(store, secret, presence));
-  app.use('/api/group', groupRoutes(store, secret));
   app.use('/api/quiz', quizRoutes(store, secret));
   app.use('/api/notes', noteRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));

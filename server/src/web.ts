@@ -5,7 +5,7 @@ import express, { type Express } from 'express';
 import { pages, SITE } from '../../client/src/seoPages';
 
 // Brauzerdagi router biladigan manzillar (client/src/main.tsx); qolgani haqiqiy 404 oladi
-export const PAGES = ['admin', 'stats', 'groups', 'account', 'leaderboard', 'news', 'notes', 'quiz', 'attacks', 'teams', 'careers', 'roadmap', 'commands'];
+export const PAGES = ['admin', 'stats', 'account', 'leaderboard', 'news', 'notes', 'quiz', 'attacks', 'teams', 'careers', 'roadmap', 'commands'];
 export const TRACKS = ['linux', 'macos', 'windows', 'powershell', 'bash', 'ssh', 'appsec', 'machine', 'wifi', 'arsenal', 'regex', 'sql', 'nmap', 'docker', 'soc', 'web', 'crypto', 'forensics', 'python', 'netbasics', 'k8s', 'npm', 'osint', 'webfuzz', 'hydra', 'burp', 'owasp', 'wazuh', 'metasploit', 'cloud', 'ir', 'netdef', 'hardening', 'git'];
 
 export function isPage(path: string): boolean {

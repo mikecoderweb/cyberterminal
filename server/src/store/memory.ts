@@ -1,9 +1,8 @@
-import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Group, type Note, type QuizResult, type Store, type User } from './types';
+import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type QuizResult, type Store, type User } from './types';
 
 export function memoryStore(): Store {
   const users = new Map<string, User>();
   let lastId = 0;
-  const groups = new Map<string, Group>();
   const quiz = new Map<string, QuizResult[]>();
   const funnel: Record<string, Record<string, number>> = {};
   const notes = new Map<string, Note[]>();
@@ -42,31 +41,6 @@ export function memoryStore(): Store {
       if (users.has(userId)) quiz.set(userId, [{ score, total, at: new Date() }, ...(quiz.get(userId) ?? [])].slice(0, MAX_QUIZ));
     },
     quizSummary: async (userId) => summarizeQuiz(quiz.get(userId) ?? []),
-    createGroup: async (name, code, ownerId) => {
-      if ([...groups.values()].some((g) => g.code === code)) return null;
-      const group = { id: `g${++lastId}`, name, code, ownerId, createdAt: new Date() };
-      groups.set(group.id, group);
-      return { ...group };
-    },
-    listGroups: async (ownerId) => [...groups.values()].reverse().filter((g) => !ownerId || g.ownerId === ownerId).map((g) => ({ ...g })),
-    findGroup: async (by) => {
-      const group = [...groups.values()].find((g) => ('id' in by ? g.id === by.id : g.code === by.code));
-      return group ? { ...group } : null;
-    },
-    removeGroup: async (id) => {
-      for (const user of users.values()) if (user.groupId === id) user.groupId = '';
-      return groups.delete(id);
-    },
-    setGroup: async (userId, groupId) => {
-      const user = users.get(userId);
-      if (user) user.groupId = groupId;
-      return !!user;
-    },
-    groupMembers: async (groupId) =>
-      [...users.values()]
-        .filter((u) => u.groupId === groupId && u.role !== 'admin')
-        .sort((a, b) => b.xp - a.xp)
-        .map(({ id, username, firstName, lastName, avatar, xp, done }) => ({ id, username, firstName, lastName, avatar, xp, done: [...done] })),
     touch: async (id) => {
       const user = users.get(id);
       if (user) user.lastSeen = new Date();
@@ -122,7 +96,7 @@ export function memoryStore(): Store {
     findByProvider: async (oauth) => copy([...users.values()].find((u) => oauth && u.oauth === oauth)),
     create: async (username, passwordHash, oauth = '') => {
       if (byName(username) || (oauth && [...users.values()].some((u) => u.oauth === oauth))) return null;
-      const user: User = { id: String(++lastId), username, passwordHash, oauth, role: 'user', sessionVersion: 0, firstName: '', lastName: '', avatar: '', publicProfile: false, lang: '', done: [], hints: {}, xp: 0, groupId: '', createdAt: new Date(), lastSeen: null, log: [] };
+      const user: User = { id: String(++lastId), username, passwordHash, oauth, role: 'user', sessionVersion: 0, firstName: '', lastName: '', avatar: '', publicProfile: false, lang: '', done: [], hints: {}, xp: 0, createdAt: new Date(), lastSeen: null, log: [] };
       users.set(user.id, user);
       return copy(user);
     },

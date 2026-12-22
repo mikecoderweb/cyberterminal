@@ -1,13 +1,9 @@
 import mongoose, { isValidObjectId } from 'mongoose';
-import { GroupModel } from '../models/group';
 import { NoteModel } from '../models/note';
 import { FunnelModel } from '../models/funnel';
 import { QuizModel } from '../models/quiz';
 import { UserModel } from '../models/user';
-import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type Group, type Store, type User } from './types';
-
-type GroupRow = { _id: unknown; name: string; code: string; ownerId?: string; createdAt: Date };
-const toGroup = (row: GroupRow | null): Group | null => row && { id: String(row._id), name: row.name, code: row.code, ownerId: row.ownerId ?? '', createdAt: row.createdAt };
+import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type Store, type User } from './types';
 
 type Row = {
   oauth?: string;
@@ -25,7 +21,6 @@ type Row = {
   hints?: Record<string, number>;
   xp: number;
   createdAt: Date;
-  groupId?: string;
   lastSeen?: Date | null;
   log?: { key: string; at: Date }[];
 };
@@ -47,7 +42,6 @@ const toUser = (row: Row | null): User | null =>
     hints: { ...(row.hints ?? {}) },
     xp: row.xp,
     createdAt: row.createdAt,
-    groupId: row.groupId ?? '',
     lastSeen: row.lastSeen ?? null,
     log: (row.log ?? []).map(({ key, at }) => ({ key, at })),
   };
@@ -98,35 +92,6 @@ export const mongoStore: Store = {
     const rows = await QuizModel.find({ userId }).sort({ at: -1 }).limit(MAX_QUIZ).lean<{ score: number; total: number; at: Date }[]>();
     return summarizeQuiz(rows.map(({ score, total, at }) => ({ score, total, at })));
   },
-  createGroup: async (name, code, ownerId) => {
-    try {
-      return toGroup((await GroupModel.create({ name, code, ownerId })).toObject() as unknown as GroupRow);
-    } catch (error) {
-      if ((error as { code?: number }).code === 11000) return null;
-      throw error;
-    }
-  },
-  listGroups: async (ownerId) => (await GroupModel.find(ownerId ? { ownerId } : {}).sort({ createdAt: -1 }).lean<GroupRow[]>()).map((row) => toGroup(row)!),
-  findGroup: async (by) => {
-    if ('id' in by) return isValidObjectId(by.id) ? toGroup(await GroupModel.findById(by.id).lean<GroupRow>()) : null;
-    return toGroup(await GroupModel.findOne({ code: by.code }).lean<GroupRow>());
-  },
-  removeGroup: async (id) => {
-    if (!isValidObjectId(id)) return false;
-    await UserModel.updateMany({ groupId: id }, { groupId: '' });
-    return (await GroupModel.deleteOne({ _id: id })).deletedCount > 0;
-  },
-  setGroup: async (userId, groupId) => isValidObjectId(userId) && (await UserModel.updateOne({ _id: userId }, { groupId })).matchedCount > 0,
-  groupMembers: async (groupId) =>
-    (await UserModel.find({ groupId, role: { $ne: 'admin' } }, { username: 1, firstName: 1, lastName: 1, avatar: 1, xp: 1, done: 1 }).sort({ xp: -1, createdAt: 1 }).limit(200).lean<Row[]>()).map((row) => ({
-      id: String(row._id),
-      username: row.username,
-      firstName: row.firstName ?? '',
-      lastName: row.lastName ?? '',
-      avatar: row.avatar ?? '',
-      xp: row.xp,
-      done: [...row.done],
-    })),
   touch: async (id) => {
     await UserModel.updateOne({ _id: id }, { lastSeen: new Date() }, { timestamps: false });
   },

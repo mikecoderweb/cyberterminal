@@ -346,8 +346,7 @@
     "tabs": {
       "users": "Users",
       "content": "Content",
-      "analytics": "Analytics",
-      "groups": "Groups"
+      "analytics": "Analytics"
     },
     "create": "New user",
     "add": "Add",
@@ -513,26 +512,6 @@
     "label": "Day streak",
     "done": "Done for today. The streak goes on!",
     "todo": "Finish at least one task today to keep your streak."
-  },
-  "group": {
-    "title": "Group",
-    "joinHint": "If you join, the group owner sees your name, XP and task progress. Other members do not see you. Only use links from people you know.",
-    "join": "Join",
-    "count": "Students: {{n}}",
-    "leave": "Leave group",
-    "confirmLeave": "Leave the group?",
-    "name": "Group name",
-    "create": "Create group",
-    "none": "No groups yet.",
-    "copyLink": "Invite link",
-    "empty": "Nobody has joined yet.",
-    "remove": "Remove",
-    "mine": "Groups I host",
-    "mineHint": "Create a group and share the code or QR. Follow the results of those who join.",
-    "qrAlt": "QR code to join the group",
-    "guest": "You need an account to create or join a group.",
-    "memberHint": "The group owner can see your progress.",
-    "place": "your place: {{n}}"
   },
   "stats": {
     "title": "My stats",

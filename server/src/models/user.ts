@@ -19,7 +19,6 @@ const schema = new Schema(
     done: { type: [String], default: [] },
     hints: { type: Schema.Types.Mixed, default: {} },
     xp: { type: Number, default: 0, index: true },
-    groupId: { type: String, default: '', index: true },
     lastSeen: { type: Date, default: null },
     // Oxirgi yechilgan kunlik topshiriq: kun raqami va vaqti
     daily: { day: { type: Number, index: true }, at: Date },

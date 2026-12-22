@@ -3,7 +3,6 @@ import PageHeader from '../components/PageHeader';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
-import GroupCard from '../components/GroupCard';
 import RankBar from '../components/RankBar';
 import { countOf, xpOf } from '../game';
 import { systems } from '../systems';
@@ -44,8 +43,6 @@ export default function Stats() {
           })}
         </dl>
       </section>
-
-      <GroupCard />
     </div>
   );
 }

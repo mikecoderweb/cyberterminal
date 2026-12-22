@@ -346,8 +346,7 @@
     "tabs": {
       "users": "Foydalanuvçilar",
       "content": "Kontent",
-      "analytics": "Analitika",
-      "groups": "Guruhlar"
+      "analytics": "Analitika"
     },
     "create": "Yangi foydalanuvçi",
     "add": "Qöşiş",
@@ -513,26 +512,6 @@
     "label": "Ketma-ket kunlar",
     "done": "Bugungi vazifa bajarildi. Zanjir davom etyapti!",
     "todo": "Zanjirni uzmaslik uçun bugun kamida bitta vazifa bajaring."
-  },
-  "group": {
-    "title": "Guruh",
-    "joinHint": "Guruhga qöşilsangiz, guruh egasi ismingiz, XP va vazifalardagi natijangizni köradi. Boşqa a'zolar sizni körmaydi. Faqat taniydigan odamingizning havolasidan foydalaning.",
-    "join": "Qöşiliş",
-    "count": "{{n}} ta öquvçi",
-    "leave": "Guruhdan çiqiş",
-    "confirmLeave": "Guruhdan çiqasizmi?",
-    "name": "Guruh nomi",
-    "create": "Guruh oçiş",
-    "none": "Hali guruh yöq.",
-    "copyLink": "Taklif havolasi",
-    "empty": "Hali heç kim qöşilmagan.",
-    "remove": "Çiqariş",
-    "mine": "Men oçgan guruhlar",
-    "mineHint": "Guruh oçing, kodni yoki QR'ni ulaşing. Qöşilganlarning natijasini şu yerda kuzatasiz.",
-    "qrAlt": "Guruhga qöşiliş QR kodi",
-    "guest": "Guruh oçiş yoki qöşiliş uçun akkaunt kerak.",
-    "memberHint": "Natijalaringizni guruh egasi köradi.",
-    "place": "örningiz: {{n}}"
   },
   "stats": {
     "title": "Statistikam",

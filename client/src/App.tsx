@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
@@ -24,26 +24,13 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  // "Guruhlar" menyusi faqat guruh ochgan odamga (admin esa panel orqali ko'radi)
-  const [owns, setOwns] = useState(false);
-  useEffect(() => {
-    if (!user?.id) return setOwns(false);
-    let stopped = false;
-    void fetch('/api/group')
-      .then(async (response) => response.ok && !stopped && setOwns(!!((await response.json()) as { owns?: boolean }).owns))
-      .catch(() => undefined);
-    return () => {
-      stopped = true;
-    };
-  }, [user?.id, pathname]);
-
   // Dars sahifasida yon panel torayadi
   const lesson = pathname.endsWith('/recruit');
 
   return (
     <div className={lesson ? 'lg:pl-[4.25rem]' : 'lg:pl-60'}>
-      <Sidebar owns={owns} rail={lesson} />
-      <MobileNav owns={owns} />
+      <Sidebar rail={lesson} />
+      <MobileNav />
       {!lesson && <TopBar />}
       {/* Telefonda pastki menyu ostida kontent qolib ketmasligi uchun pb */}
       <main className={`page pt-5 pb-24 lg:pb-8 ${lesson ? 'lg:pt-4' : 'lg:pt-8'}`}>

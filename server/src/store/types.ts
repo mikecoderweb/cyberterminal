@@ -8,7 +8,6 @@ export type NoteInput = { title: string; body: string; track: string; lesson: st
 export type Note = NoteInput & { id: string; createdAt: Date; updatedAt: Date };
 export type NoteSummary = Omit<Note, 'images'> & { images: number };
 export const MAX_NOTES = 300;
-export type Group = { id: string; name: string; code: string; ownerId: string; createdAt: Date };
 export type User = {
   id: string;
   username: string;
@@ -28,8 +27,6 @@ export type User = {
   sessionVersion: number;
   done: string[];
   hints: Record<string, number>;
-  /** Bo'sh = guruhsiz */
-  groupId: string;
   xp: number;
   createdAt: Date;
   lastSeen: Date | null;
@@ -54,16 +51,6 @@ export interface Store {
   /** Natija alohida yoziladi; har bir akkauntda oxirgi MAX_QUIZ tasi saqlanadi */
   addQuiz(userId: string, score: number, total: number): Promise<void>;
   quizSummary(userId: string): Promise<QuizSummary>;
-  /** Kod band bo'lsa null */
-  createGroup(name: string, code: string, ownerId: string): Promise<Group | null>;
-  /** ownerId berilmasa hammasi (admin uchun) */
-  listGroups(ownerId?: string): Promise<Group[]>;
-  findGroup(by: { id: string } | { code: string }): Promise<Group | null>;
-  /** A'zolar guruhsiz bo'lib qoladi, akkauntlari o'chmaydi */
-  removeGroup(id: string): Promise<boolean>;
-  setGroup(userId: string, groupId: string): Promise<boolean>;
-  /** Guruhdagi o'quvchilar (adminlarsiz), XP bo'yicha kamayib boradi */
-  groupMembers(groupId: string): Promise<Pick<User, 'id' | 'username' | 'firstName' | 'lastName' | 'avatar' | 'xp' | 'done'>[]>;
   /** Oxirgi faollik vaqtini yangilaydi */
   touch(id: string): Promise<void>;
   /** Analitika uchun: parol va rasmsiz qisqa yozuvlar */
