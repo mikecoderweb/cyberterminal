@@ -1,5 +1,7 @@
 {
-  "sound": {"label": "Tovushlar"},
+  "sound": {
+    "label": "Tovushlar"
+  },
   "cmd": {
     "nav": "Buyruqlar",
     "title": "Buyruqlar luğati",
@@ -138,7 +140,10 @@
     "burp": "Burp Suite: veb sörovlarni uşlab tekşiriş.",
     "owasp": "OWASP Top 10: veb-saytlardagi eng xavfli xatolar.",
     "wazuh": "Wazuh: hujumni sezadigan bepul SIEM.",
-    "metasploit": "Metasploit: zaiflikni amalda isbotlaş."
+    "metasploit": "Metasploit: zaiflikni amalda isbotlaş.",
+    "machine": "Bitta nişon maşina: razvedkadan root huquqigaça.",
+    "wifi": "Wi-Fi tarmoqlarini qanday himoyalaş kerakligini örganing.",
+    "arsenal": "Kiberxavfsizlikda işlatiladigan ommabop vositalarni sinab köring."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -239,7 +244,9 @@
     "accounts": "Hisoblar",
     "updates": "Yangilanişlar",
     "analysis": "Tahlil",
-    "reporting": "Hisobot"
+    "reporting": "Hisobot",
+    "foothold": "Kiriş",
+    "privesc": "Huquqni oşiriş"
   },
   "game": {
     "rank": "Daraja",
@@ -785,6 +792,24 @@
       "why": "Zaiflik haqiqiy ekanini isbotlamaguncha uni heç kim tuzatmaydi.",
       "life": "Ruxsat berilgan pentestda xavfni körsatişda.",
       "projects": "Pentest va red team — shu yönalişlarda kerak."
+    },
+    "machine": {
+      "what": "HackTheBox uslubidagi nişon: bitta serverni boşidan oxirigaça buzib kiriş (simulyatsiya).",
+      "why": "Alohida buyruqlar emas, ularni ketma-ket birga işlatişni örganasiz.",
+      "life": "Pentesterlar aynan şu tartibda işlaydi: razvedka, kiriş, huquqni oşiriş, hisobot.",
+      "projects": "CTF musobaqalari, pentest amaliyoti va öz serveringizni himoyalaş."
+    },
+    "wifi": {
+      "what": "Wi-Fi xavfsizligi — simsiz tarmoqlarni himoyalaş fani: şifrlaş standartlari (WPA2/WPA3) va zaif sozlamalarni bilib, ularni yopiş.",
+      "why": "Zaif Wi-Fi parol yoki WPS orqali butun uy yoki ofis tarmoğiga kirişadi.",
+      "life": "Har bir öy routeri, kafe va ofis Wi-Fi si — hammasi şu bilimga muhtoj.",
+      "projects": "Tarmoq administratorligi, IT qöllab-quvvatlaş, öz uyingizni himoyalaş."
+    },
+    "arsenal": {
+      "what": "Pentester va SOC analitiklari kundalik işlatadigan ommabop vositalar: razvedka, parol tekşiruvi va boşqalar.",
+      "why": "Har bir vosita özi bir muammoni yeçadi: kim ekanini topiş, parolni tekşiriş, tarmoqni körish.",
+      "life": "Bug bounty, pentest va xavfsizlik auditida har kuni uçraydigan vositalar.",
+      "projects": "Pentest, bug bounty, xavfsizlik auditi."
     }
   },
   "news": {
@@ -872,7 +897,11 @@
     "today": "Bugungi vazifa",
     "week": "Haftaning vazifasi",
     "go": "Boşlaş",
-    "done": "Bajarilgan"
+    "done": "Bajarilgan",
+    "next": "Keyingi dars",
+    "board": "Bugun birinçi yeçganlar",
+    "empty": "Hozirça heç kim yeçmadi. Birinçi böling!",
+    "public": "Reytingda faqat oçiq profillar körinadi."
   },
   "quiz": {
     "title": "Viktorina",

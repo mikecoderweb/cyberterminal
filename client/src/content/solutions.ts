@@ -72,6 +72,9 @@ const missions: Record<string, string[]> = {
 const fromSyntax = (id: ToolboxId) => Object.fromEntries(toolboxes[id].lessons.map((l) => [l.id, l.syntax.split(' ; ')]));
 
 export const solutions: Record<OS, Record<string, string[]>> = {
+  wifi: { ...fromSyntax('wifi'), weakpass: ['pwcheck admin123', 'submit CT{weak}'], router: ['wifi-info wps', 'submit CT{wps_off}'] },
+  arsenal: { ...fromSyntax('arsenal'), netinfo: ['ipconfig /all', 'submit CT{192.168.1.42}'], username: ['sherlock jsmith_acme', 'submit CT{github}'], bruteforce: ['hydra -l ann -P passwords.txt ssh://shop.local', 'submit CT{dragon}'] },
+  machine: { ...fromSyntax('machine'), version: ['nmap -sV 10.10.10.5', 'submit CT{2.4.49}'], userflag: ['ssh dev@10.10.10.5 "cat user.txt"', 'submit CT{us3r_fl4g_f4lc0n}'], rootflag: ['ssh dev@10.10.10.5 "sudo find /root -name root.txt -exec cat {} +"', 'submit CT{r00t_0wn3d_f4lc0n}'] },
   osint: { ...fromSyntax('osint'), txtrecord: ['dig acme.example TXT', 'submit CT{txt_r3c0rds_t4lk}'], subcount: ['subfinder -d acme.example', 'submit CT{5}'], exposed: ['shodan host 203.0.113.20', 'submit CT{3306}'] },
   webfuzz: { ...fromSyntax('webfuzz'), panel: ['curl http://shop.local/secret-panel-7f3a', 'submit CT{r0b0ts_txt_l34ks}'], backupfile: ['curl http://shop.local/config.php.bak', 'submit CT{b4ckup_f1l3s}'], param: ['curl "http://shop.local/?debug=1"', 'submit CT{h1dd3n_p4r4m}'] },
   hydra: { ...fromSyntax('hydra'), weakssh: ['hydra -l admin -P passwords.txt ssh://10.0.0.9', 'submit CT{dragon}'], anns: ['john --wordlist=passwords.txt hashes.txt', 'submit CT{qwerty}'], banned: ['fail2ban status sshd', 'submit CT{198.51.100.66}'] },

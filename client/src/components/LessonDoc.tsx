@@ -19,7 +19,7 @@ const List = ({ items }: { items: string[] }) => <ul className="list-disc space-
 export default function LessonDoc({ os, title, topic, lessons, onStart }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as keyof Text;
-  const doc = os === 'appsec' && lang === 'uz' ? docs[topic] : undefined;
+  const doc = lang === 'uz' ? docs[os === 'appsec' ? topic : `${os}/${topic}`] : undefined;
   const start = (
     <button type="button" onClick={onStart} className="btn btn-primary !px-6 !py-3">
       {t('doc.start')} <Icon name="arrow" className="size-4" />
@@ -35,11 +35,18 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
         {doc ? (
           <>
             <Part title={t('doc.basics')}>{doc.basics.split('\n\n').map((p) => <p key={p}>{p}</p>)}</Part>
-            <Part title={t('doc.how')}><p>{doc.how}</p></Part>
+            {doc.how && <Part title={t('doc.how')}><p>{doc.how}</p></Part>}
             <Part title={t('doc.example')}><Code>{doc.example}</Code></Part>
             <Part title={t('doc.harm')}><List items={doc.harm} /></Part>
             <Part title={t('doc.where')}><p>{doc.where}</p></Part>
-            <Part title={t('doc.defence')}><List items={doc.defence} /></Part>
+            {doc.defence && <Part title={t('doc.defence')}><List items={doc.defence} /></Part>}
+            {/* Bölim qöllanmasida buyruqlar ham birma-bir */}
+            {os !== 'appsec' && lessons.map((l) => (
+              <Part key={l.id} title={`${l.command} — ${l.full}`}>
+                <p>{l.what[lang]}</p>
+                <Code>{l.syntax}</Code>
+              </Part>
+            ))}
           </>
         ) : (
           <>

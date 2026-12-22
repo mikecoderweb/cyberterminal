@@ -17,6 +17,7 @@ import { score } from '../progress';
 import { setNoteContext } from '../notes';
 import Terminal from '../terminal/Terminal';
 import LessonDoc from '../components/LessonDoc';
+import { dailyChallenge } from '../daily';
 import { briefs, chapters, clues } from '../content/story';
 import { createShell, isOS, type OS, type Result } from '../terminal/shell';
 
@@ -39,7 +40,9 @@ function Level({ os }: { os: OS }) {
   const isAdmin = role === 'admin';
   const [params] = useSearchParams();
   // Sandbox doim ochiq; qolgani oldingisi bajarilgach (adminga hammasi)
-  const isOpen = (id: string) => isAdmin || id === 'sandbox' || isUnlocked(os, id, progress.done);
+  const daily = dailyChallenge();
+  // Kunlik topşiriq hammaga oçiq: musobaqada qulf xalaqit bermasin
+  const isOpen = (id: string) => isAdmin || id === 'sandbox' || (daily.os === os && daily.challenge.id === id) || isUnlocked(os, id, progress.done);
   const [currentId, setCurrentId] = useState(
     () => (items.find((i) => i.id === params.get('task') && isOpen(i.id)) || items.find((i) => !progress.done.includes(keyOf(i.id))) || items[0]).id,
   );
@@ -93,9 +96,10 @@ function Level({ os }: { os: OS }) {
   }, [currentSection]);
 
   // Qöllanma: 18 ta zaiflikda har mavzuga bittadan, boşqa yönalişlarda bölimga bittadan. Yangi mavzuga kirganda avval şu oçiladi
-  const topic = os === 'appsec' ? item.id.replace(/-fix$/, '') : currentSection;
+  const perItem = os === 'appsec' || os === 'owasp';
+  const topic = perItem ? item.id.replace(/-fix$/, '') : currentSection;
   const inSection = sections.find((s) => s.id === currentSection)?.entries ?? [];
-  const docLessons = inSection.filter((e): e is Lesson => 'command' in e && (os !== 'appsec' || e.id.replace(/-fix$/, '') === topic));
+  const docLessons = inSection.filter((e): e is Lesson => 'command' in e && (!perItem || e.id.replace(/-fix$/, '') === topic));
   const opensTopic = docLessons[0]?.id === item.id;
   const [read, setRead] = useState<string[]>([]);
   const [docFor, setDocFor] = useState('');
@@ -272,7 +276,7 @@ function Level({ os }: { os: OS }) {
         ) : reading ? (
           <LessonDoc
             os={os}
-            title={os === 'appsec' ? docLessons[0].command : t(`groups.${currentSection}`)}
+            title={perItem ? docLessons[0].command : t(`groups.${currentSection}`)}
             topic={topic}
             lessons={docLessons}
             onStart={() => {

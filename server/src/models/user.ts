@@ -21,6 +21,8 @@ const schema = new Schema(
     xp: { type: Number, default: 0, index: true },
     groupId: { type: String, default: '', index: true },
     lastSeen: { type: Date, default: null },
+    // Oxirgi yechilgan kunlik topshiriq: kun raqami va vaqti
+    daily: { day: { type: Number, index: true }, at: Date },
     // select: false — har so'rovda tarix o'qilmasin
     games: {
       type: [{ _id: false, id: String, name: String, host: String, os: String, place: Number, players: Number, score: Number, correct: Number, total: Number, at: Date }],

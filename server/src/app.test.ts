@@ -170,6 +170,19 @@ test('public leaderboard: guests see only opted-in players, never admins', async
   assert.deepEqual(await names(), []);
 });
 
+test('daily challenge: solving it lands on the board, even if the lock is still closed', async () => {
+  const { dailyChallenge } = await import('../../client/src/daily');
+  const { solutions } = await import('../../client/src/content/solutions');
+  const { os, challenge } = dailyChallenge();
+  const cookie = (await call('/auth/register', { username: 'dailyone', password }, '', undefined, '10.9.9.78')).cookie;
+  await call('/profile', { firstName: '', lastName: '', username: 'dailyone', publicProfile: true }, cookie);
+  assert.deepEqual((await call('/daily')).body.players, []);
+  const solved = await call('/progress/complete', { os, id: challenge.id, commands: solutions[os][challenge.id] }, cookie);
+  assert.equal(solved.status, 200);
+  assert.deepEqual((await call('/daily')).body.players.map((p: { username: string }) => p.username), ['dailyone']);
+  await store.remove((await store.findByName('dailyone'))!.id);
+});
+
 test('login: guessing one account from many addresses is stopped, other accounts are not', async () => {
   await call('/auth/register', { username: 'target', password }, '', undefined, '10.8.0.1');
   const attempt = (name: string, pass: string, n: number) => call('/auth/login', { username: name, password: pass }, '', undefined, `10.8.1.${n}`);

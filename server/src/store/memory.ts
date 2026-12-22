@@ -105,6 +105,16 @@ export function memoryStore(): Store {
       if (user) Object.assign(user, { done: [], hints: {}, xp: 0, log: [] });
       return !!user;
     },
+    setDaily: async (id, day, at) => {
+      const user = users.get(id);
+      if (user) user.daily = { day, at };
+    },
+    topDaily: async (day, limit) =>
+      [...users.values()]
+        .filter((u) => u.publicProfile && u.role !== 'admin' && u.daily?.day === day)
+        .sort((a, b) => a.daily!.at.getTime() - b.daily!.at.getTime())
+        .slice(0, limit)
+        .map((u) => ({ username: u.username, at: u.daily!.at })),
     topPublic: async (limit) =>
       [...users.values()]
         .filter((u) => u.publicProfile && u.role !== 'admin')

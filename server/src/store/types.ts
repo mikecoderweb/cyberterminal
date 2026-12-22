@@ -38,6 +38,8 @@ export type User = {
   lastSeen: Date | null;
   /** Qaysi vazifa qachon bajarilgani (analitika uchun) */
   log: { key: string; at: Date }[];
+  /** Oxirgi marta qaysi kunning topşirig'ini yeçgani (reyting uçun) */
+  daily?: { day: number; at: Date };
 };
 
 export type StatRow = Pick<User, 'role' | 'done' | 'hints' | 'xp' | 'createdAt' | 'lastSeen' | 'log'>;
@@ -92,6 +94,8 @@ export interface Store {
   setXp(id: string, xp: number): Promise<void>;
   top(limit: number): Promise<{ username: string; xp: number }[]>;
   /** Faqat profilini ochiq qilganlar (adminlarsiz): hammaga ko'rsatiladi */
+  setDaily(id: string, day: number, at: Date): Promise<void>;
+  topDaily(day: number, limit: number): Promise<{ username: string; at: Date }[]>;
   topPublic(limit: number): Promise<{ username: string; xp: number }[]>;
   /** Yangi ro'yxatdan o'tganlar birinchi */
   list(limit: number): Promise<User[]>;

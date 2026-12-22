@@ -1,5 +1,7 @@
 {
-  "sound": {"label": "Sounds"},
+  "sound": {
+    "label": "Sounds"
+  },
   "cmd": {
     "nav": "Commands",
     "title": "Command reference",
@@ -138,7 +140,10 @@
     "burp": "Burp Suite: intercept and test web requests.",
     "owasp": "OWASP Top 10: the most serious web risks.",
     "wazuh": "Wazuh: a free SIEM that spots attacks.",
-    "metasploit": "Metasploit: prove a vulnerability."
+    "metasploit": "Metasploit: prove a vulnerability.",
+    "machine": "One target machine: from recon to root.",
+    "wifi": "Learn how to protect Wi-Fi networks.",
+    "arsenal": "Try popular tools used in cybersecurity."
   },
   "map": {
     "back": "Choose system",
@@ -239,7 +244,9 @@
     "accounts": "Accounts",
     "updates": "Updates",
     "analysis": "Analysis",
-    "reporting": "Reporting"
+    "reporting": "Reporting",
+    "foothold": "Foothold",
+    "privesc": "Privilege escalation"
   },
   "game": {
     "rank": "Rank",
@@ -785,6 +792,24 @@
       "why": "A flaw rarely gets fixed until someone proves it is real.",
       "life": "Demonstrating risk in an authorised pentest.",
       "projects": "Pentesting and red teaming."
+    },
+    "machine": {
+      "what": "A HackTheBox-style target: break into one server from start to finish (simulated).",
+      "why": "Not single commands, but how to chain them together.",
+      "life": "Pentesters work in exactly this order: recon, foothold, escalation, report.",
+      "projects": "CTF contests, pentest practice and hardening your own server."
+    },
+    "wifi": {
+      "what": "Wi-Fi security is about protecting wireless networks: knowing the encryption standards (WPA2/WPA3) and weak settings, then fixing them.",
+      "why": "A weak Wi-Fi password or WPS can expose an entire home or office network.",
+      "life": "Every home router, cafe and office Wi-Fi needs this knowledge.",
+      "projects": "Network administration, IT support, securing your own home."
+    },
+    "arsenal": {
+      "what": "Popular tools pentesters and SOC analysts use daily: recon, password checks and more.",
+      "why": "Each tool solves one problem: finding who someone is, checking a password, viewing a network.",
+      "life": "Tools that come up daily in bug bounty, pentesting and security audits.",
+      "projects": "Pentesting, bug bounty, security audits."
     }
   },
   "news": {
@@ -872,7 +897,11 @@
     "today": "Today's challenge",
     "week": "Challenge of the week",
     "go": "Start",
-    "done": "Completed"
+    "done": "Completed",
+    "next": "Next lesson",
+    "board": "First to solve today",
+    "empty": "Nobody has solved it yet. Be the first!",
+    "public": "Only public profiles are listed."
   },
   "quiz": {
     "title": "Quiz",

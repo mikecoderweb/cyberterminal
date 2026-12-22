@@ -191,6 +191,13 @@ export const mongoStore: Store = {
   setXp: async (id, xp) => {
     await UserModel.updateOne({ _id: id }, { xp });
   },
+  setDaily: async (id, day, at) => {
+    await UserModel.updateOne({ _id: id }, { daily: { day, at } });
+  },
+  topDaily: async (day, limit) => {
+    const rows = await UserModel.find({ 'daily.day': day, publicProfile: true, role: { $ne: 'admin' } }, { username: 1, daily: 1, _id: 0 }).sort({ 'daily.at': 1 }).limit(limit).lean<{ username: string; daily: { at: Date } }[]>();
+    return rows.map(({ username, daily }) => ({ username, at: daily.at }));
+  },
   topPublic: async (limit) => {
     const rows = await UserModel.find({ publicProfile: true, role: { $ne: 'admin' } }, { username: 1, xp: 1, _id: 0 }).sort({ xp: -1, createdAt: 1 }).limit(limit).lean<{ username: string; xp: number }[]>();
     return rows.map(({ username, xp }) => ({ username, xp }));

@@ -20,6 +20,9 @@ type Props = {
 };
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
+  wifi: { title: 'agent@cyber: ~ (wifi security)', background: '#070e18', foreground: '#dceaff', cursor: '#5ab0ff', banner: 'Wi-Fi security lab (simulated): iwconfig, iwlist, pwcheck, wifi-info\n' },
+  arsenal: { title: 'agent@cyber: ~ (arsenal)', background: '#120b04', foreground: '#ffe9d1', cursor: '#ff9f43', banner: 'Security arsenal (simulated): ipconfig, hydra, sherlock, phoneinfoga\n' },
+  machine: { title: 'agent@cyber: ~ (target 10.10.10.5)', background: '#04070a', foreground: '#e4ebf9', cursor: '#9fef00', banner: 'Target machine "Falcon" (simulated): ping, nmap, curl, gobuster, ssh\n' },
   appsec: { title: 'agent@cyber: ~/app (audit)', background: '#030605', foreground: '#e8eef7', cursor: '#ff5d73', banner: 'App security lab (simulated): ls, cat, grep, sed\n' },
   linux: { title: 'agent@cyber: ~', background: '#030605', foreground: '#d8f5e6', cursor: '#ffb547', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
   macos: { title: 'agent — -zsh — 80×24', background: '#1e1e1e', foreground: '#f2f2f2', cursor: '#cbd5e1', banner: 'Last login: Sat Dec  5 21:45:02 on ttys000\n' },

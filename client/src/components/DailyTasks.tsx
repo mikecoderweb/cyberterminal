@@ -2,21 +2,16 @@ import { tint } from '../theme';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
-import { levels, type Text } from '../content/recruit';
+import type { Text } from '../content/recruit';
+import { allChallenges, dailyChallenge, dayNumber, pick, weekNumber } from '../daily';
+import DailyBoard from './DailyBoard';
 import { LESSON_XP, keyOf, sectionsOf } from '../game';
-import { OS_LIST } from '../terminal/core';
 import { systems } from '../systems';
 import Icon from './Icon';
 
-const all = OS_LIST.flatMap((os) => levels[os].challenges.map((challenge) => ({ os, challenge })));
+const all = allChallenges();
 const hard = all.filter((entry) => entry.challenge.difficulty === 3);
-
-/** Hamma uchun bir xil kunlik/haftalik tanlov: sana bo'yicha (server kerak emas) */
-export function pick<T>(list: T[], seed: number): T {
-  return list[((seed * 2654435761) >>> 0) % list.length];
-}
-export const dayNumber = (now = Date.now()) => Math.floor(now / 86400000);
-export const weekNumber = (now = Date.now()) => Math.floor((dayNumber(now) + 3) / 7);
+export { dayNumber, pick, weekNumber };
 
 export default function DailyTasks() {
   const { t, i18n } = useTranslation();
@@ -26,12 +21,13 @@ export default function DailyTasks() {
   const beginner = progress.done.length < 10;
   const lesson = beginner ? sectionsOf('linux').flatMap((s) => s.entries).find((e) => !progress.done.includes(keyOf('linux', e.id))) : undefined;
   const cards = [
-    lesson && 'command' in lesson
-      ? { label: t('daily.today'), os: 'linux' as const, to: `/linux/recruit?task=${lesson.id}`, done: false, title: lesson.command, text: lesson.what[lang], stars: 0, reward: `${LESSON_XP} XP` }
-      : (() => {
-          const entry = pick(all, dayNumber());
-          return { label: t('daily.today'), os: entry.os, to: `/${entry.os}/recruit?task=${entry.challenge.id}`, done: progress.done.includes(keyOf(entry.os, entry.challenge.id)), title: entry.challenge.title[lang], text: entry.challenge.story[lang], stars: entry.challenge.difficulty, reward: `${entry.challenge.points} XP` };
-        })(),
+    ...(lesson && 'command' in lesson
+      ? [{ label: t('daily.next'), os: 'linux' as const, to: `/linux/recruit?task=${lesson.id}`, done: false, title: lesson.command, text: lesson.what[lang], stars: 0, reward: `${LESSON_XP} XP` }]
+      : []),
+    (() => {
+      const entry = dailyChallenge();
+      return { label: t('daily.today'), os: entry.os, to: `/${entry.os}/recruit?task=${entry.challenge.id}`, done: progress.done.includes(keyOf(entry.os, entry.challenge.id)), title: entry.challenge.title[lang], text: entry.challenge.story[lang], stars: entry.challenge.difficulty, reward: `${entry.challenge.points} XP` };
+    })(),
     (() => {
       const entry = pick(hard.length ? hard : all, weekNumber() + 7);
       return { label: t('daily.week'), os: entry.os, to: `/${entry.os}/recruit?task=${entry.challenge.id}`, done: progress.done.includes(keyOf(entry.os, entry.challenge.id)), title: entry.challenge.title[lang], text: entry.challenge.story[lang], stars: entry.challenge.difficulty, reward: `${entry.challenge.points} XP` };
@@ -54,6 +50,7 @@ export default function DailyTasks() {
             </Link>
           );
         })}
+        <DailyBoard />
       </div>
     </section>
   );

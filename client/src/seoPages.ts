@@ -134,6 +134,18 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SQL so'rovlari — ma'lumotlar bazasini örganing | CyberTerminal",
       "description": "SQL'ni brauzerda maşq qilib örganing: SELECT, JOIN, GROUP BY va jadvallarni özgartirish."
     },
+    "/wifi": {
+      "title": "Wi-Fi xavfsizligi: WPA2, WPA3 va WPS | CyberTerminal",
+      "description": "WPA2/WPA3 qanday işlaşini, zaif parol va WPS xavfini örganing. Haqiqiy tarmoqqa hujum emas."
+    },
+    "/arsenal": {
+      "title": "Security Arsenal: Hydra, Sherlock va boşqalar | CyberTerminal",
+      "description": "Kiberxavfsizlikda keng işlatiladigan vositalarni (Hydra, Sherlock, ipconfig) terminalda sinab köring."
+    },
+    "/machine": {
+      "title": "Nişon maşina Falcon — razvedkadan rootgaça | CyberTerminal",
+      "description": "Bitta nişonni nmap, gobuster va ssh bilan tekşirib, user va root flaglarini oling."
+    },
     "/nmap": {
       "title": "Nmap va Wireshark — tarmoqni skanerlab örganing | CyberTerminal",
       "description": "Nmap va tshark'ni brauzerda maşq qilib örganing: port skanerlash va paketlarni tahlil qilish."
@@ -284,6 +296,18 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SQL queries — learn databases | CyberTerminal",
       "description": "Practise SQL in your browser: SELECT, JOIN, GROUP BY and changing tables."
     },
+    "/wifi": {
+      "title": "Wi-Fi security: WPA2, WPA3 and WPS | CyberTerminal",
+      "description": "Learn how WPA2/WPA3 work and why weak passwords and WPS are risky. No real-network attacks."
+    },
+    "/arsenal": {
+      "title": "Security Arsenal: Hydra, Sherlock and more | CyberTerminal",
+      "description": "Try widely used security tools (Hydra, Sherlock, ipconfig) in a simulated terminal."
+    },
+    "/machine": {
+      "title": "Machine Falcon — from recon to root | CyberTerminal",
+      "description": "Scan one target with nmap, gobuster and ssh, then capture the user and root flags."
+    },
     "/nmap": {
       "title": "Nmap and Wireshark — learn network scanning | CyberTerminal",
       "description": "Practise Nmap and tshark in your browser: port scanning and packet analysis."
@@ -433,6 +457,18 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/sql": {
       "title": "SQL-запросы — изучаем базы данных | CyberTerminal",
       "description": "Тренируйте SQL в браузере: SELECT, JOIN, GROUP BY и изменение таблиц."
+    },
+    "/wifi": {
+      "title": "Безопасность Wi-Fi: WPA2, WPA3 и WPS | CyberTerminal",
+      "description": "Как работают WPA2/WPA3 и почему слабый пароль и WPS опасны. Без атак на реальные сети."
+    },
+    "/arsenal": {
+      "title": "Security Arsenal: Hydra, Sherlock и другие | CyberTerminal",
+      "description": "Попробуйте популярные инструменты безопасности (Hydra, Sherlock, ipconfig) в терминале."
+    },
+    "/machine": {
+      "title": "Машина Falcon — от разведки до root | CyberTerminal",
+      "description": "Исследуйте одну цель через nmap, gobuster и ssh и захватите флаги user и root."
     },
     "/nmap": {
       "title": "Nmap и Wireshark — сканирование сети | CyberTerminal",

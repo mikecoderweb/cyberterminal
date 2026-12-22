@@ -1,5 +1,6 @@
 // Xavfsizlik vositalari simulyatori. Hech narsa tarmoqqa chiqmaydi: nishonlar o'ylab topilgan, javoblar tayyor
 import { done, fail, type Command, type Shell } from './core';
+import { pwcheck } from './sec';
 
 /** [argumentlarda bo'lishi shart bo'lgan bo'laklar, javob] — birinchi mos kelgani ishlaydi */
 type Rule = [RegExp[], string];
@@ -12,7 +13,42 @@ const tool = (help: string, usage: string, rules: Rule[]): Command => ({
   },
 });
 
+// ---------- Wi-Fi Security (konsept): Wi-Fi adapter va atrofdagi tarmoqlar, haqiqiyga ulanmaydi ----------
+export const wifiSim: Record<string, Command> = {
+  iwconfig: tool('show the Wi-Fi adapter', 'usage: iwconfig', [
+    [[/^$/], 'wlan0     IEEE 802.11  ESSID:"HomeNet"\n          Mode:Managed  Frequency:5.18 GHz  Access Point: AA:BB:CC:11:22:33\n          Bit Rate=433 Mb/s   Signal level=-42 dBm'],
+  ]),
+  iwlist: tool('see nearby networks: iwlist IFACE scan', 'usage: iwlist wlan0 scan', [
+    [[/wlan0/, /scan/], 'wlan0     Scan completed :\n          Cell 01 - ESSID:"HomeNet"       Encryption: WPA2\n          Cell 02 - ESSID:"Cafe_Guest"    Encryption: WPA2\n          Cell 03 - ESSID:"OldRouter"     Encryption: WEP (outdated!)'],
+  ]),
+  'wifi-info': tool('explain a Wi-Fi standard: wifi-info wpa|wps', 'usage: wifi-info wpa', [
+    [[/^wpa$/i], 'WPA2: 4-way handshake authenticates the password. If captured, a weak password can be cracked OFFLINE.\nWPA3: uses SAE (Simultaneous Authentication of Equals). Offline dictionary attacks no longer work.'],
+    [[/^wps$/i], 'WPS PIN: only 8 digits (about 11,000 real combinations). Many routers do not rate-limit attempts.\nRecommendation: disable WPS in router settings.'],
+  ]),
+};
+export const pwtools: Record<string, Command> = { pwcheck };
+
 // ---------- OSINT: ochiq manbalardan ma'lumot (acme.example o'ylab topilgan kompaniya) ----------
+export const ipTools: Record<string, Command> = {
+  ipconfig: tool('show network settings (Windows)', 'usage: ipconfig /all', [
+    [[/\/all/i], 'Windows IP Configuration\n\nEthernet adapter Wi-Fi:\n   IPv4 Address. . . . . . . . . . . : 192.168.1.42\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DNS Servers . . . . . . . . . . . : 8.8.8.8'],
+    [[/^$/], 'Windows IP Configuration\n\nEthernet adapter Wi-Fi:\n   IPv4 Address. . . . . . . . . . . : 192.168.1.42\n   Default Gateway . . . . . . . . . : 192.168.1.1'],
+  ]),
+};
+export const hydraArsenal: Record<string, Command> = {
+  hydra: tool('test login attempts from a list: hydra -l user -P wordlist target', 'usage: hydra -l ann -P passwords.txt ssh://shop.local', [
+    [[/-l\s+ann/, /-P\s+passwords\.txt/, /ssh:\/\/shop\.local/], '[22][ssh] host: shop.local   login: ann   password: dragon\n1 of 1 target successfully completed, 1 valid password found'],
+  ]),
+};
+export const phoneinfoga: Record<string, Command> = {
+  phoneinfoga: tool('look up a phone number: phoneinfoga scan -n NUMBER', 'usage: phoneinfoga scan -n +998901234567', [
+    [[/scan/, /-n\s+\+998901234567/], 'Number: +998901234567\nCountry: Uzbekistan\nCarrier: Ucell\nLine type: mobile\n[*] No public leaks found for this number'],
+  ]),
+  sherlock: tool("find a username on websites: sherlock name", 'usage: sherlock jsmith_acme', [
+    [[/^jsmith_acme$/], '[+] GitHub: https://github.example/jsmith_acme\n[+] Forum: https://forum.example/u/jsmith_acme\n[*] Search completed with 2 results'],
+  ]),
+};
+
 export const osint: Record<string, Command> = {
   whois: tool('who owns a domain: whois domain', 'usage: whois acme.example', [
     [[/^acme\.example$/], 'Domain Name: ACME.EXAMPLE\nRegistrar: Example Registrar LLC\nCreation Date: 2015-04-02\nRegistrant Organization: Acme Ltd\nRegistrant Email: admin@acme.example\nName Server: NS1.ACME.EXAMPLE'],
@@ -220,4 +256,37 @@ export const metasploit: Record<string, Command> = {
       return args.includes('-i') ? done('[*] Starting interaction with 1...\nuid=0(root) gid=0(root)\nproof.txt: CT{r00t_sh3ll}') : done('Active sessions\n  Id  Type       Connection\n  1   shell      10.0.0.5 -> 10.0.0.9:6200');
     },
   },
+};
+
+// ---------- Nishon mashina "Falcon": razvedkadan root huquqigacha. 10.10.10.5 o'ylab topilgan ----------
+const host = 'dev@10\\.10\\.10\\.5';
+const remote = (command: string) => new RegExp(`^${host} ${command}$`);
+export const machine: Record<string, Command> = {
+  ping: tool('check a host: ping -c 1 IP', 'usage: ping -c 1 10.10.10.5', [
+    [[/10\.10\.10\.5/], '64 bytes from 10.10.10.5: icmp_seq=1 ttl=63 time=24.1 ms\n\n--- 10.10.10.5 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss'],
+  ]),
+  nmap: tool('scan ports: nmap -sV IP', 'usage: nmap -sV 10.10.10.5', [
+    [[/-sV/, /10\.10\.10\.5/], 'Nmap scan report for 10.10.10.5\nPORT   STATE SERVICE VERSION\n22/tcp open  ssh     OpenSSH 8.9\n80/tcp open  http    Apache httpd 2.4.49'],
+    [[/10\.10\.10\.5/], 'Nmap scan report for 10.10.10.5\nPORT   STATE SERVICE\n22/tcp open  ssh\n80/tcp open  http'],
+  ]),
+  curl: tool('request a page: curl URL', 'usage: curl http://10.10.10.5/', [
+    [[/10\.10\.10\.5\/dev-backup\/config\.php\.bak$/], "<?php\n$db_user = 'dev';\n$db_pass = 'Falcon2024!';  // same password as the SSH account\n?>"],
+    [[/10\.10\.10\.5\/dev-backup\/?$/], 'Index of /dev-backup\n- config.php.bak\n- notes.txt'],
+    [[/10\.10\.10\.5\/dev-backup\/notes\.txt$/], 'TODO: remove this folder before going live!'],
+    [[/10\.10\.10\.5\/robots\.txt$/], 'User-agent: *\nDisallow: /dev-backup'],
+    [[/10\.10\.10\.5\/?$/], '<html><title>Falcon Logistics</title>\n<h1>Falcon Logistics</h1>\n<!-- dev: remember to check robots.txt before release -->\n</html>'],
+  ]),
+  gobuster: tool('find hidden folders: gobuster dir -u URL -w list', 'usage: gobuster dir -u http://10.10.10.5 -w common.txt', [
+    [[/^dir\b/, /-u\s+\S*10\.10\.10\.5/, /-w\s+\S+/], '/index.html           (Status: 200)\n/robots.txt           (Status: 200)\n/dev-backup           (Status: 301)'],
+  ]),
+  ssh: tool('run a command on the target: ssh dev@10.10.10.5 "command"', 'usage: ssh dev@10.10.10.5 "id"', [
+    [[remote('id')], 'uid=1001(dev) gid=1001(dev) groups=1001(dev)'],
+    [[remote('cat user\\.txt')], 'CT{us3r_fl4g_f4lc0n}'],
+    [[remote('ls')], 'user.txt'],
+    [[remote('sudo -l')], 'User dev may run the following commands on falcon:\n    (root) NOPASSWD: /usr/bin/find'],
+    [[remote('sudo find /root -name root\\.txt -exec cat \\{\\} \\+')], 'CT{r00t_0wn3d_f4lc0n}'],
+    [[remote('sudo find /root')], '/root\n/root/.bashrc\n/root/root.txt'],
+    [[remote('cat /root/root\\.txt')], 'cat: /root/root.txt: Permission denied'],
+    [[new RegExp(`^${host}$`)], 'Welcome to falcon. In this lab, run one command at a time:  ssh dev@10.10.10.5 "id"'],
+  ]),
 };

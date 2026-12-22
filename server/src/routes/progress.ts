@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { isUnlocked, xpOf } from '../../../client/src/game';
+import { dailyChallenge, dayNumber } from '../../../client/src/daily';
+import { isUnlocked, keyOf, xpOf } from '../../../client/src/game';
 import { requireUser } from '../auth';
 import type { Store, User } from '../store/types';
 import { findTask, isOS, solves, validCommands } from '../verify';
@@ -25,14 +26,18 @@ export function progressRoutes(store: Store, secret: string) {
     if (!found) return void res.status(400).json({ error: 'task' });
     const { os, id, task, user } = found;
     if (user.done.includes(task.key)) return void res.json({ user: publicUser(user) });
-    // Admin istalgan vazifani ochadi, lekin uni baribir yechishi kerak
-    if (user.role !== 'admin' && !isUnlocked(os, id, user.done)) return void res.status(403).json({ error: 'locked' });
+    const day = dayNumber();
+    const daily = dailyChallenge(day);
+    const isDaily = task.key === keyOf(daily.os, daily.challenge.id);
+    // Admin istalgan vazifani ochadi, lekin uni baribir yechishi kerak. Kunlik topshiriq hammaga ochiq
+    if (user.role !== 'admin' && !isDaily && !isUnlocked(os, id, user.done)) return void res.status(403).json({ error: 'locked' });
     const { commands } = req.body;
     if (!validCommands(commands) || !solves(os, id, commands)) return void res.status(422).json({ error: 'notSolved' });
 
     const updated = (await store.addDone(user.id, task.key))!;
     updated.xp = xpOf(updated);
     await store.setXp(updated.id, updated.xp);
+    if (isDaily) await store.setDaily(user.id, day, new Date());
     res.json({ user: publicUser(updated) });
   });
 

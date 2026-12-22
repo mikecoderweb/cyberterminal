@@ -1,4 +1,5 @@
 import express, { type ErrorRequestHandler } from 'express';
+import { dayNumber } from '../../client/src/daily';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { requireUser } from './auth';
@@ -84,6 +85,9 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   // Mehmonlar ham ko'radi, shuning uchun faqat profilini o'zi ochiq qilganlar
   app.get('/api/leaderboard/public', rateLimit({ windowMs: 60 * 1000, limit: 60 }), async (_req, res) => {
     res.json({ players: await store.topPublic(10) });
+  });
+  app.get('/api/daily', rateLimit({ windowMs: 60 * 1000, limit: 60 }), async (_req, res) => {
+    res.json({ players: await store.topDaily(dayNumber(), 5) });
   });
   // Oddiy foydalanuvchi faqat o'z o'rnini oladi; to'liq ro'yxat faqat adminga
   app.get('/api/leaderboard', rateLimit({ windowMs: 60 * 1000, limit: 60 }), requireUser(store, secret), async (_req, res) => {

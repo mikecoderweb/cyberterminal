@@ -100,7 +100,7 @@ function strength(password: string) {
   return { score, common, classes, label: score >= 26 ? 'strong' : score >= 17 ? 'medium' : 'weak' };
 }
 
-const pwcheck: Command = {
+export const pwcheck: Command = {
   help: 'pwcheck <password>: rate a password',
   run: ({ args }) => {
     const password = args.join(' ');
