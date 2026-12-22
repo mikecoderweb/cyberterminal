@@ -34,7 +34,7 @@ function Overview({ lang }: { lang: Lang }) {
             <li key={map.id} className={index === 0 ? 'sm:col-span-2 xl:col-span-3' : ''}>
               <Link
                 to={`/roadmap?field=${map.id}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-panel p-5 transition-transform hover:-translate-y-1"
+                className="group relative flex h-full flex-col overflow-hidden rounded-md border bg-panel p-5 transition-transform hover:-translate-y-1"
                 style={{ borderColor: soft(color, 45), backgroundImage: `radial-gradient(circle at top right, ${soft(color, 18)}, transparent 60%)` }}
               >
                 <span aria-hidden className="absolute -right-1 -bottom-5 font-mono text-7xl font-bold opacity-10" style={{ color: tint(color) }}>{String(index).padStart(2, '0')}</span>
@@ -79,7 +79,7 @@ function Road({ map, lang }: { map: Map; lang: Lang }) {
             <span aria-hidden className={`absolute top-4 left-0 z-10 grid size-10 place-items-center rounded-full border-2 bg-bg font-mono font-bold ${index % 2 ? 'md:-left-5' : 'md:right-[-1.25rem] md:left-auto'}`} style={{ borderColor: color, color: tint(color), boxShadow: `0 0 16px ${soft(color, 55)}` }}>
               {index + 1}
             </span>
-            <article className="rounded-2xl border bg-panel p-5" style={{ borderColor: soft(color, 40) }}>
+            <article className="rounded-md border bg-panel p-5" style={{ borderColor: soft(color, 40) }}>
               <p className="font-mono text-xs font-bold" style={{ color: tint(color) }}>{t('roadmap.stage', { n: index + 1 })}</p>
               <h2 className="mt-1 text-lg font-bold">{step.title[lang]}</h2>
               <ul className="mt-3 space-y-2 text-sm">
@@ -127,7 +127,7 @@ function Road({ map, lang }: { map: Map; lang: Lang }) {
         </ul>
       </section>
 
-      <section className="mx-auto mt-10 max-w-5xl rounded-2xl border-2 border-dashed p-4 sm:p-6" style={{ borderColor: soft(color, 60) }}>
+      <section className="mx-auto mt-10 max-w-5xl rounded-md border-2 border-dashed p-4 sm:p-6" style={{ borderColor: soft(color, 60) }}>
         <h2 className="flex items-center justify-center gap-2 text-xl font-bold" style={{ color: tint(color) }}>
           <Icon name="flag" /> {t('roadmap.finish')}
         </h2>

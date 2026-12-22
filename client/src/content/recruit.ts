@@ -24,6 +24,7 @@ import { k8sChallenges, k8sLessons, k8sPlayground } from './k8s';
 import { npmChallenges, npmLessons, npmPlayground } from './npm';
 import { forensicsMore, forensicsMoreChallenges, hardeningMore, hardeningMoreChallenges, irMore, irMoreChallenges, netdefMore, netdefMoreChallenges, pythonMore, pythonMoreChallenges } from './security-extra';
 import { toolboxes, type Toolbox } from './toolbox';
+import { appsecChallenges, appsecLessons, appsecPlayground } from './appsec';
 import { cloudChallenges, cloudLessons, cloudPlayground } from './cloud';
 import { irChallenges, irLessons, irPlayground } from './ir';
 import { netdefChallenges, netdefLessons, netdefPlayground } from './netdef';
@@ -379,6 +380,13 @@ export const levels: Record<OS, Level> = {
     lessons: [...basics(socLessons), ...byGroup(grouped(socLessons))],
     challenges: socChallenges,
     sandbox: { ...sandbox, setup: socPlayground, story: { uz: 'Vazifa yöq: auth.log va access.log ni erkin tahlil qiling. help — röyxat.', en: 'No task: analyse auth.log and access.log freely. help lists the commands.', ru: 'Без задания: свободно анализируйте auth.log и access.log. help — список.' } },
+  },
+  appsec: {
+    plan: { injection: ['fixxss'], access: ['fixauth'], exposure: ['fixbucket'] },
+    // Tartib: avval injection, keyin ruxsatlar, so'ng ochiq qolgan xizmatlar
+    lessons: ['injection', 'access', 'exposure'].flatMap((group) => appsecLessons.filter((l) => l.group === group)),
+    challenges: appsecChallenges,
+    sandbox: { ...sandbox, setup: appsecPlayground, story: { uz: 'Vazifa yöq: zaif fayllarni ls, cat, grep va sed bilan erkin örganing.', en: 'No task: explore the vulnerable files with ls, cat, grep and sed.', ru: 'Без задания: изучайте уязвимые файлы через ls, cat, grep и sed.' } },
   },
   web: {
     plan: { basics: ['recon'], injection: ['bypass'], broken: ['otherorder'] },

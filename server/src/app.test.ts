@@ -160,6 +160,36 @@ test('leaderboard: users see only their place, admins see everyone', async () =>
   assert.ok(all.players.length > 2);
 });
 
+test('public leaderboard: guests see only opted-in players, never admins', async () => {
+  const cookie = (await call('/auth/register', { username: 'openone', password }, '', undefined, '10.9.9.77')).cookie;
+  assert.ok(!(await call('/leaderboard/public')).body.players.some((p: { username: string }) => p.username === 'openone'));
+  await call('/profile', { firstName: '', lastName: '', username: 'openone', publicProfile: true }, cookie);
+  const names = async () => (await call('/leaderboard/public')).body.players.map((p: { username: string }) => p.username);
+  assert.deepEqual(await names(), ['openone']);
+  await store.setRole('openone', 'admin');
+  assert.deepEqual(await names(), []);
+});
+
+test('login: guessing one account from many addresses is stopped, other accounts are not', async () => {
+  await call('/auth/register', { username: 'target', password }, '', undefined, '10.8.0.1');
+  const attempt = (name: string, pass: string, n: number) => call('/auth/login', { username: name, password: pass }, '', undefined, `10.8.1.${n}`);
+  for (let i = 0; i < 10; i++) assert.equal((await attempt('target', 'wrong-password', i)).status, 401);
+  assert.equal((await attempt('TARGET', password, 50)).status, 429);
+  assert.equal((await attempt('openone', password, 51)).status, 200);
+});
+
+test('admin: granting admin rights needs the admin password again', async () => {
+  const boss = (await call('/auth/register', { username: 'boss2', password }, '', undefined, '10.7.0.1')).cookie;
+  await store.setRole('boss2', 'admin');
+  await call('/auth/register', { username: 'helper', password }, '', undefined, '10.7.0.2');
+  const id = (await call('/admin/users', undefined, boss)).body.users.find((u: { username: string }) => u.username === 'helper').id;
+  assert.equal((await call(`/admin/users/${id}/role`, { role: 'admin' }, boss)).status, 403);
+  assert.equal((await call(`/admin/users/${id}/role`, { role: 'admin', confirm: 'wrong-password' }, boss)).status, 403);
+  assert.equal((await call('/admin/users', { username: 'sneaky2', password, role: 'admin' }, boss)).status, 403);
+  assert.equal((await call(`/admin/users/${id}/role`, { role: 'admin', confirm: password }, boss)).status, 200);
+  assert.equal((await call(`/admin/users/${id}/role`, { role: 'user' }, boss)).status, 200);
+});
+
 test('profile: names, username, avatar and opt-in sharing', async () => {
   const me = (await call('/auth/register', { username: 'sharer', password })).cookie;
   const save = (body: object) => call('/profile', { firstName: 'Test', lastName: 'User', username: 'sharer', ...body }, me);

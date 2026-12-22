@@ -1,4 +1,13 @@
 {
+  "sound": {"label": "Sounds"},
+  "cmd": {
+    "nav": "Commands",
+    "title": "Command reference",
+    "intro": "Every command from the lessons in one place. Open a row to try it in that lesson.",
+    "search": "Type a command or what it does",
+    "found": "{{n}} commands",
+    "more": "Show more"
+  },
   "roadmap": {
     "resources": "Free learning resources",
     "certsTitle": "Certifications you can get",
@@ -31,20 +40,12 @@
     "text": "This page does not exist. Check the address or go back home.",
     "home": "Home"
   },
-  "boot": {
-    "lines": [
-      "Loading kernel",
-      "Mounting virtual file system",
-      "Configuring network",
-      "Welcome, agent"
-    ],
-    "skip": "Skip"
-  },
   "nav": {
     "lessons": "Lessons",
     "more": "More",
     "menu": "Menu",
     "hint": {
+      "commands": "Find any command fast",
       "roadmap": "How to learn each field",
       "careers": "IT jobs and the skills they need",
       "teams": "Red, Blue and other teams",
@@ -52,6 +53,27 @@
       "news": "Cybersecurity news"
     },
     "explore": "Explore"
+  },
+  "doc": {
+    "title": "Guide",
+    "start": "Start the exercise",
+    "basics": "Basics",
+    "how": "How it works",
+    "example": "Example",
+    "harm": "Real-world impact",
+    "where": "Where it appears",
+    "defence": "Defence"
+  },
+  "lab": {
+    "active": "Active lab",
+    "enter": "Enter lab",
+    "name": "Lab",
+    "difficulty": "Difficulty",
+    "progress": "Progress",
+    "tasks": "Tasks",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
   },
   "home": {
     "resume": "Pick up where you left off",
@@ -98,6 +120,7 @@
     "regex": "Regular expressions: search and replace text with grep and sed.",
     "ssh": "SSH: keys, secure server access, config and file transfer.",
     "soc": "SOC: analyse logs, find the attack and defend by blocking the IP.",
+    "appsec": "18 web vulnerabilities: find the flaw in the code and close it.",
     "web": "Web security: find SQL injection, XSS and IDOR on a training site and compare with the fixed one.",
     "crypto": "Cryptography: hashes, password cracking and ciphers.",
     "forensics": "Forensics: analyse file types, hex, metadata and text hidden inside binaries.",
@@ -271,12 +294,15 @@
     "socialOnly": "Google/GitHub sign-in works only at {{url}}."
   },
   "board": {
+    "top": "Top 10",
     "ladder": "Rank ladder",
     "title": "Leaderboard",
     "yourPlace": "Your place",
     "guest": "Sign up to see your place."
   },
   "admin": {
+    "export": "Export CSV",
+    "yourPassword": "Your password",
     "title": "Admin panel",
     "forbidden": "Admins only.",
     "users": "Users",
@@ -646,6 +672,12 @@
       "life": "Security centres of banks, telecoms, governments and big sites. When a site freezes (DDoS) or someone guesses passwords, the logs are checked first.",
       "projects": "SIEM tools such as Splunk, ELK and Wazuh work on this very logic; so do incident reports and automatic defences like fail2ban."
     },
+    "appsec": {
+      "what": "The 18 most common web flaws, each found inside real-looking code.",
+      "why": "One weak line can hand an attacker the whole database.",
+      "life": "Shops, banks, social apps and AI assistants all meet these bugs.",
+      "projects": "Code review, pentesting, bug bounty and securing your own site."
+    },
     "web": {
       "what": "Web security is finding and fixing weaknesses in sites and APIs: SQL injection, XSS, broken access control (IDOR) and more.",
       "why": "Sites hold passwords, money and personal data. OWASP built its Top 10 list of the riskiest flaws for exactly this reason.",
@@ -756,6 +788,7 @@
     }
   },
   "news": {
+    "lang": "Sources publish in English.",
     "nav": "News",
     "title": "Cyber news",
     "intro": "The latest cybersecurity news and videos from around the world. This page refreshes itself.",

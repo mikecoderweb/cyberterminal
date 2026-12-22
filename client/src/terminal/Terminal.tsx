@@ -1,8 +1,9 @@
 import { FitAddon } from '@xterm/addon-fit';
 import { Terminal as XTerm } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { track } from '../funnel';
+import { play } from '../sound';
 import { isWindows } from './core';
 import { complete, execute, promptText, type OS, type Result, type Shell } from './shell';
 
@@ -19,7 +20,8 @@ type Props = {
 };
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
-  linux: { title: 'agent@cyber: ~', background: '#030605', foreground: '#d8f5e6', cursor: '#9fef00', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
+  appsec: { title: 'agent@cyber: ~/app (audit)', background: '#030605', foreground: '#e8eef7', cursor: '#ff5d73', banner: 'App security lab (simulated): ls, cat, grep, sed\n' },
+  linux: { title: 'agent@cyber: ~', background: '#030605', foreground: '#d8f5e6', cursor: '#ffb547', banner: 'Linux cyber 6.8.0-kali x86_64\n' },
   macos: { title: 'agent — -zsh — 80×24', background: '#1e1e1e', foreground: '#f2f2f2', cursor: '#cbd5e1', banner: 'Last login: Sat Dec  5 21:45:02 on ttys000\n' },
   windows: { title: 'Command Prompt', background: '#0c0c0c', foreground: '#cccccc', cursor: '#cccccc', banner: 'Microsoft Windows [Version 10.0.26100.1]\n(c) Microsoft Corporation. All rights reserved.\n' },
   soc: { title: 'analyst@soc: ~ (logs)', background: '#10160a', foreground: '#ecf6d9', cursor: '#84cc16', banner: 'SOC log lab (simulated): grep, awk, sort, uniq, iptables\n' },
@@ -76,7 +78,13 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
       // Telefonda uzunroq qator sig'ishi uchun kichikroq shrift
       fontSize: window.innerWidth < 640 ? 13 : 15,
       scrollback: 2000,
-      theme: { background: look.background, foreground: look.foreground, cursor: look.cursor, brightBlack: '#9aaca4' },
+      theme: {
+        background: isWindows(shell.os) ? look.background : 'rgba(0,0,0,0)', foreground: look.foreground, cursor: look.cursor, cursorAccent: '#05080f', selectionBackground: '#3b4a75',
+        black: '#1a2233', red: '#ff6b7a', green: '#4af0a0', yellow: '#ffd166', blue: '#6aa8ff', magenta: '#c792ea', cyan: '#5ee6e6', white: '#d6deeb',
+        brightBlack: '#8a9bb8', brightRed: '#ff8b96', brightGreen: '#7dffc0', brightYellow: '#ffe08a', brightBlue: '#8fc1ff', brightMagenta: '#ddb3f8', brightCyan: '#8ff5f5', brightWhite: '#ffffff',
+      },
+      allowTransparency: true,
+      lineHeight: 1.2,
     });
     const fit = new FitAddon();
     term.loadAddon(fit);
@@ -201,7 +209,11 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
         });
       }
     };
-    const input = term.onData(feed);
+    // Klaviatura tovushi: faqat o'quvchi o'zi yozganda
+    const input = term.onData((data) => {
+      play(data === '\r' ? 'enter' : 'key');
+      feed(data);
+    });
     if (inject) inject.current = (data) => {
       feed(data);
       term.focus();
@@ -217,13 +229,21 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
   }, [shell, look]);
 
   return (
-    <div className="dark-scope min-w-0 overflow-hidden rounded-lg border border-neon/30" style={{ background: look.background }}>
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5 font-mono text-xs text-muted">
-        {!isWindows(shell.os) && ['#ff5f57', '#febc2e', '#28c840'].map((c) => <span key={c} aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: c }} />)}
-        <span className={`truncate ${isWindows(shell.os) ? '' : 'mx-auto pr-12'}`}>{look.title}</span>
-        {isWindows(shell.os) && <span aria-hidden className="ml-auto tracking-[0.6em]">—□✕</span>}
+    <div className="term-window dark-scope min-w-0 overflow-hidden rounded-md" style={{ '--term': look.cursor, background: look.background } as CSSProperties}>
+      <div className="flex items-center gap-2 border-b border-white/10 bg-black/40 px-3.5 py-2.5 font-mono text-xs text-muted">
+        {!isWindows(shell.os) && ['#ff5f57', '#febc2e', '#28c840'].map((c) => <span key={c} aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: c }} />)}
+        <span className="ml-2 truncate rounded-t-lg border border-b-0 border-white/10 px-3 py-1 text-ink" style={{ boxShadow: 'inset 0 2px 0 var(--term)' }}>{look.title}</span>
+        <span aria-hidden className="ml-auto flex shrink-0 items-center gap-1.5 text-[10px] tracking-widest uppercase">
+          <span className="size-1.5 animate-pulse rounded-full" style={{ background: 'var(--term)' }} /> live
+        </span>
       </div>
-      <div ref={box} className={compact ? 'h-56 p-3 lg:h-64' : 'h-[55dvh] min-h-64 p-3 md:h-[28rem] xl:h-[max(22rem,calc(100dvh-15rem))]'} />
+      <div className="term-screen">
+        <div ref={box} className={compact ? 'h-56 p-3 lg:h-64' : 'h-[55dvh] min-h-64 p-3 md:h-[28rem] xl:h-[max(22rem,calc(100dvh-17rem))]'} />
+      </div>
+      <div aria-hidden className="flex items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-3.5 py-1.5 font-mono text-[11px] text-muted">
+        <span className="truncate"><span className="font-bold" style={{ color: 'var(--term)' }}>▍{shell.os.toUpperCase()}</span>  UTF-8 · sandbox</span>
+        <span className="shrink-0">Tab ↹ · ↑↓ · Ctrl+C</span>
+      </div>
       {/* Telefon klaviaturasida bu belgilar yo'q yoki yashirin: tez tugmalar (kompyuterda ko'rinmaydi) */}
       {inject && !compact && (
         <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 bg-white/[0.03] p-2 lg:hidden" role="toolbar" aria-label="Terminal keys">
@@ -233,7 +253,10 @@ export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, comp
               type="button"
               // Tugma fokusni olmasin: telefon klaviaturasi yopilib ketmaydi
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => inject.current?.(data)}
+              onClick={() => {
+                play(data === '\r' ? 'enter' : 'key');
+                inject.current?.(data);
+              }}
               className="min-w-10 shrink-0 cursor-pointer rounded-md border border-white/15 bg-white/[0.06] px-3 py-1.5 font-mono text-sm text-white active:bg-white/20"
             >
               {label}

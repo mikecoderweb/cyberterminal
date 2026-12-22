@@ -1,3 +1,9 @@
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import { MotionConfig } from 'motion/react';
@@ -13,6 +19,7 @@ import Home from './pages/Home';
 // Sahifalar kerakli paytda yuklanadi: birinçi oçiliş yengil bölsin
 const Account = lazy(() => import('./pages/Account'));
 const Admin = lazy(() => import('./pages/Admin'));
+const Commands = lazy(() => import('./pages/Commands'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard'));
 const News = lazy(() => import('./pages/News'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -54,6 +61,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="groups" element={<GroupsPage />} />
             <Route path="account" element={<Account />} />
             <Route path="leaderboard" element={<Leaderboard />} />
+            <Route path="commands" element={<Commands />} />
             <Route path="news" element={<News />} />
             <Route path="notes" element={<Notes />} />
             <Route path="quiz" element={<Quiz />} />

@@ -105,6 +105,12 @@ export function memoryStore(): Store {
       if (user) Object.assign(user, { done: [], hints: {}, xp: 0, log: [] });
       return !!user;
     },
+    topPublic: async (limit) =>
+      [...users.values()]
+        .filter((u) => u.publicProfile && u.role !== 'admin')
+        .sort((a, b) => b.xp - a.xp)
+        .slice(0, limit)
+        .map(({ username, xp }) => ({ username, xp })),
     remove: async (id) => users.delete(id),
     setRole: async (name, role) => {
       const user = byName(name);

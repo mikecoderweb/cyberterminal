@@ -49,11 +49,11 @@ export default function OnlineNow() {
         {t('presence.title')}
         {failed && <span role="alert" className="text-sm font-normal text-red-300">{t('auth.errors.server')}</span>}
       </h2>
-      <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-3">
         {cells.map(([key, value, note]) => (
-          <div key={key} className="rounded-lg border border-line bg-raised p-4">
+          <div key={key} className="min-w-28">
             <dt className="text-sm text-muted">{t(`presence.${key}`)}</dt>
-            <dd className="mt-1 text-3xl font-bold tabular-nums">{value ?? '…'}</dd>
+            <dd className="mt-1 text-2xl font-bold tabular-nums">{value ?? '…'}</dd>
             {note && <dd className="mt-1 text-xs text-muted">{note}</dd>}
           </div>
         ))}

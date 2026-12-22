@@ -1,4 +1,13 @@
 {
+  "sound": {"label": "Tovushlar"},
+  "cmd": {
+    "nav": "Buyruqlar",
+    "title": "Buyruqlar luğati",
+    "intro": "Saytdagi barça darslarning buyruqlari bir joyda. Qatorni bossangiz, öşa darsda sinab köring.",
+    "search": "Buyruq yoki vazifasini yozing",
+    "found": "{{n}} ta buyruq",
+    "more": "Yana körsatiş"
+  },
   "roadmap": {
     "resources": "Bepul örganiş manbalari",
     "certsTitle": "Qaysi sertifikatlarni olsa böladi",
@@ -31,20 +40,12 @@
     "text": "Bunday sahifa yöq. Manzilni tekşiring yoki boş sahifaga qayting.",
     "home": "Boş sahifa"
   },
-  "boot": {
-    "lines": [
-      "Yadro yuklanmoqda",
-      "Virtual fayl tizimi ulanmoqda",
-      "Tarmoq sozlanmoqda",
-      "Xuş kelibsiz, agent"
-    ],
-    "skip": "Ötkazib yuboriş"
-  },
   "nav": {
     "lessons": "Darslar",
     "more": "Yana",
     "menu": "Menyu",
     "hint": {
+      "commands": "Istalgan buyruqni tez topiş",
       "roadmap": "Qaysi sohani qanday örganiş",
       "careers": "IT kasblari va kerakli könikmalar",
       "teams": "Red, Blue va boşqa jamoalar",
@@ -52,6 +53,27 @@
       "news": "Kiberxavfsizlik yangiliklari"
     },
     "explore": "Köproq"
+  },
+  "doc": {
+    "title": "Qöllanma",
+    "start": "Maşqni boşlaş",
+    "basics": "Asosiy tuşunça",
+    "how": "Zaiflik qanday işlaydi",
+    "example": "Misol",
+    "harm": "Real hayotda nima qila oladi",
+    "where": "Qayerda uçraydi",
+    "defence": "Qanday himoyalaniladi"
+  },
+  "lab": {
+    "active": "Faol laboratoriya",
+    "enter": "Laboratoriyaga kiriş",
+    "name": "Laboratoriya",
+    "difficulty": "Qiyinlik",
+    "progress": "Jarayon",
+    "tasks": "Vazifa",
+    "easy": "Oson",
+    "medium": "Örta",
+    "hard": "Qiyin"
   },
   "home": {
     "resume": "Töxtagan joyingizdan",
@@ -98,6 +120,7 @@
     "regex": "Muntazam ifodalar: grep va sed bilan matnni qidiriş va almaştiriş.",
     "ssh": "SSH: kalitlar, serverga xavfsiz ulaniş, config va fayl köçiriş.",
     "soc": "SOC: loglarni tahlil qiling, hujumni toping va IP'ni bloklab himoyalaning.",
+    "appsec": "18 ta veb zaifligi: kodda xatoni toping va yoping — SQL injection, XSS, CSRF va boşqalar.",
     "web": "Veb xavfsizligi: SQL injection, XSS va IDOR ni öquv saytda topib, tuzatilgani bilan soliştiring.",
     "crypto": "Kriptografiya: xeşlar, parollarni sindiriş va şifrlar.",
     "forensics": "Forensika: fayl turi, hex, metama'lumot va ikkilik fayl içidagi matnni tahlil qilişni örganing.",
@@ -271,12 +294,15 @@
     "socialOnly": "Google/GitHub orqali kiriş faqat {{url}} manzilida işlaydi."
   },
   "board": {
+    "top": "Top 10",
     "ladder": "Darajalar",
     "title": "Reyting",
     "yourPlace": "Sizning örningiz",
     "guest": "Örningizni köriş uçun röyxatdan öting."
   },
   "admin": {
+    "export": "CSV yuklaş",
+    "yourPassword": "Sizning parolingiz",
     "title": "Admin panel",
     "forbidden": "Bu sahifa faqat adminlar uçun.",
     "users": "Foydalanuvçilar",
@@ -646,6 +672,12 @@
       "life": "Banklar, telekom, davlat tizimlari va katta saytlarning xavfsizlik markazlari. Sayt «qotsa» (DDoS) yoki kimdir parol tanlasa, avval loglarga qaraladi.",
       "projects": "Splunk, ELK va Wazuh kabi SIEM tizimlari aynan şu mantiqda işlaydi; incident hisobotlari va fail2ban kabi avtomatik himoya ham."
     },
+    "appsec": {
+      "what": "Saytlarda eng köp uçraydigan 18 ta zaiflik: har birini kod içida topasiz.",
+      "why": "Bitta zaif qator butun baza yoki akkauntlarni hujumçiga beradi.",
+      "life": "Dökon, bank, ijtimoiy tarmoq va AI yordamçilar — hammasida şu xatolar uçraydi.",
+      "projects": "Kod körib çiqiş, pentest, bug bounty va öz saytingizni himoyalaş."
+    },
     "web": {
       "what": "Veb xavfsizligi — saytlar va API'larning zaifliklarini topiş va tuzatiş: SQL injection, XSS, buzilgan ruxsatlar (IDOR) kabi.",
       "why": "Saytlar parol, pul va şaxsiy ma'lumot saqlaydi. OWASP Top 10 eng xavfli zaifliklar röyxatini şu uçun tuzgan.",
@@ -756,6 +788,7 @@
     }
   },
   "news": {
+    "lang": "Yangiliklar va videolar asl tilida (inglizça). Matnni brauzer tarjimoni bilan özbekçaga ögirişingiz mumkin.",
     "nav": "Yangiliklar",
     "title": "Kiber yangiliklar",
     "intro": "Dunyodagi eng sönggi kiberxavfsizlik yangiliklari va videolar. Sahifa özi yangilanib turadi.",

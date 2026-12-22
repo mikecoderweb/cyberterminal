@@ -84,3 +84,12 @@ test('behind three proxies the limiter key is the real client, whatever the clie
   assert.equal(await left('8.8.8.8, 172.64.0.1, 10.0.0.1'), first);
   s.close();
 });
+
+test('old onrender address moves permanently to the new domain, health check stays', async () => {
+  const from = (path: string) => fetch(base + path, { redirect: 'manual', headers: { 'x-forwarded-host': 'cyberterminal.onrender.com' } });
+  const res = await from('/linux?a=1');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://cyberterminal.uz/linux?a=1');
+  assert.equal((await from('/api/health')).status, 200);
+  assert.equal((await fetch(`${base}/linux`, { redirect: 'manual' })).status, 200);
+});

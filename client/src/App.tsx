@@ -1,8 +1,8 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'motion/react';
 import { useAccount } from './account';
-import BootScreen from './components/BootScreen';
 import { MobileNav, Sidebar } from './components/Nav';
 import NotesPanel from './components/NotesPanel';
 import SaveProgress from './components/SaveProgress';
@@ -11,18 +11,7 @@ import { track } from './funnel';
 import { useSeo } from './seo';
 import { usePresence } from './presence';
 
-// Yuklanish animatsiyasi faqat eng birinchi kirishda; keyin sayt darrov ochiladi
-function seenBoot() {
-  try {
-    return localStorage.getItem('booted') === '1' || sessionStorage.getItem('booted') === '1';
-  } catch {
-    return true;
-  }
-}
-
 export default function App() {
-  const [booted, setBooted] = useState(() => seenBoot());
-
   const { t, i18n } = useTranslation();
   const { ready, username, user, error } = useAccount();
   const { pathname } = useLocation();
@@ -48,22 +37,6 @@ export default function App() {
     };
   }, [user?.id, pathname]);
 
-  if (!booted) {
-    return (
-      <BootScreen
-        onDone={() => {
-          try {
-            localStorage.setItem('booted', '1');
-            sessionStorage.setItem('booted', '1');
-          } catch {
-            // Saqlash yopiq bo'lsa ham sayt ochiladi
-          }
-          setBooted(true);
-        }}
-      />
-    );
-  }
-
   // Dars sahifasida yon panel torayadi
   const lesson = pathname.endsWith('/recruit');
 
@@ -78,7 +51,10 @@ export default function App() {
         {/* Progress kimniki ekani aniq bo'lgach sahifa chiziladi; akkaunt almashsa qaytadan boshlanadi */}
         {ready && (
           <Suspense fallback={<div className="min-h-screen" />}>
-            <Outlet key={user?.id ?? 'guest'} />
+            {/* Sahifa almashganda yumshoq kirib keladi. Faqat shaffoflik va siljish: ichidagi "fixed" oynalar buzilmaydi */}
+            <motion.div key={pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transitionEnd: { transform: 'none' } }} transition={{ duration: 0.25 }}>
+              <Outlet key={user?.id ?? 'guest'} />
+            </motion.div>
           </Suspense>
         )}
         {ready && !username && !pathname.startsWith('/live') && pathname !== '/account' && (

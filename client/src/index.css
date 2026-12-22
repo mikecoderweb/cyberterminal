@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 /*
- * Dizayn tizimi: navy-qora fon, laym-yashil aksent, ingichka ramkalar (faqat qorong'i rejim).
- * Monoshrift faqat terminal va buyruqlarda.
+ * Dizayn tizimi: professional lab konsoli. Ko'mir-ko'k fon, bitta keskin yashil aksent,
+ * ingichka chiziqlar, kichik radius. IBM Plex Sans matn uchun, JetBrains Mono ma'lumot uchun.
  */
 @theme {
-  /* HackTheBox / TryHackMe bilan bir oila: navy-qora fon va laym-yashil aksent */
-  --color-bg: #0f1623;
-  --color-panel: #141d2c;
-  --color-raised: #1e2939;
-  --color-line: #263243;
-  /* Kiritish maydonlari va tugmalar chegarasi: fonga nisbatan kamida 3:1 (kartochka chizig'i --color-line bezak) */
-  --color-edge: #5d6f8c;
+  --color-bg: #0d121e;
+  --color-panel: #141b2b;
+  --color-raised: #1f2940;
+  --color-line: #232e48;
+  --color-edge: #4a5a85;
   --color-neon: #9fef00;
-  --color-cyan: #6cb6ff;
-  --color-violet: #b3a4e8;
-  --color-muted: #8799b5;
-  --font-sans: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, ui-sans-serif, system-ui, sans-serif;
+  --color-mint: #9fef00;
+  --color-cyan: #5ab0ff;
+  --color-violet: #b18cff;
+  --color-coral: #ff5c5c;
+  --color-muted: #8593b0;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-ink: #f4f4f4;
-  --color-sunken: #0b121f;
+  --color-ink: #e4ebf9;
+  --color-sunken: #0a0e17;
 }
 
 :root { color-scheme: dark; }
@@ -36,7 +37,7 @@ body {
   overflow-x: clip;
 }
 
-h1 { letter-spacing: -0.025em; }
+h1, h2 { font-family: var(--font-display); }
 h2 { letter-spacing: -0.01em; }
 h1, h2, h3 { text-wrap: balance; }
 ::selection { background: color-mix(in srgb, var(--color-neon) 30%, transparent); }
@@ -56,30 +57,18 @@ h1, h2, h3 { text-wrap: balance; }
 /* Panel */
 @utility card {
   border: 1px solid var(--color-line);
-  border-radius: 12px;
+  border-radius: 6px;
   background-color: var(--color-panel);
 }
 
 /* Bosiladigan panel: ustiga kelganda laym chegara va yengil nur */
 @utility card-hover {
-  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
   &:hover {
     border-color: color-mix(in srgb, var(--color-neon) 55%, transparent);
     background-color: var(--color-raised);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-neon) 18%, transparent), 0 8px 28px -12px color-mix(in srgb, var(--color-neon) 40%, transparent);
   }
 }
-
-/* Bosh sahifa fonidagi yulduzli xarita: chetga qarab so'nadi, matn o'qilishiga xalaqit bermaydi */
-.sky-map {
-  aspect-ratio: 780 / 790;
-  /* chetga qarab so'nadi */
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 82%, transparent 100%);
-  mask-image: radial-gradient(circle closest-side, #000 82%, transparent 100%);
-}
-@keyframes twinkle { 50% { opacity: 0.15; } }
-.star { animation: twinkle 4.5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .star { animation: none; } }
 
 /* Logotipdagi kursor: terminal "yashayotganini" bildiradi */
 @keyframes cursor-blink { 50% { opacity: 0; } }
@@ -93,7 +82,7 @@ h1, h2, h3 { text-wrap: balance; }
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   min-height: 2.5rem;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
@@ -104,14 +93,14 @@ h1, h2, h3 { text-wrap: balance; }
 
 @utility btn-primary {
   background-color: var(--color-neon);
-  color: var(--color-bg);
+  color: #0d121e;
   &:hover:not(:disabled) { background-color: color-mix(in srgb, var(--color-neon) 86%, var(--color-ink)); }
 }
 
 @utility btn-secondary {
   border: 1px solid var(--color-edge);
   color: var(--color-ink);
-  background-color: var(--color-panel);
+  background-color: transparent;
   &:hover:not(:disabled) { background-color: var(--color-raised); border-color: color-mix(in srgb, var(--color-muted) 55%, transparent); }
 }
 
@@ -123,7 +112,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 @utility field {
   border: 1px solid var(--color-edge);
-  border-radius: 8px;
+  border-radius: 4px;
   background-color: var(--color-sunken);
   &:focus { outline: none; border-color: var(--color-neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-neon) 14%, transparent); }
 }
@@ -139,3 +128,12 @@ h1, h2, h3 { text-wrap: balance; }
 @media (pointer: coarse) {
   input:not([type="checkbox"]), select, textarea:not(.xterm-helper-textarea) { font-size: 16px; }
 }
+
+/* Terminal oynasi: aksent rangida yengil nur, ekranda nozik skan chiziqlari */
+.term-window { border: 1px solid color-mix(in srgb, var(--term) 45%, transparent); box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--term) 55%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.06); }
+.term-screen { position: relative; overflow: hidden; background-image: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--term) 10%, transparent), transparent 70%); }
+.term-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px); }
+.term-screen .xterm-viewport { background-color: transparent !important; }
+
+/* Faol laboratoriya kartasi: yo'nalish rangida yumshoq nur va nozik to'r */
+.lab-glow { background-image: radial-gradient(70% 90% at 0% 0%, color-mix(in srgb, var(--track) 16%, transparent), transparent 65%), linear-gradient(rgb(255 255 255 / 0.028) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.028) 1px, transparent 1px); background-size: 100% 100%, 28px 28px, 28px 28px; }

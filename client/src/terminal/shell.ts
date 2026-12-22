@@ -118,6 +118,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     web: webTable(),
     forensics: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...forensics, sha256sum: crypto.sha256sum, md5sum: crypto.md5sum },
     hardening: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
+    appsec: { ...unix, ...textTools, ...linux, ...admin, ...editors, ...legacyNetwork, ...unixShared, ...scriptTools },
     netdef: netdefTable(),
     ir: { ...socTable(), sha256sum: crypto.sha256sum, md5sum: crypto.md5sum },
     cloud: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...cloud },

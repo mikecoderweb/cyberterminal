@@ -8,6 +8,7 @@ import Icon, { type IconName } from './Icon';
 import { rankOf, xpOf } from '../game';
 import LanguageSwitcher from './LanguageSwitcher';
 import LogoutButton from './LogoutButton';
+import SoundToggle from './SoundToggle';
 
 type Item = { to: string; label: string; icon: IconName; hint?: string };
 
@@ -23,6 +24,7 @@ function useItems(owns: boolean) {
     { to: '/leaderboard', label: t('board.title'), icon: 'trophy' },
   ];
   const extra: Item[] = [
+    { to: '/commands', hint: t('nav.hint.commands'), label: t('cmd.nav'), icon: 'search' },
     { to: '/roadmap', hint: t('nav.hint.roadmap'), label: t('roadmap.nav'), icon: 'flag' },
     { to: '/careers', hint: t('nav.hint.careers'), label: t('careers.nav'), icon: 'chart' },
     { to: '/teams', hint: t('nav.hint.teams'), label: t('teams.nav'), icon: 'target' },
@@ -46,7 +48,7 @@ function Logo({ small }: { small?: boolean }) {
       <span className="grid size-8 place-items-center rounded-lg bg-neon text-bg">
         <Icon name="learn" className="size-4.5" />
       </span>
-      {!small && <span className="font-mono text-[15px] font-bold tracking-tight">Cyber<span className="text-neon">Terminal</span><span aria-hidden className="cursor-blink text-neon">_</span></span>}
+      {!small && <span className="font-display text-[17px] max-[389px]:hidden font-bold">Cyber<span className="text-neon">Terminal</span></span>}
     </Link>
   );
 }
@@ -111,6 +113,7 @@ export function Sidebar({ owns, rail }: { owns: boolean; rail: boolean }) {
         )}
         <div className="flex items-center justify-center gap-2">
           {!rail && <LanguageSwitcher />}
+          <SoundToggle />
         </div>
       </div>
       {user ? (
@@ -159,7 +162,12 @@ export function MobileNav({ owns }: { owns: boolean }) {
         {user ? (
           <Link to="/account" aria-label={t('profile.settings')}><Avatar name={user.username} src={user.avatar} size={32} /></Link>
         ) : (
-          !username && <Link to="/account" className="btn btn-secondary !py-1.5">{t('auth.login')}</Link>
+          !username && (
+            <div className="flex shrink-0 gap-1.5">
+              <Link to="/account?mode=register" className="btn btn-primary !px-2.5 !py-1.5 !text-xs whitespace-nowrap">{t('auth.register')}</Link>
+              <Link to="/account" className="btn btn-secondary !px-2.5 !py-1.5 !text-xs">{t('auth.login')}</Link>
+            </div>
+          )
         )}
       </header>
 
@@ -171,6 +179,7 @@ export function MobileNav({ owns }: { owns: boolean }) {
             </nav>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
               <LanguageSwitcher />
+              <SoundToggle />
               {!username && <Link to="/account?mode=register" className="btn btn-primary">{t('auth.register')}</Link>}
               {user && <LogoutButton />}
             </div>

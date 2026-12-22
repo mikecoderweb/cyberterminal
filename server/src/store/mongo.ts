@@ -191,6 +191,10 @@ export const mongoStore: Store = {
   setXp: async (id, xp) => {
     await UserModel.updateOne({ _id: id }, { xp });
   },
+  topPublic: async (limit) => {
+    const rows = await UserModel.find({ publicProfile: true, role: { $ne: 'admin' } }, { username: 1, xp: 1, _id: 0 }).sort({ xp: -1, createdAt: 1 }).limit(limit).lean<{ username: string; xp: number }[]>();
+    return rows.map(({ username, xp }) => ({ username, xp }));
+  },
   top: async (limit) => {
     const rows = await UserModel.find({}, { username: 1, xp: 1, _id: 0 }).sort({ xp: -1, createdAt: 1 }).limit(limit).lean<{ username: string; xp: number }[]>();
     return rows.map(({ username, xp }) => ({ username, xp }));

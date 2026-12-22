@@ -7,6 +7,7 @@ export const systems = [
   { id: 'ssh', kind: 'tool', name: 'SSH', color: '#2dd4bf', prompt: 'agent@cyber:~$', commands: ['ssh', 'ssh-keygen', 'scp'] },
   { id: 'regex', kind: 'tool', name: 'Regex', color: '#facc15', prompt: 'agent@cyber:~$', commands: ['grep -E', 'sed -E', '[0-9]+'] },
   { id: 'sql', kind: 'tool', name: 'SQL', color: '#a78bfa', prompt: 'agent@cyber:~$', commands: ['SELECT', 'JOIN', 'GROUP BY'] },
+  { id: 'appsec', kind: 'tool', name: '18 Web Attacks', color: '#ff5d73', prompt: 'agent@cyber:~$', commands: ['SQLi', 'XSS', 'CSRF'] },
   { id: 'nmap', kind: 'tool', name: 'Nmap & Wireshark', color: '#f7607a', prompt: 'agent@cyber:~$', commands: ['nmap', 'nc', 'tshark'] },
   { id: 'docker', kind: 'tool', name: 'Docker', color: '#38bdf8', prompt: 'agent@cyber:~$', commands: ['docker run', 'docker ps', 'docker build'] },
   { id: 'soc', kind: 'tool', name: 'SOC & Logs', color: '#84cc16', prompt: 'analyst@soc:~$', commands: ['grep', 'awk', 'iptables'] },

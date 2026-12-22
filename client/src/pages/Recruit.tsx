@@ -16,6 +16,7 @@ import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '..
 import { score } from '../progress';
 import { setNoteContext } from '../notes';
 import Terminal from '../terminal/Terminal';
+import LessonDoc from '../components/LessonDoc';
 import { briefs, chapters, clues } from '../content/story';
 import { createShell, isOS, type OS, type Result } from '../terminal/shell';
 
@@ -90,6 +91,15 @@ function Level({ os }: { os: OS }) {
   useEffect(() => {
     if (currentSection) setExpanded(currentSection);
   }, [currentSection]);
+
+  // Qöllanma: 18 ta zaiflikda har mavzuga bittadan, boşqa yönalişlarda bölimga bittadan. Yangi mavzuga kirganda avval şu oçiladi
+  const topic = os === 'appsec' ? item.id.replace(/-fix$/, '') : currentSection;
+  const inSection = sections.find((s) => s.id === currentSection)?.entries ?? [];
+  const docLessons = inSection.filter((e): e is Lesson => 'command' in e && (os !== 'appsec' || e.id.replace(/-fix$/, '') === topic));
+  const opensTopic = docLessons[0]?.id === item.id;
+  const [read, setRead] = useState<string[]>([]);
+  const [docFor, setDocFor] = useState('');
+  const reading = docFor === item.id || (opensTopic && !solved && !read.includes(topic));
 
   // Keyingisiga faqat yechilgach o'tiladi; admin bajarmasdan ham o'ta oladi
   const hasNext = (solved || isAdmin) && !('sandbox' in item) && index < total - 1;
@@ -259,9 +269,25 @@ function Level({ os }: { os: OS }) {
                 setAbout(false);
               }} className="btn btn-primary mt-5">{t('about.start')}</button>
           </section>
+        ) : reading ? (
+          <LessonDoc
+            os={os}
+            title={os === 'appsec' ? docLessons[0].command : t(`groups.${currentSection}`)}
+            topic={topic}
+            lessons={docLessons}
+            onStart={() => {
+              setRead([...read, topic]);
+              setDocFor('');
+            }}
+          />
         ) : (
         <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="card self-start p-4 break-words sm:p-5">
+            {docLessons.length > 0 && (
+              <button type="button" onClick={() => setDocFor(item.id)} className="btn btn-secondary mb-4 !py-1.5 !text-xs">
+                <Icon name="book" className="size-4" /> {t('doc.title')}
+              </button>
+            )}
             {/* "Tungi soya" hikoyasi hozircha Linux'ning birinchi uch bo'limida */}
             {os === 'linux' && chapters[currentSection] && (
               <div className="mb-5 rounded-lg border border-cyan/35 bg-cyan/10 p-4 text-sm">
@@ -323,8 +349,8 @@ function Level({ os }: { os: OS }) {
 
           <div className="min-w-0 space-y-3">
           {firstLesson && !solved && 'command' in item && (
-            <button type="button" onClick={() => typeIn.current?.(item.command)} className="btn btn-secondary w-full sm:w-auto">
-              ⌨ {t('task.insertCmd')}: <span className="font-mono">{item.command}</span>
+            <button type="button" onClick={() => typeIn.current?.(os === 'appsec' ? item.syntax : item.command)} className="btn btn-secondary w-full sm:w-auto">
+              ⌨ {t('task.insertCmd')}: <span className="font-mono">{os === 'appsec' ? item.syntax : item.command}</span>
             </button>
           )}
           <Terminal key={`${item.id}-${attempt}`} inject={typeIn} shell={shell} welcome={t('task.welcome')} onCommand={onCommand} onEmptyEnter={goNext} />

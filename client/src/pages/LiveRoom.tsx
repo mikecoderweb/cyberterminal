@@ -314,7 +314,9 @@ function Arena({ code, token, os, task, index }: { code: string; token: string; 
         onCommand={(line, result) => {
           if (sent.done || !entry.check(shell, line, result)) return;
           sent.done = true;
-          void liveSend(`/${code}/answer`, { index, commands: [...shell.input] }, token).then(({ error }) => setError(error ?? ''));
+          void liveSend(`/${code}/answer`, { index, commands: [...shell.input] }, token).then(({ error }) => {
+            setError(error ?? '');
+          });
           return `✔ ${t('task.done')}`;
         }}
       />

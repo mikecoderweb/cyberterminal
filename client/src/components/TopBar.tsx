@@ -66,6 +66,7 @@ export default function TopBar() {
   return (
     <header className="sticky top-0 z-20 hidden h-16 items-center justify-between gap-4 border-b border-line bg-bg/90 px-8 backdrop-blur-md lg:flex">
       <Search key={pathname} />
+      <span className="ml-auto hidden shrink-0 rounded border border-neon/35 px-3 py-1.5 font-mono text-xs text-neon xl:block">● sandbox · 10.0.0.5</span>
       {user ? (
         <div className="flex shrink-0 items-center gap-4">
           <Link to="/account" aria-label={t('profile.settings')} className="flex items-center gap-2.5 text-sm font-semibold">

@@ -28,6 +28,8 @@ const paths = {
   search: 'M21 21l-4.300-4.300 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z',
   flag: 'M5 22V4 M5 4h13l-3 4.500L18 13H5',
   close: 'M6 6l12 12 M18 6 6 18',
+  sound: 'M11 5 6 9H3v6h3l5 4z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14',
+  mute: 'M11 5 6 9H3v6h3l5 4z M16 9l6 6 M22 9l-6 6',
 } as const;
 
 export type IconName = keyof typeof paths;

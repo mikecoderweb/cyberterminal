@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { analytics } from '../analytics';
@@ -68,10 +69,17 @@ export function adminRoutes(store: Store, secret: string, presence: Presence) {
     res.json({ total: await store.count(), users: (await store.list(500)).map(row) });
   });
 
+  // Yangi admin tayinlash uchun parol qayta so'raladi: ochiq qolgan sessiya bilan buni qilib bo'lmaydi
+  const confirmed = (req: Request, res: Response) => {
+    const { confirm } = (req.body ?? {}) as Record<string, unknown>;
+    return typeof confirm === 'string' && confirm.length <= 72 && bcrypt.compare(confirm, (res.locals.user as User).passwordHash);
+  };
+
   router.post('/users', async (req, res) => {
     const { username, password, role } = (req.body ?? {}) as Record<string, unknown>;
     if (!validUsername(username)) return void res.status(400).json({ error: 'username' });
     if (!validPassword(password)) return void res.status(400).json({ error: 'password' });
+    if (role === 'admin' && !(await confirmed(req, res))) return void res.status(403).json({ error: 'credentials' });
     const user = await store.create(username, await hashPassword(password));
     if (!user) return void res.status(409).json({ error: 'taken' });
     if (role === 'admin') await store.setRole(username, 'admin');
@@ -92,6 +100,7 @@ export function adminRoutes(store: Store, secret: string, presence: Presence) {
     if (!user) return;
     const { role } = (req.body ?? {}) as Record<string, unknown>;
     if (role !== 'admin' && role !== 'user') return void res.status(400).json({ error: 'role' });
+    if (role === 'admin' && !(await confirmed(req, res))) return void res.status(403).json({ error: 'credentials' });
     await store.setRole(user.username, role);
     res.json({ ok: true });
   });

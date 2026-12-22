@@ -1,16 +1,17 @@
 import { tint } from '../theme';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import Badges from '../components/Badges';
+import CountUp from '../components/CountUp';
 import CareerPaths from '../components/CareerPaths';
 import CertificateShowcase from '../components/CertificateShowcase';
 import DailyTasks from '../components/DailyTasks';
 import Icon from '../components/Icon';
+import { motion } from 'motion/react';
 import OsLogo from '../components/OsLogo';
-import SkyMap from '../components/SkyMap';
 import StartGuide from '../components/StartGuide';
-import { countOf, keyOf, rankOf, sectionsOf, xpOf } from '../game';
+import { countOf, keyOf, LESSON_XP, rankOf, sectionsOf, xpOf } from '../game';
 import { useAccount } from '../account';
 import type { Text } from '../content/recruit';
 import type { Progress } from '../progress';
@@ -22,8 +23,10 @@ const TryTerminal = lazy(() => import('../components/TryTerminal'));
 const categories: Category[] = ['systems', 'dev', 'security'];
 const filters = ['all', ...categories] as const;
 const find = (id: OS) => systems.find((s) => s.id === id)!;
-/** Noldan boshlovchi uchun mos yo'nalishlar: yangi odam qayerdan boshlashni darrov ko'radi */
-const BEGINNER: OS[] = ['linux', 'netbasics', 'git', 'python'];
+/** Jadvaldagi qiyinlik darajasi; qolganlari o'rtacha */
+const EASY: OS[] = ['linux', 'macos', 'windows', 'powershell', 'bash', 'ssh', 'regex', 'sql', 'git', 'npm', 'docker', 'netbasics', 'nmap', 'python'];
+const HARD: OS[] = ['metasploit', 'cloud', 'k8s', 'ir'];
+const COLUMNS = 'grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-4 sm:grid-cols-[minmax(0,1fr)_3.5rem_7.5rem] md:grid-cols-[minmax(0,1fr)_4.5rem_3.5rem_7.5rem] lg:grid-cols-[minmax(0,1fr)_4.5rem_8rem_3.5rem_7.5rem]';
 
 /** Oxirgi yechilgan vazifaning yo'nalishi; u tugagan bo'lsa boshlab qo'yilgan boshqasi */
 function resumeOf(progress: Progress): OS | undefined {
@@ -31,85 +34,77 @@ function resumeOf(progress: Progress): OS | undefined {
   return recent.filter(isOS).find((os) => countOf(progress, os).done < countOf(progress, os).total);
 }
 
-function Bar({ value, color }: { value: number; color?: string }) {
-  return (
-    <span className="block h-1.5 flex-1 overflow-hidden rounded-full bg-white/8">
-      <span className="block h-full rounded-full bg-neon transition-[width]" style={{ width: `${value}%`, background: color }} />
-    </span>
-  );
-}
-
-/** Qaytgan o'quvchi uchun: bitta bosishda to'xtagan joyidan davom etadi */
-function Resume({ os, progress }: { os: OS; progress: Progress }) {
+/** Qaytgan o'quvchi uchun: faol laboratoriya — nima qilinishi, bo'limdagi o'rni va keyingi darajagacha qolgani */
+function Hub({ os, progress }: { os: OS; progress: Progress }) {
   const { t, i18n } = useTranslation();
   const { user } = useAccount();
   const lang = i18n.language as keyof Text;
   const system = find(os);
-  const { done, total } = countOf(progress, os);
   const section = sectionsOf(os).find((s) => s.entries.some((e) => !progress.done.includes(keyOf(os, e.id))))!;
   const next = section.entries.find((e) => !progress.done.includes(keyOf(os, e.id)))!;
-  return (
-    <div className="card flex flex-col p-5 sm:p-6">
-      <p className="label-code">{t('home.resume')}</p>
-      <div className="mt-4 flex items-center gap-4">
-        <span className="grid size-12 shrink-0 place-items-center border border-current/30 bg-current/10" style={{ color: tint(system.color) }}>
-          <OsLogo os={os} className="size-6" />
-        </span>
-        <div className="min-w-0">
-          <h1 className="truncate text-xl font-bold sm:text-2xl">{system.name} · {t(`groups.${section.id}`)}</h1>
-          <p className="truncate text-sm text-muted">
-            {t('home.next')}: <span className="font-mono text-white">{'command' in next ? next.command : next.title[lang]}</span>
-          </p>
-        </div>
-      </div>
-      {/* Kunlik maqsad: bugun kamida bitta vazifa. Seriya shu bilan saqlanadi */}
-      {user && (
-        <p className={`mt-4 flex items-center gap-2 text-sm font-semibold ${user.doneToday ? 'text-orange-400' : 'text-muted'}`}>
-          <span aria-hidden>🔥</span>
-          {user.doneToday ? t('home.goalDone', { n: user.streak }) : user.streak > 0 ? t('home.goalKeep', { n: user.streak }) : t('home.goalStart')}
-        </p>
-      )}
-      <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
-        <div className="flex min-w-40 flex-1 items-center gap-3">
-          <Bar value={(done / total) * 100} />
-          <span className="text-sm text-muted tabular-nums">{done}/{total}</span>
-        </div>
-        <Link to={`/${os}/recruit?task=${next.id}`} className="btn btn-primary w-full sm:w-auto">
-          {t('home.continue')} <Icon name="arrow" className="size-4" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-/** Daraja, XP va seriya bir joyda */
-function Stats({ progress }: { progress: Progress }) {
-  const { t } = useTranslation();
-  const { user } = useAccount();
+  const solved = section.entries.filter((e) => progress.done.includes(keyOf(os, e.id))).length;
   const xp = xpOf(progress);
   const rank = rankOf(xp);
-  const cells = [
-    [xp, 'XP'],
-    [progress.done.length, t('home.tasksDone')],
-    [user?.streak ?? 0, t('streak.label')],
-  ] as const;
+  const name = 'command' in next ? next.command : next.title[lang];
   return (
-    <div className="card flex flex-col p-5 sm:p-6">
-      <p className="label-code">{t('game.rank')}</p>
-      <p className="mt-2 text-xl font-bold">{t(`levels.${rank.id}.name`)}</p>
-      <div className="mt-3 flex items-center gap-3">
-        <Bar value={rank.percent} />
-        {rank.next && <span className="text-sm text-muted tabular-nums">{xp}/{rank.next.from}</span>}
+    <section className="card relative isolate overflow-hidden" style={{ '--track': system.color } as CSSProperties}>
+      <div aria-hidden className="lab-glow absolute inset-0 -z-10" />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-5 py-2.5 font-mono text-xs sm:px-6">
+        <span className="flex items-center gap-2 font-semibold text-neon"><span className="size-1.5 animate-pulse rounded-full bg-neon" />{t('lab.active')}</span>
+        <span className="min-w-0 truncate text-muted">{system.name} / {t(`groups.${section.id}`)}</span>
+        <span className="ml-auto text-neon">+{'points' in next ? next.points : LESSON_XP} XP</span>
       </div>
-      <dl className="mt-auto grid grid-cols-3 gap-2 pt-5">
-        {cells.map(([value, label]) => (
-          <div key={label} className="flex min-w-0 flex-col-reverse border border-line bg-raised px-3 py-2">
-            <dt className="truncate text-xs text-muted">{label}</dt>
-            <dd className="font-mono text-xl font-bold text-neon tabular-nums">{value}</dd>
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
+        <div className="min-w-0">
+          <div className="flex items-start gap-4">
+            <span className="grid size-14 shrink-0 place-items-center rounded border bg-sunken" style={{ color: tint(system.color), borderColor: 'color-mix(in srgb, var(--track) 45%, transparent)' }}>
+              <OsLogo os={os} className="size-7" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold break-words sm:text-3xl">{name}</h1>
+              <p className="mt-1 line-clamp-2 text-sm text-muted">{next.task[lang]}</p>
+            </div>
           </div>
-        ))}
+          <div className="mt-5 flex items-center gap-3">
+            {/* Bo'limdagi har vazifaga bitta bo'lak */}
+            <span aria-hidden className="flex flex-1 gap-1">
+              {section.entries.map((e, i) => <span key={e.id} className={`h-1.5 flex-1 ${i < solved ? 'bg-neon' : e.id === next.id ? 'bg-neon/40' : 'bg-raised'}`} />)}
+            </span>
+            <span className="shrink-0 font-mono text-xs text-muted tabular-nums">{solved}/{section.entries.length}</span>
+          </div>
+          <Link to={`/${os}/recruit?task=${next.id}`} className="btn btn-primary mt-5 w-full sm:w-auto sm:!px-8 sm:!py-3">
+            {t('lab.enter')} <Icon name="arrow" className="size-4" />
+          </Link>
+        </div>
+
+        <div aria-hidden className="hidden min-w-0 flex-col rounded border border-line bg-sunken font-mono text-[13px] leading-7 xl:flex">
+          <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+            {['#ff5f57', '#febc2e', '#28c840'].map((c) => <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />)}
+            <span className="ml-2 truncate text-xs text-muted">{system.prompt}</span>
+          </div>
+          <div className="min-w-0 flex-1 p-4">
+            <p className="truncate"><span className="text-neon">$</span> whoami</p>
+            <p className="truncate text-muted">{user?.username ?? 'agent'}</p>
+            <p className="truncate"><span className="text-neon">$</span> {'command' in next ? next.command : ''}<span className="cursor-blink text-neon">▍</span></p>
+          </div>
+        </div>
+      </div>
+
+      <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 border-t border-line bg-sunken/50 px-5 py-3 sm:px-6">
+        <div className="min-w-0">
+          <dt className="flex flex-wrap justify-between gap-x-3 text-xs">
+            <span><span className="text-muted">{t('game.rank')}:</span> <span className="font-display text-sm font-bold">{t(`levels.${rank.id}.name`)}</span></span>
+            <span className="font-mono text-muted tabular-nums"><CountUp value={xp} />{rank.next ? ` / ${rank.next.from}` : ''} XP</span>
+          </dt>
+          <dd className="mt-1.5 h-1 bg-raised"><span className="block h-full bg-neon" style={{ width: `${rank.percent}%` }} /></dd>
+        </div>
+        <div className="flex items-center gap-2" title={t('streak.label')}>
+          <dt><Icon name="flame" className="size-5 text-coral" /><span className="sr-only">{t('streak.label')}</span></dt>
+          <dd className="font-display text-lg font-bold tabular-nums"><CountUp value={user?.streak ?? 0} /></dd>
+        </div>
       </dl>
-    </div>
+    </section>
   );
 }
 
@@ -124,13 +119,13 @@ function Welcome() {
   ] as const;
   return (
     <section className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-2 xl:grid-cols-2 xl:gap-12 xl:py-6">
-      <SkyMap />
-      <div>
-        <h1 className="text-4xl leading-[1.1] font-bold whitespace-pre-line sm:text-5xl">{t('home.title')}</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <p className="font-mono text-sm text-neon">agent@cyber:~$ ./start --free<span aria-hidden className="cursor-blink">▍</span></p>
+        <h1 className="mt-4 text-3xl leading-[1.1] font-bold whitespace-pre-line sm:text-5xl">{t('home.title')}</h1>
         <p className="mt-5 max-w-lg text-muted sm:text-lg">{t('home.subtitle')}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link to="/linux/recruit?task=pwd" className="btn btn-primary !px-5 !py-3">{t('home.startNow')}</Link>
-          <a href="#tracks" className="btn btn-secondary !px-5 !py-3">{t('home.browse')}</a>
+        <div className="mt-7 flex flex-wrap gap-4">
+          <Link to="/linux/recruit?task=pwd" className="btn btn-primary !px-6 !py-3">{t('home.startNow')}</Link>
+          <a href="#tracks" className="btn btn-secondary !px-6 !py-3">{t('home.browse')}</a>
         </div>
         <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-3">
           {facts.map(([value, label]) => (
@@ -140,7 +135,7 @@ function Welcome() {
             </div>
           ))}
         </dl>
-      </div>
+      </motion.div>
       <Suspense fallback={<div className="min-h-80" />}>
         <TryTerminal />
       </Suspense>
@@ -148,33 +143,29 @@ function Welcome() {
   );
 }
 
-/** Katalogdagi bitta yo'nalish: nomi, hajmi va qancha o'tilgani */
+const levelColor = { easy: 'text-neon', medium: 'text-amber-400', hard: 'text-coral' };
+
+/** Laboratoriyalar jadvalidagi qator: nomi, qiyinligi, o'tilgan qismi va kirish tugmasi */
 function Track({ id, progress }: { id: OS; progress: Progress }) {
   const { t } = useTranslation();
   const system = find(id);
   const { done, total } = countOf(progress, id);
-  const percent = Math.round((done / total) * 100);
+  const level = HARD.includes(id) ? 'hard' : EASY.includes(id) ? 'easy' : 'medium';
   return (
-    <Link to={`/${id}`} title={t(`os.${id}`)} className="card card-hover flex h-full flex-col gap-4 p-5">
-      <span className="flex items-center gap-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-current/10" style={{ color: tint(system.color) }}>
-          <OsLogo os={id} className="size-5.5" />
+    <Link to={`/${id}`} className={`${COLUMNS} group border-b border-line px-4 py-3 last:border-b-0 hover:bg-raised/60`}>
+      <span className="flex min-w-0 items-center gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded bg-raised" style={{ color: tint(system.color) }}>
+          <OsLogo os={id} className="size-5" />
         </span>
         <span className="min-w-0">
-          <span className="block truncate font-semibold">{system.name}</span>
-          <span className="block truncate text-sm text-muted">{t('home.size', { m: sectionsOf(id).length, n: total })}</span>
+          <span className="block truncate font-semibold group-hover:text-neon">{system.name}</span>
+          <span className="block truncate text-xs text-muted">{t(`os.${id}`)}</span>
         </span>
       </span>
-      {/* Boshlanmagan yo'nalishda "0%" chizig'i keraksiz shovqin: faqat o'tilayotganda ko'rsatiladi */}
-      {done > 0 ? (
-        <span className="mt-auto flex items-center gap-3">
-          <Bar value={percent} />
-          <span className="text-sm text-muted tabular-nums">{percent}%</span>
-          {done < total && <span className="text-sm font-semibold text-neon">{t('home.continue')}</span>}
-        </span>
-      ) : (
-        BEGINNER.includes(id) && <span className="mt-auto w-fit rounded-full border border-neon/40 bg-neon/10 px-2.5 py-0.5 text-xs font-semibold text-neon">{t('home.beginner')}</span>
-      )}
+      <span className={`hidden text-xs font-semibold md:block ${levelColor[level]}`}>{t(`lab.${level}`)}</span>
+      <span aria-hidden className="hidden h-1 bg-raised lg:block"><span className="block h-full bg-neon" style={{ width: `${(done / total) * 100}%` }} /></span>
+      <span className="text-right font-mono text-xs text-muted tabular-nums">{done}/{total}</span>
+      <span className="btn btn-secondary hidden !px-3 !py-1.5 !text-xs group-hover:!border-neon sm:inline-flex">{done === total ? '✓' : done ? t('home.continue') : t('home.start')}</span>
     </Link>
   );
 }
@@ -193,10 +184,7 @@ export default function Home() {
   return (
     <div className="space-y-10">
       {resume ? (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <Resume os={resume} progress={progress} />
-          <Stats progress={progress} />
-        </div>
+        <Hub os={resume} progress={progress} />
       ) : (
         <>
           <Welcome />
@@ -235,9 +223,20 @@ export default function Home() {
             return (
               <div key={category} className="mt-5">
                 {filter === 'all' && <h3 className="label-code mb-3">{t(`home.${category}`)}</h3>}
-                <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17.5rem),1fr))] gap-3">
-                  {items.map((s) => <li key={s.id}><Track id={s.id} progress={progress} /></li>)}
-                </ul>
+                <div className="card overflow-hidden">
+                  <div aria-hidden className={`${COLUMNS} border-b border-line px-4 py-2.5 text-xs text-muted`}>
+                    <span>{t('lab.name')}</span>
+                    <span className="hidden md:block">{t('lab.difficulty')}</span>
+                    <span className="hidden lg:block">{t('lab.progress')}</span>
+                    <span className="text-right">{t('lab.tasks')}</span>
+                    <span className="hidden sm:block" />
+                  </div>
+                  <ul>
+                    {items.map((s) => (
+                      <li key={s.id}><Track id={s.id} progress={progress} /></li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             );
           })}

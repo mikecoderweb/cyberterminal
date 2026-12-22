@@ -1,5 +1,4 @@
 import { tint } from '../theme';
-import { motion } from 'motion/react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -29,6 +28,7 @@ export default function Admin() {
   const [sort, setSort] = useState<Sort>('newest');
   const [selected, setSelected] = useState('');
   const [pending, setPending] = useState<'reset' | 'delete' | null>(null);
+  const [newRole, setNewRole] = useState('user');
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
 
   const load = useCallback(async () => {
@@ -64,6 +64,13 @@ export default function Admin() {
   };
 
   const users = data?.users ?? [];
+  // Nomlar faqat lotin harfi, raqam va _ (server tekshiradi), shuning uchun formula kiritib bo'lmaydi
+  const download = () => {
+    const lines = users.map((u) => [u.username, u.role, u.xp, u.done.length, u.createdAt, u.lastSeen ?? ''].join(','));
+    const url = URL.createObjectURL(new Blob([['username,role,xp,done,created,last_seen', ...lines].join('\n')], { type: 'text/csv' }));
+    Object.assign(document.createElement('a'), { href: url, download: 'cyberterminal-users.csv' }).click();
+    URL.revokeObjectURL(url);
+  };
   const compare: Record<Sort, (a: Row, b: Row) => number> = {
     newest: () => 0,
     xp: (a, b) => b.xp - a.xp,
@@ -92,19 +99,22 @@ export default function Admin() {
             </button>
           ))}
           <button onClick={() => void load()} className={button}>↻ {t('admin.refresh')}</button>
+          <button onClick={download} disabled={!data} className={button}>{t('admin.export')}</button>
         </div>
       </div>
 
       <OnlineNow />
 
-      {tab !== 'analytics' && tab !== 'groups' && <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-        {stats.map(([key, value], index) => (
-          <motion.div key={key} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} className="card p-4">
-            <dt className="text-xs text-muted uppercase">{t(`admin.${key}`)}</dt>
-            <dd className="font-mono text-3xl text-cyan">{data ? value : '…'}</dd>
-          </motion.div>
-        ))}
-      </dl>}
+      {tab !== 'analytics' && tab !== 'groups' && (
+        <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 border-b border-line pb-4 text-sm">
+          {stats.map(([key, value]) => (
+            <div key={key} className="flex items-baseline gap-2">
+              <dt className="text-muted">{t(`admin.${key}`)}</dt>
+              <dd className="font-mono text-lg font-bold tabular-nums">{data ? value : '…'}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       {message && <p role="status" className={`mt-4 text-sm ${message.ok ? 'text-neon' : 'text-red-400'}`}>{message.text}</p>}
 
@@ -124,7 +134,7 @@ export default function Admin() {
                 ))}
               </select>
             </div>
-            <ul className="space-y-2">
+            <ul className="border-t border-line">
               {shown.map((row) => (
                 <li key={row.id}>
                   <button
@@ -134,14 +144,15 @@ export default function Admin() {
                       setMessage(null);
                     }}
                     aria-current={row.id === selected}
-                    className="flex w-full cursor-pointer items-center gap-3 card p-3 text-left hover:border-neon/50 aria-[current=true]:border-neon"
+                    className="flex w-full cursor-pointer items-center gap-3 border-b border-line px-2 py-2.5 text-left text-sm hover:bg-raised aria-[current=true]:bg-raised aria-[current=true]:shadow-[inset_3px_0_0_var(--color-neon)]"
                   >
-                    <span className="min-w-0 flex-1 truncate font-bold">
+                    <span className="min-w-0 flex-1 truncate font-mono font-bold">
                       {row.username}
-                      {row.role === 'admin' && <span className="ml-2 rounded bg-violet px-1.5 text-xs text-bg">admin</span>}
+                      {row.role === 'admin' && <span className="ml-2 font-sans text-xs text-neon">admin</span>}
                     </span>
-                    <span className="font-mono text-sm text-muted">✔ {row.done.length}</span>
-                    <span className="w-20 text-right font-mono text-sm text-cyan">{row.xp} XP</span>
+                    <span className="hidden w-24 text-right text-muted tabular-nums sm:block" title={t('admin.lastSeen')}>{row.lastSeen ? new Date(row.lastSeen).toLocaleDateString(i18n.language) : '—'}</span>
+                    <span className="w-12 text-right text-muted tabular-nums" title={t('admin.completed')}>{row.done.length}</span>
+                    <span className="w-20 text-right font-mono text-cyan tabular-nums">{row.xp} XP</span>
                   </button>
                 </li>
               ))}
@@ -152,10 +163,11 @@ export default function Admin() {
               <div className="flex flex-wrap gap-2">
                 <input name="username" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]+" placeholder={t('auth.username')} aria-label={t('auth.username')} autoComplete="off" className={`${field} min-w-0 flex-1`} />
                 <input name="password" type="password" required minLength={8} maxLength={72} placeholder={t('auth.password')} aria-label={t('auth.password')} autoComplete="new-password" className={`${field} min-w-0 flex-1`} />
-                <select name="role" aria-label={t('admin.role')} className={field}>
+                <select name="role" value={newRole} onChange={(e) => setNewRole(e.target.value)} aria-label={t('admin.role')} className={field}>
                   <option value="user">user</option>
                   <option value="admin">admin</option>
                 </select>
+                {newRole === 'admin' && <input name="confirm" type="password" required maxLength={72} placeholder={t('admin.yourPassword')} aria-label={t('admin.yourPassword')} autoComplete="current-password" className={`${field} min-w-0 flex-1`} />}
                 <button className={button}>{t('admin.add')}</button>
               </div>
             </form>
@@ -192,9 +204,21 @@ export default function Admin() {
 
                 {user.username !== username && (
                   <>
-                    <button onClick={() => void send(`/users/${user.id}/role`, 'POST', { role: user.role === 'admin' ? 'user' : 'admin' })} className={button}>
-                      {t(user.role === 'admin' ? 'admin.removeAdmin' : 'admin.makeAdmin')}
-                    </button>
+                    {user.role === 'admin' ? (
+                      <button onClick={() => void send(`/users/${user.id}/role`, 'POST', { role: 'user' })} className={button}>{t('admin.removeAdmin')}</button>
+                    ) : (
+                      <form
+                        onSubmit={async (event) => {
+                          event.preventDefault();
+                          const form = event.currentTarget;
+                          if (await send(`/users/${user.id}/role`, 'POST', { role: 'admin', confirm: new FormData(form).get('confirm') })) form.reset();
+                        }}
+                        className="flex flex-wrap gap-2"
+                      >
+                        <input name="confirm" type="password" required maxLength={72} placeholder={t('admin.yourPassword')} aria-label={t('admin.yourPassword')} autoComplete="current-password" className={`${field} min-w-0 flex-1`} />
+                        <button className={button}>{t('admin.makeAdmin')}</button>
+                      </form>
+                    )}
                     <form onSubmit={submit(`/users/${user.id}/password`)} className="flex flex-wrap gap-2">
                       <input name="password" type="password" required minLength={8} maxLength={72} placeholder={t('auth.newPassword')} aria-label={t('auth.newPassword')} autoComplete="new-password" className={`${field} min-w-0 flex-1`} />
                       <button className={button}>{t('admin.setPassword')}</button>

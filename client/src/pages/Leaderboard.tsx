@@ -14,6 +14,14 @@ export default function Leaderboard() {
   const xp = xpOf(progress);
   const [board, setBoard] = useState<Board | null>(null);
   const [failed, setFailed] = useState(false);
+  const [top, setTop] = useState<NonNullable<Board['players']>>([]);
+
+  useEffect(() => {
+    fetch('/api/leaderboard/public')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data: Board) => setTop(data.players ?? []))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     if (!username) return;
@@ -44,10 +52,11 @@ export default function Leaderboard() {
         </motion.div>
       )}
 
-      {/* Ro'yxatni server faqat adminga yuboradi */}
-      {board?.players && (
-        <ol className="mt-6 space-y-2">
-          {board.players.map((player, index) => (
+      {/* Admin to'liq ro'yxatni, qolganlar ochiq profilli top-10 ni ko'radi */}
+      {!board?.players && top.length > 0 && <h2 className="label-code mt-8">{t('board.top')}</h2>}
+      {(board?.players ?? top).length > 0 && (
+        <ol className="mt-3 space-y-2">
+          {(board?.players ?? top).map((player, index) => (
             <li
               key={player.username}
               className={`flex items-center gap-4 card p-3 ${player.username === username ? 'border-neon' : 'border-line'}`}

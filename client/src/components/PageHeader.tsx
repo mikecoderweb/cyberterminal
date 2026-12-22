@@ -6,9 +6,7 @@ export default function PageHeader({ icon, title, children, actions }: { icon: I
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
       <div className="flex min-w-0 items-start gap-4">
-        <span className="card mt-1 hidden size-12 shrink-0 place-items-center text-neon sm:grid">
-          <Icon name={icon} className="size-6" />
-        </span>
+        <Icon name={icon} className="mt-1.5 hidden size-6 shrink-0 text-neon sm:block" />
         <div className="min-w-0">
           <h1 className="text-2xl font-bold break-words sm:text-3xl">{title}</h1>
           {children && <p className="mt-2 max-w-2xl text-muted">{children}</p>}

@@ -25,6 +25,12 @@ export function authRoutes(store: Store, secret: string) {
   const router = Router();
   const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { error: 'tooMany' } });
 
+  // Bitta akkauntga ko'p IP'dan parol terishga qarshi: faqat xato urinishlar sanaladi
+  const guesses = rateLimit({
+    windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: false, legacyHeaders: false, skipSuccessfulRequests: true, message: { error: 'tooMany' },
+    keyGenerator: (req) => credentials(req.body)?.username.toLowerCase().slice(0, 20) ?? '',
+  });
+
   router.post('/register', limiter, async (req, res) => {
     const input = credentials(req.body);
     if (!input || !validUsername(input.username)) return void res.status(400).json({ error: 'username' });
@@ -35,7 +41,7 @@ export function authRoutes(store: Store, secret: string) {
     res.status(201).json({ user: publicUser(user) });
   });
 
-  router.post('/login', limiter, async (req, res) => {
+  router.post('/login', limiter, guesses, async (req, res) => {
     const input = credentials(req.body);
     if (!input || input.username.length > 20 || input.password.length > 72) return void res.status(401).json({ error: 'credentials' });
     const user = await store.findByName(input.username);

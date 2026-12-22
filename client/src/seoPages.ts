@@ -34,6 +34,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SOC va log tahlili — hujumni topiş va himoyalanış | CyberTerminal",
       "description": "grep, awk va iptables bilan loglardan brute-force, SQL injection va DDoS ni topib, IP'ni bloklashni örganing."
     },
+    "/appsec": {
+      "title": "18 ta veb zaifligi — amaliy darslar | CyberTerminal",
+      "description": "SQL injection, XSS, CSRF, SSRF va boşqa 14 ta zaiflikni topiş va yopişni terminalda örganing."
+    },
     "/web": {
       "title": "Veb xavfsizligi — SQL injection, XSS, IDOR | CyberTerminal",
       "description": "O'quv saytda SQL injection, XSS va IDOR zaifliklarini topiş va tuzatilgan sayt bilan solishtirişni örganing."
@@ -61,6 +65,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/npm": {
       "title": "npm va Node.js mashqlari | CyberTerminal",
       "description": "npm init, install, run va audit buyruqlarini brauzerda mashq qilib örganing."
+    },
+    "/commands": {
+      "title": "Buyruqlar luğati | CyberTerminal",
+      "description": "Saytdagi barçа darslarning buyruqlari bir joyda. Qatorni bossangiz, öşa darsda sinab köring."
     },
     "/roadmap": {
       "title": "Kiberxavfsizlik roadmapi: hamma sohalar | CyberTerminal",
@@ -176,6 +184,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SOC and log analysis — detect and defend | CyberTerminal",
       "description": "Find brute force, SQL injection and DDoS in logs with grep, awk and iptables, then block the IP."
     },
+    "/appsec": {
+      "title": "18 web vulnerabilities — hands-on lessons | CyberTerminal",
+      "description": "Find and fix SQL injection, XSS, CSRF, SSRF and 14 more in a simulated terminal."
+    },
     "/web": {
       "title": "Web security — SQL injection, XSS, IDOR | CyberTerminal",
       "description": "Find SQL injection, XSS and IDOR on a training site and compare it with the fixed version."
@@ -203,6 +215,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/npm": {
       "title": "Learn npm and Node.js | CyberTerminal",
       "description": "Practise npm init, install, run and audit right in your browser."
+    },
+    "/commands": {
+      "title": "Command reference | CyberTerminal",
+      "description": "Every command from the lessons in one place. Open a row to try it in that lesson."
     },
     "/roadmap": {
       "title": "Cybersecurity roadmap for every field | CyberTerminal",
@@ -318,6 +334,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SOC и анализ логов — обнаружение и защита | CyberTerminal",
       "description": "Находите брутфорс, SQL-инъекции и DDoS в логах через grep, awk и iptables и блокируйте IP."
     },
+    "/appsec": {
+      "title": "18 веб-уязвимостей — практика | CyberTerminal",
+      "description": "Найдите и исправьте SQL-инъекцию, XSS, CSRF, SSRF и ещё 14 уязвимостей в терминале."
+    },
     "/web": {
       "title": "Безопасность веба — SQL-инъекции, XSS, IDOR | CyberTerminal",
       "description": "Находите SQL-инъекции, XSS и IDOR на учебном сайте и сравнивайте с исправленной версией."
@@ -345,6 +365,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/npm": {
       "title": "npm и Node.js на практике | CyberTerminal",
       "description": "Практикуйте npm init, install, run и audit в браузере."
+    },
+    "/commands": {
+      "title": "Справочник команд | CyberTerminal",
+      "description": "Все команды из уроков в одном месте. Нажмите на строку, чтобы попробовать в уроке."
     },
     "/roadmap": {
       "title": "Roadmap по кибербезопасности: все направления | CyberTerminal",

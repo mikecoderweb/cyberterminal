@@ -33,12 +33,25 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use(helmet({ contentSecurityPolicy: { directives: { connectSrc: ["'self'", 'data:'], imgSrc: ["'self'", 'data:', 'https:'] } } }));
   // So'rovlar shu kompyuterdagi Vite proxy orqali keladi: limit haqiqiy IP bo'yicha ishlashi uchun
   app.set('trust proxy', options.trustProxy ?? 'loopback');
+  // Eski Render manzili yangi domenga ko'chgan. /api/health joyida qoladi: Render uni tekshiradi
+  app.use((req, res, next) => {
+    if (req.hostname !== 'cyberterminal.onrender.com' || req.path === '/api/health') return next();
+    res.redirect(301, `https://cyberterminal.uz${req.originalUrl}`);
+  });
+  // Sayt kamera, mikrofon va joylashuvni ishlatmaydi
+  app.use((_req, res, next) => {
+    res.set('permissions-policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    next();
+  });
+  // Katta so'rov faqat tizimga kirgan odamdan o'qiladi: begona 1.8 MB li so'rovlar bilan serverni band qila olmaydi
+  const signedIn = requireUser(store, secret);
+  const member: express.RequestHandler = (req, res, next) => (store.ready() ? void signedIn(req, res, next) : void res.status(503).json({ error: 'offline' }));
   // Rasm yuklash uchun kattaroq chegara faqat shu manzilda
-  app.use('/api/profile/avatar', express.json({ limit: '200kb' }));
+  app.use('/api/profile/avatar', member, express.json({ limit: '200kb' }));
   // Yozuvlarga 3 tagacha siqilgan rasm qo'shilishi mumkin
-  app.use('/api/notes', express.json({ limit: '1800kb' }));
+  app.use('/api/notes', member, express.json({ limit: '1800kb' }));
   // Mehmon progressini ko'chirishda bir so'rovda bir nechta vazifa keladi
-  app.use('/api/progress/import', express.json({ limit: '300kb' }));
+  app.use('/api/progress/import', member, express.json({ limit: '300kb' }));
   app.use(express.json({ limit: '40kb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -48,6 +61,11 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api', (_req, res, next) => {
     if (store.ready()) next();
     else res.status(503).json({ error: 'offline' });
+  });
+  // Shaxsiy javoblar brauzer keshida qolmasin (sinfdagi umumiy kompyuterlar)
+  app.use('/api', (_req, res, next) => {
+    res.set('cache-control', 'no-store');
+    next();
   });
   const presence = createPresence();
   app.use('/api/presence', presenceRoutes(store, secret, presence));
@@ -63,6 +81,10 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/live', liveRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));
   app.use('/api/users', publicProfileRoutes(store, secret));
+  // Mehmonlar ham ko'radi, shuning uchun faqat profilini o'zi ochiq qilganlar
+  app.get('/api/leaderboard/public', rateLimit({ windowMs: 60 * 1000, limit: 60 }), async (_req, res) => {
+    res.json({ players: await store.topPublic(10) });
+  });
   // Oddiy foydalanuvchi faqat o'z o'rnini oladi; to'liq ro'yxat faqat adminga
   app.get('/api/leaderboard', rateLimit({ windowMs: 60 * 1000, limit: 60 }), requireUser(store, secret), async (_req, res) => {
     const user = res.locals.user as User;

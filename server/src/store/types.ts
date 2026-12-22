@@ -91,6 +91,8 @@ export interface Store {
   setHint(id: string, key: string, count: number): Promise<User | null>;
   setXp(id: string, xp: number): Promise<void>;
   top(limit: number): Promise<{ username: string; xp: number }[]>;
+  /** Faqat profilini ochiq qilganlar (adminlarsiz): hammaga ko'rsatiladi */
+  topPublic(limit: number): Promise<{ username: string; xp: number }[]>;
   /** Yangi ro'yxatdan o'tganlar birinchi */
   list(limit: number): Promise<User[]>;
   count(): Promise<number>;

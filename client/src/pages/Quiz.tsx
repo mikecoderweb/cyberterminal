@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
+import { motion } from 'motion/react';
 import { questions, ROUND, shuffle, type Lang } from '../quiz';
 
 const BEST = 'ct-quiz-best';
@@ -72,7 +73,8 @@ export default function Quiz() {
               const right = picked !== null && i === question.answer;
               const wrong = picked === i && i !== question.answer;
               return (
-                <li key={i}>
+                // To'g'ri javob "sakraydi", xato javob silkinadi
+                <motion.li key={i} animate={right ? { scale: [1, 1.04, 1] } : wrong ? { x: [0, -10, 10, -6, 6, 0] } : {}} transition={{ duration: 0.4 }}>
                   <button
                     onClick={() => choose(i)}
                     disabled={picked !== null}
@@ -80,7 +82,7 @@ export default function Quiz() {
                   >
                     {text(option, lang)} {right && '✔'} {wrong && '✘'}
                   </button>
-                </li>
+                </motion.li>
               );
             })}
           </ul>
