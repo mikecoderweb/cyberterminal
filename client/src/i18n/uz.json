@@ -57,6 +57,8 @@
     "explore": "Köproq"
   },
   "doc": {
+    "copy": "Nusxalaş",
+    "copied": "Nusxalandi",
     "title": "Qöllanma",
     "start": "Maşqni boşlaş",
     "basics": "Asosiy tuşunça",

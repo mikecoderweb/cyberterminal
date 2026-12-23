@@ -189,7 +189,7 @@ function Level({ os }: { os: OS }) {
         >
           ☰ {t('game.menu')} · {'command' in item ? item.command : item.title[lang]}
         </button>
-        <nav className={`${menu ? '' : 'hidden'} max-h-[70vh] overflow-y-auto md:block md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] md:self-start`}>
+        <nav className={`${menu ? '' : 'hidden'} max-h-[70vh] overflow-y-auto md:block md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] md:self-start md:pr-3`}>
           <ul className="mb-2">
             <li>
               <button

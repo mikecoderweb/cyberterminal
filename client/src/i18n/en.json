@@ -57,6 +57,8 @@
     "explore": "Explore"
   },
   "doc": {
+    "copy": "Copy",
+    "copied": "Copied",
     "title": "Guide",
     "start": "Start the exercise",
     "basics": "Basics",

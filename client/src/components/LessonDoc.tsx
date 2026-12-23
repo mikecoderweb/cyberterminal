@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { docs } from '../content/docs';
 import type { Lesson, Text } from '../content/recruit';
@@ -12,7 +13,22 @@ const Part = ({ title, children }: { title: string; children: React.ReactNode })
     <div className="mt-2 space-y-3">{children}</div>
   </section>
 );
-const Code = ({ children }: { children: string }) => <pre className="field overflow-x-auto p-3 font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words">{children}</pre>;
+function Code({ children }: { children: string }) {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+  const copy = () => navigator.clipboard.writeText(children).then(() => {
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }).catch(() => {});
+  return (
+    <div className="relative">
+      <pre className="field overflow-x-auto p-3 pr-28 font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words">{children}</pre>
+      <button type="button" onClick={copy} className="absolute top-2 right-2 rounded border border-line px-2 py-1 text-xs text-muted hover:text-neon">
+        <span aria-live="polite">{t(copied ? 'doc.copied' : 'doc.copy')}</span>
+      </button>
+    </div>
+  );
+}
 const List = ({ items }: { items: string[] }) => <ul className="list-disc space-y-1 pl-5 marker:text-neon">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
 /** Maşqdan oldingi qöllanma: 18 ta zaiflikda qölda yozilgan, qolganida darslardagi tuşuntirişlardan yiğiladi */
@@ -27,11 +43,11 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
   );
   return (
     <article className="card min-w-0 content-start space-y-6 self-start p-5 break-words sm:p-7">
-      <header>
+      <header className="mx-auto w-full max-w-[72ch]">
         <p className="text-sm text-muted">{t('doc.title')}</p>
         <h1 className="text-2xl font-bold">{title}</h1>
       </header>
-      <div className="max-w-[72ch] space-y-6 leading-relaxed">
+      <div className="mx-auto w-full max-w-[72ch] space-y-6 leading-relaxed">
         {doc ? (
           <>
             <Part title={t('doc.basics')}>{doc.basics.split('\n\n').map((p) => <p key={p}>{p}</p>)}</Part>
@@ -63,7 +79,7 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
           </>
         )}
       </div>
-      {start}
+      <div className="mx-auto w-full max-w-[72ch]">{start}</div>
     </article>
   );
 }
