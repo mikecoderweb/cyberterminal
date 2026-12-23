@@ -8,6 +8,7 @@ import AccessGranted, { type Reward } from '../components/AccessGranted';
 import Icon from '../components/Icon';
 import LessonHelp from '../components/LessonHelp';
 import OsLogo from '../components/OsLogo';
+import TrackNav from '../components/TrackNav';
 import RankBar from '../components/RankBar';
 import ShareAchievement from '../components/ShareAchievement';
 import { systems } from '../systems';
@@ -146,15 +147,17 @@ function Level({ os }: { os: OS }) {
     [item, key, shell, progress, complete, t, index, total, os],
   );
 
+  const pick = (id: string) => {
+    setCurrentId(id);
+    setAbout(false);
+    setMenu(false);
+  };
+
   const button = (entry: Lesson | Challenge | Sandbox, label: ReactNode) => (
     <li key={entry.id}>
       <button
         disabled={!isOpen(entry.id)}
-        onClick={() => {
-          setCurrentId(entry.id);
-          setAbout(false);
-          setMenu(false);
-        }}
+        onClick={() => pick(entry.id)}
         aria-current={entry.id === item.id}
         className="flex w-full cursor-pointer justify-between gap-2 rounded px-3 py-1.5 text-left text-sm hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent aria-[current=true]:bg-neon/10 aria-[current=true]:text-neon"
       >
@@ -182,7 +185,7 @@ function Level({ os }: { os: OS }) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[15rem_minmax(0,1fr)] lg:gap-5 2xl:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[17rem_minmax(0,1fr)] lg:gap-5 2xl:grid-cols-[19rem_minmax(0,1fr)]">
         <button
           onClick={() => setMenu(!menu)}
           aria-expanded={menu}
@@ -208,51 +211,22 @@ function Level({ os }: { os: OS }) {
           </ul>
           <ul className="mb-3">{button(sandbox, <><Icon name="learn" className="size-4" />{sandbox.title[lang]}</>)}</ul>
           {sections.map((section) => {
-            const finished = section.entries.filter((e) => isDone(e.id)).length;
             const open = isAdmin ? !collapsed.includes(section.id) : expanded === section.id;
             return (
-              <div key={section.id} className="card mb-2">
-                <button
-                  onClick={() => {
-                    if (isAdmin) setCollapsed(open ? [...collapsed, section.id] : collapsed.filter((id) => id !== section.id));
-                    else setExpanded(open ? '' : section.id);
-                  }}
-                  aria-expanded={open}
-                  className="w-full cursor-pointer px-3 py-2 text-left"
-                >
-                  <span className="flex justify-between gap-2 text-xs font-semibold tracking-wide uppercase">
-                    <span className={finished === section.entries.length ? 'text-neon' : ''}>
-                      {open ? '▾' : '▸'} {t(`groups.${section.id}`)}
-                    </span>
-                    <span className="text-muted">{finished}/{section.entries.length}</span>
-                  </span>
-                  <span className="mt-2 block h-1 overflow-hidden rounded bg-white/8">
-                    <motion.span
-                      className="block h-full bg-neon"
-                      initial={false}
-                      animate={{ width: `${(finished / section.entries.length) * 100}%` }}
-                    />
-                  </span>
-                </button>
-                {open && (
-                  <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="px-1 pb-2">
-                    {section.entries.map((entry) =>
-                      button(
-                        entry,
-                        'command' in entry ? (
-                          <span className="truncate font-mono">{entry.command}</span>
-                        ) : (
-                          <>
-                            <Icon name="flag" className="size-3.5 text-violet" />
-                            <span className="truncate">{entry.title[lang]}</span>
-                            <span className="text-xs text-amber-400">{'★'.repeat(entry.difficulty)}</span>
-                          </>
-                        ),
-                      ),
-                    )}
-                  </motion.ul>
-                )}
-              </div>
+              <TrackNav
+                key={section.id}
+                title={t(`groups.${section.id}`)}
+                entries={section.entries}
+                open={open}
+                onToggle={() => {
+                  if (isAdmin) setCollapsed(open ? [...collapsed, section.id] : collapsed.filter((id) => id !== section.id));
+                  else setExpanded(open ? '' : section.id);
+                }}
+                current={about ? '' : item.id}
+                isDone={isDone}
+                isOpen={isOpen}
+                onPick={pick}
+              />
             );
           })}
         </nav>

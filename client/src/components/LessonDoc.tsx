@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { docs } from '../content/docs';
 import type { Lesson, Text } from '../content/recruit';
 import type { OS } from '../terminal/shell';
-import CopyButton from './CopyButton';
+import CodeBlock from './CodeBlock';
 import Icon from './Icon';
 
 type Props = { os: OS; title: string; topic: string; lessons: Lesson[]; onStart: () => void };
@@ -12,12 +12,6 @@ const Part = ({ title, children }: { title: string; children: React.ReactNode })
     <h2 className="text-lg font-bold">{title}</h2>
     <div className="mt-2 space-y-3">{children}</div>
   </section>
-);
-const Code = ({ children }: { children: string }) => (
-  <div className="relative">
-    <pre className="field overflow-x-auto p-3 pr-28 font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words">{children}</pre>
-    <CopyButton text={children} />
-  </div>
 );
 const List = ({ items }: { items: string[] }) => <ul className="list-disc space-y-1 pl-5 marker:text-neon">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
@@ -42,7 +36,7 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
           <>
             <Part title={t('doc.basics')}>{doc.basics.split('\n\n').map((p) => <p key={p}>{p}</p>)}</Part>
             {doc.how && <Part title={t('doc.how')}><p>{doc.how}</p></Part>}
-            <Part title={t('doc.example')}><Code>{doc.example}</Code></Part>
+            <Part title={t('doc.example')}><CodeBlock code={doc.example} os={os} /></Part>
             <Part title={t('doc.harm')}><List items={doc.harm} /></Part>
             <Part title={t('doc.where')}><p>{doc.where}</p></Part>
             {doc.defence && <Part title={t('doc.defence')}><List items={doc.defence} /></Part>}
@@ -50,7 +44,7 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
             {os !== 'appsec' && lessons.map((l) => (
               <Part key={l.id} title={`${l.command} — ${l.full}`}>
                 <p>{l.what[lang]}</p>
-                <Code>{l.syntax}</Code>
+                <CodeBlock code={l.syntax} os={os} />
               </Part>
             ))}
           </>
@@ -61,7 +55,7 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
               <Part key={l.id} title={`${l.command} — ${l.full}`}>
                 <p>{l.what[lang]}</p>
                 <p className="text-muted">{l.when[lang]}</p>
-                <Code>{l.syntax}</Code>
+                <CodeBlock code={l.syntax} os={os} />
               </Part>
             ))}
             <Part title={t('about.life')}><p>{t(`about.${os}.life`)}</p></Part>

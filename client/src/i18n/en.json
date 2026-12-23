@@ -1,4 +1,5 @@
 {
+  "nav2": { "fix": "Fix" },
   "sound": {
     "label": "Sounds"
   },
@@ -512,6 +513,8 @@
     "todo": "Finish at least one task today to keep your streak."
   },
   "stats": {
+    "map": "Skill map",
+    "mapHint": "Each square is one task. The map fills in as you solve them.",
     "title": "My stats",
     "learning": "Learning",
     "guest": "You need an account to keep statistics."

@@ -1,4 +1,5 @@
 {
+  "nav2": { "fix": "Tuzatiş" },
   "sound": {
     "label": "Tovushlar"
   },
@@ -512,6 +513,8 @@
     "todo": "Zanjirni uzmaslik uçun bugun kamida bitta vazifa bajaring."
   },
   "stats": {
+    "map": "Bilim xaritasi",
+    "mapHint": "Har bir katakça — bitta vazifa. Bajarganingiz sari xarita töladi.",
     "title": "Statistikam",
     "learning": "Örganiş",
     "guest": "Statistika saqlanişi uçun akkaunt kerak."
