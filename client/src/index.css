@@ -135,5 +135,7 @@ h1, h2, h3 { text-wrap: balance; }
 .term-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px); }
 .term-screen .xterm-viewport { background-color: transparent !important; }
 
-/* Faol laboratoriya kartasi: yo'nalish rangida yumshoq nur va nozik to'r */
-.lab-glow { background-image: radial-gradient(70% 90% at 0% 0%, color-mix(in srgb, var(--track) 16%, transparent), transparent 65%), linear-gradient(rgb(255 255 255 / 0.028) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.028) 1px, transparent 1px); background-size: 100% 100%, 28px 28px, 28px 28px; }
+/* Buyruq bir marta "teriladi" */
+@keyframes typing { from { max-width: 0; } }
+.typing { display: inline-block; max-width: calc(var(--n) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; animation: typing 0.7s steps(var(--n)) backwards; }
+@media (prefers-reduced-motion: reduce) { .typing { animation: none; } }
