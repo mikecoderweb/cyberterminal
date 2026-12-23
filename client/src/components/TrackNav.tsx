@@ -13,6 +13,7 @@ type Props = {
   doc: string;
   /** Bölimning umumiy qöllanmasi bölsa, uning kaliti */
   overview?: string;
+  overviewOpen: boolean;
   onDoc: (id: string) => void;
   isDone: (id: string) => boolean;
   isOpen: (id: string) => boolean;
@@ -26,16 +27,19 @@ const Node = ({ done, active, locked }: { done: boolean; active: boolean; locked
 );
 
 /** Bölim — ketma-ket oçiladigan yöl. Har buyruqda ikki qator: «docs» (ixtiyoriy) va «task» (majburiy) */
-export default function TrackNav({ title, entries, open, onToggle, current, doc, overview, isDone, isOpen, onPick, onDoc }: Props) {
+export default function TrackNav({ title, entries, open, onToggle, current, doc, overview, overviewOpen, isDone, isOpen, onPick, onDoc }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as keyof Text;
   const finished = entries.filter((e) => isDone(e.id)).length;
   const row = 'flex w-full cursor-pointer items-center gap-3 rounded-md pr-2 pl-2 text-left text-sm hover:text-neon disabled:cursor-not-allowed disabled:text-muted disabled:hover:text-muted aria-[current=true]:bg-neon/10 aria-[current=true]:text-neon';
-  const docRow = (id: string, label: string) => (
+  const lock = <Icon name="lock" className="ml-auto size-3 shrink-0" />;
+  // docs ham task bilan birga oçiladi; bölim xulosasi — hamma vazifa bajarilgaç
+  const docRow = (id: string, label: string, unlocked: boolean) => (
     <li key={`doc:${id}`}>
-      <button onClick={() => onDoc(id)} aria-current={doc === id} className={`${row} py-1.5 text-muted`}>
+      <button onClick={() => onDoc(id)} disabled={!unlocked} aria-current={doc === id} className={`${row} py-1.5 text-muted`}>
         <span aria-hidden className="relative z-10 grid size-4 shrink-0 place-items-center bg-bg"><Icon name="book" className="size-3.5" /></span>
         <span className="truncate font-mono">{label}</span>
+        {!unlocked && lock}
       </button>
     </li>
   );
@@ -53,7 +57,6 @@ export default function TrackNav({ title, entries, open, onToggle, current, doc,
       </button>
       {open && (
         <ol className="relative mt-1 before:absolute before:top-4 before:bottom-4 before:left-[15px] before:w-px before:bg-line">
-          {overview && docRow(overview, t('nav2.overview'))}
           {entries.flatMap((entry) => {
             const active = !doc && entry.id === current;
             const task = (
@@ -68,11 +71,13 @@ export default function TrackNav({ title, entries, open, onToggle, current, doc,
                       {entry.title[lang]} <span className="text-xs text-amber-400">{'★'.repeat(entry.difficulty)}</span>
                     </span>
                   )}
+                  {!isOpen(entry.id) && lock}
                 </button>
               </li>
             );
-            return 'command' in entry && !entry.id.endsWith('-fix') ? [docRow(entry.id, `${entry.command} docs`), task] : [task];
+            return 'command' in entry && !entry.id.endsWith('-fix') ? [docRow(entry.id, `${entry.command} docs`, isOpen(entry.id)), task] : [task];
           })}
+          {overview && docRow(overview, t('nav2.overview'), overviewOpen)}
         </ol>
       )}
     </section>

@@ -229,6 +229,7 @@ function Level({ os }: { os: OS }) {
                 current={about ? '' : item.id}
                 doc={about ? '' : docFor}
                 overview={perItem ? undefined : `section:${section.id}`}
+                overviewOpen={isAdmin || section.entries.every((e) => isDone(e.id))}
                 onDoc={openDoc}
                 isDone={isDone}
                 isOpen={isOpen}
