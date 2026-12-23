@@ -9,6 +9,11 @@ type Props = {
   open: boolean;
   onToggle: () => void;
   current: string;
+  /** Hozir oçiq qöllanma (dars id yoki bölim kaliti) */
+  doc: string;
+  /** Bölimning umumiy qöllanmasi bölsa, uning kaliti */
+  overview?: string;
+  onDoc: (id: string) => void;
   isDone: (id: string) => boolean;
   isOpen: (id: string) => boolean;
   onPick: (id: string) => void;
@@ -20,13 +25,20 @@ const Node = ({ done, active, locked }: { done: boolean; active: boolean; locked
   </span>
 );
 
-/** Bölim — ketma-ket oçiladigan yöl. «Hujum» va «tuzatiş» juftligi bitta qatorda turadi */
-export default function TrackNav({ title, entries, open, onToggle, current, isDone, isOpen, onPick }: Props) {
+/** Bölim — ketma-ket oçiladigan yöl. Har buyruqda ikki qator: «docs» (ixtiyoriy) va «task» (majburiy) */
+export default function TrackNav({ title, entries, open, onToggle, current, doc, overview, isDone, isOpen, onPick, onDoc }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as keyof Text;
-  const ids = new Set(entries.map((e) => e.id));
-  const rows = entries.filter((e) => !(e.id.endsWith('-fix') && ids.has(e.id.slice(0, -4))));
   const finished = entries.filter((e) => isDone(e.id)).length;
+  const row = 'flex w-full cursor-pointer items-center gap-3 rounded-md pr-2 pl-2 text-left text-sm hover:text-neon disabled:cursor-not-allowed disabled:text-muted disabled:hover:text-muted aria-[current=true]:bg-neon/10 aria-[current=true]:text-neon';
+  const docRow = (id: string, label: string) => (
+    <li key={`doc:${id}`}>
+      <button onClick={() => onDoc(id)} aria-current={doc === id} className={`${row} py-1.5 text-muted`}>
+        <span aria-hidden className="relative z-10 grid size-4 shrink-0 place-items-center bg-bg"><Icon name="book" className="size-3.5" /></span>
+        <span className="truncate font-mono">{label}</span>
+      </button>
+    </li>
+  );
 
   return (
     <section className="border-t border-line py-2">
@@ -41,16 +53,15 @@ export default function TrackNav({ title, entries, open, onToggle, current, isDo
       </button>
       {open && (
         <ol className="relative mt-1 before:absolute before:top-4 before:bottom-4 before:left-[15px] before:w-px before:bg-line">
-          {rows.map((entry) => {
-            const fix = entries.find((e) => e.id === `${entry.id}-fix`);
-            const active = entry.id === current;
-            const done = isDone(entry.id) && (!fix || isDone(fix.id));
-            return (
-              <li key={entry.id} className={`flex items-center gap-1 rounded-md pr-1 ${active || fix?.id === current ? 'bg-neon/10' : ''}`}>
-                <button onClick={() => onPick(entry.id)} disabled={!isOpen(entry.id)} aria-current={active} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md py-2 pl-2 text-left text-sm hover:text-neon disabled:cursor-not-allowed disabled:text-muted aria-[current=true]:text-neon">
-                  <Node done={done} active={active || fix?.id === current} locked={!isOpen(entry.id)} />
+          {overview && docRow(overview, t('nav2.overview'))}
+          {entries.flatMap((entry) => {
+            const active = !doc && entry.id === current;
+            const task = (
+              <li key={entry.id}>
+                <button onClick={() => onPick(entry.id)} disabled={!isOpen(entry.id)} aria-current={active} className={`${row} py-2`}>
+                  <Node done={isDone(entry.id)} active={active} locked={!isOpen(entry.id)} />
                   {'command' in entry ? (
-                    <span className={`leading-snug ${fix ? '' : 'font-mono'}`}>{entry.command}</span>
+                    <span className="font-mono leading-snug">{entry.command} task</span>
                   ) : (
                     <span className="leading-snug">
                       <Icon name="flag" className="mr-1.5 inline size-3.5 text-violet" />
@@ -58,13 +69,9 @@ export default function TrackNav({ title, entries, open, onToggle, current, isDo
                     </span>
                   )}
                 </button>
-                {fix && (
-                  <button onClick={() => onPick(fix.id)} disabled={!isOpen(fix.id)} aria-current={fix.id === current} aria-label={`${'command' in fix ? fix.command : ''}`} className="shrink-0 cursor-pointer rounded border border-line px-1.5 py-0.5 text-[11px] text-muted hover:border-neon hover:text-neon disabled:cursor-not-allowed disabled:opacity-40 aria-[current=true]:border-neon aria-[current=true]:bg-neon aria-[current=true]:text-bg">
-                    {isDone(fix.id) ? '✓ ' : ''}{t('nav2.fix')}
-                  </button>
-                )}
               </li>
             );
+            return 'command' in entry && !entry.id.endsWith('-fix') ? [docRow(entry.id, `${entry.command} docs`), task] : [task];
           })}
         </ol>
       )}

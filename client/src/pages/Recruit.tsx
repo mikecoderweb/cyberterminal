@@ -17,7 +17,6 @@ import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '..
 import { score } from '../progress';
 import { setNoteContext } from '../notes';
 import Terminal from '../terminal/Terminal';
-import CopyButton from '../components/CopyButton';
 import LessonDoc from '../components/LessonDoc';
 import { dailyChallenge } from '../daily';
 import { briefs, chapters, clues } from '../content/story';
@@ -97,21 +96,20 @@ function Level({ os }: { os: OS }) {
     if (currentSection) setExpanded(currentSection);
   }, [currentSection]);
 
-  // Qöllanma: 18 ta zaiflikda har mavzuga bittadan, boşqa yönalişlarda bölimga bittadan. Yangi mavzuga kirganda avval şu oçiladi
+  // «docs» ixtiyoriy: özi oçilmaydi. docFor — dars id si yoki bölim kaliti
   const perItem = os === 'appsec' || os === 'owasp';
-  const topic = perItem ? item.id.replace(/-fix$/, '') : currentSection;
-  const inSection = sections.find((s) => s.id === currentSection)?.entries ?? [];
-  const docLessons = inSection.filter((e): e is Lesson => 'command' in e && (!perItem || e.id.replace(/-fix$/, '') === topic));
-  const opensTopic = docLessons[0]?.id === item.id;
-  const [read, setRead] = useState<string[]>([]);
   const [docFor, setDocFor] = useState('');
-  const reading = docFor === item.id || (opensTopic && !solved && !read.includes(topic));
+  const sectionDoc = docFor.startsWith('section:') ? sections.find((s) => `section:${s.id}` === docFor) : undefined;
+  const docLesson = lessons.find((l) => l.id === docFor);
+  const reading = !!(sectionDoc || docLesson);
+  const lessonsOf = (entries: (Lesson | Challenge)[]) => entries.filter((e): e is Lesson => 'command' in e);
 
   // Keyingisiga faqat yechilgach o'tiladi; admin bajarmasdan ham o'ta oladi
   const hasNext = (solved || isAdmin) && !('sandbox' in item) && index < total - 1;
   const goNext = () => {
     if (!hasNext) return false;
     setReward(null);
+    setDocFor('');
     setCurrentId(items[index + 1].id);
     return true;
   };
@@ -149,6 +147,12 @@ function Level({ os }: { os: OS }) {
 
   const pick = (id: string) => {
     setCurrentId(id);
+    setDocFor('');
+    setAbout(false);
+    setMenu(false);
+  };
+  const openDoc = (id: string) => {
+    setDocFor(id);
     setAbout(false);
     setMenu(false);
   };
@@ -177,7 +181,7 @@ function Level({ os }: { os: OS }) {
             {system.name}
           </Link>
           {currentSection && <span className="hidden truncate sm:block">/ {t(`groups.${currentSection}`)}</span>}
-          <span className="truncate font-semibold text-ink">/ {noteLesson}</span>
+          <span className="truncate font-semibold text-ink">/ {reading ? (docLesson ? `${docLesson.command} docs` : t('nav2.overview')) : noteLesson}</span>
         </nav>
         <div className="flex w-full items-center gap-4 sm:w-auto">
           <span className="text-sm text-muted tabular-nums">{doneCount}/{total}</span>
@@ -223,6 +227,9 @@ function Level({ os }: { os: OS }) {
                   else setExpanded(open ? '' : section.id);
                 }}
                 current={about ? '' : item.id}
+                doc={about ? '' : docFor}
+                overview={perItem ? undefined : `section:${section.id}`}
+                onDoc={openDoc}
                 isDone={isDone}
                 isOpen={isOpen}
                 onPick={pick}
@@ -249,22 +256,25 @@ function Level({ os }: { os: OS }) {
               }} className="btn btn-primary mt-5">{t('about.start')}</button>
           </section>
         ) : reading ? (
-          <LessonDoc
-            os={os}
-            title={perItem ? docLessons[0].command : t(`groups.${currentSection}`)}
-            topic={topic}
-            lessons={docLessons}
-            onStart={() => {
-              setRead([...read, topic]);
-              setDocFor('');
-            }}
-          />
+          docLesson ? (
+            <LessonDoc
+              key={docFor}
+              os={os}
+              title={docLesson.command}
+              topic={docLesson.id}
+              lessons={[docLesson]}
+              single={perItem ? undefined : docLesson}
+              onStart={isOpen(docLesson.id) ? () => pick(docLesson.id) : undefined}
+            />
+          ) : (
+            <LessonDoc key={docFor} os={os} title={t(`groups.${sectionDoc!.id}`)} topic={sectionDoc!.id} lessons={lessonsOf(sectionDoc!.entries)} />
+          )
         ) : (
         <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="card self-start p-4 break-words sm:p-5">
-            {docLessons.length > 0 && (
-              <button type="button" onClick={() => setDocFor(item.id)} className="btn btn-secondary mb-4 !py-1.5 !text-xs">
-                <Icon name="book" className="size-4" /> {t('doc.title')}
+            {'command' in item && (
+              <button type="button" onClick={() => openDoc(item.id.replace(/-fix$/, ''))} className="btn btn-secondary mb-4 !py-1.5 !text-xs">
+                <Icon name="book" className="size-4" /> {item.command.replace(/ · fix$/, '')} docs
               </button>
             )}
             {/* "Tungi soya" hikoyasi hozircha Linux'ning birinchi uch bo'limida */}
@@ -280,13 +290,6 @@ function Level({ os }: { os: OS }) {
                 <h1 className="text-2xl font-bold">
                   <span className="font-mono">{item.command}</span> <span className="text-sm font-normal text-muted">{item.full}</span>
                 </h1>
-                <p className="mt-3">{item.what[lang]}</p>
-                <p className="mt-2 text-sm text-muted">{item.when[lang]}</p>
-                <h2 className="mt-4 text-sm font-semibold">{t('task.syntax')}</h2>
-                <div className="relative mt-2">
-                  <code className="field block px-3 py-2.5 pr-28 font-mono text-sm break-words">{item.syntax}</code>
-                  <CopyButton text={item.syntax} className="!top-1.5" />
-                </div>
               </>
             ) : (
               <>

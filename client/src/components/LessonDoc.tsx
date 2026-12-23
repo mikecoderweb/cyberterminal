@@ -5,7 +5,7 @@ import type { OS } from '../terminal/shell';
 import CodeBlock from './CodeBlock';
 import Icon from './Icon';
 
-type Props = { os: OS; title: string; topic: string; lessons: Lesson[]; onStart: () => void };
+type Props = { os: OS; title: string; topic: string; lessons: Lesson[]; single?: Lesson; onStart?: () => void };
 
 const Part = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section>
@@ -16,11 +16,11 @@ const Part = ({ title, children }: { title: string; children: React.ReactNode })
 const List = ({ items }: { items: string[] }) => <ul className="list-disc space-y-1 pl-5 marker:text-neon">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
 /** Maşqdan oldingi qöllanma: 18 ta zaiflikda qölda yozilgan, qolganida darslardagi tuşuntirişlardan yiğiladi */
-export default function LessonDoc({ os, title, topic, lessons, onStart }: Props) {
+export default function LessonDoc({ os, title, topic, lessons, single, onStart }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as keyof Text;
   const doc = lang === 'uz' ? docs[os === 'appsec' ? topic : `${os}/${topic}`] : undefined;
-  const start = (
+  const start = onStart && (
     <button type="button" onClick={onStart} className="btn btn-primary !px-6 !py-3">
       {t('doc.start')} <Icon name="arrow" className="size-4" />
     </button>
@@ -32,7 +32,13 @@ export default function LessonDoc({ os, title, topic, lessons, onStart }: Props)
         <h1 className="text-2xl font-bold">{title}</h1>
       </header>
       <div className="mx-auto w-full max-w-[72ch] space-y-6 leading-relaxed">
-        {doc ? (
+        {single ? (
+          <>
+            <p>{single.what[lang]}</p>
+            <p className="text-muted">{single.when[lang]}</p>
+            <Part title={t('task.syntax')}><CodeBlock code={single.syntax} os={os} /></Part>
+          </>
+        ) : doc ? (
           <>
             <Part title={t('doc.basics')}>{doc.basics.split('\n\n').map((p) => <p key={p}>{p}</p>)}</Part>
             {doc.how && <Part title={t('doc.how')}><p>{doc.how}</p></Part>}
