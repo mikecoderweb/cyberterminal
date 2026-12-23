@@ -135,7 +135,9 @@ h1, h2, h3 { text-wrap: balance; }
 .term-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px); }
 .term-screen .xterm-viewport { background-color: transparent !important; }
 
-/* Buyruq bir marta "teriladi" */
-@keyframes typing { from { max-width: 0; } }
-.typing { display: inline-block; max-width: calc(var(--n) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; animation: typing 0.7s steps(var(--n)) backwards; }
-@media (prefers-reduced-motion: reduce) { .typing { animation: none; } }
+/* Lab ulanishi: simdan paketlar oqadi, nişon server atrofida signal tarqaladi */
+.wire { background: repeating-linear-gradient(90deg, var(--color-neon) 0 10px, transparent 10px 24px); background-size: 24px 2px; background-repeat: repeat-x; background-position: 0 center; animation: wire 0.8s linear infinite; }
+@keyframes wire { to { background-position: 24px center; } }
+.target { animation: ping-ring 2s ease-out infinite; }
+@keyframes ping-ring { from { box-shadow: 0 0 0 0 rgb(159 239 0 / 0.35); } to { box-shadow: 0 0 0 18px rgb(159 239 0 / 0); } }
+@media (prefers-reduced-motion: reduce) { .wire, .target { animation: none; } }

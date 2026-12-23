@@ -50,7 +50,6 @@ function Hub({ os, progress }: { os: OS; progress: Progress }) {
   const path = section.entries.slice(from, from + 5);
   const xp = xpOf(progress);
   const rank = rankOf(xp);
-  const command = 'command' in next ? next.command : undefined;
   const to = `/${os}/recruit?task=${next.id}`;
   return (
     <section className="term-window overflow-hidden rounded-lg bg-sunken" style={{ '--term': system.color } as CSSProperties}>
@@ -63,15 +62,33 @@ function Hub({ os, progress }: { os: OS; progress: Progress }) {
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <div className="term-screen flex min-w-0 flex-col items-start justify-center p-5 sm:p-8">
-          <p className="font-mono text-sm text-muted"><span className="text-neon">$</span> cat {t('task.task').toLowerCase()}.txt</p>
-          <p className="mt-2 text-lg leading-snug sm:text-xl">{next.task[lang]}</p>
-          <h1 className={`mt-6 max-w-full font-mono font-bold break-words ${command ? 'text-4xl sm:text-6xl' : 'text-2xl sm:text-3xl'}`}>
-            <span aria-hidden className="mr-3 text-neon">$</span>
-            {command ? <span className="typing" style={{ '--n': command.length } as CSSProperties}>{command}</span> : 'title' in next && next.title[lang]}
-            <span aria-hidden className="cursor-blink text-neon">▍</span>
-          </h1>
-          <Link to={to} className="btn btn-primary mt-7 w-full sm:w-auto sm:!px-8 sm:!py-3">
+        <div className="term-screen flex min-w-0 flex-col justify-between gap-6 p-5 sm:p-7">
+          <div>
+            <p className="font-mono text-sm text-muted"><span className="text-neon">$</span> cat {t('task.task').toLowerCase()}.txt</p>
+            <h1 className="mt-2 text-xl leading-snug font-bold sm:text-2xl">{next.task[lang]}</h1>
+          </div>
+
+          {/* Ulaniş sxemasi: sizdan lab serveriga buyruq ketyapti */}
+          <div className="flex items-center gap-2 font-mono text-xs sm:gap-3">
+            <div className="shrink-0 text-center">
+              <span className="mx-auto grid size-14 place-items-center rounded-lg border border-edge bg-panel" style={{ color: tint(system.color) }}>
+                <OsLogo os={os} className="size-7" />
+              </span>
+              <p className="mt-1.5 text-muted">{t('lab.you')}</p>
+            </div>
+            <div className="min-w-0 flex-1 pb-5 text-center">
+              <code className="inline-block max-w-full truncate rounded border border-neon/50 bg-sunken px-3 py-1 text-sm font-bold text-neon">{'command' in next ? next.command : next.title[lang]}</code>
+              <span aria-hidden className="wire mt-2 block h-1.5" />
+            </div>
+            <div className="shrink-0 text-center">
+              <span className="target mx-auto grid size-14 place-items-center rounded-full border border-neon/60 bg-panel text-neon">
+                <Icon name="lock" className="size-6" />
+              </span>
+              <p className="mt-1.5 text-muted">10.0.0.5</p>
+            </div>
+          </div>
+
+          <Link to={to} className="btn btn-primary w-full sm:w-auto sm:self-start sm:!px-8">
             {t('lab.enter')} <Icon name="arrow" className="size-4" />
           </Link>
         </div>
