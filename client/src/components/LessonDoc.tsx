@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { docs } from '../content/docs';
 import type { Lesson, Text } from '../content/recruit';
 import type { OS } from '../terminal/shell';
+import CopyButton from './CopyButton';
 import Icon from './Icon';
 
 type Props = { os: OS; title: string; topic: string; lessons: Lesson[]; onStart: () => void };
@@ -13,22 +13,12 @@ const Part = ({ title, children }: { title: string; children: React.ReactNode })
     <div className="mt-2 space-y-3">{children}</div>
   </section>
 );
-function Code({ children }: { children: string }) {
-  const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
-  const copy = () => navigator.clipboard.writeText(children).then(() => {
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }).catch(() => {});
-  return (
-    <div className="relative">
-      <pre className="field overflow-x-auto p-3 pr-28 font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words">{children}</pre>
-      <button type="button" onClick={copy} className="absolute top-2 right-2 rounded border border-line px-2 py-1 text-xs text-muted hover:text-neon">
-        <span aria-live="polite">{t(copied ? 'doc.copied' : 'doc.copy')}</span>
-      </button>
-    </div>
-  );
-}
+const Code = ({ children }: { children: string }) => (
+  <div className="relative">
+    <pre className="field overflow-x-auto p-3 pr-28 font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words">{children}</pre>
+    <CopyButton text={children} />
+  </div>
+);
 const List = ({ items }: { items: string[] }) => <ul className="list-disc space-y-1 pl-5 marker:text-neon">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
 /** Maşqdan oldingi qöllanma: 18 ta zaiflikda qölda yozilgan, qolganida darslardagi tuşuntirişlardan yiğiladi */

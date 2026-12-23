@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { explain, readable, type Part } from '../content/explain';
 import type { Lesson, Text } from '../content/recruit';
 import type { OS } from '../terminal/shell';
+import CopyButton from './CopyButton';
 import Icon from './Icon';
 
 const ui = {
@@ -49,7 +50,10 @@ export default function LessonHelp({ os, lesson }: { os: OS; lesson: Lesson }) {
       {answer ? (
         <>
           <p className="mt-4 font-semibold">{ui.answer[lang]}</p>
-          <pre className="field mt-2 overflow-x-auto px-3 py-2.5 font-mono whitespace-pre-wrap">{help.lines.map(readable).join('\n')}</pre>
+          <div className="relative mt-2">
+            <pre className="field overflow-x-auto px-3 py-2.5 pr-28 font-mono whitespace-pre-wrap">{help.lines.map(readable).join('\n')}</pre>
+            <CopyButton text={help.lines.join('\n')} className="!top-1.5" />
+          </div>
         </>
       ) : (
         <button type="button" onClick={() => setAnswer(true)} className="btn btn-secondary mt-4">{ui.show[lang]}</button>

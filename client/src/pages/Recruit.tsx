@@ -16,6 +16,7 @@ import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '..
 import { score } from '../progress';
 import { setNoteContext } from '../notes';
 import Terminal from '../terminal/Terminal';
+import CopyButton from '../components/CopyButton';
 import LessonDoc from '../components/LessonDoc';
 import { dailyChallenge } from '../daily';
 import { briefs, chapters, clues } from '../content/story';
@@ -308,7 +309,10 @@ function Level({ os }: { os: OS }) {
                 <p className="mt-3">{item.what[lang]}</p>
                 <p className="mt-2 text-sm text-muted">{item.when[lang]}</p>
                 <h2 className="mt-4 text-sm font-semibold">{t('task.syntax')}</h2>
-                <code className="field mt-2 block px-3 py-2.5 font-mono text-sm">{item.syntax}</code>
+                <div className="relative mt-2">
+                  <code className="field block px-3 py-2.5 pr-28 font-mono text-sm break-words">{item.syntax}</code>
+                  <CopyButton text={item.syntax} className="!top-1.5" />
+                </div>
               </>
             ) : (
               <>

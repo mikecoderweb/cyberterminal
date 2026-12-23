@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import CopyButton from '../components/CopyButton';
 import PageHeader from '../components/PageHeader';
 import type { Lesson, Text } from '../content/recruit';
 import { sectionsOf } from '../game';
@@ -39,12 +40,13 @@ export default function Commands() {
       <p className="mt-3 text-sm text-muted" role="status">{t('cmd.found', { n: found.length })}</p>
       <ul className="mt-2 border-t border-line">
         {found.slice(0, limit).map(({ system, lesson }) => (
-          <li key={`${system.id}:${lesson.id}`}>
-            <Link to={`/${system.id}/recruit?task=${lesson.id}`} className="grid gap-x-4 gap-y-1 border-b border-line px-2 py-3 hover:bg-raised sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_6rem]">
+          <li key={`${system.id}:${lesson.id}`} className="relative">
+            <Link to={`/${system.id}/recruit?task=${lesson.id}`} className="grid gap-x-4 gap-y-1 border-b border-line py-3 pr-28 pl-2 hover:bg-raised sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_6rem]">
               <code className="font-mono text-sm font-bold break-words text-neon">{lesson.syntax}</code>
               <span className="text-sm">{lesson.what[lang]}</span>
               <span className="text-sm text-muted sm:text-right">{system.name}</span>
             </Link>
+            <CopyButton text={lesson.syntax} />
           </li>
         ))}
       </ul>
