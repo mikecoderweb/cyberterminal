@@ -10,8 +10,8 @@ import type { Store, User } from '../store/types';
 
 // Parol xeshi admin'ga ham ko'rsatilmaydi
 // Rasm ro'yxatga qo'shilmaydi (og'ir): admin uni profil manzilidan oladi
-const row = ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile }: User) =>
-  ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile });
+const row = ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile, log }: User) =>
+  ({ id, username, role, done, hints, xp, createdAt, lastSeen, firstName, lastName, publicProfile, log });
 
 export function adminRoutes(store: Store, secret: string, presence: Presence) {
   const router = Router();

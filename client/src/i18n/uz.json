@@ -367,7 +367,8 @@
     "tabs": {
       "users": "Foydalanuvçilar",
       "content": "Kontent",
-      "analytics": "Analitika"
+      "analytics": "Analitika",
+      "certs": "Sertifikatlar"
     },
     "create": "Yangi foydalanuvçi",
     "add": "Qöşiş",
@@ -1028,5 +1029,21 @@
   },
   "topics": {
     "nav": "Mavzular"
+  },
+  "awards": {
+    "search": "Foydalanuvçi yoki sertifikat qidiriş",
+    "kind": "Sertifikat turi",
+    "all": "Hammasi",
+    "kinds": {
+      "rank": "Daraja",
+      "track": "Yönaliş",
+      "career": "Kasb yöli"
+    },
+    "total": "{{n}} ta sertifikat, {{people}} kişi",
+    "user": "Foydalanuvçi",
+    "certificate": "Sertifikat",
+    "date": "Olingan vaqti",
+    "unknown": "sana yozilmagan",
+    "note": "Sertifikat talabi bajarilgan vaqt körsatiladi (PDF yuklab olinganmi, bu saqlanmaydi)."
   }
 }

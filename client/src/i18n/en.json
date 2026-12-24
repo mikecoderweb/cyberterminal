@@ -367,7 +367,8 @@
     "tabs": {
       "users": "Users",
       "content": "Content",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "certs": "Certificates"
     },
     "create": "New user",
     "add": "Add",
@@ -1028,5 +1029,21 @@
   },
   "topics": {
     "nav": "Topics"
+  },
+  "awards": {
+    "search": "Search user or certificate",
+    "kind": "Certificate type",
+    "all": "All",
+    "kinds": {
+      "rank": "Rank",
+      "track": "Track",
+      "career": "Career path"
+    },
+    "total": "Certificates: {{n}}, people: {{people}}",
+    "user": "User",
+    "certificate": "Certificate",
+    "date": "Earned",
+    "unknown": "date not recorded",
+    "note": "Shows when the requirement was met. PDF downloads are not recorded."
   }
 }

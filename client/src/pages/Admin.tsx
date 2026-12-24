@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
 import Analytics from '../components/Analytics';
+import Awards from '../components/Awards';
 import OnlineNow from '../components/OnlineNow';
 import UserDetails, { type Details } from '../components/UserDetails';
 import type { Text } from '../content/recruit';
 import { countOf, keyOf, rankOf, sectionsOf } from '../game';
 import { systems } from '../systems';
 
-type Row = Details & { id: string; role: 'user' | 'admin'; xp: number; createdAt: string };
+type Row = Details & { id: string; role: 'user' | 'admin'; xp: number; createdAt: string; log?: { key: string; at: string }[] };
 type Data = { total: number; users: Row[] };
 type Sort = 'newest' | 'xp' | 'done' | 'name';
 
@@ -22,7 +23,7 @@ export default function Admin() {
   const { t, i18n } = useTranslation();
   const { role, username } = useAccount();
   const [data, setData] = useState<Data | null>(null);
-  const [tab, setTab] = useState<'users' | 'content' | 'analytics'>('users');
+  const [tab, setTab] = useState<'users' | 'content' | 'analytics' | 'certs'>('users');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<Sort>('newest');
   const [selected, setSelected] = useState('');
@@ -94,7 +95,7 @@ export default function Admin() {
         <h1 className="text-2xl font-bold sm:text-3xl">{t('admin.title')}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex flex-wrap gap-2" role="tablist">
-            {(['users', 'analytics', 'content'] as const).map((id) => (
+            {(['users', 'certs', 'analytics', 'content'] as const).map((id) => (
               <button key={id} role="tab" onClick={() => setTab(id)} aria-pressed={tab === id} className={`${button} aria-pressed:!bg-neon aria-pressed:!text-bg`}>
                 {t(`admin.tabs.${id}`)}
               </button>
@@ -122,7 +123,9 @@ export default function Admin() {
 
       {message && <p role="status" className={`mt-4 text-sm ${message.ok ? 'text-neon' : 'text-red-400'}`}>{message.text}</p>}
 
-      {tab === 'analytics' ? (
+      {tab === 'certs' ? (
+        <Awards users={users} />
+      ) : tab === 'analytics' ? (
         // Yangilash tugmasi bosilganda data o'zgaradi va analitika ham qayta yuklanadi
         <Analytics key={data ? JSON.stringify(data.users.map((u) => [u.id, u.xp])) : ''} />
       ) : tab === 'users' ? (
