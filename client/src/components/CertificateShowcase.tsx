@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { TFunction } from 'i18next';
 import { useAccount } from '../account';
+import { frozen } from '../awards';
 import { certificatePreview, type CertificateText } from '../certificate';
 import {
   careerCertificateText, careerLockedOwner, careerOwnerOf, careerSampleOwner, certificateGoals, certificateText, linkedInUrl, lockedOwner, ownerOf, sampleOwner,
@@ -38,15 +39,17 @@ function useCertificate() {
   const { user, progress } = useAccount();
   return (item: CertificateItem, fixed: TFunction) => {
     const sample = !user || !item.earned;
+    // Olingan sertifikat olingan paytdagi holatda qotadi
+    const at = sample ? null : frozen(user!.id, progress, item.kind, item.id);
     if (item.kind === 'rank') {
-      const owner = !user ? sampleOwner(fixed, item.id) : sample ? lockedOwner(ownerOf(user, progress), item.id) : ownerOf(user, progress);
+      const owner = !user ? sampleOwner(fixed, item.id) : sample ? lockedOwner(ownerOf(user, progress), item.id) : { ...ownerOf(user, at!.progress), ...at!.stamp };
       return { owner: owner as CertificateOwner, sample, text: (f: TFunction, lang: string) => certificateText(f, lang, item.id, owner, sample), save: (f: TFunction, lang: string) => saveCertificate(f, lang, item.id, owner, user!.username) };
     }
     if (item.kind === 'track') {
-      const owner = !user ? trackSampleOwner(fixed, item.id) : sample ? trackLockedOwner(trackOwnerOf(user, progress, item.id)) : trackOwnerOf(user, progress, item.id);
+      const owner = !user ? trackSampleOwner(fixed, item.id) : sample ? trackLockedOwner(trackOwnerOf(user, progress, item.id)) : { ...trackOwnerOf(user, at!.progress, item.id), ...at!.stamp };
       return { owner: owner as CertificateOwner, sample, text: (f: TFunction, lang: string) => trackCertificateText(f, lang, owner, sample), save: (f: TFunction, lang: string) => saveTrackCertificate(f, lang, owner, user!.username) };
     }
-    const owner = !user ? careerSampleOwner(fixed, item.id) : sample ? careerLockedOwner(careerOwnerOf(user, progress, item.id)) : careerOwnerOf(user, progress, item.id);
+    const owner = !user ? careerSampleOwner(fixed, item.id) : sample ? careerLockedOwner(careerOwnerOf(user, progress, item.id)) : { ...careerOwnerOf(user, at!.progress, item.id), ...at!.stamp };
     return { owner: owner as CertificateOwner, sample, text: (f: TFunction, lang: string) => careerCertificateText(f, lang, owner, sample), save: (f: TFunction, lang: string) => saveCareerCertificate(f, lang, owner, user!.username) };
   };
 }

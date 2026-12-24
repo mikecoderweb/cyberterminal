@@ -62,7 +62,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     setUser(user ?? null);
     setUsername(user?.username ?? null);
     setRole(user?.role ?? null);
-    setProgress(user ? { done: user.done, hints: user.hints } : guestProgress());
+    setProgress(user ? { done: user.done, hints: user.hints, log: user.log } : guestProgress());
     // Akkauntda saqlangan til har qanday qurilmada tiklanadi
     if (user?.lang && user.lang !== i18n.language && languages.some((l) => l === user.lang)) void i18n.changeLanguage(user.lang);
   };
@@ -112,7 +112,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       try {
         const { user } = await api(path, body);
         // Navbatda turgan boshqa vazifalar yo'qolmasligi uchun birlashtiramiz
-        if (user) setProgress((p) => ({ done: [...new Set([...p.done, ...user.done])], hints: { ...p.hints, ...user.hints } }));
+        if (user) setProgress((p) => ({ done: [...new Set([...p.done, ...user.done])], hints: { ...p.hints, ...user.hints }, log: user.log }));
         setError('');
       } catch (failure) {
         setError((failure as Error).message);

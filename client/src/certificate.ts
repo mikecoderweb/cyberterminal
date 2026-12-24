@@ -67,6 +67,8 @@ export type CertificateText = {
   stats: { label: string; value: string }[];
   dateLabel: string;
   date: string;
+  /** Berilsa, sertifikat raqami faqat şundan hisoblanadi: ism, til yoki sana özgarsa ham raqam özgarmaydi */
+  seed?: string;
   siteLabel: string;
   site: string;
   /** QR kod ochadigan havola va uning tagidagi yozuv */
@@ -557,7 +559,7 @@ async function render(text: CertificateText, scale: number): Promise<HTMLCanvasE
   const colors = RANK_COLORS[index];
 
   scene(g, colors);
-  header(g, colors, serial(`${text.name}|${text.rank}|${text.xp}|${text.date}`));
+  header(g, colors, serial(text.seed ?? `${text.name}|${text.rank}|${text.xp}|${text.date}`));
   medal(g, colors, text.medal ?? ROMAN[index]);
   const rankY = identity(g, text, colors);
   chips(g, text.skills, colors, rankY + 30);

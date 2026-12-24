@@ -1044,6 +1044,7 @@
     "certificate": "Sertifikat",
     "date": "Olingan vaqti",
     "unknown": "sana yozilmagan",
-    "note": "Sertifikat talabi bajarilgan vaqt körsatiladi (PDF yuklab olinganmi, bu saqlanmaydi)."
+    "note": "Sertifikat talabi bajarilgan vaqt körsatiladi (PDF yuklab olinganmi, bu saqlanmaydi).",
+    "view": "Köriş"
   }
 }

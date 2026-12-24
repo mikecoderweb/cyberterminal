@@ -1044,6 +1044,7 @@
     "certificate": "Certificate",
     "date": "Earned",
     "unknown": "date not recorded",
-    "note": "Shows when the requirement was met. PDF downloads are not recorded."
+    "note": "Shows when the requirement was met. PDF downloads are not recorded.",
+    "view": "View"
   }
 }

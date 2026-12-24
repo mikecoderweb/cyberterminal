@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
+import { frozen } from '../awards';
 import { careerOwnerOf, saveCareerCertificate } from '../certificates';
 import { careers } from '../content/careers';
 import { countOf } from '../game';
@@ -60,7 +61,7 @@ export function CareerCard({ career: { id, icon, tracks }, details }: { career: 
             <p className="mt-2 text-center text-xs text-muted">{t('careers.certLocked')}</p>
           </>
         ) : user ? (
-          <button type="button" className="btn btn-primary mt-3 w-full" onClick={() => void saveCareerCertificate(t, i18n.language, careerOwnerOf(user, progress, id), user.username)}>
+          <button type="button" className="btn btn-primary mt-3 w-full" onClick={() => void saveCareerCertificate(t, i18n.language, { ...careerOwnerOf(user, frozen(user.id, progress, 'career', id).progress, id), ...frozen(user.id, progress, 'career', id).stamp }, user.username)}>
             {t('careers.certDownload')}
           </button>
         ) : (

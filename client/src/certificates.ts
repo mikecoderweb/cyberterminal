@@ -9,7 +9,13 @@ import type { OS } from './terminal/shell';
 import type { Progress } from './progress';
 import { SITE } from './seo';
 
-export type CertificateOwner = { name: string; xp: number; tasks: number; qr: string };
+export type CertificateOwner = { name: string; xp: number; tasks: number; qr: string; issued?: string | null; seed?: string };
+
+/** Olingan sertifikatda talab bajarilgan kun (Toşkent vaqti), namunada — bugun */
+const dated = (lang: string, { issued, seed }: CertificateOwner) => ({
+  date: issued === null ? '—' : (issued ? new Date(issued) : new Date()).toLocaleDateString(lang, { timeZone: 'Asia/Tashkent' }),
+  seed,
+});
 
 /** Akkauntdagi haqiqiy natija: ism, XP, bajarilgan vazifalar va profil havolasi */
 export function ownerOf(user: Profile, progress: Progress): CertificateOwner {
@@ -53,7 +59,7 @@ export function certificateText(t: TFunction, lang: string, index: number, owner
     qr: owner.qr,
     qrLabel: t('profile.certScan'),
     dateLabel: t('profile.certDate'),
-    date: new Date().toLocaleDateString(lang),
+    ...dated(lang, owner),
     siteLabel: t('profile.certPlatform'),
     site: 'cyberterminal.uz',
     sample: sample ? t('profile.certSample') : undefined,
@@ -120,7 +126,7 @@ export function trackCertificateText(t: TFunction, lang: string, owner: TrackOwn
     qr: owner.qr,
     qrLabel: t('profile.certScan'),
     dateLabel: t('profile.certDate'),
-    date: new Date().toLocaleDateString(lang),
+    ...dated(lang, owner),
     siteLabel: t('profile.certPlatform'),
     site: 'cyberterminal.uz',
     sample: sample ? t('profile.certSample') : undefined,
@@ -167,7 +173,7 @@ export function careerCertificateText(t: TFunction, lang: string, owner: CareerO
     qr: owner.qr,
     qrLabel: t('profile.certScan'),
     dateLabel: t('profile.certDate'),
-    date: new Date().toLocaleDateString(lang),
+    ...dated(lang, owner),
     siteLabel: t('profile.certPlatform'),
     site: 'cyberterminal.uz',
     sample: sample ? t('profile.certSample') : undefined,
@@ -219,7 +225,7 @@ export function certificateGoals(progress: Progress): { earned: CertificateItem[
 
 /** LinkedIn "Licenses & Certifications" formasini oldindan to'ldirgan havola (foydalanuvchi o'zi bosadi) */
 export function linkedInUrl(name: string, owner: CertificateOwner): string {
-  const now = new Date();
+  const now = owner.issued ? new Date(owner.issued) : new Date();
   const params = new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name,

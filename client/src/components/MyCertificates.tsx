@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAccount } from '../account';
+import { frozen } from '../awards';
 import { certificateGoals, careerOwnerOf, ownerOf, saveCareerCertificate, saveCertificate, saveTrackCertificate, trackOwnerOf, type CertificateItem } from '../certificates';
 import { languages } from '../i18n';
 import { CertificateViewer, certificateName } from './CertificateShowcase';
@@ -22,9 +23,10 @@ export default function MyCertificates() {
   const download = async (item: CertificateItem) => {
     const fixed = i18n.getFixedT(lang);
     try {
-      if (item.kind === 'rank') await saveCertificate(fixed, lang, item.id, ownerOf(user, progress), user.username);
-      else if (item.kind === 'track') await saveTrackCertificate(fixed, lang, trackOwnerOf(user, progress, item.id), user.username);
-      else await saveCareerCertificate(fixed, lang, careerOwnerOf(user, progress, item.id), user.username);
+      const at = frozen(user.id, progress, item.kind, item.id);
+      if (item.kind === 'rank') await saveCertificate(fixed, lang, item.id, { ...ownerOf(user, at.progress), ...at.stamp }, user.username);
+      else if (item.kind === 'track') await saveTrackCertificate(fixed, lang, { ...trackOwnerOf(user, at.progress, item.id), ...at.stamp }, user.username);
+      else await saveCareerCertificate(fixed, lang, { ...careerOwnerOf(user, at.progress, item.id), ...at.stamp }, user.username);
       setFailed(false);
     } catch {
       setFailed(true);
