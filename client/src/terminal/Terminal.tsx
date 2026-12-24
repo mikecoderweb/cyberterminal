@@ -21,6 +21,7 @@ type Props = {
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
   wifi: { title: 'agent@cyber: ~ (wifi security)', background: '#070e18', foreground: '#dceaff', cursor: '#5ab0ff', banner: 'Wi-Fi security lab (simulated): iwconfig, iwlist, pwcheck, wifi-info\n' },
+  core: { title: 'analyst@core: ~ (evidence)', background: '#070b07', foreground: '#e4f5e4', cursor: '#9fef00', banner: 'Cyber Core lab (simulated): ls, cat, grep, sha256sum\n' },
   arsenal: { title: 'agent@cyber: ~ (arsenal)', background: '#120b04', foreground: '#ffe9d1', cursor: '#ff9f43', banner: 'Security arsenal (simulated): ipconfig, hydra, sherlock, phoneinfoga\n' },
   machine: { title: 'agent@cyber: ~ (target 10.10.10.5)', background: '#04070a', foreground: '#e4ebf9', cursor: '#9fef00', banner: 'Target machine "Falcon" (simulated): ping, nmap, curl, gobuster, ssh\n' },
   appsec: { title: 'agent@cyber: ~/app (audit)', background: '#030605', foreground: '#e8eef7', cursor: '#ff5d73', banner: 'App security lab (simulated): ls, cat, grep, sed\n' },

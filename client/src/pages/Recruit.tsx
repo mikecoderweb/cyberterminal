@@ -171,6 +171,24 @@ function Level({ os }: { os: OS }) {
     </li>
   );
 
+  const intro = (
+    <>
+      {'command' in item && (
+        <button type="button" onClick={() => openDoc(item.id.replace(/-fix$/, ''))} className="btn btn-secondary mb-4 !py-1.5 !text-xs">
+          <Icon name="book" className="size-4" /> {item.command.replace(/ · fix$/, '')} docs
+        </button>
+      )}
+      {/* "Tungi soya" hikoyasi hozircha Linux'ning birinchi uch bo'limida */}
+      {os === 'linux' && chapters[currentSection] && (
+        <div className="mb-5 rounded-lg border border-cyan/35 bg-cyan/10 p-4 text-sm">
+          <p className="font-semibold text-cyan">{chapters[currentSection].title[lang]}</p>
+          {item.id === sections.find((s) => s.id === currentSection)?.entries[0].id && <p className="mt-1">{chapters[currentSection].intro[lang]}</p>}
+          {briefs[item.id] && <p className="mt-1 text-muted">{briefs[item.id][lang]}</p>}
+        </div>
+      )}
+    </>
+  );
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
@@ -228,7 +246,7 @@ function Level({ os }: { os: OS }) {
                 }}
                 current={about ? '' : item.id}
                 doc={about ? '' : docFor}
-                overview={perItem ? undefined : `section:${section.id}`}
+                overview={perItem || os === 'core' ? undefined : `section:${section.id}`}
                 overviewOpen={isAdmin || section.entries.every((e) => isDone(e.id))}
                 onDoc={openDoc}
                 isDone={isDone}
@@ -273,19 +291,8 @@ function Level({ os }: { os: OS }) {
         ) : (
         <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="card self-start p-4 break-words sm:p-5">
-            {'command' in item && (
-              <button type="button" onClick={() => openDoc(item.id.replace(/-fix$/, ''))} className="btn btn-secondary mb-4 !py-1.5 !text-xs">
-                <Icon name="book" className="size-4" /> {item.command.replace(/ · fix$/, '')} docs
-              </button>
-            )}
-            {/* "Tungi soya" hikoyasi hozircha Linux'ning birinchi uch bo'limida */}
-            {os === 'linux' && chapters[currentSection] && (
-              <div className="mb-5 rounded-lg border border-cyan/35 bg-cyan/10 p-4 text-sm">
-                <p className="font-semibold text-cyan">{chapters[currentSection].title[lang]}</p>
-                {item.id === sections.find((s) => s.id === currentSection)?.entries[0].id && <p className="mt-1">{chapters[currentSection].intro[lang]}</p>}
-                {briefs[item.id] && <p className="mt-1 text-muted">{briefs[item.id][lang]}</p>}
-              </div>
-            )}
+            {/* Telefonda docs va hikoya terminaldan pastga tuşadi: terminal darrov körinsin */}
+            <div className="max-md:hidden">{intro}</div>
             {'command' in item ? (
               <>
                 <h1 className="text-2xl font-bold">
@@ -335,8 +342,8 @@ function Level({ os }: { os: OS }) {
 
           <div className="min-w-0 space-y-3">
           {firstLesson && !solved && 'command' in item && (
-            <button type="button" onClick={() => typeIn.current?.(os === 'appsec' ? item.syntax : item.command)} className="btn btn-secondary w-full sm:w-auto">
-              ⌨ {t('task.insertCmd')}: <span className="font-mono">{os === 'appsec' ? item.syntax : item.command}</span>
+            <button type="button" onClick={() => typeIn.current?.(os === 'appsec' || os === 'core' ? item.syntax : item.command)} className="btn btn-secondary w-full sm:w-auto">
+              ⌨ {t('task.insertCmd')}: <span className="font-mono">{os === 'appsec' || os === 'core' ? item.syntax : item.command}</span>
             </button>
           )}
           <Terminal key={`${item.id}-${attempt}`} inject={typeIn} shell={shell} welcome={t('task.welcome')} onCommand={onCommand} onEmptyEnter={goNext} />
@@ -358,6 +365,7 @@ function Level({ os }: { os: OS }) {
           <button onClick={() => setAttempt(attempt + 1)} className="cursor-pointer text-sm text-muted hover:text-neon">
             ↺ {t('task.reset')}
           </button>
+          <div className="card p-4 empty:hidden md:hidden">{intro}</div>
           </div>
         </section>
         )}

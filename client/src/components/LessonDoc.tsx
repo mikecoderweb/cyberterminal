@@ -51,7 +51,7 @@ export default function LessonDoc({ os, title, topic, lessons, single, onStart }
         {single ? (
           <div className="grid gap-5 @3xl:grid-cols-2">
             <div className="space-y-4">
-              <p className="text-lg">{single.what[lang]}</p>
+              <p className={os === 'core' ? 'whitespace-pre-line' : 'text-lg'}>{single.what[lang]}</p>
               <p className="border-l-2 border-neon pl-3 text-muted">{single.when[lang]}</p>
             </div>
             <div className="min-w-0 space-y-3">

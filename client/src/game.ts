@@ -29,6 +29,8 @@ export function sectionsOf(os: OS) {
 export function isUnlocked(os: OS, id: string, done: string[]) {
   const ids = sectionsOf(os).flatMap((s) => s.entries.map((e) => e.id));
   const index = ids.indexOf(id);
+  // Cyber Core: bölimlar mustaqil, har birining birinçi darsi oçiq
+  if (os === 'core' && sectionsOf(os).some((s) => s.entries[0].id === id)) return true;
   return index === 0 || done.includes(keyOf(os, id)) || (index > 0 && done.includes(keyOf(os, ids[index - 1])));
 }
 
@@ -69,7 +71,7 @@ export function rankOf(xp: number) {
 export function badgesOf(progress: Progress) {
   const counts = systems.map((os) => countOf(progress, os).done);
   // "Barcha tizimlar" nishoni faqat terminal tizimlari uchun (Git va Bash alohida yo'nalishlar)
-  const shells = systems.filter((os) => os !== 'git' && os !== 'bash' && os !== 'docker' && os !== 'nmap' && os !== 'sql' && os !== 'regex' && os !== 'ssh' && os !== 'soc' && os !== 'web' && os !== 'crypto' && os !== 'forensics' && os !== 'hardening' && os !== 'netdef' && os !== 'ir' && os !== 'cloud' && os !== 'python' && os !== 'netbasics' && os !== 'k8s' && os !== 'npm' && os !== 'osint' && os !== 'webfuzz' && os !== 'hydra' && os !== 'burp' && os !== 'owasp' && os !== 'wazuh' && os !== 'metasploit' && os !== 'appsec' && os !== 'machine' && os !== 'wifi' && os !== 'arsenal');
+  const shells = systems.filter((os) => os !== 'git' && os !== 'bash' && os !== 'docker' && os !== 'nmap' && os !== 'sql' && os !== 'regex' && os !== 'ssh' && os !== 'soc' && os !== 'web' && os !== 'crypto' && os !== 'forensics' && os !== 'hardening' && os !== 'netdef' && os !== 'ir' && os !== 'cloud' && os !== 'python' && os !== 'netbasics' && os !== 'k8s' && os !== 'npm' && os !== 'osint' && os !== 'webfuzz' && os !== 'hydra' && os !== 'burp' && os !== 'owasp' && os !== 'wazuh' && os !== 'metasploit' && os !== 'appsec' && os !== 'machine' && os !== 'wifi' && os !== 'arsenal' && os !== 'core');
   const total = counts.reduce((a, b) => a + b, 0);
   const has = (id: string) => systems.some((os) => progress.done.includes(keyOf(os, id)));
   const trackFull = (os: OS) => { const c = countOf(progress, os); return c.total > 0 && c.done === c.total; };

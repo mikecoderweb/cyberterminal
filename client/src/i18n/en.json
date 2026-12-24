@@ -1,5 +1,7 @@
 {
-  "nav2": { "overview": "Section overview" },
+  "nav2": {
+    "overview": "Section overview"
+  },
   "sound": {
     "label": "Sounds"
   },
@@ -53,7 +55,8 @@
       "careers": "IT jobs and the skills they need",
       "teams": "Red, Blue and other teams",
       "attacks": "Attack types and defence",
-      "news": "Cybersecurity news"
+      "news": "Cybersecurity news",
+      "topics": "17 sections: docs and tasks"
     },
     "explore": "Explore"
   },
@@ -147,7 +150,8 @@
     "metasploit": "Metasploit: prove a vulnerability.",
     "machine": "One target machine: from recon to root.",
     "wifi": "Learn how to protect Wi-Fi networks.",
-    "arsenal": "Try popular tools used in cybersecurity."
+    "arsenal": "Try popular tools used in cybersecurity.",
+    "core": "17 core areas of cybersecurity: docs first, then a task on an evidence file. Lessons are in Uzbek for now."
   },
   "map": {
     "back": "Choose system",
@@ -250,7 +254,24 @@
     "analysis": "Analysis",
     "reporting": "Reporting",
     "foothold": "Foothold",
-    "privesc": "Privilege escalation"
+    "privesc": "Privilege escalation",
+    "cWeb": "Web security",
+    "cNetwork": "Network security",
+    "cCrypto": "Cryptography",
+    "cMalware": "Malware",
+    "cIr": "Incident response",
+    "cSiem": "SIEM and SOC",
+    "cIam": "Identity and access",
+    "cCloud": "Cloud security",
+    "cPass": "Password security",
+    "cSocial": "Social engineering",
+    "cFrame": "Security frameworks",
+    "cVulns": "Vulnerability management",
+    "cPentest": "Pentest",
+    "cCoding": "Secure coding",
+    "cEndpoint": "Endpoint security",
+    "cWifi": "Wireless security",
+    "cPrivacy": "Compliance and privacy"
   },
   "game": {
     "rank": "Rank",
@@ -498,6 +519,17 @@
       "command": "Typed a first command",
       "task": "Solved a first task",
       "signup": "Signed up"
+    },
+    "byDevice": "By device",
+    "bySource": "Where they came from",
+    "splitKeys": {
+      "mobile": "Phone",
+      "desktop": "Computer",
+      "google": "Google",
+      "telegram": "Telegram",
+      "instagram": "Instagram",
+      "direct": "Direct",
+      "other": "Other"
     }
   },
   "try": {
@@ -731,6 +763,12 @@
       "why": "Each tool solves one problem: finding who someone is, checking a password, viewing a network.",
       "life": "Tools that come up daily in bug bounty, pentesting and security audits.",
       "projects": "Pentesting, bug bounty, security audits."
+    },
+    "core": {
+      "what": "17 core areas of cybersecurity: docs first, then a task on an evidence file. Lessons are in Uzbek for now.",
+      "why": "These are the basics asked in interviews and used at work.",
+      "life": "Reading logs, configs and code is daily work in SOC, pentest and defence.",
+      "projects": "Certification and interview preparation."
     }
   },
   "news": {
@@ -987,5 +1025,8 @@
   "share": {
     "label": "Share",
     "text": "I solved {{n}} tasks and earned {{xp}} XP on CyberTerminal. Learn Linux and cybersecurity in your browser, free:"
+  },
+  "topics": {
+    "nav": "Topics"
   }
 }

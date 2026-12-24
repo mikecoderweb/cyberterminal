@@ -32,6 +32,7 @@ export const systems = [
   { id: 'ir', kind: 'tool', name: "Incident Response", color: '#f56565', prompt: 'responder@srv:~$', commands: ['ps', 'kill', 'ufw'] },
   { id: 'netdef', kind: 'tool', name: "Network Defense", color: '#06b6d4', prompt: 'analyst@net:~$', commands: ['tshark', 'ufw', 'iptables'] },
   { id: 'hardening', kind: 'tool', name: "Linux Hardening", color: '#f97316', prompt: 'admin@server:~$', commands: ['sed -i', 'chmod 600', 'ufw'] },
+  { id: 'core', kind: 'tool', name: 'Cyber Core', color: '#9fef00', prompt: 'agent@cyber:~$', commands: ['17 mavzu', 'docs', 'task'] },
   { id: 'git', kind: 'tool', name: 'Git', color: '#fb923c', prompt: 'agent@cyber:~$', commands: ['git add', 'git commit', 'git merge'] },
 ] as const;
 

@@ -1,3 +1,4 @@
+import { coreSolutions } from './coretrack';
 import { sedFor } from './appsec';
 import { sha256 } from '../terminal/sec';
 import type { OS } from '../terminal/shell';
@@ -73,6 +74,7 @@ const fromSyntax = (id: ToolboxId) => Object.fromEntries(toolboxes[id].lessons.m
 
 export const solutions: Record<OS, Record<string, string[]>> = {
   wifi: { ...fromSyntax('wifi'), weakpass: ['pwcheck admin123', 'submit CT{weak}'], router: ['wifi-info wps', 'submit CT{wps_off}'] },
+  core: coreSolutions,
   arsenal: { ...fromSyntax('arsenal'), netinfo: ['ipconfig /all', 'submit CT{192.168.1.42}'], username: ['sherlock jsmith_acme', 'submit CT{github}'], bruteforce: ['hydra -l ann -P passwords.txt ssh://shop.local', 'submit CT{dragon}'] },
   machine: { ...fromSyntax('machine'), version: ['nmap -sV 10.10.10.5', 'submit CT{2.4.49}'], userflag: ['ssh dev@10.10.10.5 "cat user.txt"', 'submit CT{us3r_fl4g_f4lc0n}'], rootflag: ['ssh dev@10.10.10.5 "sudo find /root -name root.txt -exec cat {} +"', 'submit CT{r00t_0wn3d_f4lc0n}'] },
   osint: { ...fromSyntax('osint'), txtrecord: ['dig acme.example TXT', 'submit CT{txt_r3c0rds_t4lk}'], subcount: ['subfinder -d acme.example', 'submit CT{5}'], exposed: ['shodan host 203.0.113.20', 'submit CT{3306}'] },

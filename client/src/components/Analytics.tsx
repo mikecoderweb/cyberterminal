@@ -72,7 +72,42 @@ function Bars({ title, rows, max, note }: { title: string; rows: { label: string
   );
 }
 
-type Funnel = { days: { day: string; visit: number; command: number; task: number; signup: number }[] };
+type Split = { key: string; visit: number; command: number; task: number };
+type Funnel = { days: { day: string; visit: number; command: number; task: number; signup: number }[]; devices?: Split[]; sources?: Split[] };
+
+function SplitTable({ title, rows }: { title: string; rows: Split[] }) {
+  const { t } = useTranslation();
+  const shown = rows.filter((r) => r.visit + r.command + r.task > 0);
+  return (
+    <section className={card}>
+      <h3 className="font-bold">{title}</h3>
+      {shown.length === 0 ? (
+        <p className="mt-3 text-sm text-muted">{t('analytics.empty')}</p>
+      ) : (
+        <table className="mt-3 w-full text-sm">
+          <thead>
+            <tr className="text-xs text-muted">
+              <th />
+              {(['visit', 'command', 'task'] as const).map((step) => (
+                <th key={step} className="pb-2 pl-3 text-right font-normal">{t(`analytics.visitorSteps.${step}`)}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((row) => (
+              <tr key={row.key} className="border-t border-line">
+                <th className="py-2 text-left font-normal">{t(`analytics.splitKeys.${row.key}`)}</th>
+                <td className="pl-3 text-right font-mono">{row.visit}</td>
+                <td className="pl-3 text-right font-mono">{row.command}</td>
+                <td className="pl-3 text-right font-mono">{row.task}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
 
 export default function Analytics() {
   const { t, i18n } = useTranslation();
@@ -134,6 +169,8 @@ export default function Analytics() {
             rows={(['visit', 'command', 'task', 'signup'] as const).map((key) => ({ label: t(`analytics.visitorSteps.${key}`), value: visitors.days.reduce((sum, d) => sum + d[key], 0) }))}
           />
         )}
+        {visitors?.devices && <SplitTable title={t('analytics.byDevice')} rows={visitors.devices} />}
+        {visitors?.sources && <SplitTable title={t('analytics.bySource')} rows={visitors.sources} />}
         <Bars
           title={t('analytics.funnel')}
           max={funnel.registered}

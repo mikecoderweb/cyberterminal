@@ -1,5 +1,7 @@
 {
-  "nav2": { "overview": "Bölim haqida" },
+  "nav2": {
+    "overview": "Bölim haqida"
+  },
   "sound": {
     "label": "Tovushlar"
   },
@@ -53,7 +55,8 @@
       "careers": "IT kasblari va kerakli könikmalar",
       "teams": "Red, Blue va boşqa jamoalar",
       "attacks": "Hujum turlari va himoya",
-      "news": "Kiberxavfsizlik yangiliklari"
+      "news": "Kiberxavfsizlik yangiliklari",
+      "topics": "17 bölim: docs va vazifa"
     },
     "explore": "Köproq"
   },
@@ -147,7 +150,8 @@
     "metasploit": "Metasploit: zaiflikni amalda isbotlaş.",
     "machine": "Bitta nişon maşina: razvedkadan root huquqigaça.",
     "wifi": "Wi-Fi tarmoqlarini qanday himoyalaş kerakligini örganing.",
-    "arsenal": "Kiberxavfsizlikda işlatiladigan ommabop vositalarni sinab köring."
+    "arsenal": "Kiberxavfsizlikda işlatiladigan ommabop vositalarni sinab köring.",
+    "core": "Kiberxavfsizlikning 17 asosiy bölimi: har mavzuda avval docs, keyin dalil fayli ustida vazifa."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -250,7 +254,24 @@
     "analysis": "Tahlil",
     "reporting": "Hisobot",
     "foothold": "Kiriş",
-    "privesc": "Huquqni oşiriş"
+    "privesc": "Huquqni oşiriş",
+    "cWeb": "Veb xavfsizlik",
+    "cNetwork": "Tarmoq xavfsizligi",
+    "cCrypto": "Kriptografiya",
+    "cMalware": "Zararli dasturlar (malware)",
+    "cIr": "Hodisalarga javob beriş (incident response)",
+    "cSiem": "SIEM va SOC",
+    "cIam": "Identifikatsiya va kiriş boşqaruvi",
+    "cCloud": "Bulut xavfsizligi",
+    "cPass": "Parol xavfsizligi",
+    "cSocial": "Social engineering",
+    "cFrame": "Xavfsizlik freymvorklari",
+    "cVulns": "Zaifliklarni boşqariş",
+    "cPentest": "Pentest vositalari va jarayoni",
+    "cCoding": "Xavfsiz kodlaş (secure coding)",
+    "cEndpoint": "Endpoint xavfsizligi",
+    "cWifi": "Simsiz tarmoq xavfsizligi",
+    "cPrivacy": "Muvofiqlik va maxfiylik"
   },
   "game": {
     "rank": "Daraja",
@@ -498,6 +519,17 @@
       "command": "Birinçi buyruqni yozdi",
       "task": "Birinçi vazifani yeçdi",
       "signup": "Röyxatdan ötdi"
+    },
+    "byDevice": "Qurilma böyiça",
+    "bySource": "Qayerdan kelgan",
+    "splitKeys": {
+      "mobile": "Telefon",
+      "desktop": "Kompyuter",
+      "google": "Google",
+      "telegram": "Telegram",
+      "instagram": "Instagram",
+      "direct": "Tögridan-tögri",
+      "other": "Boşqa"
     }
   },
   "try": {
@@ -731,6 +763,12 @@
       "why": "Har bir vosita özi bir muammoni yeçadi: kim ekanini topiş, parolni tekşiriş, tarmoqni körish.",
       "life": "Bug bounty, pentest va xavfsizlik auditida har kuni uçraydigan vositalar.",
       "projects": "Pentest, bug bounty, xavfsizlik auditi."
+    },
+    "core": {
+      "what": "Kiberxavfsizlikning 17 asosiy bölimi: har mavzuda avval docs, keyin dalil fayli ustida vazifa.",
+      "why": "Intervyu va haqiqiy işda söraladigan asosiy tuşunçalar şu yerda.",
+      "life": "SOC, pentest va himoya işlarida log, sozlama va kod öqiş har kunlik iş.",
+      "projects": "Sertifikat va intervyuga tayyorgarlik."
     }
   },
   "news": {
@@ -987,5 +1025,8 @@
   "share": {
     "label": "Ulaşing",
     "text": "Men CyberTerminal'da {{n}} ta vazifani bajarib, {{xp}} XP töpladim. Brauzerda Linux va kiberxavfsizlikni örganing, bepul:"
+  },
+  "topics": {
+    "nav": "Mavzular"
   }
 }

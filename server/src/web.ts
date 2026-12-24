@@ -6,7 +6,7 @@ import { pages, SITE } from '../../client/src/seoPages';
 
 // Brauzerdagi router biladigan manzillar (client/src/main.tsx); qolgani haqiqiy 404 oladi
 export const PAGES = ['admin', 'stats', 'account', 'news', 'notes', 'quiz', 'attacks', 'teams', 'careers', 'roadmap', 'commands'];
-export const TRACKS = ['linux', 'macos', 'windows', 'powershell', 'bash', 'ssh', 'appsec', 'machine', 'wifi', 'arsenal', 'regex', 'sql', 'nmap', 'docker', 'soc', 'web', 'crypto', 'forensics', 'python', 'netbasics', 'k8s', 'npm', 'osint', 'webfuzz', 'hydra', 'burp', 'owasp', 'wazuh', 'metasploit', 'cloud', 'ir', 'netdef', 'hardening', 'git'];
+export const TRACKS = ['linux', 'macos', 'windows', 'powershell', 'bash', 'ssh', 'appsec', 'machine', 'wifi', 'arsenal', 'core', 'regex', 'sql', 'nmap', 'docker', 'soc', 'web', 'crypto', 'forensics', 'python', 'netbasics', 'k8s', 'npm', 'osint', 'webfuzz', 'hydra', 'burp', 'owasp', 'wazuh', 'metasploit', 'cloud', 'ir', 'netdef', 'hardening', 'git'];
 
 export function isPage(path: string): boolean {
   const [first, second, ...rest] = path.split('/').filter(Boolean);

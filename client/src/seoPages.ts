@@ -142,6 +142,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Security Arsenal: Hydra, Sherlock va boşqalar | CyberTerminal",
       "description": "Kiberxavfsizlikda keng işlatiladigan vositalarni (Hydra, Sherlock, ipconfig) terminalda sinab köring."
     },
+    "/core": {
+      "title": "Cyber Core: kiberxavfsizlikning 17 bölimi, docs va vazifalar | CyberTerminal",
+      "description": "Veb, tarmoq, kriptografiya, SOC, bulut va boşqa mavzular: avval qöllanma, keyin terminalda vazifa."
+    },
     "/machine": {
       "title": "Nişon maşina Falcon — razvedkadan rootgaça | CyberTerminal",
       "description": "Bitta nişonni nmap, gobuster va ssh bilan tekşirib, user va root flaglarini oling."
@@ -300,6 +304,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "Security Arsenal: Hydra, Sherlock and more | CyberTerminal",
       "description": "Try widely used security tools (Hydra, Sherlock, ipconfig) in a simulated terminal."
     },
+    "/core": {
+      "title": "Cyber Core: 17 cybersecurity areas with docs and tasks | CyberTerminal",
+      "description": "Web, network, cryptography, SOC, cloud and more: a guide first, then a terminal task. Lessons in Uzbek."
+    },
     "/machine": {
       "title": "Machine Falcon — from recon to root | CyberTerminal",
       "description": "Scan one target with nmap, gobuster and ssh, then capture the user and root flags."
@@ -457,6 +465,10 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/arsenal": {
       "title": "Security Arsenal: Hydra, Sherlock и другие | CyberTerminal",
       "description": "Попробуйте популярные инструменты безопасности (Hydra, Sherlock, ipconfig) в терминале."
+    },
+    "/core": {
+      "title": "Cyber Core: 17 разделов кибербезопасности с заданиями | CyberTerminal",
+      "description": "Веб, сети, криптография, SOC, облака: сначала теория, затем задание в терминале. Уроки на узбекском."
     },
     "/machine": {
       "title": "Машина Falcon — от разведки до root | CyberTerminal",

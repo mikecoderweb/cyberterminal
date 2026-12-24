@@ -22,6 +22,7 @@ function useItems() {
     { to: '/quiz', label: t('quiz.nav'), icon: 'circle' },
   ];
   const extra: Item[] = [
+    { to: '/core', hint: t('nav.hint.topics'), label: t('topics.nav'), icon: 'book' },
     { to: '/commands', hint: t('nav.hint.commands'), label: t('cmd.nav'), icon: 'search' },
     { to: '/roadmap', hint: t('nav.hint.roadmap'), label: t('roadmap.nav'), icon: 'flag' },
     { to: '/careers', hint: t('nav.hint.careers'), label: t('careers.nav'), icon: 'chart' },
@@ -36,7 +37,7 @@ function useItems() {
 
 function useActive() {
   const { pathname } = useLocation();
-  return (to: string) => (to === '/' ? pathname === '/' || lessonPaths.test(pathname) : pathname === to || pathname.startsWith(`${to}/`));
+  return (to: string) => (to === '/' ? pathname === '/' || (lessonPaths.test(pathname) && !/^\/core(\/|$)/.test(pathname)) : pathname === to || pathname.startsWith(`${to}/`));
 }
 
 function Logo({ small }: { small?: boolean }) {

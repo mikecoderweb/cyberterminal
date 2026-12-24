@@ -24,6 +24,7 @@ import { k8sChallenges, k8sLessons, k8sPlayground } from './k8s';
 import { npmChallenges, npmLessons, npmPlayground } from './npm';
 import { forensicsMore, forensicsMoreChallenges, hardeningMore, hardeningMoreChallenges, irMore, irMoreChallenges, netdefMore, netdefMoreChallenges, pythonMore, pythonMoreChallenges } from './security-extra';
 import { toolboxes, type Toolbox } from './toolbox';
+import { coreTrack } from './coretrack';
 import { appsecChallenges, appsecLessons, appsecPlayground } from './appsec';
 import { cloudChallenges, cloudLessons, cloudPlayground } from './cloud';
 import { irChallenges, irLessons, irPlayground } from './ir';
@@ -35,7 +36,7 @@ export type Text = { uz: string; en: string; ru: string };
 export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
-export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam' | 'dns' | 'ports' | 'pods' | 'deploy' | 'packages' | 'scripts' | 'evidence' | 'timeline' | 'functions' | 'automation' | 'exposure' | 'investigate' | 'accounts' | 'updates' | 'analysis' | 'reporting' | 'foothold' | 'privesc';
+export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam' | 'dns' | 'ports' | 'pods' | 'deploy' | 'packages' | 'scripts' | 'evidence' | 'timeline' | 'functions' | 'automation' | 'exposure' | 'investigate' | 'accounts' | 'updates' | 'analysis' | 'reporting' | 'foothold' | 'privesc' | 'cWeb' | 'cNetwork' | 'cCrypto' | 'cMalware' | 'cIr' | 'cSiem' | 'cIam' | 'cCloud' | 'cPass' | 'cSocial' | 'cFrame' | 'cVulns' | 'cPentest' | 'cCoding' | 'cEndpoint' | 'cWifi' | 'cPrivacy';
 export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
@@ -318,6 +319,7 @@ export const levels: Record<OS, Level> = {
   owasp: fromToolbox(toolboxes.owasp),
   wifi: fromToolbox(toolboxes.wifi),
   arsenal: fromToolbox(toolboxes.arsenal),
+  core: { plan: coreTrack.plan, lessons: coreTrack.lessons, challenges: coreTrack.challenges, sandbox: { ...sandbox, setup: coreTrack.playground, story: { uz: 'Vazifa yöq: dalil fayllarini ls, cat, grep bilan örganing.', en: 'No task: explore the evidence files with ls, cat and grep.', ru: 'Без задания: изучайте файлы через ls, cat, grep.' } } },
   wazuh: fromToolbox(toolboxes.wazuh),
   metasploit: fromToolbox(toolboxes.metasploit),
   machine: fromToolbox(toolboxes.machine),

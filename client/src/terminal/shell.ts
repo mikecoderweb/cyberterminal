@@ -126,6 +126,7 @@ const tableFor = (shell: Shell): Record<string, Command> =>
     k8s: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...k8s },
     osint: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.osint },
     wifi: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.wifiSim, ...box.pwtools },
+    core: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...crypto },
     arsenal: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.ipTools, ...box.hydraArsenal, ...box.phoneinfoga },
     webfuzz: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.webfuzz },
     hydra: { ...unix, ...textTools, ...linux, ...editors, ...unixShared, ...scriptTools, ...box.hydra },

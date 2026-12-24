@@ -38,6 +38,16 @@ test('funnel: admin only, no personal data in the answer', async () => {
   assert.ok(!JSON.stringify(body).includes('visitor-'));
 });
 
+test('funnel: splits by device and source, ignores unknown values', async () => {
+  await post('/funnel', { id: 'visitor-cccc3', step: 'visit', device: 'mobile', source: 'telegram' });
+  await post('/funnel', { id: 'visitor-dddd4', step: 'visit', device: 'fridge', source: 'https://evil.example' });
+  const today = lastDays(1)[0];
+  const row = (await store.funnelDays([today]))[today];
+  assert.equal(row['visit@mobile'], 1);
+  assert.equal(row['visit@telegram'], 1);
+  assert.deepEqual(Object.keys(row).filter((key) => key.includes('@')).sort(), ['visit@mobile', 'visit@telegram']);
+});
+
 test('funnel gate resets at midnight Tashkent time', () => {
   let time = Date.UTC(2026, 11, 20, 18, 0); // 23:00 Toshkent
   const gate = createFunnelGate(() => time);

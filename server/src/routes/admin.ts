@@ -3,7 +3,7 @@ import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { analytics } from '../analytics';
 import { requireUser } from '../auth';
-import { lastDays } from '../funnel';
+import { DEVICES, lastDays, SOURCES, STEPS } from '../funnel';
 import { hashPassword, validPassword, validUsername } from '../credentials';
 import type { Presence } from '../presence';
 import type { Store, User } from '../store/types';
@@ -36,7 +36,14 @@ export function adminRoutes(store: Store, secret: string, presence: Presence) {
     const days = lastDays(30);
     const counts = await store.funnelDays(days);
     const signups = new Map(analytics(await store.statRows()).signups.map((d) => [d.day, d.count]));
+    const split = (values: readonly string[]) =>
+      values.map((key) => {
+        const [visit, command, task] = STEPS.map((step) => days.reduce((sum, day) => sum + (counts[day]?.[`${step}@${key}`] ?? 0), 0));
+        return { key, visit, command, task };
+      });
     res.json({
+      devices: split(DEVICES),
+      sources: split(SOURCES),
       days: days.map((day) => ({ day, visit: counts[day]?.visit ?? 0, command: counts[day]?.command ?? 0, task: counts[day]?.task ?? 0, signup: signups.get(day) ?? 0 })),
     });
   });

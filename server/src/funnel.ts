@@ -7,6 +7,13 @@ export const isStep = (value: unknown): value is Step => typeof value === 'strin
 /** Kun Toshkent vaqti bo'yicha (UTC+5), xuddi "hozir saytda" hisobidagidek */
 export const funnelDay = (time: number) => new Date(time + 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
+export const DEVICES = ['mobile', 'desktop'] as const;
+export const SOURCES = ['google', 'telegram', 'instagram', 'direct', 'other'] as const;
+
+/** Qöşimça sanoqlar ham şu jadvalda, «qadam@qiymat» nomi bilan turadi. Nomalum qiymat sanalmaydi */
+export const splitKeys = (step: Step, device: unknown, source: unknown): string[] =>
+  [DEVICES.find((d) => d === device), SOURCES.find((s) => s === source)].filter((v) => v !== undefined).map((v) => `${step}@${v}`);
+
 const MAX_SEEN = 50_000;
 
 export function createFunnelGate(now: () => number = Date.now) {
