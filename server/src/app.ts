@@ -4,6 +4,8 @@ import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { requireUser } from './auth';
 import { adminRoutes } from './routes/admin';
+import { cveRoutes } from './routes/cve';
+import { feedbackRoutes } from './routes/feedback';
 import { authRoutes } from './routes/auth';
 import { newsRoutes } from './routes/news';
 import { oauthRoutes, type OAuthConfig } from './routes/oauth';
@@ -24,6 +26,10 @@ export type AppOptions = {
   trustProxy?: number | string;
   /** Yangiliklar manbasi (testlarda almashtiriladi) */
   news?: Parameters<typeof newsRoutes>[0];
+  /** CVE sonlari manbasi (testlarda almashtiriladi) */
+  cve?: Parameters<typeof cveRoutes>[0];
+  /** Bir IP dan bir daqiqada eng ko'p API so'rovi */
+  apiLimit?: number;
 };
 
 export function createApp(store: Store, secret: string, oauth: OAuthConfig = { appUrl: 'http://localhost:5174' }, options: AppOptions = {}) {
@@ -41,6 +47,9 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
     res.set('permissions-policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     next();
   });
+  // Umumiy toshqin chegarasi: bitta IP butun API'ni band qila olmasin. Sinfda bitta IP ko'p o'quvchiga xizmat qiladi,
+  // shuning uchun chegara keng. Katta DDoS'ni ilova emas, tarmoq darajasidagi filtr to'xtatadi.
+  app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: options.apiLimit ?? 1500, standardHeaders: false, legacyHeaders: false, message: { error: 'tooMany' }, skip: (req) => req.path === '/health' }));
   // Katta so'rov faqat tizimga kirgan odamdan o'qiladi: begona 1.8 MB li so'rovlar bilan serverni band qila olmaydi
   const signedIn = requireUser(store, secret);
   const member: express.RequestHandler = (req, res, next) => (store.ready() ? void signedIn(req, res, next) : void res.status(503).json({ error: 'offline' }));
@@ -56,6 +65,7 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
     res.json({ ok: true, db: store.ready() ? 'connected' : 'disconnected' });
   });
   app.use('/api/news', newsRoutes(options.news));
+  app.use('/api/cve', cveRoutes(options.cve));
   app.use('/api', (_req, res, next) => {
     if (store.ready()) next();
     else res.status(503).json({ error: 'offline' });
@@ -74,6 +84,7 @@ export function createApp(store: Store, secret: string, oauth: OAuthConfig = { a
   app.use('/api/admin', adminRoutes(store, secret, presence));
   app.use('/api/quiz', quizRoutes(store, secret));
   app.use('/api/notes', noteRoutes(store, secret));
+  app.use('/api/feedback', feedbackRoutes(store, secret));
   app.use('/api/profile', profileRoutes(store, secret));
   app.use('/api/users', publicProfileRoutes(store, secret));
   app.get('/api/daily', rateLimit({ windowMs: 60 * 1000, limit: 60 }), async (_req, res) => {

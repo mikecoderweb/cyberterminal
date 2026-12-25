@@ -1,3 +1,4 @@
+import CveCounter from '../components/CveCounter';
 import PageHeader from '../components/PageHeader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,8 @@ export default function News() {
       <PageHeader icon="news" title={t('news.title')}>{t('news.intro')}</PageHeader>
       <p className="mt-1 font-mono text-xs text-cyan"><span className="mr-1 inline-block size-2 animate-pulse rounded-full bg-neon" aria-hidden />{t('news.live')}{data && ` · ${t('news.updated')}: ${new Date(data.updated).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}`}</p>
       {i18n.language !== 'en' && <p className="mt-2 text-sm text-muted">{t('news.lang')}</p>}
+
+      <div className="mt-4"><CveCounter /></div>
 
       {failed && !data && <p role="alert" className="mt-8 text-red-400">{t('news.failed')}</p>}
       {!data && !failed && <p className="mt-8 text-muted">{t('news.loading')}</p>}

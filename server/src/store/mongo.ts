@@ -1,9 +1,10 @@
 import mongoose, { isValidObjectId } from 'mongoose';
+import { FeedbackModel } from '../models/feedback';
 import { NoteModel } from '../models/note';
 import { FunnelModel } from '../models/funnel';
 import { QuizModel } from '../models/quiz';
 import { UserModel } from '../models/user';
-import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type Store, type User } from './types';
+import { MAX_FEEDBACK_DAY, type Feedback, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type Store, type User } from './types';
 
 type Row = {
   oauth?: string;
@@ -46,6 +47,8 @@ const toUser = (row: Row | null): User | null =>
     log: (row.log ?? []).map(({ key, at }) => ({ key, at })),
   };
 
+type FeedbackRow = { _id: unknown; userId: string; username: string; text: string; createdAt: Date };
+const toFeedback = (row: FeedbackRow): Feedback => ({ id: String(row._id), userId: row.userId, username: row.username, text: row.text, createdAt: row.createdAt });
 type NoteRow = { _id: unknown; title: string; body: string; track?: string; lesson?: string; images?: string[]; createdAt: Date; updatedAt: Date };
 const toNote = (row: NoteRow): Note => ({ id: String(row._id), title: row.title, body: row.body, track: row.track ?? '', lesson: row.lesson ?? '', images: row.images ?? [], createdAt: row.createdAt, updatedAt: row.updatedAt });
 
@@ -120,7 +123,18 @@ export const mongoStore: Store = {
   list: async (limit) => (await UserModel.find().sort({ createdAt: -1 }).limit(limit).lean<Row[]>()).map((row) => toUser(row)!),
   count: () => UserModel.countDocuments(),
   resetProgress: async (id) => isValidObjectId(id) && (await UserModel.updateOne({ _id: id }, { done: [], hints: {}, xp: 0, log: [] })).matchedCount > 0,
-  remove: async (id) => isValidObjectId(id) && (await UserModel.deleteOne({ _id: id })).deletedCount > 0,
+  remove: async (id) => {
+    if (!isValidObjectId(id)) return false;
+    await FeedbackModel.deleteMany({ userId: id });
+    return (await UserModel.deleteOne({ _id: id })).deletedCount > 0;
+  },
+  addFeedback: async (user, text) => {
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    if ((await FeedbackModel.countDocuments({ userId: user.id, createdAt: { $gt: since } })) >= MAX_FEEDBACK_DAY) return 'limit';
+    return toFeedback((await FeedbackModel.create({ userId: user.id, username: user.username, text })).toObject() as FeedbackRow);
+  },
+  listFeedback: async (limit) => (await FeedbackModel.find().sort({ createdAt: -1 }).limit(limit).lean<FeedbackRow[]>()).map(toFeedback),
+  removeFeedback: async (id, userId) => isValidObjectId(id) && (await FeedbackModel.deleteOne({ _id: id, ...(userId && { userId }) })).deletedCount > 0,
   setRole: async (username, role) => (await UserModel.updateOne({ nameKey: username.toLowerCase() }, { role })).matchedCount > 0,
   ready: () => mongoose.connection.readyState === 1,
   findByName: async (name) => toUser(await UserModel.findOne({ nameKey: name.toLowerCase() }).lean<Row>()),

@@ -56,7 +56,8 @@
       "teams": "Red, Blue and other teams",
       "attacks": "Attack types and defence",
       "news": "Cybersecurity news",
-      "topics": "17 sections: docs and tasks"
+      "topics": "17 sections: docs and tasks",
+      "feedback": "Ideas and complaints"
     },
     "explore": "Explore"
   },
@@ -151,7 +152,10 @@
     "machine": "One target machine: from recon to root.",
     "wifi": "Learn how to protect Wi-Fi networks.",
     "arsenal": "Try popular tools used in cybersecurity.",
-    "core": "17 core areas of cybersecurity: docs first, then a task on an evidence file. Lessons are in Uzbek for now."
+    "core": "17 core areas of cybersecurity: docs first, then a task on an evidence file. Lessons are in Uzbek for now.",
+    "ddos": "Learn to detect and stop a DDoS attack.",
+    "mitm": "Learn to detect and prevent man-in-the-middle attacks.",
+    "mitre": "MITRE ATT&CK: learn attacker tactics and techniques."
   },
   "map": {
     "back": "Choose system",
@@ -770,6 +774,24 @@
       "why": "These are the basics asked in interviews and used at work.",
       "life": "Reading logs, configs and code is daily work in SOC, pentest and defence.",
       "projects": "Certification and interview preparation."
+    },
+    "ddos": {
+      "what": "A DDoS knocks a service offline with traffic from many sources. This track teaches how to detect and stop it.",
+      "why": "Any public site can be a target; defences must be ready in advance.",
+      "life": "Online shops, banks, game servers and public services.",
+      "projects": "SOC analyst, system administrator, DevOps."
+    },
+    "mitm": {
+      "what": "A man-in-the-middle attack routes traffic through someone sitting between two sides. This track teaches how to spot and stop it.",
+      "why": "On public or weak networks passwords and data can be stolen.",
+      "life": "Cafe Wi-Fi, office networks, banking and payment apps.",
+      "projects": "Network administrator, SOC analyst, pentester."
+    },
+    "mitre": {
+      "what": "MITRE ATT&CK is a public base of attacker behaviour. A tactic is the goal, a technique is the method.",
+      "why": "So defenders can describe attacks in one language and find gaps.",
+      "life": "SOC reports, detection rules, red and blue team exercises.",
+      "projects": "SOC analyst, detection engineer, threat hunter."
     }
   },
   "news": {
@@ -1046,5 +1068,31 @@
     "unknown": "date not recorded",
     "note": "Shows when the requirement was met. PDF downloads are not recorded.",
     "view": "View"
+  },
+  "incidents": {
+    "title": "Real incidents",
+    "research": "research",
+    "outage": "outage, not an attack",
+    "source": "Source",
+    "lesson": "Lesson"
+  },
+  "cve": {
+    "title": "Published vulnerabilities (CVE)",
+    "source": "NVD (NIST) database, as of {{date}}",
+    "total": "total",
+    "month": "in the last 30 days"
+  },
+  "feedback": {
+    "nav": "Feedback",
+    "title": "Feedback",
+    "intro": "What works and what is missing? Everyone can read your message, so leave out passwords and personal data.",
+    "label": "Your message",
+    "send": "Send",
+    "login": "Sign in to leave a message.",
+    "empty": "No messages yet. Be the first.",
+    "delete": "Delete",
+    "limit": "Too many messages. Try again later.",
+    "invalid": "A message needs 3 to 500 characters.",
+    "server": "Could not reach the server. Try again."
   }
 }

@@ -28,6 +28,75 @@ export const wifiSim: Record<string, Command> = {
 };
 export const pwtools: Record<string, Command> = { pwcheck };
 
+// ---------- DDoS: hujumni aniqlash va to'xtatish. Hujum yuboradigan vosita YO'Q ----------
+export const ddosSim: Record<string, Command> = {
+  'ddos-info': tool('explain a DDoS type: ddos-info volume|protocol|app', 'usage: ddos-info volume', [
+    [[/^volume$/i], 'VOLUMETRIC: fills the whole network link with traffic (often reflected through open UDP servers).\nDefence: provider or CDN filtering. Your own server cannot stop it alone.'],
+    [[/^protocol$/i], 'PROTOCOL (e.g. SYN flood): half-open connections fill the server queue.\nDefence: SYN cookies, connection limits, firewall.'],
+    [[/^app$/i], 'APPLICATION (L7): many normal-looking requests hit a heavy page.\nDefence: rate limiting, caching, CAPTCHA, a WAF.'],
+  ]),
+  ss: tool('count connections: ss -s', 'usage: ss -s', [
+    [[/^-s$/], 'Total: 5120\nTCP:   4980 (estab 112, closed 40, synrecv 4807, timewait 21)\n\nState synrecv is very high: many handshakes were never finished.'],
+  ]),
+  toptalkers: tool('busiest addresses in a log: toptalkers access.log', 'usage: toptalkers access.log', [
+    [[/^access\.log$/], 'REQUESTS  ADDRESS          PATH\n   48211  198.51.100.77    /search?q=a\n     402  203.0.113.8      /\n     377  203.0.113.15     /login'],
+  ]),
+  sysctl: tool('change a kernel setting: sysctl -w name=value', 'usage: sysctl -w net.ipv4.tcp_syncookies=1', [
+    [[/-w\s+net\.ipv4\.tcp_syncookies=1/], 'net.ipv4.tcp_syncookies = 1'],
+  ]),
+  ratelimit: tool('limit requests from one address: ratelimit add 10r/s', 'usage: ratelimit add 10r/s', [
+    [[/^add\s+10r\/s$/], 'Rule added: at most 10 requests per second from one address. Extra requests get HTTP 429.'],
+  ]),
+};
+
+// ---------- MITM: o'rtaga suqilib kirishni aniqlash va himoya. Trafik ushlaydigan vosita YO'Q ----------
+export const mitmSim: Record<string, Command> = {
+  'mitm-info': tool('explain a MITM technique: mitm-info arp|https', 'usage: mitm-info arp', [
+    [[/^arp$/i], 'ARP SPOOFING: on a local network a device falsely claims to be the router, so traffic passes through it.\nSigns: two IP addresses share one MAC address.'],
+    [[/^https$/i], 'HTTPS encrypts the traffic and proves who the server is. A certificate warning can mean someone is in the middle.\nNever click through it.'],
+  ]),
+  arp: tool('show or pin the ARP table: arp -a | arp -s IP MAC', 'usage: arp -a', [
+    [[/^-a$/], 'ADDRESS          MAC                  NOTE\n192.168.1.1      aa:bb:cc:66:66:66    router\n192.168.1.20     3c:22:fb:10:20:30    laptop\n192.168.1.66     aa:bb:cc:66:66:66    unknown'],
+    [[/^-s\s+192\.168\.1\.1\s+aa:bb:cc:11:22:33$/], 'Static entry added: 192.168.1.1 is at aa:bb:cc:11:22:33'],
+  ]),
+  certcheck: tool('inspect a site certificate: certcheck HOST', 'usage: certcheck bank.example', [
+    [[/^bank\.example$/], 'Host:    bank.example\nIssuer:  Unknown Local CA  (not trusted)\nExpected issuer: Example Trust CA\nResult:  WARNING - the connection may be intercepted'],
+  ]),
+  vpn: tool('start an encrypted tunnel: vpn up', 'usage: vpn up', [
+    [[/^up$/], 'Tunnel is up (WireGuard). Traffic to the VPN server is now encrypted.'],
+  ]),
+};
+
+// ---------- MITRE ATT&CK v20.2: taktika va texnikalar ma'lumotnomasi ----------
+const tactics = [
+  'TA0043 Reconnaissance', 'TA0042 Resource Development', 'TA0001 Initial Access', 'TA0002 Execution', 'TA0003 Persistence',
+  'TA0004 Privilege Escalation', 'TA0005 Stealth', 'TA0112 Defense Impairment', 'TA0006 Credential Access', 'TA0007 Discovery',
+  'TA0008 Lateral Movement', 'TA0009 Collection', 'TA0011 Command and Control', 'TA0010 Exfiltration', 'TA0040 Impact',
+];
+export const mitreSim: Record<string, Command> = {
+  'attack-info': tool('what ATT&CK is: attack-info basics|versions', 'usage: attack-info basics', [
+    [[/^basics$/i], 'MITRE ATT&CK: a public knowledge base of how attackers behave.\nTactic    = the goal (why), for example Persistence.\nTechnique = the way (how), for example T1053 Scheduled Task/Job.'],
+    [[/^versions$/i], 'ATT&CK is updated regularly. This lab follows v20.2: 15 Enterprise tactics.\nThe old "Defense Evasion" name is gone: see Stealth and Defense Impairment.'],
+  ]),
+  tactics: tool('list the Enterprise tactics: tactics', 'usage: tactics', [[[/^$/], tactics.join('\n')]]),
+  technique: tool('look a technique up: technique T1566', 'usage: technique T1566', [
+    [[/^T1566$/i], 'T1566 Phishing\nTactic: Initial Access'],
+    [[/^T1110$/i], 'T1110 Brute Force\nTactic: Credential Access'],
+    [[/^T1053$/i], 'T1053 Scheduled Task/Job\nTactics: Execution, Persistence, Privilege Escalation'],
+    [[/^T1078$/i], 'T1078 Valid Accounts\nTactics: Stealth, Persistence, Privilege Escalation, Initial Access'],
+    [[/^T1486$/i], 'T1486 Data Encrypted for Impact\nTactic: Impact'],
+    [[/^T1557$/i], 'T1557 Adversary-in-the-Middle\nTactics: Credential Access, Collection'],
+  ]),
+  alerts: tool('show the sample alerts: alerts', 'usage: alerts', [
+    [[/^$/], '1  A user opened an attachment from an unknown sender\n2  500 failed logins in one minute, then one success\n3  A new scheduled task runs a script every hour\n4  Files are being renamed and encrypted'],
+  ]),
+  mitigate: tool('defences for a technique: mitigate T1110', 'usage: mitigate T1110', [
+    [[/^T1110$/i], 'Against Brute Force:\n- multi-factor authentication\n- lock or slow down after failed logins\n- strong, unique passwords'],
+    [[/^T1566$/i], 'Against Phishing:\n- user training\n- mail filtering\n- multi-factor authentication'],
+    [[/^T1486$/i], 'Against Data Encrypted for Impact:\n- offline backups\n- test restoring them'],
+  ]),
+};
+
 // ---------- OSINT: ochiq manbalardan ma'lumot (acme.example o'ylab topilgan kompaniya) ----------
 export const ipTools: Record<string, Command> = {
   ipconfig: tool('show network settings (Windows)', 'usage: ipconfig /all', [

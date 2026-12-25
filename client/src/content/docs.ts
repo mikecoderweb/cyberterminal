@@ -3,6 +3,71 @@
 export type Doc = { basics: string; how?: string; example: string; harm: string[]; where: string; defence?: string[] };
 
 export const docs: Record<string, Doc> = {
+  'mitre/basics': {
+    basics: 'MITRE ATT&CK — haqiqiy hujumlarda kuzatilgan harakatlar bazasi. Jadvalda ustunlar taktika (maqsad), ular içida texnikalar (usul).',
+    example: "Taktika:  Initial Access (içkariga kiriş)\nTexnika:  T1566 Phishing (aldov xati)",
+    harm: ['Bu baza hujum emas: u himoyaçiga nimadan saqlanişni körsatadi'],
+    where: 'SOC, threat intelligence va himoyani baholaşda.',
+    defence: ['Qaysi texnikalarni kora olişingizni jadvalda belgilang'],
+  },
+  'mitre/detect': {
+    basics: 'Aniqlaş — ogohlantirişni texnikaga boğlaş. Şunda keyingi qadamni va nimani tekşirişni bilasiz.',
+    example: "500 ta xato parol, keyin muvaffaqiyatli kiriş  ->  T1110 Brute Force\nSoatda bir işlaydigan yangi vazifa            ->  T1053 Scheduled Task/Job",
+    harm: ['Boğlanmagan ogohlantirişlar oddiy şovqin bölib körinadi'],
+    where: 'SIEM qoidalari va hodisa hisobotlari.',
+    defence: ['Har bir qoidaga texnika raqamini yozib qöying'],
+  },
+  'mitre/defend': {
+    basics: 'Har bir texnikaga qarşi çora bor. ATT&CK sahifasidagi Mitigations bölimi şuni körsatadi.',
+    example: "T1110 Brute Force     ->  MFA, urinişlarni çeklaş\nT1486 Şifrlaş (zarar)  ->  tarmoqdan uzilgan zaxira nusxa",
+    harm: ['Bitta çora hamma texnikani toxtatmaydi: bir neça qatlam kerak'],
+    where: 'Himoya rejasi va audit.',
+    defence: ['MFA', 'Zaxira nusxa', 'Xodimlarni öqitiş', 'Loglarni kuzatiş'],
+  },
+  'mitm/basics': {
+    basics: 'MITM (man-in-the-middle) — hujumçi siz bilan sayt ortasiga suqilib olişi. Siz toğridan-toğri gaplaşyapman deb oylaysiz, aslida har bir xabar uning qöli orqali ötadi.',
+    how: 'Lokal tarmoqda qurilmalar kim qaysi manzilda ekanini tekşirmasdan işonadi (ARP). Hujumçi «router menman» desa, trafik unga boradi.',
+    example: "Oddiy yöl:   noutbuk -> router -> internet\nMITM:        noutbuk -> HUJUMÇI -> router -> internet",
+    harm: ['Şifrlanmagan parol va xabarlar öqiladi', 'Sahifa yoki yuklanayotgan fayl almaştiriladi', 'Sessiya cookie si olinib, akkauntga kiriladi'],
+    where: 'Kafe, mehmonxona, aeroport Wi-Fi si va yaxşi sozlanmagan ofis tarmoqlari.',
+    defence: ['Faqat HTTPS, sertifikat ogohlantirişida toxtaş', 'Ommaviy tarmoqda VPN', 'Muhim akkauntlarda MFA'],
+  },
+  'mitm/detect': {
+    basics: 'MITM jim işlaydi, lekin iz qoldiradi: ARP jadvalida takrorlangan MAC, kutilmagan sertifikat, ğalati yönaltirişlar.',
+    example: "arp -a\n192.168.1.1    aa:bb:cc:66:66:66   router\n192.168.1.66   aa:bb:cc:66:66:66   unknown\n\nBir xil MAC: kimdir özini router qilib körsatyapti.",
+    harm: ['Sezilmasa, ma\'lumot uzoq vaqt oqib turadi'],
+    where: 'Tarmoq monitoringi, switch loglari va brauzer ogohlantirişlari.',
+    defence: ['ARP jadvalini kuzatiş', 'Sertifikat ogohlantirişlarini e\'tiborsiz qoldirmaslik'],
+  },
+  'mitm/defend': {
+    basics: 'Himoya ikki tomonlama: tarmoqda soxta manzillarni toxtatiş va trafikni şifrlab, o\'rtada turgan odam uni öqiy olmaydigan qiliş.',
+    example: "Switch da:  DHCP snooping + Dynamic ARP Inspection\nSaytda:     HTTPS + HSTS\nYölda:      VPN",
+    harm: ['Himoyasiz tarmoqda bitta begona qurilma hammaning trafigiga ta\'sir qiladi'],
+    where: 'Ofis switch lari, veb serverlar va xodimlar qurilmalari.',
+    defence: ['Dynamic ARP Inspection', 'HSTS', 'VPN', 'Wi-Fi da WPA3'],
+  },
+  'ddos/basics': {
+    basics: 'DDoS (Distributed Denial of Service) — köp qurilmadan bir vaqtda sörov yuborib, xizmatni haqiqiy foydalanuvçilar uçun yopib qöyiş. Sayt «buzilmaydi», u şunçaki ulgurmay qoladi.\n\nUç tur bor: hajmli (kanalni töldiradi), protokol darajasidagi (masalan, SYN flood) va ilova darajasidagi (og\'ir sahifani qayta-qayta çaqiradi).',
+    how: 'Hujumçi öz kompyuteridan emas, zararlangan kamera, router va serverlardan tuzilgan botnet orqali yuboradi. Şuning uçun bitta IP ni bloklaş yetmaydi.',
+    example: "Oddiy kun:    soniyasiga 50 sörov, javob 0.2 s\nHujum payti:  soniyasiga 40 000 sörov, javob yöq\n\nBelgi: trafik keskin öskan, lekin sotuv yoki kirişlar ösmagan.",
+    harm: ['Sayt yoki xizmat soatlab işlamaydi', 'Savdo va işonç yöqoladi', 'Bulutda trafik uçun katta hisob keladi', 'Ba\'zan boşqa hujumni yaşiriş uçun çalğituvçi böladi'],
+    where: 'Internet dökonlar, banklar, öyin serverlari, yangilik saytlari — internetdan oçiladigan har qanday xizmat.',
+    defence: ['CDN yoki DDoS filtri (masalan, Cloudflare) ortida turiş', 'Server haqiqiy IP sini yaşiriş', 'Hodisa rejasi: kimga qöngiroq qilinadi, nima oçirib turiladi'],
+  },
+  'ddos/detect': {
+    basics: 'Hujumni erta sezish uçun odatdagi holatni bilish kerak: soniyasiga nechta sörov, nechta ulaniş, qaysi sahifalar köp oçiladi.',
+    example: "ss -s\nTCP: 4980 (estab 112, synrecv 4807)\n\nsynrecv odatda onlab böladi: minglab bölsa, SYN flood ehtimoli yuqori.",
+    harm: ['Kech sezilsa, xizmat uzoq vaqt işlamaydi', 'Oddiy köp foydalanuvçini hujum deb bloklab qoyiş mumkin'],
+    where: 'Server monitoringi, veb server loglari, firewall va provayder grafiklari.',
+    defence: ['Trafik va javob vaqtiga ogohlantirish qoyiş', 'Loglarni alohida serverga yiğiş', 'Bloklaşdan oldin manbani tekşiriş'],
+  },
+  'ddos/defend': {
+    basics: 'Himoya bir neça qatlamdan iborat: serverda sozlama (SYN cookies, limit), oldida kesh va filtr, eng katta hujum uçun esa provayder yoki CDN.',
+    example: "Nginx da limit:\nlimit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;\nlimit_req zone=api burst=20;",
+    harm: ['Himoyasiz server kiçik botnetga ham dosh bermaydi', 'Juda qattiq limit haqiqiy odamlarni ham toxtatadi'],
+    where: 'Har bir ommaviy veb server va API.',
+    defence: ['Rate limit va ulanişlar soni çegarasi', 'Statik sahifalarni keşlaş', 'Kanaldan katta hujum uçun CDN yoki provayder yordami'],
+  },
   sqli: {
     basics: 'Ma\'lumotlar bazasi — sayt ma\'lumotlarni saqlaydigan joy: foydalanuvçilar, parollar, buyurtmalar. U jadvallardan iborat: har bir qator bitta yozuv, ustunlar esa maydonlar (ism, email).\n\nSQL — bazaga savol beriş tili. Masalan, SELECT * FROM users WHERE name = \'ali\' sörovi «users jadvalidan ismi ali bölgan qatorni ber» degani. SELECT öqiydi, INSERT qöşadi, UPDATE özgartiradi, DELETE öçiradi.',
     how: 'Dasturçi sörovni foydalanuvçi yozgan matnga yopiştirib tuzsa, baza qaysi qism buyruq, qaysi qism ma\'lumot ekanini ajrata olmaydi. Hujumçi ism örniga SQL bölagini yozadi va sörovning ma\'nosi özgaradi.',

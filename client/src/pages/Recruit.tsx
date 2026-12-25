@@ -17,6 +17,7 @@ import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '..
 import { score } from '../progress';
 import { setNoteContext } from '../notes';
 import Terminal from '../terminal/Terminal';
+import Incidents from '../components/Incidents';
 import LessonDoc from '../components/LessonDoc';
 import { dailyChallenge } from '../daily';
 import { briefs, chapters, clues } from '../content/story';
@@ -281,6 +282,7 @@ function Level({ os }: { os: OS }) {
               os={os}
               title={docLesson.command}
               topic={docLesson.id}
+              section={sections.find((s) => s.entries.some((e) => e.id === docLesson.id))?.id}
               lessons={[docLesson]}
               single={perItem ? undefined : docLesson}
               onStart={isOpen(docLesson.id) ? () => pick(docLesson.id) : undefined}
@@ -318,6 +320,16 @@ function Level({ os }: { os: OS }) {
               <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="mt-4 rounded-md border border-neon/50 bg-neon/10 p-3 text-sm">
                 🔎 {clues[item.id][lang]}
               </motion.p>
+            )}
+
+            {/* Flag topşiriğining docs sahifasi yöq: voqealar şu yerda, yopiq holda */}
+            {'points' in item && (
+              <details key={item.id} className="mt-3 rounded-lg border border-line p-3">
+                <summary className="cursor-pointer text-sm font-semibold">{t('incidents.title')}</summary>
+                <div className="mt-3">
+                  <Incidents keys={os === 'appsec' ? [item.id] : [`${os}/${currentSection}`]} />
+                </div>
+              </details>
             )}
 
             {'hints' in item && (

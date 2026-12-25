@@ -1,4 +1,4 @@
-import { MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type QuizResult, type Store, type User } from './types';
+import { MAX_FEEDBACK_DAY, type Feedback, MAX_NOTES, MAX_QUIZ, summarizeQuiz, type Note, type QuizResult, type Store, type User } from './types';
 
 export function memoryStore(): Store {
   const users = new Map<string, User>();
@@ -6,6 +6,7 @@ export function memoryStore(): Store {
   const quiz = new Map<string, QuizResult[]>();
   const funnel: Record<string, Record<string, number>> = {};
   const notes = new Map<string, Note[]>();
+  let feedback: Feedback[] = [];
   const copy = (user?: User) => (user ? structuredClone(user) : null);
   const byName = (name: string) => [...users.values()].find((u) => u.username.toLowerCase() === name.toLowerCase());
 
@@ -77,7 +78,23 @@ export function memoryStore(): Store {
         .sort((a, b) => a.daily!.at.getTime() - b.daily!.at.getTime())
         .slice(0, limit)
         .map((u) => ({ username: u.username, at: u.daily!.at })),
-    remove: async (id) => users.delete(id),
+    remove: async (id) => {
+      feedback = feedback.filter((f) => f.userId !== id);
+      return users.delete(id);
+    },
+    addFeedback: async (user, text) => {
+      const since = Date.now() - 24 * 60 * 60 * 1000;
+      if (feedback.filter((f) => f.userId === user.id && f.createdAt.getTime() > since).length >= MAX_FEEDBACK_DAY) return 'limit';
+      const item: Feedback = { id: `f${++lastId}`, userId: user.id, username: user.username, text, createdAt: new Date() };
+      feedback.unshift(item);
+      return { ...item };
+    },
+    listFeedback: async (limit) => structuredClone(feedback.slice(0, limit)),
+    removeFeedback: async (id, userId) => {
+      const before = feedback.length;
+      feedback = feedback.filter((f) => f.id !== id || (userId !== undefined && f.userId !== userId));
+      return feedback.length < before;
+    },
     setRole: async (name, role) => {
       const user = byName(name);
       if (user) users.get(user.id)!.role = role;

@@ -29,6 +29,7 @@ function useItems() {
     { to: '/teams', hint: t('nav.hint.teams'), label: t('teams.nav'), icon: 'target' },
     { to: '/attacks', hint: t('nav.hint.attacks'), label: t('threats.nav'), icon: 'bug' },
     { to: '/news', hint: t('nav.hint.news'), label: t('news.nav'), icon: 'news' },
+    { to: '/feedback', hint: t('nav.hint.feedback'), label: t('feedback.nav'), icon: 'note' },
     ...(user ? ([{ to: '/stats', label: t('stats.title'), icon: 'chart' }, { to: '/notes', label: t('notes.nav'), icon: 'note' }] as Item[]) : []),
     ...(role === 'admin' ? ([{ to: '/admin', label: t('admin.title'), icon: 'settings' }] as Item[]) : []),
   ];

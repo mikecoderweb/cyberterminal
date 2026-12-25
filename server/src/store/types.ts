@@ -8,6 +8,10 @@ export type NoteInput = { title: string; body: string; track: string; lesson: st
 export type Note = NoteInput & { id: string; createdAt: Date; updatedAt: Date };
 export type NoteSummary = Omit<Note, 'images'> & { images: number };
 export const MAX_NOTES = 300;
+export const MAX_FEEDBACK_TEXT = 500;
+/** Bir akkaunt bir sutkada qoldira oladigan fikrlar soni (spamga qarshi) */
+export const MAX_FEEDBACK_DAY = 5;
+export type Feedback = { id: string; userId: string; username: string; text: string; createdAt: Date };
 export type User = {
   id: string;
   username: string;
@@ -42,6 +46,12 @@ export type StatRow = Pick<User, 'role' | 'done' | 'hints' | 'xp' | 'createdAt' 
 export type ProfilePatch = Partial<Pick<User, 'username' | 'firstName' | 'lastName' | 'avatar' | 'publicProfile' | 'lang'>>;
 
 export interface Store {
+  /** Sutkalik chegaradan oshsa 'limit' */
+  addFeedback(user: { id: string; username: string }, text: string): Promise<Feedback | 'limit'>;
+  /** Eng yangisi birinchi */
+  listFeedback(limit: number): Promise<Feedback[]>;
+  /** userId berilsa faqat o'sha odamning fikri o'chadi (admin uchun berilmaydi) */
+  removeFeedback(id: string, userId?: string): Promise<boolean>;
   /** Yangi yozuv (id yo'q) yoki mavjudini yangilaydi; chegaradan oshsa 'limit', topilmasa null */
   saveNote(userId: string, input: NoteInput, id?: string): Promise<Note | 'limit' | null>;
   /** Eng yangisi birinchi; rasmlar o'rniga ularning soni */

@@ -19,6 +19,7 @@ import Home from './pages/Home';
 // Sahifalar kerakli paytda yuklanadi: birinçi oçiliş yengil bölsin
 const Account = lazy(() => import('./pages/Account'));
 const Admin = lazy(() => import('./pages/Admin'));
+const Feedback = lazy(() => import('./pages/Feedback'));
 const Commands = lazy(() => import('./pages/Commands'));
 const News = lazy(() => import('./pages/News'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -53,6 +54,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="u/:username" element={<PublicProfile />} />
             <Route path="stats" element={<Stats />} />
             <Route path="account" element={<Account />} />
+            <Route path="feedback" element={<Feedback />} />
             <Route path="commands" element={<Commands />} />
             <Route path="news" element={<News />} />
             <Route path="notes" element={<Notes />} />

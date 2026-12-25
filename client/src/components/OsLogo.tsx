@@ -72,6 +72,9 @@ const shapes: Record<OS, React.ReactNode> = {
     <path fillRule="evenodd" d="M50 4 14 18v26c0 22 14 38 36 48 22-10 36-26 36-48V18L50 4Zm0 12 26 10v18c0 14-8 26-26 34-18-8-26-20-26-34V26l26-10Zm-3 18a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" />
   ),
   // Linux Hardening
+  mitm: <path d="M6 38h22v24H6zM72 38h22v24H72zM50 24a26 26 0 1 1 0 52 26 26 0 0 1 0-52Zm0 14a8 8 0 0 0-4 15l-2 11h12l-2-11a8 8 0 0 0-4-15Z" fillRule="evenodd" />,
+  mitre: <path d="M8 16h24v18H8zM38 16h24v18H38zM68 16h24v18H68zM8 40h24v18H8zM38 40h24v18H38zM8 64h24v18H8z" />,
+  ddos: <path fillRule="evenodd" d="M50 6 88 20v26c0 24-16 40-38 48C28 86 12 70 12 46V20L50 6Zm-6 22v30h12V28H44Zm0 38v12h12V66H44Z" />,
   wifi: <path fillRule="evenodd" d="M50 68a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm0-20c13 0 25 5 34 13l-9 10c-7-6-16-10-25-10s-18 4-25 10l-9-10c9-8 21-13 34-13Zm0-22c20 0 39 8 53 21l-9 10c-12-11-28-17-44-17s-32 6-44 17l-9-10c14-13 33-21 53-21Z" />,
   core: <path fillRule="evenodd" d="M50 4 12 20v28c0 24 16 40 38 48 22-8 38-24 38-48V20L50 4Zm0 24a20 20 0 1 1 0 40 20 20 0 0 1 0-40Zm0 12a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z" />,
   arsenal: (

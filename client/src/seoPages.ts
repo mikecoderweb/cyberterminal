@@ -134,6 +134,22 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SQL so'rovlari — ma'lumotlar bazasini örganing | CyberTerminal",
       "description": "SQL'ni brauzerda maşq qilib örganing: SELECT, JOIN, GROUP BY va jadvallarni özgartirish."
     },
+    "/mitm": {
+      "title": "MITM hujumi: aniqlaş va himoya | CyberTerminal",
+      "description": "Man-in-the-middle nima, ARP spoofing va soxta sertifikatni qanday aniqlaş. Xavfsiz simulyatsiya."
+    },
+    "/mitre": {
+      "title": "MITRE ATT&CK darslari: taktika va texnikalar | CyberTerminal",
+      "description": "MITRE ATT&CK nima, taktika va texnika farqi, ogohlantirişni texnikaga moslaş. Xavfsiz maşqlar."
+    },
+    "/ddos": {
+      "title": "DDoS hujumi: turlari, aniqlaş va himoya | CyberTerminal",
+      "description": "DDoS nima, uni logdan qanday aniqlaş va toxtatiş. Brauzerdagi xavfsiz simulyatsiya."
+    },
+    "/feedback": {
+      "title": "Fikrlar — sayt haqida yozing | CyberTerminal",
+      "description": "CyberTerminal haqida fikr va takliflaringizni qoldiring."
+    },
     "/wifi": {
       "title": "Wi-Fi xavfsizligi: WPA2, WPA3 va WPS | CyberTerminal",
       "description": "WPA2/WPA3 qanday işlaşini, zaif parol va WPS xavfini örganing. Haqiqiy tarmoqqa hujum emas."
@@ -296,6 +312,22 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
       "title": "SQL queries — learn databases | CyberTerminal",
       "description": "Practise SQL in your browser: SELECT, JOIN, GROUP BY and changing tables."
     },
+    "/mitm": {
+      "title": "MITM attacks: detection and defence | CyberTerminal",
+      "description": "What a man-in-the-middle attack is and how to spot ARP spoofing and bad certificates. A safe simulation."
+    },
+    "/mitre": {
+      "title": "MITRE ATT&CK lessons: tactics and techniques | CyberTerminal",
+      "description": "What MITRE ATT&CK is, tactics vs techniques, and mapping alerts to techniques. Safe exercises."
+    },
+    "/ddos": {
+      "title": "DDoS attacks: types, detection and defence | CyberTerminal",
+      "description": "What a DDoS is, how to spot it in logs and how to stop it. A safe in-browser simulation."
+    },
+    "/feedback": {
+      "title": "Feedback | CyberTerminal",
+      "description": "Leave your comments and suggestions about CyberTerminal."
+    },
     "/wifi": {
       "title": "Wi-Fi security: WPA2, WPA3 and WPS | CyberTerminal",
       "description": "Learn how WPA2/WPA3 work and why weak passwords and WPS are risky. No real-network attacks."
@@ -457,6 +489,22 @@ export const pages: Record<'uz' | 'en' | 'ru', Record<string, Meta>> = {
     "/sql": {
       "title": "SQL-запросы — изучаем базы данных | CyberTerminal",
       "description": "Тренируйте SQL в браузере: SELECT, JOIN, GROUP BY и изменение таблиц."
+    },
+    "/mitm": {
+      "title": "MITM-атаки: обнаружение и защита | CyberTerminal",
+      "description": "Что такое man-in-the-middle и как заметить ARP spoofing и поддельный сертификат. Безопасная симуляция."
+    },
+    "/mitre": {
+      "title": "Уроки MITRE ATT&CK: тактики и техники | CyberTerminal",
+      "description": "Что такое MITRE ATT&CK, чем тактика отличается от техники и как сопоставлять события. Безопасные задания."
+    },
+    "/ddos": {
+      "title": "DDoS-атаки: типы, обнаружение и защита | CyberTerminal",
+      "description": "Что такое DDoS, как увидеть его в логах и остановить. Безопасная симуляция в браузере."
+    },
+    "/feedback": {
+      "title": "Отзывы | CyberTerminal",
+      "description": "Оставьте отзыв и предложения о CyberTerminal."
     },
     "/wifi": {
       "title": "Безопасность Wi-Fi: WPA2, WPA3 и WPS | CyberTerminal",

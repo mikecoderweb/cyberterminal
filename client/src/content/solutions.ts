@@ -74,6 +74,9 @@ const fromSyntax = (id: ToolboxId) => Object.fromEntries(toolboxes[id].lessons.m
 
 export const solutions: Record<OS, Record<string, string[]>> = {
   wifi: { ...fromSyntax('wifi'), weakpass: ['pwcheck admin123', 'submit CT{weak}'], router: ['wifi-info wps', 'submit CT{wps_off}'] },
+  ddos: { ...fromSyntax('ddos'), floodtype: ['ddos-info protocol', 'submit CT{syn_flood}'], topip: ['toptalkers access.log', 'submit CT{198.51.100.77}'], limit: ['ratelimit add 10r/s', 'submit CT{429}'] },
+  mitm: { ...fromSyntax('mitm'), technique: ['mitm-info arp', 'submit CT{arp_spoofing}'], fakemac: ['arp -a', 'submit CT{192.168.1.66}'], tunnel: ['vpn up', 'submit CT{wireguard}'] },
+  mitre: { ...fromSyntax('mitre'), goal: ['attack-info basics', 'submit CT{tactic}'], persist: ['technique T1053', 'submit CT{T1053}'], backup: ['mitigate T1486', 'submit CT{backups}'] },
   core: coreSolutions,
   arsenal: { ...fromSyntax('arsenal'), netinfo: ['ipconfig /all', 'submit CT{192.168.1.42}'], username: ['sherlock jsmith_acme', 'submit CT{github}'], bruteforce: ['hydra -l ann -P passwords.txt ssh://shop.local', 'submit CT{dragon}'] },
   machine: { ...fromSyntax('machine'), version: ['nmap -sV 10.10.10.5', 'submit CT{2.4.49}'], userflag: ['ssh dev@10.10.10.5 "cat user.txt"', 'submit CT{us3r_fl4g_f4lc0n}'], rootflag: ['ssh dev@10.10.10.5 "sudo find /root -name root.txt -exec cat {} +"', 'submit CT{r00t_0wn3d_f4lc0n}'] },

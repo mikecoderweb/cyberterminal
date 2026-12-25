@@ -20,6 +20,9 @@ type Props = {
 };
 
 const looks: Record<OS, { title: string; background: string; foreground: string; cursor: string; banner: string }> = {
+  mitm: { title: 'agent@cyber: ~ (mitm defence)', background: '#140a12', foreground: '#ffe6f2', cursor: '#f472b6', banner: 'MITM defence lab (simulated): mitm-info, arp, certcheck, vpn' },
+  mitre: { title: 'agent@cyber: ~ (att&ck)', background: '#140b0b', foreground: '#ffeaea', cursor: '#f87171', banner: 'ATT&CK reference lab (v20.2): attack-info, tactics, technique, alerts, mitigate' },
+  ddos: { title: 'agent@cyber: ~ (ddos defence)', background: '#140c08', foreground: '#ffe9df', cursor: '#ff7849', banner: 'DDoS defence lab (simulated): ddos-info, ss, toptalkers, sysctl, ratelimit' },
   wifi: { title: 'agent@cyber: ~ (wifi security)', background: '#070e18', foreground: '#dceaff', cursor: '#5ab0ff', banner: 'Wi-Fi security lab (simulated): iwconfig, iwlist, pwcheck, wifi-info\n' },
   core: { title: 'analyst@core: ~ (evidence)', background: '#070b07', foreground: '#e4f5e4', cursor: '#9fef00', banner: 'Cyber Core lab (simulated): ls, cat, grep, sha256sum\n' },
   arsenal: { title: 'agent@cyber: ~ (arsenal)', background: '#120b04', foreground: '#ffe9d1', cursor: '#ff9f43', banner: 'Security arsenal (simulated): ipconfig, hydra, sherlock, phoneinfoga\n' },

@@ -56,7 +56,8 @@
       "teams": "Red, Blue va boşqa jamoalar",
       "attacks": "Hujum turlari va himoya",
       "news": "Kiberxavfsizlik yangiliklari",
-      "topics": "17 bölim: docs va vazifa"
+      "topics": "17 bölim: docs va vazifa",
+      "feedback": "Taklif va şikoyat"
     },
     "explore": "Köproq"
   },
@@ -151,7 +152,10 @@
     "machine": "Bitta nişon maşina: razvedkadan root huquqigaça.",
     "wifi": "Wi-Fi tarmoqlarini qanday himoyalaş kerakligini örganing.",
     "arsenal": "Kiberxavfsizlikda işlatiladigan ommabop vositalarni sinab köring.",
-    "core": "Kiberxavfsizlikning 17 asosiy bölimi: har mavzuda avval docs, keyin dalil fayli ustida vazifa."
+    "core": "Kiberxavfsizlikning 17 asosiy bölimi: har mavzuda avval docs, keyin dalil fayli ustida vazifa.",
+    "ddos": "DDoS hujumini aniqlaş va toxtatişni örganing.",
+    "mitm": "MITM hujumini aniqlaş va undan himoyalanişni örganing.",
+    "mitre": "MITRE ATT&CK: hujumçilarning taktika va texnikalarini örganing."
   },
   "map": {
     "back": "Tizim tanlaş",
@@ -770,6 +774,24 @@
       "why": "Intervyu va haqiqiy işda söraladigan asosiy tuşunçalar şu yerda.",
       "life": "SOC, pentest va himoya işlarida log, sozlama va kod öqiş har kunlik iş.",
       "projects": "Sertifikat va intervyuga tayyorgarlik."
+    },
+    "ddos": {
+      "what": "DDoS — xizmatni köp manbadan keladigan trafik bilan işdan chiqarish. Bu yönalişda uni aniqlaş va toxtatiş örganiladi.",
+      "why": "Har qanday oçiq sayt nişonga aylanishi mumkin; himoya oldindan tayyorlanadi.",
+      "life": "Internet dökon, bank, öyin serveri va davlat xizmatlari.",
+      "projects": "SOC analitigi, tizim administratori, DevOps."
+    },
+    "mitm": {
+      "what": "MITM (man-in-the-middle) — hujumçi ikki tomon ortasiga suqilib, trafikni özi orqali ötkazişi. Bu yönalişda uni aniqlaş va toxtatiş örganiladi.",
+      "why": "Ommaviy va zaif tarmoqlarda parol va ma'lumot öğirlanişi mumkin.",
+      "life": "Kafe Wi-Fi, ofis tarmoği, bank va to'lov ilovalari.",
+      "projects": "Tarmoq administratori, SOC analitigi, pentester."
+    },
+    "mitre": {
+      "what": "MITRE ATT&CK — hujumçilar xatti-harakatining oçiq bazasi. Taktika maqsadni, texnika usulni bildiradi.",
+      "why": "Himoyaçilar hujumni bir xil tilda tasvirlaşi va boşliqlarni topişi uçun.",
+      "life": "SOC hisobotlari, aniqlaş qoidalari, red va blue team maşqlari.",
+      "projects": "SOC analitigi, detection engineer, threat hunter."
     }
   },
   "news": {
@@ -1046,5 +1068,31 @@
     "unknown": "sana yozilmagan",
     "note": "Sertifikat talabi bajarilgan vaqt körsatiladi (PDF yuklab olinganmi, bu saqlanmaydi).",
     "view": "Köriş"
+  },
+  "incidents": {
+    "title": "Haqiqiy voqealar",
+    "research": "tadqiqot",
+    "outage": "hujumsiz nosozlik",
+    "source": "Manba",
+    "lesson": "Saboq"
+  },
+  "cve": {
+    "title": "E'lon qilingan zaifliklar (CVE)",
+    "source": "NVD (NIST) bazasi, {{date}} holatiga",
+    "total": "jami",
+    "month": "oxirgi 30 kunda"
+  },
+  "feedback": {
+    "nav": "Fikrlar",
+    "title": "Fikrlar",
+    "intro": "Saytda nima yoqdi, nima yetişmayapti? Yozganingizni hamma köradi, parol yoki şaxsiy ma'lumot yozmang.",
+    "label": "Fikringiz",
+    "send": "Yuboriş",
+    "login": "Fikr qoldiriş uçun akkauntga kiring.",
+    "empty": "Hali fikr yöq. Birinçi bölib yozing.",
+    "delete": "Öçiriş",
+    "limit": "Juda köp yubordingiz. Keyinroq urinib köring.",
+    "invalid": "Fikr 3 tadan 500 tagaça belgi bölsin.",
+    "server": "Serverga ulanib bölmadi. Qayta urinib köring."
   }
 }

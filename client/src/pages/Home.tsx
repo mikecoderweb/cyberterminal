@@ -1,4 +1,5 @@
 import { tint } from '../theme';
+import CveCounter from '../components/CveCounter';
 import { lazy, Suspense, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -299,6 +300,8 @@ export default function Home() {
           )}
         </aside>
       </div>
+
+      <CveCounter />
 
       {/* Kasb yo'llari yo'nalishlar ro'yxatidan keyin: avval nimadan boshlashni tanlash, keyin uzoq reja */}
       <CareerPaths />

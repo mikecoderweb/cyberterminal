@@ -4,8 +4,9 @@ import type { Lesson, Text } from '../content/recruit';
 import type { OS } from '../terminal/shell';
 import CodeBlock from './CodeBlock';
 import Icon from './Icon';
+import Incidents from './Incidents';
 
-type Props = { os: OS; title: string; topic: string; lessons: Lesson[]; single?: Lesson; onStart?: () => void };
+type Props = { os: OS; title: string; topic: string; lessons: Lesson[]; single?: Lesson; section?: string; onStart?: () => void };
 
 const Part = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section>
@@ -16,10 +17,11 @@ const Part = ({ title, children }: { title: string; children: React.ReactNode })
 const List = ({ items }: { items: string[] }) => <ul className="list-disc space-y-1 pl-5 marker:text-neon">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
 /** Maşqdan oldingi qöllanma. Keng ekranda ikki ustun: çapda tuşuntiriş, öngda terminal */
-export default function LessonDoc({ os, title, topic, lessons, single, onStart }: Props) {
+export default function LessonDoc({ os, title, topic, lessons, single, section, onStart }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as keyof Text;
   const doc = !single && lang === 'uz' ? docs[os === 'appsec' ? topic : `${os}/${topic}`] : undefined;
+  const places = os === 'appsec' ? [topic] : [`${os}/${topic}`, `${os}/${section ?? topic}`];
   const start = onStart && (
     <button type="button" onClick={onStart} className="btn btn-primary shrink-0 !px-6">
       {t('doc.start')} <Icon name="arrow" className="size-4" />
@@ -90,6 +92,12 @@ export default function LessonDoc({ os, title, topic, lessons, single, onStart }
             <div className="border-t border-line pt-5">{commands}</div>
           </div>
         )}
+
+        <div className="mt-6 border-t border-line pt-5">
+          <Part title={t('incidents.title')}>
+            <Incidents keys={places} />
+          </Part>
+        </div>
       </div>
     </article>
   );
