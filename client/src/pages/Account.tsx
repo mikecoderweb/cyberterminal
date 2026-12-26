@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, Navigate, useSearchParams } from 'react-router';
 import { useAccount } from '../account';
 import AuthForm from '../components/AuthForm';
 import LogoutButton from '../components/LogoutButton';
@@ -35,11 +35,14 @@ function Card({ title, status, children }: { title: string; status?: Status; chi
 export default function Account() {
   const { t, i18n } = useTranslation();
   const { user, progress, saveProfile } = useAccount();
+  const [params] = useSearchParams();
   const [photo, setPhoto] = useState<Status>(null);
   const [details, setDetails] = useState<Status>(null);
   const [password, setPassword] = useState<Status>(null);
 
   if (!user) return <AuthForm />;
+  // GitHub/Google orqali kirgan, hali hech narsa yechmagan odam: server shu belgi bilan qaytaradi
+  if (params.has('welcome') && progress.done.length === 0) return <Navigate to="/linux/recruit?task=pwd" replace />;
 
   const xp = xpOf(progress);
 
@@ -101,6 +104,15 @@ export default function Account() {
 
   return (
     <div className="space-y-5">
+      {progress.done.length === 0 && (
+        <div className="card flex flex-wrap items-center justify-between gap-4 border-neon p-5">
+          <div>
+            <h2 className="text-lg font-bold">{t('profile.startTitle')}</h2>
+            <p className="text-sm text-muted">{t('profile.startText')}</p>
+          </div>
+          <Link to="/linux/recruit?task=pwd" className="btn btn-primary w-full sm:w-auto">{t('home.startNow')}</Link>
+        </div>
+      )}
       <div className="card flex flex-wrap items-center gap-5 p-5">
         <Avatar name={user.username} src={user.avatar} size={80} />
         <div className="min-w-0 flex-1">

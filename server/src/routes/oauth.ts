@@ -122,7 +122,8 @@ export function oauthRoutes(store: Store, secret: string, config: OAuthConfig) {
       const user = identity.id ? await findOrCreate(store, `${name}:${identity.id}`, identity, name) : null;
       if (!user) return void fail();
       startSession(res, user, secret);
-      res.redirect(`${config.appUrl}/account`);
+      // Hali vazifa yechmagan odamni klient profil örniga birinçi darsga ötkazadi
+      res.redirect(`${config.appUrl}/account${user.done.length ? '' : '?welcome=1'}`);
     } catch {
       // Sabab va kodlar jurnalga ham yozilmaydi
       fail();

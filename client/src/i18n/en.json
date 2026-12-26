@@ -392,6 +392,8 @@
     "doneList": "Completed tasks"
   },
   "profile": {
+    "startTitle": "Your first task is waiting",
+    "startText": "You type one command: it takes under a minute.",
     "certificate": "Certificate",
     "certificateDownload": "Download PDF",
     "certDate": "DATE",

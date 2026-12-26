@@ -32,7 +32,7 @@ export default function SaveProgress() {
   };
 
   return (
-    <aside role="status" className="fixed right-4 bottom-20 left-4 z-20 rounded-lg border border-neon bg-panel p-4 shadow-lg sm:left-auto sm:max-w-sm lg:bottom-4">
+    <aside role="status" className="fixed right-4 bottom-36 left-4 md:bottom-20 z-20 rounded-lg border border-neon bg-panel p-4 shadow-lg sm:left-auto sm:max-w-sm lg:bottom-4">
       <p className="font-bold text-neon">{t('save.title')}</p>
       <p className="mt-1 text-sm">{t('save.text', { n: count })}</p>
       <div className="mt-3 flex items-center gap-3">

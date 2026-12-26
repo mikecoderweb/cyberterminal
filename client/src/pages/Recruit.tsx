@@ -386,7 +386,7 @@ function Level({ os }: { os: OS }) {
 
           {/* Yechilgach natija va keyingi qadam terminal ostida turadi */}
           {(solved || hasNext) && (
-            <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neon/40 bg-neon/10 p-3">
+            <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neon/40 bg-neon/10 p-3 max-md:sticky max-md:bottom-16 max-md:z-20 max-md:bg-panel max-md:pr-20">
               <span className="flex items-center gap-2 font-semibold text-neon">
                 {solved && <><Icon name="circle" /> {t('task.done')}</>}
               </span>

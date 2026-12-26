@@ -392,6 +392,8 @@
     "doneList": "Bajargan vazifalari"
   },
   "profile": {
+    "startTitle": "Birinçi vazifa sizni kutyapti",
+    "startText": "Bitta buyruq yozasiz: bir daqiqadan kam vaqt ketadi.",
     "certificate": "Sertifikat",
     "certificateDownload": "PDF yuklab oliş",
     "certDate": "SANA",

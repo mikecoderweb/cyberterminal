@@ -42,7 +42,7 @@ test('oauth: redirects with state and PKCE, creates the account once', async () 
   assert.match(start.cookies[0], /SameSite=Lax/i);
 
   const done = await signIn('google');
-  assert.equal(done.location, 'http://localhost:5174/account');
+  assert.equal(done.location, 'http://localhost:5174/account?welcome=1'); // hali vazifa yechmagan
   assert.match(sent.join(), /code_verifier=/);
   const me = (await (await get('/auth/me', sessionOf(done.cookies))).response.json()) as any;
   assert.deepEqual([me.user.username, me.user.firstName, me.user.lastName, me.user.provider, me.user.role], ['Ali', 'Ali', 'Valiyev', 'google', 'user']);

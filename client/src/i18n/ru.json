@@ -392,6 +392,8 @@
     "doneList": "Выполненные задания"
   },
   "profile": {
+    "startTitle": "Первое задание ждёт вас",
+    "startText": "Нужно ввести одну команду: это меньше минуты.",
     "certificate": "Сертификат",
     "certificateDownload": "Скачать PDF",
     "certDate": "ДАТА",

@@ -1,8 +1,9 @@
 import { motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { useAccount } from '../account';
+import { guestProgress } from '../guest';
 import SocialLogin from './SocialLogin';
 
 const field = 'field mt-1 w-full px-3 py-2 font-mono';
@@ -10,6 +11,7 @@ const field = 'field mt-1 w-full px-3 py-2 font-mono';
 export default function AuthForm() {
   const { t } = useTranslation();
   const { login } = useAccount();
+  const navigate = useNavigate();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   // Rejim manzildan olinadi: tepadagi "Ro'yxatdan o'tish" tugmasi shu sahifada ham ishlaydi
@@ -20,7 +22,12 @@ export default function AuthForm() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     setBusy(true);
-    setError((await login(mode, String(form.get('username')), String(form.get('password')))) ?? '');
+    // Kirishdan oldin ölçanadi: akkaunt oçilgaç mehmon progressi serverga köçib ketadi
+    const fresh = mode === 'register' && guestProgress().done.length === 0;
+    const failed = await login(mode, String(form.get('username')), String(form.get('password')));
+    // Yangi öquvçi profilga emas, birinçi darsga borsin
+    if (!failed && fresh) navigate('/linux/recruit?task=pwd');
+    setError(failed ?? '');
     setBusy(false);
   };
 
