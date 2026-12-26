@@ -25,13 +25,26 @@ export function sectionsOf(os: OS) {
   return sections;
 }
 
-/** Vazifa oldingisi bajarilgach ochiladi. Klient ham, server ham shu qoidadan foydalanadi (admin bundan mustasno) */
+/** Vazifa oldingisi bajarilgach ochiladi; dars uchun oldingi darsning o'zi yetadi (challenge yo'lni to'smaydi). Klient ham, server ham shu qoidadan foydalanadi (admin bundan mustasno) */
 export function isUnlocked(os: OS, id: string, done: string[]) {
-  const ids = sectionsOf(os).flatMap((s) => s.entries.map((e) => e.id));
+  const entries = sectionsOf(os).flatMap((s) => s.entries);
+  const ids = entries.map((e) => e.id);
   const index = ids.indexOf(id);
   // Cyber Core: bölimlar mustaqil, har birining birinçi darsi oçiq
   if (os === 'core' && sectionsOf(os).some((s) => s.entries[0].id === id)) return true;
-  return index === 0 || done.includes(keyOf(os, id)) || (index > 0 && done.includes(keyOf(os, ids[index - 1])));
+  if (index < 0) return done.includes(keyOf(os, id));
+  if (index === 0 || done.includes(keyOf(os, id)) || done.includes(keyOf(os, ids[index - 1]))) return true;
+  if ('points' in entries[index]) return false;
+  const lesson = entries.slice(0, index).reverse().find((e) => !('points' in e));
+  return !!lesson && done.includes(keyOf(os, lesson.id));
+}
+
+/** Davom etiladigan vazifa: oxirgi yechilgan darsdan keyingisi, shunda o'tkazib yuborilgan challenge oldinga to'sqinlik qilmaydi */
+export function nextTask(os: OS, done: string[]) {
+  const entries = sectionsOf(os).flatMap((s) => s.entries);
+  const solved = (id: string) => done.includes(keyOf(os, id));
+  const last = entries.reduce((found, e, i) => (!('points' in e) && solved(e.id) ? i : found), -1);
+  return entries.find((e, i) => i > last && !solved(e.id) && isUnlocked(os, e.id, done)) ?? entries.find((e) => !solved(e.id));
 }
 
 export function countOf(progress: Progress, os: OS) {

@@ -217,6 +217,10 @@ export const powershellChallenges: Challenge[] = [
     title: t('Ştab quriş', 'Build the base', 'Создать штаб'), story: t('Agent, yangi operatsiya boşlandi.', 'Agent, a new operation has begun.', 'Агент, началась операция.'),
     task: t('projects papkasini oçing va içida readme.txt yarating.', 'Create a projects folder with readme.txt inside.', 'Создайте папку projects и в ней readme.txt.'),
     setup: {}, hints: [t('Avval papka, keyin fayl.', 'Folder first, then the file.', 'Сначала папка, потом файл.'), t('New-Item', 'New-Item', 'New-Item')],
+    steps: [
+      { text: t('projects nomli papka yarating.', 'Create a folder named projects.', 'Создайте папку projects.'), done: (s) => node(s, 'projects')?.type === 'dir' },
+      { text: t('Uning içida readme.txt fayl yarating.', 'Create the file readme.txt inside it.', 'Создайте в ней файл readme.txt.'), done: (s) => node(s, 'projects/readme.txt')?.type === 'file' },
+    ],
     check: (s) => node(s, 'projects/readme.txt')?.type === 'file',
   },
   {

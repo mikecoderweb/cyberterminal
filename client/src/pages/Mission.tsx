@@ -5,7 +5,7 @@ import { Link, useParams } from 'react-router';
 import NotFound from './NotFound';
 import Icon from '../components/Icon';
 import OsLogo from '../components/OsLogo';
-import { LESSON_XP, countOf, isUnlocked, keyOf, sectionsOf } from '../game';
+import { LESSON_XP, countOf, isUnlocked, keyOf, nextTask, sectionsOf } from '../game';
 import { useAccount } from '../account';
 import type { Text } from '../content/recruit';
 import { systems } from '../systems';
@@ -24,7 +24,7 @@ export default function Mission() {
   const sections = sectionsOf(system.id);
   const count = countOf(progress, system.id);
   const isDone = (id: string) => progress.done.includes(keyOf(system.id, id));
-  const next = sections.flatMap((s) => s.entries).find((task) => !isDone(task.id));
+  const next = nextTask(system.id, progress.done);
   const percent = Math.round((count.done / count.total) * 100);
   const totalXp = sections.flatMap((s) => s.entries).reduce((sum, task) => sum + ('points' in task ? task.points : LESSON_XP), 0);
   const finishedSections = sections.filter((s) => s.entries.every((task) => isDone(task.id))).length;

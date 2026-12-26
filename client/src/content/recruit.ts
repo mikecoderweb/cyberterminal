@@ -37,7 +37,7 @@ export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
 export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam' | 'dns' | 'ports' | 'pods' | 'deploy' | 'packages' | 'scripts' | 'evidence' | 'timeline' | 'functions' | 'automation' | 'exposure' | 'investigate' | 'accounts' | 'updates' | 'analysis' | 'reporting' | 'foothold' | 'privesc' | 'cWeb' | 'cNetwork' | 'cCrypto' | 'cMalware' | 'cIr' | 'cSiem' | 'cIam' | 'cCloud' | 'cPass' | 'cSocial' | 'cFrame' | 'cVulns' | 'cPentest' | 'cCoding' | 'cEndpoint' | 'cWifi' | 'cPrivacy';
-export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[] };
+export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[]; steps?: { text: Text; done: (shell: Shell) => boolean }[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
 export type Level = { plan: Plan; lessons: Lesson[]; challenges: Challenge[]; sandbox: Sandbox };
@@ -139,6 +139,10 @@ const unixChallenges: Challenge[] = [
     hints: [
       { uz: 'Avval papka, keyin fayl.', en: 'Directory first, then the file.', ru: 'Сначала папка, потом файл.' },
       { uz: 'mkdir va touch buyruqlari.', en: 'Use mkdir and touch.', ru: 'Команды mkdir и touch.' },
+    ],
+    steps: [
+      { text: { uz: 'projects nomli papka yarating.', en: 'Create a directory named projects.', ru: 'Создайте папку projects.' }, done: (s) => node(s, 'projects')?.type === 'dir' },
+      { text: { uz: 'Uning içida readme.txt fayl yarating.', en: 'Create the file readme.txt inside it.', ru: 'Создайте в ней файл readme.txt.' }, done: (s) => isFile(s, 'projects/readme.txt') },
     ],
     check: (s) => isFile(s, 'projects/readme.txt'),
   },

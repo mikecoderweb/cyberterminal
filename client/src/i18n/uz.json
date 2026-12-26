@@ -190,6 +190,7 @@
     }
   },
   "task": {
+    "skip": "Keyinroq qilaman",
     "lessons": "Darslar",
     "challenges": "Challenge'lar",
     "task": "Vazifa",
@@ -493,6 +494,8 @@
     }
   },
   "analytics": {
+    "ladderNote": "Raqam: şu vazifani yeçgan öquvçilar. Keskin tuşgan joy odamlar töxtayotgan qadam.",
+    "ladder": "Qadamlar böyiça",
     "scope": "Adminlar bu hisobga kirmaydi. Mehmonlar uçun faqat umumiy sonlar yiğiladi, kim ekani saqlanmaydi.",
     "users": "Öquvçilar",
     "activeDay": "24 soatda faol",

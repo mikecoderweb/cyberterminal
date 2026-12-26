@@ -50,3 +50,25 @@ test('tasks unlock one after another', async () => {
   assert.ok(isUnlocked('windows', third, [`windows:${third}`]));
   assert.ok(!isUnlocked('windows', 'nope', []));
 });
+
+test('challenges do not block the next lesson; steps follow the shell', async () => {
+  const { isUnlocked, nextTask, sectionsOf } = await import('./game');
+  const { createShell, execute } = await import('./terminal/shell');
+  const [basics, system] = sectionsOf('linux');
+  const lessons = basics.entries.filter((e) => !('points' in e)).map((e) => e.id);
+  assert.ok(isUnlocked('linux', system.entries[0].id, lessons));
+  assert.ok(isUnlocked('linux', 'base', lessons));
+  assert.ok(!isUnlocked('linux', 'hunt', lessons));
+  assert.ok(!isUnlocked('linux', system.entries[0].id, lessons.slice(0, -1)));
+  assert.equal(nextTask('linux', lessons)?.id, 'base');
+  assert.equal(nextTask('linux', [...lessons, system.entries[0].id])?.id, system.entries[1].id);
+
+  for (const os of ['linux', 'macos', 'windows', 'powershell'] as const) {
+    const base = sectionsOf(os)[0].entries.find((e) => e.id === 'base')!;
+    assert.ok('steps' in base && base.steps, os);
+    const shell = createShell(base.setup, os);
+    assert.deepEqual(base.steps.map((s) => s.done(shell)), [false, false], os);
+    execute(shell, 'mkdir projects');
+    assert.deepEqual(base.steps.map((s) => s.done(shell)), [true, false], os);
+  }
+});

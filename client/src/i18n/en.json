@@ -190,6 +190,7 @@
     }
   },
   "task": {
+    "skip": "Do it later",
     "lessons": "Lessons",
     "challenges": "Challenges",
     "task": "Task",
@@ -493,6 +494,8 @@
     }
   },
   "analytics": {
+    "ladderNote": "Number of students who solved each task. A sharp drop shows where people stop.",
+    "ladder": "Step by step",
     "scope": "Admins are not counted. For guests only totals are collected, never who they are.",
     "users": "Learners",
     "activeDay": "Active in 24h",

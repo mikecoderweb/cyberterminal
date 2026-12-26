@@ -1,10 +1,11 @@
 import { motion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Analytics as Data } from '../../../server/src/analytics';
 import type { Text } from '../content/recruit';
 import { keyOf, sectionsOf } from '../game';
 import { systems } from '../systems';
+import type { OS } from '../terminal/shell';
 
 // Bitta qatorli grafiklar: bitta rang, to'q fonga tekshirilgan
 const BAR = '#3987e5';
@@ -49,7 +50,7 @@ function Columns({ title, data, note }: { title: string; data: { day: string; co
   );
 }
 
-function Bars({ title, rows, max, note }: { title: string; rows: { label: string; value: number }[]; max?: number; note?: string }) {
+function Bars({ title, rows, max, note }: { title: ReactNode; rows: { label: string; value: number }[]; max?: number; note?: string }) {
   const { t } = useTranslation();
   const top = Math.max(1, max ?? 0, ...rows.map((r) => r.value));
   return (
@@ -111,6 +112,7 @@ function SplitTable({ title, rows }: { title: string; rows: Split[] }) {
 
 export default function Analytics() {
   const { t, i18n } = useTranslation();
+  const [track, setTrack] = useState<OS>('linux');
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [visitors, setVisitors] = useState<Funnel | null>(null);
@@ -148,6 +150,12 @@ export default function Analytics() {
   const startedSystems = systemRows.filter((r) => r.value > 0);
   const zeroSystems = systemRows.length - startedSystems.length;
 
+  // Tanlangan yo'nalishning birinchi 25 vazifasi tartib bilan: odamlar qaysi qadamda kamayishi ko'rinadi
+  const ladder = sectionsOf(track)
+    .flatMap((s) => s.entries)
+    .slice(0, 25)
+    .map((e, i) => ({ label: `${i + 1}. ${'command' in e ? e.command : e.title[i18n.language as keyof Text]}`, value: data.tasks[keyOf(track, e.id)] ?? 0 }));
+
   return (
     <div className="mt-6 space-y-5">
       <p className="text-xs text-muted">{t('analytics.scope')}</p>
@@ -175,6 +183,21 @@ export default function Analytics() {
           title={t('analytics.funnel')}
           max={funnel.registered}
           rows={(['registered', 'first', 'ten', 'challenge'] as const).map((key) => ({ label: t(`analytics.steps.${key}`), value: funnel[key] }))}
+        />
+        <Bars
+          title={
+            <span className="flex flex-wrap items-center justify-between gap-2">
+              {t('analytics.ladder')}
+              <select value={track} onChange={(e) => setTrack(e.target.value as OS)} className="field px-2 py-1 text-sm font-normal">
+                {systems.map((os) => (
+                  <option key={os.id} value={os.id}>{os.name}</option>
+                ))}
+              </select>
+            </span>
+          }
+          max={totals.users}
+          rows={ladder}
+          note={t('analytics.ladderNote')}
         />
         <Bars
           title={t('analytics.systems')}

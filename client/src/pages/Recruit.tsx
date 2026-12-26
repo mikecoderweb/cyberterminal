@@ -12,7 +12,7 @@ import TrackNav from '../components/TrackNav';
 import RankBar from '../components/RankBar';
 import ShareAchievement from '../components/ShareAchievement';
 import { systems } from '../systems';
-import { LESSON_XP, countOf, keyOf as keyFor, rankOf, sectionsOf, xpOf, isUnlocked } from '../game';
+import { LESSON_XP, countOf, keyOf as keyFor, rankOf, sectionsOf, xpOf, isUnlocked, nextTask } from '../game';
 import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '../content/recruit';
 import { score } from '../progress';
 import { setNoteContext } from '../notes';
@@ -46,9 +46,11 @@ function Level({ os }: { os: OS }) {
   // Kunlik topşiriq hammaga oçiq: musobaqada qulf xalaqit bermasin
   const isOpen = (id: string) => isAdmin || id === 'sandbox' || (daily.os === os && daily.challenge.id === id) || isUnlocked(os, id, progress.done);
   const [currentId, setCurrentId] = useState(
-    () => (items.find((i) => i.id === params.get('task') && isOpen(i.id)) || items.find((i) => !progress.done.includes(keyOf(i.id))) || items[0]).id,
+    () => (items.find((i) => i.id === params.get('task') && isOpen(i.id)) || items.find((i) => i.id === nextTask(os, progress.done)?.id) || items[0]).id,
   );
   const [attempt, setAttempt] = useState(0);
+  // Bosqichli topshiriqda belgilar har buyruqdan keyin qayta tekshiriladi
+  const [, setRan] = useState(0);
   const [reward, setReward] = useState<Reward | null>(null);
   const [menu, setMenu] = useState(false);
   // Yo'nalishga har safar kirganda avval «... haqida» sahifasi ochiladi
@@ -117,6 +119,7 @@ function Level({ os }: { os: OS }) {
 
   const onCommand = useCallback(
     (line: string, result: Result) => {
+      setRan((n) => n + 1);
       const passed = item.check(shell, line, result);
       if (!passed) return line.startsWith('submit ') && result.ok ? t('task.wrongFlag') : undefined;
       if (progress.done.includes(key)) return;
@@ -145,6 +148,9 @@ function Level({ os }: { os: OS }) {
     },
     [item, key, shell, progress, complete, t, index, total, os],
   );
+
+  // Challenge'ni keyinga qoldirish: keyingi dars ochiq bo'lsa, unga o'tish tugmasi chiqadi
+  const skipTo = 'points' in item && !solved ? items.slice(index + 1).find((i): i is Lesson => 'command' in i && isOpen(i.id)) : undefined;
 
   const pick = (id: string) => {
     setCurrentId(id);
@@ -312,7 +318,25 @@ function Level({ os }: { os: OS }) {
                 <Icon name="target" className="size-4" /> {t('task.task')}
               </h2>
               <p className="mt-2">{item.task[lang]}</p>
+              {'steps' in item && item.steps && (
+                <ol className="mt-3 space-y-1.5">
+                  {item.steps.map((step, i) => {
+                    const ok = solved || step.done(shell);
+                    return (
+                      <li key={i} className={`flex items-start gap-2 text-sm ${ok ? 'text-neon' : 'text-muted'}`}>
+                        <span aria-hidden className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-current font-mono text-[10px]">{ok ? <Icon name="check" className="size-2.5" /> : i + 1}</span>
+                        <span>{step.text[lang]}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
             </div>
+            {skipTo && (
+              <button type="button" onClick={() => pick(skipTo.id)} className="btn btn-secondary mt-3 !py-1.5 !text-xs">
+                {t('task.skip')} <Icon name="arrow" className="size-3.5" />
+              </button>
+            )}
 
             {'command' in item && <LessonHelp key={item.id} os={os} lesson={item} />}
 
