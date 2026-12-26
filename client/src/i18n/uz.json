@@ -518,7 +518,7 @@
     "hintsNote": "Raqam: neçta öquvçi yordam oçgan.",
     "empty": "Hozirça ma'lumot yöq.",
     "visitorFunnel": "Tashrifçilar voronkasi (30 kun)",
-    "visitorNote": "Har kişi har qadamda bir marta sanaladi (bir brauzer = bir kişi).",
+    "visitorNote": "Har kişi har qadamda bir marta sanaladi (bir brauzer = bir kişi). Röyxatdan ötişlar tashrif sanala boşlagan kundan olinadi.",
     "visitorSteps": {
       "visit": "Saytga kirdi",
       "command": "Birinçi buyruqni yozdi",

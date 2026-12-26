@@ -13,7 +13,7 @@ Kiberxavfsizlik va terminalni **brauzerda, o'yin orqali** o'rganish platformasi.
 - **Viktorina** (53 savol, natijalar alohida saqlanadi), **kunlik va haftalik vazifa**.
 - **Kiber yangiliklar** (RSS, video, CISA zaifliklari) va **eng xavfli hujumlar** sahifasi, hujumdan mashqqa havolalar.
 - **Yozuvlar (Notes):** yon panel, avto-saqlash, rasm va skrinshot.
-- **Jonli o'yin xonalari**, reyting, profil, 3 til (uz, en, ru).
+- Profil, 3 til (uz, en, ru).
 
 ## Texnologiyalar
 

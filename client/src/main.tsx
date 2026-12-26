@@ -10,7 +10,7 @@ import { MotionConfig } from 'motion/react';
 import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
-import './i18n';
+import { ready } from './i18n';
 import './index.css';
 import { AccountProvider } from './account';
 import App from './App';
@@ -42,7 +42,7 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload();
 });
 
-createRoot(document.getElementById('root')!).render(
+const start = () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <AccountProvider>
@@ -73,3 +73,6 @@ createRoot(document.getElementById('root')!).render(
     </MotionConfig>
   </StrictMode>,
 );
+
+// Tarjima yuklanmasa ham sayt ochiladi (o'zbekcha)
+void ready.then(start, start);

@@ -165,27 +165,29 @@ function Welcome() {
     ['100%', t('home.statFree')],
   ] as const;
   return (
-    <section className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-2 xl:grid-cols-2 xl:gap-12 xl:py-6">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+    <section className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-2 xl:grid-cols-2 xl:gap-x-12 xl:gap-y-9 xl:py-6">
+      <motion.div className="xl:col-start-1 xl:row-start-1 xl:self-end" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <p className="font-mono text-sm text-neon">agent@cyber:~$ ./start --free<span aria-hidden className="cursor-blink">▍</span></p>
         <h1 className="mt-4 text-3xl leading-[1.1] font-bold whitespace-pre-line sm:text-5xl">{t('home.title')}</h1>
         <p className="mt-5 max-w-lg text-muted sm:text-lg">{t('home.subtitle')}</p>
         <div className="mt-7 flex flex-wrap gap-4">
           <Link to="/linux/recruit?task=pwd" className="btn btn-primary !px-6 !py-3">{t('home.startNow')}</Link>
-          <a href="#tracks" className="btn btn-secondary !px-6 !py-3">{t('home.browse')}</a>
+          <a href="#tracks" className="btn btn-secondary !hidden !px-6 !py-3 sm:!inline-flex">{t('home.browse')}</a>
         </div>
-        <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-3">
-          {facts.map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse">
-              <dt className="text-sm text-muted">{label}</dt>
-              <dd className="text-2xl font-bold text-neon">{value}</dd>
-            </div>
-          ))}
-        </dl>
       </motion.div>
-      <Suspense fallback={<div className="min-h-80" />}>
-        <TryTerminal />
-      </Suspense>
+      <div className="min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+        <Suspense fallback={<div className="min-h-80" />}>
+          <TryTerminal />
+        </Suspense>
+      </div>
+      <dl className="xl:col-start-1 xl:row-start-2 xl:self-start flex flex-wrap gap-x-10 gap-y-3">
+        {facts.map(([value, label]) => (
+          <div key={label} className="flex flex-col-reverse">
+            <dt className="text-sm text-muted">{label}</dt>
+            <dd className="text-2xl font-bold text-neon">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

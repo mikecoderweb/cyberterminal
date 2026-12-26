@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { after, before, test } from 'node:test';
 import { createApp } from './app';
-import { createFunnelGate, funnelDay, lastDays } from './funnel';
+import { createFunnelGate, funnelDay, lastDays, trackedSignups } from './funnel';
 import { memoryStore } from './store/memory';
 
 const store = memoryStore();
@@ -56,4 +56,11 @@ test('funnel gate resets at midnight Tashkent time', () => {
   time += 2 * 60 * 60 * 1000; // 01:00 ertasi kuni
   assert.equal(gate.first('abcdefgh', 'visit'), '2026-12-21');
   assert.equal(funnelDay(Date.UTC(2026, 11, 20, 19, 30)), '2026-12-21');
+});
+
+test('funnel: signups before visit tracking started are not counted', () => {
+  const days = ['2026-12-19', '2026-12-20', '2026-12-21'];
+  const signups = new Map([['2026-12-19', 7], ['2026-12-21', 2]]);
+  assert.deepEqual(trackedSignups(days, { '2026-12-20': { visit: 5 } }, signups), [0, 0, 2]);
+  assert.deepEqual(trackedSignups(days, {}, signups), [0, 0, 0]);
 });

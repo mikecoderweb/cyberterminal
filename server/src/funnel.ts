@@ -35,6 +35,12 @@ export function createFunnelGate(now: () => number = Date.now) {
   };
 }
 
+/** Ro'yxatdan o'tganlar tashrif sanala boshlagan kundan olinadi: aks holda voronkada davrlar aralashadi */
+export function trackedSignups(days: string[], counts: Record<string, Record<string, number>>, signups: Map<string, number>): number[] {
+  const start = days.findIndex((day) => counts[day]?.visit);
+  return days.map((day, i) => (start >= 0 && i >= start ? (signups.get(day) ?? 0) : 0));
+}
+
 /** Oxirgi `days` kun, eskisi birinchi; yo'q kunlar 0 */
 export function lastDays(days: number, now = Date.now()): string[] {
   return Array.from({ length: days }, (_, i) => funnelDay(now - (days - 1 - i) * 24 * 60 * 60 * 1000));

@@ -518,7 +518,7 @@
     "hintsNote": "Number of learners who opened a hint.",
     "empty": "No data yet.",
     "visitorFunnel": "Visitor funnel (30 days)",
-    "visitorNote": "Each person is counted once per step (one browser = one person).",
+    "visitorNote": "Each person is counted once per step (one browser = one person). Sign-ups are counted from the day visit tracking started.",
     "visitorSteps": {
       "visit": "Visited the site",
       "command": "Typed a first command",
