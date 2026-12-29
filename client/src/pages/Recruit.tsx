@@ -378,7 +378,13 @@ function Level({ os }: { os: OS }) {
 
           <div className="min-w-0 space-y-3">
           {firstLesson && !solved && 'command' in item && (
-            <button type="button" onClick={() => typeIn.current?.(os === 'appsec' || os === 'core' ? item.syntax : item.command)} className="btn btn-secondary w-full sm:w-auto">
+            <button type="button" onClick={(event) => {
+                typeIn.current?.(os === 'appsec' || os === 'core' ? item.syntax : item.command);
+                // Telefonda yozilgan buyruq pastki menyu ostida qolmasin
+                if (window.innerWidth < 768) event.currentTarget.scrollIntoView({ block: 'start', behavior: 'smooth' });
+              }}
+              className="btn btn-secondary w-full sm:w-auto"
+            >
               ⌨ {t('task.insertCmd')}: <span className="font-mono">{os === 'appsec' || os === 'core' ? item.syntax : item.command}</span>
             </button>
           )}

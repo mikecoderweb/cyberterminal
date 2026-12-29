@@ -62,8 +62,9 @@ const looks: Record<OS, { title: string; background: string; foreground: string;
 
 /** [yozuv, terminalga yuboriladigan belgi/ketma-ketlik] */
 const QUICK: [string, string][] = [
-  ['Tab', '\t'], ['Ctrl+C', '\x03'], ['↑', '\x1b[A'], ['↓', '\x1b[B'], ['←', '\x1b[D'], ['→', '\x1b[C'],
-  ['|', '|'], ['/', '/'], ['-', '-'], ['~', '~'], ['.', '.'], ['*', '*'], ['>', '>'], ['"', '"'], ['Enter', '\r'],
+  // Enter birinçi: telefonda qatorni surmasdan körinsin
+  ['Enter', '\r'], ['Tab', '\t'], ['Ctrl+C', '\x03'], ['↑', '\x1b[A'], ['↓', '\x1b[B'], ['←', '\x1b[D'], ['→', '\x1b[C'],
+  ['|', '|'], ['/', '/'], ['-', '-'], ['~', '~'], ['.', '.'], ['*', '*'], ['>', '>'], ['"', '"'],
 ];
 
 export default function Terminal({ shell, welcome, onCommand, onEmptyEnter, compact, inject }: Props) {
