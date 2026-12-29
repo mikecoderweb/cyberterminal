@@ -58,7 +58,7 @@ test('challenges do not block the next lesson; steps follow the shell', async ()
   const lessons = basics.entries.filter((e) => !('points' in e)).map((e) => e.id);
   assert.ok(isUnlocked('linux', system.entries[0].id, lessons));
   assert.ok(isUnlocked('linux', 'base', lessons));
-  assert.ok(!isUnlocked('linux', 'hunt', lessons));
+  assert.ok(!isUnlocked('linux', 'cleanup', lessons));
   assert.ok(!isUnlocked('linux', system.entries[0].id, lessons.slice(0, -1)));
   assert.equal(nextTask('linux', lessons)?.id, 'base');
   assert.equal(nextTask('linux', [...lessons, system.entries[0].id])?.id, system.entries[1].id);
@@ -70,5 +70,19 @@ test('challenges do not block the next lesson; steps follow the shell', async ()
     assert.deepEqual(base.steps.map((s) => s.done(shell)), [false, false], os);
     execute(shell, 'mkdir projects');
     assert.deepEqual(base.steps.map((s) => s.done(shell)), [true, false], os);
+  }
+});
+
+test('challenge flags are open to newcomers without unlocking anything else', async () => {
+  const { isUnlocked, openFlags, sectionsOf } = await import('./game');
+  assert.equal(openFlags.size, 30);
+  for (const entry of openFlags) {
+    const [os, id] = entry.split(':') as [Parameters<typeof sectionsOf>[0], string];
+    const ids = sectionsOf(os).flatMap((s) => s.entries.map((e) => e.id));
+    const index = ids.indexOf(id);
+    assert.ok(index >= 0 && isUnlocked(os, id, []), entry);
+    const next = ids[index + 1];
+    const key = os === 'linux' ? id : entry;
+    if (next && !openFlags.has(`${os}:${next}`)) assert.ok(!isUnlocked(os, next, [key]), `${entry} -> ${next}`);
   }
 });

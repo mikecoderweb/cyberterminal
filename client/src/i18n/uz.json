@@ -190,6 +190,7 @@
     }
   },
   "task": {
+    "fromBasics": "Qiynalyapsizmi? Darslardan boşlang",
     "skip": "Keyinroq qilaman",
     "lessons": "Darslar",
     "challenges": "Challenge'lar",

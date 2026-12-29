@@ -190,6 +190,7 @@
     }
   },
   "task": {
+    "fromBasics": "Stuck? Start with the lessons",
     "skip": "Do it later",
     "lessons": "Lessons",
     "challenges": "Challenges",

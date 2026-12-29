@@ -25,6 +25,20 @@ export function sectionsOf(os: OS) {
   return sections;
 }
 
+/** Telegram'dagi 30 kunlik challenge havolalari: şu flaglar darslarsiz ham oçiq */
+export const openFlags = new Set(
+  ('linux:hunt crypto:cracker crypto:decode forensics:disguised forensics:author forensics:payload web:recon web:bypass web:otherorder ' +
+    'soc:bruteforce soc:injection soc:flood netdef:scanner netdef:cleartext netdef:exfil ssh:jump ssh:locked ir:identify ir:contain ir:breach ir:cleanup ' +
+    'nmap:recon nmap:hidden nmap:leak osint:txtrecord sql:notes hydra:weakssh appsec:fixxss machine:userflag machine:rootflag').split(' '),
+);
+
+/** Ochiq flagga darslarni ötmay kelgan: oldidagi dars hali bajarilmagan */
+export function skippedAhead(os: OS, id: string, done: string[]) {
+  const entries = sectionsOf(os).flatMap((s) => s.entries);
+  const lesson = entries.slice(0, entries.findIndex((e) => e.id === id)).reverse().find((e) => !('points' in e));
+  return !!lesson && !done.includes(keyOf(os, lesson.id));
+}
+
 /** Vazifa oldingisi bajarilgach ochiladi; dars uchun oldingi darsning o'zi yetadi (challenge yo'lni to'smaydi). Klient ham, server ham shu qoidadan foydalanadi (admin bundan mustasno) */
 export function isUnlocked(os: OS, id: string, done: string[]) {
   const entries = sectionsOf(os).flatMap((s) => s.entries);
@@ -33,7 +47,10 @@ export function isUnlocked(os: OS, id: string, done: string[]) {
   // Cyber Core: bölimlar mustaqil, har birining birinçi darsi oçiq
   if (os === 'core' && sectionsOf(os).some((s) => s.entries[0].id === id)) return true;
   if (index < 0) return done.includes(keyOf(os, id));
-  if (index === 0 || done.includes(keyOf(os, id)) || done.includes(keyOf(os, ids[index - 1]))) return true;
+  if (openFlags.has(`${os}:${id}`) || index === 0 || done.includes(keyOf(os, id))) return true;
+  // Darslarsiz yechilgan oçiq flag keyingi vazifani oçib yubormaydi
+  const prev = ids[index - 1];
+  if (done.includes(keyOf(os, prev)) && !(openFlags.has(`${os}:${prev}`) && skippedAhead(os, prev, done))) return true;
   if ('points' in entries[index]) return false;
   const lesson = entries.slice(0, index).reverse().find((e) => !('points' in e));
   return !!lesson && done.includes(keyOf(os, lesson.id));

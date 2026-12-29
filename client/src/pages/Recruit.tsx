@@ -12,7 +12,7 @@ import TrackNav from '../components/TrackNav';
 import RankBar from '../components/RankBar';
 import ShareAchievement from '../components/ShareAchievement';
 import { systems } from '../systems';
-import { LESSON_XP, countOf, keyOf as keyFor, rankOf, sectionsOf, xpOf, isUnlocked, nextTask } from '../game';
+import { LESSON_XP, countOf, keyOf as keyFor, rankOf, sectionsOf, xpOf, isUnlocked, nextTask, openFlags, skippedAhead } from '../game';
 import { levels, type Challenge, type Lesson, type Sandbox, type Text } from '../content/recruit';
 import { score } from '../progress';
 import { setNoteContext } from '../notes';
@@ -108,7 +108,7 @@ function Level({ os }: { os: OS }) {
   const lessonsOf = (entries: (Lesson | Challenge)[]) => entries.filter((e): e is Lesson => 'command' in e);
 
   // Keyingisiga faqat yechilgach o'tiladi; admin bajarmasdan ham o'ta oladi
-  const hasNext = (solved || isAdmin) && !('sandbox' in item) && index < total - 1;
+  const hasNext = (solved || isAdmin) && !('sandbox' in item) && index < total - 1 && isOpen(items[index + 1].id);
   const goNext = () => {
     if (!hasNext) return false;
     setReward(null);
@@ -332,6 +332,11 @@ function Level({ os }: { os: OS }) {
                 </ol>
               )}
             </div>
+            {!isAdmin && !solved && openFlags.has(`${os}:${item.id}`) && skippedAhead(os, item.id, progress.done) && (
+              <button type="button" onClick={() => pick(items[0].id)} className="btn btn-secondary mt-3 !py-1.5 !text-xs">
+                <Icon name="book" className="size-4" /> {t('task.fromBasics')}
+              </button>
+            )}
             {skipTo && (
               <button type="button" onClick={() => pick(skipTo.id)} className="btn btn-secondary mt-3 !py-1.5 !text-xs">
                 {t('task.skip')} <Icon name="arrow" className="size-3.5" />
