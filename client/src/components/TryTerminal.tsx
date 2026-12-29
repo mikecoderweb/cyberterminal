@@ -10,7 +10,7 @@ const steps = ['ls -a', 'cat .secret', 'whoami'] as const;
 /** Bosh sahifada: hech narsa bosmasdan sinab ko'rish. Progress saqlanmaydi */
 export default function TryTerminal() {
   const { t } = useTranslation();
-  const shell = useMemo(() => createShell({ 'readme.txt': 'Hidden files start with a dot.\n', '.secret': 'You found it! Now pick a system below.\n', projects: {} }), []);
+  const shell = useMemo(() => createShell({ 'readme.txt': 'Hidden files start with a dot.\n', '.secret': t('try.secret'), projects: {} }), [t]);
   const [done, setDone] = useState<string[]>([]);
   // Keyingi bosiladigan buyruq ajralib turadi: "nima qilay?" degan savol qolmaydi
   const next = steps.find((s) => !done.includes(s));

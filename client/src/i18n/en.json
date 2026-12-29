@@ -543,6 +543,7 @@
     }
   },
   "try": {
+    "secret": "You found it! You opened your first hidden file.\nOne more step: type whoami to unlock the next task.\n",
     "title": "Try it now",
     "text": "Click a command to type it, then press Enter.",
     "welcome": "type ls -a and press Enter",

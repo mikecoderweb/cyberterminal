@@ -543,6 +543,7 @@
     }
   },
   "try": {
+    "secret": "Topdingiz! Birinçi yaşirin faylni oçdingiz.\nYana bitta qadam: whoami deb yozing, keyingi topşiriq oçiladi.\n",
     "title": "Hozir sinab köring",
     "text": "Buyruqni bosing, terminalga yoziladi. Keyin Enter bosing.",
     "welcome": "ls -a deb yozib Enter bosing",
