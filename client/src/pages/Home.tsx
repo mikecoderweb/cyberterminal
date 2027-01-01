@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import Badges from '../components/Badges';
 import CountUp from '../components/CountUp';
+import { fromInstagram } from '../funnel';
 import CareerPaths from '../components/CareerPaths';
 import CertificateShowcase from '../components/CertificateShowcase';
 import DailyTasks from '../components/DailyTasks';
@@ -158,6 +159,7 @@ function Hub({ os, progress }: { os: OS; progress: Progress }) {
 /** Birinchi marta kirgan odam uchun: nima ekanini ko'rsatadi va shu yerning o'zida sinatadi */
 function Welcome() {
   const { t } = useTranslation();
+  const [insta] = useState(fromInstagram);
   const tasks = systems.reduce((sum, os) => sum + countOf({ done: [], hints: {} }, os.id).total, 0);
   const facts = [
     [systems.length, t('home.statTracks')],
@@ -175,9 +177,9 @@ function Welcome() {
           <a href="#tracks" className="btn btn-secondary !hidden !px-6 !py-3 sm:!inline-flex">{t('home.browse')}</a>
         </div>
       </motion.div>
-      <div className="min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+      <div className={`min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1 ${insta ? 'max-xl:order-first' : ''}`}>
         <Suspense fallback={<div className="min-h-80" />}>
-          <TryTerminal />
+          <TryTerminal quick={insta} />
         </Suspense>
       </div>
       <dl className="xl:col-start-1 xl:row-start-2 xl:self-start flex flex-wrap gap-x-10 gap-y-3">

@@ -322,10 +322,14 @@ function Level({ os }: { os: OS }) {
                 <ol className="mt-3 space-y-1.5">
                   {item.steps.map((step, i) => {
                     const ok = solved || step.done(shell);
+                    const current = !ok && item.steps!.findIndex((s) => !s.done(shell)) === i;
                     return (
                       <li key={i} className={`flex items-start gap-2 text-sm ${ok ? 'text-neon' : 'text-muted'}`}>
                         <span aria-hidden className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-current font-mono text-[10px]">{ok ? <Icon name="check" className="size-2.5" /> : i + 1}</span>
-                        <span>{step.text[lang]}</span>
+                        <span>
+                          {step.text[lang]}
+                          {current && step.tip && <code className="mt-1 block w-fit rounded border border-line bg-sunken px-2 py-0.5 font-mono text-xs text-ink">{step.tip}</code>}
+                        </span>
                       </li>
                     );
                   })}

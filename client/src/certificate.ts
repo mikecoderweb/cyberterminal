@@ -585,6 +585,49 @@ export async function certificatePreview(text: CertificateText, width = W * PREV
   return (await render(text, width / W)).toDataURL('image/jpeg', 0.88);
 }
 
+/** Story uçun 1080x1920 rasm: sarlavha, sertifikat va sayt manzili (muhim qismi o'rtada) */
+export async function certificateStory(text: CertificateText, headline: string): Promise<Blob> {
+  const card = await render(text, 1);
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const g = canvas.getContext('2d')!;
+  g.fillStyle = '#0b101c';
+  g.fillRect(0, 0, 1080, 1920);
+  g.textAlign = 'center';
+  g.fillStyle = '#9fef00';
+  g.font = '700 64px "JetBrains Mono", monospace';
+  g.fillText(headline, 540, 520, 980);
+  const width = 1000;
+  const height = (card.height / card.width) * width;
+  g.drawImage(card, 40, 620, width, height);
+  g.fillStyle = '#e8eef7';
+  g.font = '600 44px "JetBrains Mono", monospace';
+  g.fillText(text.site, 540, 620 + height + 120);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('canvas');
+  return blob;
+}
+
+/** Telefonda ulaşiş oynasi (Instagram → Story), boşqa joyda fayl bölib yuklanadi */
+export async function shareImage(blob: Blob, filename: string) {
+  const files = [new File([blob], filename, { type: 'image/png' })];
+  if (navigator.canShare?.({ files })) {
+    try {
+      await navigator.share({ files });
+      return;
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') return;
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function downloadPdf(bytes: Uint8Array, filename: string) {
   const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
   const link = document.createElement('a');

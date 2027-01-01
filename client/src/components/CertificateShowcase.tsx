@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import type { TFunction } from 'i18next';
 import { useAccount } from '../account';
 import { frozen } from '../awards';
-import { certificatePreview, type CertificateText } from '../certificate';
+import { certificatePreview, type CertificateText, certificateStory, shareImage } from '../certificate';
 import {
   careerCertificateText, careerLockedOwner, careerOwnerOf, careerSampleOwner, certificateGoals, certificateText, linkedInUrl, lockedOwner, ownerOf, sampleOwner,
   saveCareerCertificate, saveCertificate, saveTrackCertificate, trackCertificateText, trackLockedOwner, trackOwnerOf, trackSampleOwner,
@@ -213,6 +213,11 @@ function Viewer({ id, title, make, owner, sample, note, download, linkedin, onCl
           {user && !sample && download && (
             <button type="button" className="btn btn-primary" onClick={() => void download(fixed, lang)}>
               {t('profile.certificateDownload')}
+            </button>
+          )}
+          {user && !sample && (
+            <button type="button" className="btn btn-secondary" onClick={() => void certificateStory(make(fixed, lang), t('certs.storyHeadline')).then((blob) => shareImage(blob, `cyberterminal-story-${id}.png`)).catch(() => setFailed(true))}>
+              {t('certs.story')}
             </button>
           )}
           {user && !sample && linkedin && (

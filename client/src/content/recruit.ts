@@ -37,7 +37,7 @@ export type Check = (shell: Shell, line: string, result: Result) => boolean;
 type Task = { id: string; task: Text; setup: Tree; hidden?: string[]; check: Check };
 export type Lesson = Task & { command: string; full: string; what: Text; when: Text; syntax: string; group?: Group };
 export type Group = 'system' | 'search' | 'text' | 'access' | 'process' | 'admin' | 'network' | 'history' | 'branches' | 'variables' | 'logic' | 'loops' | 'advanced' | 'remote' | 'containers' | 'images' | 'scanning' | 'packets' | 'queries' | 'tables' | 'patterns' | 'replace' | 'keys' | 'servers' | 'objects' | 'detect' | 'defend' | 'injection' | 'broken' | 'passwords' | 'ciphers' | 'metadata' | 'hidden' | 'recover' | 'storage' | 'iam' | 'dns' | 'ports' | 'pods' | 'deploy' | 'packages' | 'scripts' | 'evidence' | 'timeline' | 'functions' | 'automation' | 'exposure' | 'investigate' | 'accounts' | 'updates' | 'analysis' | 'reporting' | 'foothold' | 'privesc' | 'cWeb' | 'cNetwork' | 'cCrypto' | 'cMalware' | 'cIr' | 'cSiem' | 'cIam' | 'cCloud' | 'cPass' | 'cSocial' | 'cFrame' | 'cVulns' | 'cPentest' | 'cCoding' | 'cEndpoint' | 'cWifi' | 'cPrivacy';
-export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[]; steps?: { text: Text; done: (shell: Shell) => boolean }[] };
+export type Challenge = Task & { title: Text; story: Text; difficulty: 1 | 2 | 3; points: number; hints: Text[]; steps?: { text: Text; tip?: string; done: (shell: Shell) => boolean }[] };
 /** Qaysi challenge qaysi bo'lim oxirida turadi: faqat shu bo'limgacha o'tilgan buyruqlar talab qilinadi */
 export type Plan = Partial<Record<'basics' | Group, string[]>>;
 export type Level = { plan: Plan; lessons: Lesson[]; challenges: Challenge[]; sandbox: Sandbox };
@@ -134,15 +134,16 @@ const unixChallenges: Challenge[] = [
     id: 'base', difficulty: 1, points: 100,
     title: { uz: 'Ştab quriş', en: 'Build the base', ru: 'Создать штаб' },
     story: { uz: 'Agent, yangi operatsiya boşlandi.', en: 'Agent, a new operation has begun.', ru: 'Агент, началась новая операция.' },
-    task: { uz: 'projects papkasini oçing va içida readme.txt yarating.', en: 'Create a projects directory with readme.txt inside.', ru: 'Создайте папку projects и в ней readme.txt.' },
+    task: { uz: 'projects papkasini yarating va içida readme.txt faylini yarating. 3 ta kiçik qadam:', en: 'Create a projects directory with readme.txt inside. Three small steps:', ru: 'Создайте папку projects и в ней readme.txt. Три маленьких шага:' },
     setup: {},
     hints: [
       { uz: 'Avval papka, keyin fayl.', en: 'Directory first, then the file.', ru: 'Сначала папка, потом файл.' },
       { uz: 'mkdir va touch buyruqlari.', en: 'Use mkdir and touch.', ru: 'Команды mkdir и touch.' },
     ],
     steps: [
-      { text: { uz: 'projects nomli papka yarating.', en: 'Create a directory named projects.', ru: 'Создайте папку projects.' }, done: (s) => node(s, 'projects')?.type === 'dir' },
-      { text: { uz: 'Uning içida readme.txt fayl yarating.', en: 'Create the file readme.txt inside it.', ru: 'Создайте в ней файл readme.txt.' }, done: (s) => isFile(s, 'projects/readme.txt') },
+      { text: { uz: 'projects nomli papka yarating.', en: 'Create a directory named projects.', ru: 'Создайте папку projects.' }, tip: 'mkdir <nom>', done: (s) => node(s, 'projects')?.type === 'dir' },
+      { text: { uz: 'Şu papkaning içiga kiring.', en: 'Go into that directory.', ru: 'Перейдите в эту папку.' }, tip: 'cd <papka>', done: (s) => s.cwd === `${s.home}/projects` || isFile(s, 'projects/readme.txt') },
+      { text: { uz: 'readme.txt nomli fayl yarating.', en: 'Create a file named readme.txt.', ru: 'Создайте файл readme.txt.' }, tip: 'touch <fayl>', done: (s) => isFile(s, 'projects/readme.txt') },
     ],
     check: (s) => isFile(s, 'projects/readme.txt'),
   },
@@ -256,7 +257,8 @@ const WIN_FLAG = 'CT{4ttr1b_h1dd3n}';
 const running = (shell: Shell) => shell.processes.some((p) => p.name === 'miner.exe');
 
 const windowsChallenges: Challenge[] = [
-  { ...unixChallenges[0], task: { uz: 'projects papkasini oçing va içida readme.txt yarating.', en: 'Create a projects folder with readme.txt inside.', ru: 'Создайте папку projects и в ней readme.txt.' },
+  // Windows'da cd qadami va Unix buyruq shakllari kerak emas
+  { ...unixChallenges[0], steps: unixChallenges[0].steps!.filter((_, i) => i !== 1).map(({ tip: _tip, ...step }) => step), task: { uz: 'projects papkasini oçing va içida readme.txt yarating.', en: 'Create a projects folder with readme.txt inside.', ru: 'Создайте папку projects и в ней readme.txt.' },
     hints: [unixChallenges[0].hints[0], { uz: 'mkdir va echo > buyruqlari.', en: 'Use mkdir and echo >.', ru: 'Команды mkdir и echo >.' }] },
   {
     id: 'cleanup', difficulty: 2, points: 200,

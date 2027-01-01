@@ -454,6 +454,8 @@
     "trackCertOpen": "Yönalişga öçiş"
   },
   "certs": {
+    "story": "Story'ga qöyiş",
+    "storyHeadline": "Men sertifikat oldim!",
     "title": "Sertifikatlar",
     "subtitleGuest": "Har bir daraja uçun PDF sertifikat beriladi. Namunalarni köring, keyin kirib özingiznikini oling.",
     "subtitleUser": "Yangi daraja oçilgaç, uning sertifikati ham oçiladi. Namunani bosib kattaroq köring.",
@@ -544,6 +546,8 @@
     }
   },
   "try": {
+    "run": "Bosib kör",
+    "quickText": "Yozish şart emas: tugmani bosing va natijani köring.",
     "secret": "Topdingiz! Birinçi yaşirin faylni oçdingiz.\nYana bitta qadam: whoami deb yozing, keyingi topşiriq oçiladi.\n",
     "title": "Hozir sinab köring",
     "text": "Buyruqni bosing, terminalga yoziladi. Keyin Enter bosing.",

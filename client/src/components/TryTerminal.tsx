@@ -8,18 +8,25 @@ import { createShell } from '../terminal/shell';
 const steps = ['ls -a', 'cat .secret', 'whoami'] as const;
 
 /** Bosh sahifada: hech narsa bosmasdan sinab ko'rish. Progress saqlanmaydi */
-export default function TryTerminal() {
+export default function TryTerminal({ quick = false }: { quick?: boolean }) {
   const { t } = useTranslation();
   const shell = useMemo(() => createShell({ 'readme.txt': 'Hidden files start with a dot.\n', '.secret': t('try.secret'), projects: {} }), [t]);
   const [done, setDone] = useState<string[]>([]);
   // Keyingi bosiladigan buyruq ajralib turadi: "nima qilay?" degan savol qolmaydi
   const next = steps.find((s) => !done.includes(s));
   const typeIn = useRef<((text: string) => void) | null>(null);
+  // Qatorni tozalab, buyruqni yozib, darrov bajaradi: klaviatura kerak emas
+  const run = (step: string) => ['\x05', '\x15', step, '\r'].forEach((data) => typeIn.current?.(data));
 
   return (
     <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="card min-w-0 p-4 sm:p-5">
       <h2 className="font-semibold">{t('try.title')}</h2>
-      <p className="mt-1 text-sm text-muted">{t('try.text')}</p>
+      <p className="mt-1 text-sm text-muted">{t(quick ? 'try.quickText' : 'try.text')}</p>
+      {quick && next && (
+        <button type="button" onClick={() => run(next)} className="btn btn-primary mt-3 w-full !py-3.5 !text-base">
+          ▶ {t('try.run')}: <span className="font-mono">{next}</span>
+        </button>
+      )}
       <ol className="my-3 flex flex-wrap gap-2">
         {steps.map((step, index) => (
           <li key={step}>
@@ -40,7 +47,7 @@ export default function TryTerminal() {
         compact
         inject={typeIn}
         shell={shell}
-        welcome={t('try.welcome')}
+        welcome={quick ? '' : t('try.welcome')}
         onEmptyEnter={() => false}
         onCommand={(line, result) => {
           const step = steps.find((s) => s === line.replace(/\s+/g, ' '));

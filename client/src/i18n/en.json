@@ -454,6 +454,8 @@
     "trackCertOpen": "Go to the track"
   },
   "certs": {
+    "story": "Share to Story",
+    "storyHeadline": "I earned a certificate!",
     "title": "Certificates",
     "subtitleGuest": "Every rank comes with a PDF certificate. Browse the samples, then sign in to earn yours.",
     "subtitleUser": "A new rank unlocks its certificate. Tap a sample to see it larger.",
@@ -544,6 +546,8 @@
     }
   },
   "try": {
+    "run": "Tap to run",
+    "quickText": "No typing needed: tap the button and watch the result.",
     "secret": "You found it! You opened your first hidden file.\nOne more step: type whoami to unlock the next task.\n",
     "title": "Try it now",
     "text": "Click a command to type it, then press Enter.",

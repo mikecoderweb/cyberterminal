@@ -67,9 +67,15 @@ test('challenges do not block the next lesson; steps follow the shell', async ()
     const base = sectionsOf(os)[0].entries.find((e) => e.id === 'base')!;
     assert.ok('steps' in base && base.steps, os);
     const shell = createShell(base.setup, os);
-    assert.deepEqual(base.steps.map((s) => s.done(shell)), [false, false], os);
+    // Unix'da oraliqda "papkaga kiriş" qadami ham bor
+    const unix = os === 'linux' || os === 'macos';
+    assert.deepEqual(base.steps.map((s) => s.done(shell)), unix ? [false, false, false] : [false, false], os);
     execute(shell, 'mkdir projects');
-    assert.deepEqual(base.steps.map((s) => s.done(shell)), [true, false], os);
+    assert.deepEqual(base.steps.map((s) => s.done(shell)), unix ? [true, false, false] : [true, false], os);
+    if (unix) {
+      execute(shell, 'cd projects');
+      assert.deepEqual(base.steps.map((s) => s.done(shell)), [true, true, false], os);
+    }
   }
 });
 

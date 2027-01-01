@@ -22,6 +22,17 @@ export function sourceOf(search: string, referrer: string, host: string): string
   return 'other';
 }
 
+/** Instagram'dan kelgan (havola belgisi, referrer yoki ilova ichidagi brauzer) */
+export function fromInstagram(): boolean {
+  try {
+    if (/Instagram/.test(navigator.userAgent)) return true;
+    // Hozirgi havola eski belgidan ustun: oldin boşqa yöl bilan kirgan odam ham sanaladi
+    return sourceOf(location.search, document.referrer, location.hostname) === 'instagram' || localStorage.getItem(SOURCE) === 'instagram';
+  } catch {
+    return false;
+  }
+}
+
 export function track(step: Step) {
   try {
     const flag = `ct-fn-${step}`;
